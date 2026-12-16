@@ -8,7 +8,7 @@ from google import genai
 RSS_URL = "https://technews.tw/feed/"  # 換成你想追蹤的 RSS 來源
 HISTORY_FILE = "scripts/history.json"
 POSTS_DIR = "content/posts"
-MAX_POSTS_PER_RUN = 2
+MAX_POSTS_PER_RUN = 3
 MODEL_NAME = "gemini-3.5-flash-lite"
 
 client = genai.Client()  # 自動讀取環境變數 GEMINI_API_KEY

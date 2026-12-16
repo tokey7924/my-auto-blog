@@ -2,12 +2,15 @@ baseURL = "https://my-auto-blog-ezv.pages.dev/"
 languageCode = "zh-tw"
 title = "AI 科技自動快訊"
 theme = "PaperMod"
+hasCJKLanguage = true
+timeZone = "Asia/Taipei"
 
 [pagination]
   pagerSize = 10
 
 [params]
   defaultTheme = "auto"
+  DateFormat = "2006-01-02 15:04"
   ShowReadingTime = true
   ShowShareButtons = true
   ShowPostNavLinks = true

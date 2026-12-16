@@ -1,4 +1,4 @@
-baseURL = "https://example.pages.dev/"
+baseURL = "https://my-auto-blog-ezv.pages.dev"
 languageCode = "zh-tw"
 title = "AI 科技自動快訊"
 theme = "PaperMod"

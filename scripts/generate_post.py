@@ -1,5 +1,6 @@
 import json
 import os
+import time
 from datetime import datetime, timezone
 import feedparser
 from google import genai
@@ -8,6 +9,7 @@ RSS_URL = "https://technews.tw/feed/"  # 換成你想追蹤的 RSS 來源
 HISTORY_FILE = "scripts/history.json"
 POSTS_DIR = "content/posts"
 MAX_POSTS_PER_RUN = 2
+MODEL_NAME = "gemini-3.5-flash-lite"
 
 client = genai.Client()  # 自動讀取環境變數 GEMINI_API_KEY
 
@@ -21,7 +23,7 @@ def save_history(history):
     with open(HISTORY_FILE, "w", encoding="utf-8") as f:
         json.dump(history[-500:], f, ensure_ascii=False, indent=2)
 
-def generate_markdown(title, summary, link):
+def generate_markdown(title, summary, link, max_retries=3):
     prompt = f"""
     請根據以下新聞資訊，以繁體中文撰寫一篇結構清晰的科技解讀文章（約 600 字），
     必須包含 H2 小標題、重點條列，並在文末附上資料來源連結。
@@ -31,8 +33,18 @@ def generate_markdown(title, summary, link):
     摘要：{summary}
     來源：{link}
     """
-    resp = client.models.generate_content(model="gemini-3.5-flash-lite", contents=prompt)
-    return resp.text.strip()
+    for attempt in range(1, max_retries + 1):
+        try:
+            resp = client.models.generate_content(model=MODEL_NAME, contents=prompt)
+            return resp.text.strip()
+        except Exception as e:
+            err_msg = str(e)
+            if ("503" in err_msg or "429" in err_msg) and attempt < max_retries:
+                wait_sec = attempt * 10
+                print(f"伺服器忙碌，等待 {wait_sec} 秒後第 {attempt + 1} 次重試...")
+                time.sleep(wait_sec)
+            else:
+                raise
 
 def main():
     os.makedirs(POSTS_DIR, exist_ok=True)
@@ -65,6 +77,7 @@ def main():
 
             history.append(entry.link)
             count += 1
+            time.sleep(3)  # 每篇寫完稍停 3 秒，避免連續觸發限流
         except Exception as e:
             print(f"處理失敗 {entry.link}: {e}")
 

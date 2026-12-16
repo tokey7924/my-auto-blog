@@ -1,0 +1,23 @@
+baseURL = "https://example.pages.dev/"
+languageCode = "zh-tw"
+title = "AI 科技自動快訊"
+theme = "PaperMod"
+
+[pagination]
+  pagerSize = 10
+
+[params]
+  defaultTheme = "auto"
+  ShowReadingTime = true
+  ShowShareButtons = true
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowToc = true
+  TocOpen = false
+
+[params.homeInfoParams]
+  Title = "歡迎來到 AI 科技自動快訊"
+  Content = "每日由自動化系統定時整理最新科技與 AI 趨勢。"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]

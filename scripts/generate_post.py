@@ -1,7 +1,7 @@
 import json
 import os
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 import feedparser
 from google import genai
 
@@ -58,14 +58,15 @@ def main():
 
         try:
             body = generate_markdown(entry.title, entry.get("summary", ""), entry.link)
-            now = datetime.now(timezone.utc)
+            tz_tw = timezone(timedelta(hours=8))
+            now = datetime.now(tz_tw)
             slug = f"{now.strftime('%Y%m%d-%H%M%S')}-{count}"
             safe_title = entry.title.replace('"', '\\"')
 
             front_matter = (
                 f"---\n"
                 f'title: "{safe_title}"\n'
-                f"date: {now.strftime('%Y-%m-%dT%H:%M:%SZ')}\n"
+                f"date: {now.strftime('%Y-%m-%dT%H:%M:%S+08:00')}\n"
                 f"draft: false\n"
                 f'tags: ["科技快訊"]\n'
                 f"---\n\n"

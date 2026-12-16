@@ -31,7 +31,7 @@ def generate_markdown(title, summary, link):
     摘要：{summary}
     來源：{link}
     """
-    resp = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
+    resp = client.models.generate_content(model="gemini-3.5-flash-lite", contents=prompt)
     return resp.text.strip()
 
 def main():

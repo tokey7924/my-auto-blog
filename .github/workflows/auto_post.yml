@@ -2,7 +2,7 @@ name: Auto Generate Blog Posts
 
 on:
   schedule:
-    - cron: '17 0 * * *'   # 每天 UTC 00:17 = 台灣時間 08:17（避開整點排隊）
+    - cron: '17 */6 * * *'   # 每天 UTC 00:17 = 台灣時間 08:17（避開整點排隊）
   workflow_dispatch:       # 允許在 GitHub 網頁手動一鍵測試
 
 permissions:

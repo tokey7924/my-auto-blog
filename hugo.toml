@@ -20,7 +20,15 @@ timeZone = "Asia/Taipei"
 
 [params.homeInfoParams]
   Title = "歡迎來到 科技脈動 TechPulse"
-  Content = "科技脈動 TechPulse｜每日掌握全球 AI 與產業核心動態\n\n透過自動化情報系統，每天定時為你追蹤人工智慧、半導體供應鏈與前沿科技的關鍵突破，用最精煉的快訊，帶你同步世界的創新節奏。"
+  Content = "科技脈動 TechPulse | 每日掌握全球 AI 與產業核心動態\n\n透過自動化情報系統，每天定時為你追蹤人工智慧、半導體供應鏈與前沿科技的關鍵突破，用最精煉的快訊，帶你同步世界的創新節奏。"
+
+[params.fuseOpts]
+  isCaseSensitive = false
+  shouldSort = true
+  ignoreLocation = true
+  threshold = 0.3
+  minMatchCharLength = 1
+  keys = ["title", "permalink", "summary", "content"]
 
 [outputs]
   home = ["HTML", "RSS", "JSON"]
@@ -29,3 +37,27 @@ timeZone = "Asia/Taipei"
   changefreq = "daily"
   filename = "sitemap.xml"
   priority = 0.5
+
+[[menu.main]]
+  identifier = "home"
+  name = "首頁"
+  url = "/"
+  weight = 10
+
+[[menu.main]]
+  identifier = "tags"
+  name = "分類標籤"
+  url = "/tags/"
+  weight = 20
+
+[[menu.main]]
+  identifier = "archives"
+  name = "文章歸檔"
+  url = "/archives/"
+  weight = 30
+
+[[menu.main]]
+  identifier = "search"
+  name = "站內搜尋"
+  url = "/search/"
+  weight = 40

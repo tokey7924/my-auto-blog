@@ -18,7 +18,7 @@ timeZone = "Asia/Taipei"
   ShowToc = true
   TocOpen = false
   description = "每日掌握全球 AI、半導體供應鏈與 3C 科技核心動態。"
-  images = ["/og-image.jpg"]
+  images = ["/og-image.jpg.jpeg"]
 
 [params.homeInfoParams]
   Title = "歡迎來到 科技脈動 TechPulse"
@@ -68,7 +68,7 @@ timeZone = "Asia/Taipei"
   favicon = "/favicon.svg"
   favicon16x16 = "/favicon.svg"
   favicon32x32 = "/favicon.svg"
-  apple_touch_icon = "/logo.jpg"
+  apple_touch_icon = "/logo.jpg.jpeg"
 
 [[menu.main]]
   identifier = "about"
@@ -78,5 +78,5 @@ timeZone = "Asia/Taipei"
 
 [params.label]
   text = "科技脈動 TechPulse"
-  icon = "/logo.jpg"
+  icon = "/logo.jpg.jpeg"
   iconHeight = 32

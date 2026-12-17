@@ -1,0 +1,37 @@
+<div id="daily-viewer-counter" style="text-align: center; font-size: 13px; color: var(--secondary); margin: -12px 0 24px 0;">
+  今日觀看：<span id="today-views">--</span> 人 ｜ 累計觀看：<span id="total-views">--</span> 人次
+</div>
+<script>
+  (async function () {
+    try {
+      const twDate = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Taipei",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).format(new Date());
+      const storageKey = "blog_visited_" + twDate;
+
+      let isNewVisitor = true;
+      try {
+        isNewVisitor = !localStorage.getItem(storageKey);
+      } catch (_) {}
+
+      const endpoint = isNewVisitor ? "/api/views?inc=1" : "/api/views?inc=0";
+      const res = await fetch(endpoint);
+      if (!res.ok) return;
+      const data = await res.json();
+
+      if (isNewVisitor) {
+        try {
+          localStorage.setItem(storageKey, "1");
+        } catch (_) {}
+      }
+
+      document.getElementById("today-views").textContent = data.today.toLocaleString();
+      document.getElementById("total-views").textContent = data.total.toLocaleString();
+    } catch (e) {
+      console.error("計數器載入失敗:", e);
+    }
+  })();
+</script>

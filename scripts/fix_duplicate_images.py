@@ -69,6 +69,17 @@ def split_front_matter(content):
     return match.group(1), match.group(2)
 
 
+def extract_title(fm):
+    match = re.search(r"^title:[ \t]*(.+)$", fm, re.MULTILINE)
+    if not match:
+        return "科技脈動 TechPulse"
+    raw = match.group(1).strip()
+    if len(raw) >= 2 and raw[0] == raw[-1] and raw[0] in ('"', "'"):
+        raw = raw[1:-1]
+    raw = raw.replace('\\"', '"').replace("\\\\", "\\")
+    return raw.strip() or "科技脈動 TechPulse"
+
+
 def get_queries_for_front_matter(fm):
     queries = []
     for tag, q_list in TAG_QUERY_MAP.items():
@@ -131,7 +142,7 @@ def fetch_fresh_photo(queries, used_images, pool_cache, access_key):
 def replace_cover_in_front_matter(fm, new_url, new_caption):
     safe_caption = yaml_escape(new_caption)
     new_fm = re.sub(
-        r'^([ \t]*image:[ \t]*)(["\']?)([^"\'\r\n]+)\2',
+        r'^([ \t]*image:[ \t]*)(["\']?)([^"\'\r\n]*)\2',
         lambda m: f'{m.group(1)}"{new_url}"',
         fm,
         count=1,
@@ -148,6 +159,27 @@ def replace_cover_in_front_matter(fm, new_url, new_caption):
     return new_fm
 
 
+def insert_cover_in_front_matter(fm, new_url, new_caption):
+    safe_alt = yaml_escape(extract_title(fm))
+    safe_caption = yaml_escape(new_caption)
+    cover_fields = (
+        f'  image: "{new_url}"\n'
+        f'  alt: "{safe_alt}"\n'
+        f'  caption: "{safe_caption}"\n'
+        f"  relative: false"
+    )
+    # 若文章已有空的 cover: 區塊，直接補在 cover: 下方；否則附加完整 cover: 區塊
+    if re.search(r"^cover:[ \t]*$", fm, flags=re.MULTILINE):
+        return re.sub(
+            r"^(cover:[ \t]*)$",
+            lambda m: f"{m.group(1)}\n{cover_fields}",
+            fm,
+            count=1,
+            flags=re.MULTILINE,
+        )
+    return f"{fm.rstrip()}\ncover:\n{cover_fields}"
+
+
 def main():
     access_key = os.environ.get("UNSPLASH_ACCESS_KEY", "").strip()
     if not access_key:
@@ -162,15 +194,17 @@ def main():
     recorded_images = [normalize_image_url(u) for u in history["images"] if u]
     all_used_images = set(recorded_images)
 
-    # 依檔名由新到舊排序：最新文章優先保留原圖，較舊的撞圖文章改換新圖
+    # 依檔名由新到舊排序：最新文章優先保留原圖，略過 _index.md
     md_files = sorted(
-        [f for f in os.listdir(POSTS_DIR) if f.endswith(".md")],
+        [f for f in os.listdir(POSTS_DIR) if f.endswith(".md") and f != "_index.md"],
         reverse=True,
     )
 
     kept_images = set()
-    duplicates_to_fix = []
-    img_pattern = re.compile(r'^[ \t]*image:[ \t]*["\']?([^"\'\r\n]+)["\']?', re.MULTILINE)
+    tasks_to_fix = []
+    missing_count = 0
+    duplicate_count = 0
+    img_pattern = re.compile(r'^[ \t]*image:[ \t]*["\']?([^"\'\r\n]*)["\']?', re.MULTILINE)
 
     for fname in md_files:
         fpath = os.path.join(POSTS_DIR, fname)
@@ -183,34 +217,48 @@ def main():
 
         match = img_pattern.search(fm)
         if not match:
+            missing_count += 1
+            tasks_to_fix.append(("insert", fname, fpath, fm, body))
             continue
 
         norm_url = normalize_image_url(match.group(1))
         if not norm_url:
+            missing_count += 1
+            tasks_to_fix.append(("replace", fname, fpath, fm, body))
             continue
 
         all_used_images.add(norm_url)
         if norm_url in kept_images:
-            duplicates_to_fix.append((fname, fpath, fm, body))
+            duplicate_count += 1
+            tasks_to_fix.append(("replace", fname, fpath, fm, body))
         else:
             kept_images.add(norm_url)
 
-    print(f"共掃描 {len(md_files)} 篇文章，找到 {len(duplicates_to_fix)} 篇封面圖重複的舊文章。")
-    if not duplicates_to_fix:
-        print("目前所有文章封面圖皆無重複，不需修改。")
+    print(
+        f"共掃描 {len(md_files)} 篇文章：找到 {missing_count} 篇缺少封面圖、"
+        f"{duplicate_count} 篇封面圖重複。"
+    )
+    if not tasks_to_fix:
+        print("目前所有文章皆有不重複的封面圖，不需修改。")
         return
 
     pool_cache = {}
     fixed_count = 0
 
-    for fname, fpath, fm, body in duplicates_to_fix:
+    for mode, fname, fpath, fm, body in tasks_to_fix:
         queries = get_queries_for_front_matter(fm)
         new_url, new_caption = fetch_fresh_photo(queries, all_used_images, pool_cache, access_key)
         if not new_url:
             print(f"略過 {fname}：目前無法從 Unsplash 取得更多未重複圖片。")
             continue
 
-        new_fm = replace_cover_in_front_matter(fm, new_url, new_caption)
+        if mode == "insert":
+            new_fm = insert_cover_in_front_matter(fm, new_url, new_caption)
+            action_label = "已補圖"
+        else:
+            new_fm = replace_cover_in_front_matter(fm, new_url, new_caption)
+            action_label = "已換圖"
+
         with open(fpath, "w", encoding="utf-8") as f:
             f.write(f"---\n{new_fm}\n---\n{body}")
 
@@ -220,7 +268,7 @@ def main():
             recorded_images.append(norm_new)
 
         fixed_count += 1
-        print(f"已換圖 [{fixed_count}/{len(duplicates_to_fix)}]：{fname}")
+        print(f"{action_label} [{fixed_count}/{len(tasks_to_fix)}]：{fname}")
 
     for img in kept_images:
         if img not in recorded_images:
@@ -228,7 +276,7 @@ def main():
 
     history["images"] = recorded_images
     save_history(history)
-    print(f"完成！共替換 {fixed_count} 篇舊文章的重複封面圖，並已更新 {HISTORY_FILE}。")
+    print(f"完成！共處理 {fixed_count} 篇文章的封面圖，並已更新 {HISTORY_FILE}。")
 
 
 if __name__ == "__main__":

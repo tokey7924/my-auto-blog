@@ -61,3 +61,14 @@ timeZone = "Asia/Taipei"
   name = "站內搜尋"
   url = "/search/"
   weight = 40
+
+[params.assets]
+  favicon = "/favicon.svg"
+  favicon16x16 = "/favicon.svg"
+  favicon32x32 = "/favicon.svg"
+
+[[menu.main]]
+  identifier = "about"
+  name = "關於本站"
+  url = "/about/"
+  weight = 50

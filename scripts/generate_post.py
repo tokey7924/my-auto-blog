@@ -1,6 +1,8 @@
+import difflib
 import json
 import os
 import random
+import re
 import time
 import urllib.parse
 import urllib.request
@@ -8,7 +10,7 @@ from datetime import datetime, timezone, timedelta
 import feedparser
 from google import genai
 
-# 多來源 RSS 清單（想增減來源直接修改這個列表即可）
+# 多來源 RSS 清單
 RSS_FEEDS = [
     {"name": "TechNews 科技新報", "url": "https://technews.tw/feed/", "tag": "科技產業"},
     {"name": "INSIDE", "url": "https://www.inside.com.tw/feed/rss", "tag": "AI 趨勢"},
@@ -22,20 +24,84 @@ RSS_FEEDS = [
 HISTORY_FILE = "scripts/history.json"
 POSTS_DIR = "content/posts"
 MAX_POSTS_PER_RUN = 5       # 每次執行總共發幾篇
-MAX_POSTS_PER_SOURCE = 1    # 單一來源每次最多抓幾篇（確保來源多元）
+MAX_POSTS_PER_SOURCE = 1    # 單一來源每次最多抓幾篇
+RECENT_TITLE_LIMIT = 80     # 比對最近幾篇標題以防止撞題
 MODEL_NAME = "gemini-3.5-flash-lite"
 
 client = genai.Client()  # 自動讀取環境變數 GEMINI_API_KEY
 
+
 def load_history():
+    """讀取歷史紀錄，自動相容舊版純網址陣列格式。"""
     if os.path.exists(HISTORY_FILE):
         with open(HISTORY_FILE, "r", encoding="utf-8") as f:
-            return json.load(f)
-    return []
+            data = json.load(f)
+        if isinstance(data, list):
+            return {"urls": data, "titles": []}
+        if isinstance(data, dict):
+            return {
+                "urls": data.get("urls", []),
+                "titles": data.get("titles", []),
+            }
+    return {"urls": [], "titles": []}
+
 
 def save_history(history):
+    payload = {
+        "urls": history.get("urls", [])[-1000:],
+        "titles": history.get("titles", [])[-200:],
+    }
     with open(HISTORY_FILE, "w", encoding="utf-8") as f:
-        json.dump(history[-1000:], f, ensure_ascii=False, indent=2)
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+
+
+def yaml_escape(text):
+    """清除換行並跳脫雙引號，避免破壞 Hugo Front Matter 格式。"""
+    return " ".join(str(text or "").splitlines()).replace("\\", "\\\\").replace('"', '\\"').strip()
+
+
+def normalize_title(text):
+    return re.sub(r"[^\w\u4e00-\u9fff]+", "", str(text or "").lower())
+
+
+def extract_tokens(text):
+    text = str(text or "").lower()
+    eng_tokens = set(re.findall(r"[a-z0-9]{2,}", text))
+    cjk_chars = "".join(re.findall(r"[\u4e00-\u9fff]+", text))
+    cjk_bigrams = (
+        {cjk_chars[i : i + 2] for i in range(len(cjk_chars) - 1)}
+        if len(cjk_chars) >= 2
+        else set()
+    )
+    return eng_tokens | cjk_bigrams
+
+
+def is_duplicate_title(candidate_title, recent_titles):
+    """比對標題字面相似度與關鍵字重疊度，過濾不同媒體報導的同一則新聞。"""
+    norm_cand = normalize_title(candidate_title)
+    if len(norm_cand) < 4:
+        return False
+    cand_tokens = extract_tokens(candidate_title)
+
+    for old_title in recent_titles[-RECENT_TITLE_LIMIT:]:
+        norm_old = normalize_title(old_title)
+        if not norm_old:
+            continue
+        if difflib.SequenceMatcher(None, norm_cand, norm_old).ratio() >= 0.52:
+            return True
+        old_tokens = extract_tokens(old_title)
+        if len(cand_tokens) >= 4 and len(old_tokens) >= 4:
+            union = cand_tokens | old_tokens
+            if union and (len(cand_tokens & old_tokens) / len(union)) >= 0.32:
+                return True
+    return False
+
+
+def build_fallback_description(body):
+    plain = re.sub(r"[#>*`\[\]()_-]+", " ", body)
+    plain = re.sub(r"\s+", " ", plain).strip()
+    return plain[:115] + ("..." if len(plain) > 115 else "")
+
 
 def fetch_unsplash_image(keyword):
     access_key = os.environ.get("UNSPLASH_ACCESS_KEY", "").strip()
@@ -66,14 +132,23 @@ def fetch_unsplash_image(keyword):
             break
     return None, None
 
+
 def generate_article(title, summary, link, source_name, max_retries=3):
     prompt = f"""
-    請根據以下新聞資訊，改寫為繁體中文的科技快訊解讀文章（若原文為英文請直接翻譯並在地化）。
-    輸出格式必須嚴格遵守：
-    第一行固定輸出「TITLE: 」加上一個吸引人的繁體中文新聞標題（不要加引號）。
-    第二行固定輸出「IMAGE_KEYWORD: 」加上 2 到 3 個最貼合主題的英文關鍵字（例如 IMAGE_KEYWORD: smartphone chip）。
-    第三行起輸出純 Markdown 內文（約 600 字），必須包含 H2 小標題、重點條列，並在文末附上資料來源名稱與連結。
-    不要加任何開場白或程式碼區塊標記。
+    請根據以下新聞資訊，撰寫一篇繁體中文的科技快訊深度解讀文章（若原文為英文請直接翻譯並在地化）。
+    輸出格式必須嚴格遵守以下四個部分，不要加任何開場白或程式碼區塊標記：
+
+    第一行固定輸出「TITLE: 」加上一個吸引人且包含關鍵字的繁體中文新聞標題（單行、不要加引號）。
+    第二行固定輸出「DESCRIPTION: 」加上 80 到 120 字的繁體中文 SEO 搜尋摘要，精準點出新聞重點與關鍵字（單行、不要加引號）。
+    第三行固定輸出「IMAGE_KEYWORD: 」加上 2 到 3 個最貼合主題的英文關鍵字（例如 IMAGE_KEYWORD: microchip server）。
+    第四行起輸出純 Markdown 內文（約 650～800 字），必須包含以下三個 H2 區塊：
+    ## 30 秒重點懶人包
+    （以 3 點條列整理最核心結論）
+    ## 事件脈絡與核心解析
+    （清楚說明技術細節、事件背景與關鍵數據）
+    ## 產業與消費者影響觀察
+    （分析對科技產業鏈、競爭格局或一般消費者的實際影響）
+    文末請附上資料來源媒體名稱與原始連結。
 
     來源媒體：{source_name}
     原標題：{title}
@@ -86,17 +161,23 @@ def generate_article(title, summary, link, source_name, max_retries=3):
             text = resp.text.strip()
 
             zh_title = title
+            description = ""
             keyword = "technology"
             body_lines = []
             parsing_header = True
 
             for line in text.splitlines():
                 stripped = line.strip()
-                if parsing_header and stripped.upper().startswith("TITLE:"):
+                upper = stripped.upper()
+                if parsing_header and upper.startswith("TITLE:"):
                     val = stripped.split(":", 1)[1].strip().strip('"').strip("「」")
                     if val:
                         zh_title = val
-                elif parsing_header and stripped.upper().startswith("IMAGE_KEYWORD:"):
+                elif parsing_header and upper.startswith("DESCRIPTION:"):
+                    val = stripped.split(":", 1)[1].strip().strip('"').strip("「」")
+                    if val:
+                        description = val
+                elif parsing_header and upper.startswith("IMAGE_KEYWORD:"):
                     val = stripped.split(":", 1)[1].strip()
                     if val:
                         keyword = val
@@ -107,7 +188,9 @@ def generate_article(title, summary, link, source_name, max_retries=3):
                     body_lines.append(line)
 
             body = "\n".join(body_lines).strip() or text
-            return zh_title, keyword, body
+            if not description:
+                description = build_fallback_description(body)
+            return zh_title, description, keyword, body
         except Exception as e:
             err_msg = str(e)
             if ("503" in err_msg or "429" in err_msg) and attempt < max_retries:
@@ -117,12 +200,15 @@ def generate_article(title, summary, link, source_name, max_retries=3):
             else:
                 raise
 
+
 def main():
     os.makedirs(POSTS_DIR, exist_ok=True)
     history = load_history()
-    feeds = RSS_FEEDS.copy()
-    random.shuffle(feeds)  # 每次執行隨機打亂順序，輪流收錄各網站
+    seen_urls = history["urls"]
+    recent_titles = history["titles"]
 
+    feeds = RSS_FEEDS.copy()
+    random.shuffle(feeds)
     total_count = 0
 
     for feed_cfg in feeds:
@@ -140,31 +226,47 @@ def main():
             continue
 
         source_count = 0
-        for entry in feed.entries[:10]:  # 每個來源只看最新 10 篇
+        for entry in feed.entries[:10]:
             link = entry.get("link")
-            if not link or link in history:
+            raw_title = entry.get("title", "科技快訊")
+            if not link or link in seen_urls:
                 continue
             if source_count >= MAX_POSTS_PER_SOURCE or total_count >= MAX_POSTS_PER_RUN:
                 break
 
+            # 呼叫 API 前先用原標題檢查是否撞題，節省額度
+            if is_duplicate_title(raw_title, recent_titles):
+                print(f"略過重複題材 [{feed_cfg['name']}]：{raw_title}")
+                seen_urls.append(link)
+                continue
+
             try:
-                zh_title, keyword, body = generate_article(
-                    entry.get("title", "科技快訊"),
+                zh_title, description, keyword, body = generate_article(
+                    raw_title,
                     entry.get("summary", ""),
                     link,
                     feed_cfg["name"],
                 )
+
+                # 外電翻譯後再檢查一次中文標題是否與近期文章撞題
+                if is_duplicate_title(zh_title, recent_titles):
+                    print(f"略過重複翻譯題材 [{feed_cfg['name']}]：{zh_title}")
+                    seen_urls.append(link)
+                    continue
+
                 img_url, img_caption = fetch_unsplash_image(keyword)
 
                 tz_tw = timezone(timedelta(hours=8))
                 now = datetime.now(tz_tw)
                 slug = f"{now.strftime('%Y%m%d-%H%M%S')}-{total_count}"
-                safe_title = zh_title.replace("\\", "\\\\").replace('"', '\\"')
+
+                safe_title = yaml_escape(zh_title)
+                safe_desc = yaml_escape(description)
                 tags_json = json.dumps([feed_cfg["tag"], feed_cfg["name"]], ensure_ascii=False)
 
                 cover_block = ""
                 if img_url:
-                    safe_caption = (img_caption or "").replace("\\", "\\\\").replace('"', '\\"')
+                    safe_caption = yaml_escape(img_caption)
                     cover_block = (
                         f"cover:\n"
                         f'  image: "{img_url}"\n'
@@ -176,6 +278,7 @@ def main():
                 front_matter = (
                     f"---\n"
                     f'title: "{safe_title}"\n'
+                    f'description: "{safe_desc}"\n'
                     f"date: {now.strftime('%Y-%m-%dT%H:%M:%S+08:00')}\n"
                     f"draft: false\n"
                     f"tags: {tags_json}\n"
@@ -187,16 +290,21 @@ def main():
                 with open(filepath, "w", encoding="utf-8") as f:
                     f.write(front_matter + body)
 
-                history.append(link)
+                seen_urls.append(link)
+                recent_titles.append(raw_title)
+                if zh_title != raw_title:
+                    recent_titles.append(zh_title)
+
                 source_count += 1
                 total_count += 1
                 print(f"已產出 [{feed_cfg['name']}]：{zh_title}")
-                time.sleep(4)  # 間隔 4 秒避免觸發 API 限流
+                time.sleep(4)
             except Exception as e:
                 print(f"處理失敗 {link}: {e}")
 
-    if total_count > 0:
-        save_history(history)
+    if total_count > 0 or len(seen_urls) > 0:
+        save_history({"urls": seen_urls, "titles": recent_titles})
+
 
 if __name__ == "__main__":
     main()

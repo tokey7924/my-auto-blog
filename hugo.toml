@@ -11,7 +11,7 @@ timeZone = "Asia/Taipei"
 [params]
   defaultTheme = "auto"
   DateFormat = "2006-01-02 15:04"
-  ShowReadingTime = false
+  ShowReadingTime = true
   ShowShareButtons = true
   ShowPostNavLinks = true
   ShowBreadCrumbs = true
@@ -21,7 +21,12 @@ timeZone = "Asia/Taipei"
 [params.homeInfoParams]
   Title = "歡迎來到 科技脈動 TechPulse"
   Content = "科技脈動 TechPulse｜每日掌握全球 AI 與產業核心動態
-透過自動化情報系統，每天定時為你追蹤人工智慧、半導體供應鏈與前沿科技的關鍵突破，用最精煉的快訊，帶你同步世界的創新節奏。"
+             透過自動化情報系統，每天定時為你追蹤人工智慧、半導體供應鏈與前沿科技的關鍵突破，用最精煉的快訊，帶你同步世界的創新節奏。"
 
 [outputs]
   home = ["HTML", "RSS", "JSON"]
+
+[sitemap]
+  changefreq = "daily"
+  filename = "sitemap.xml"
+  priority = 0.5

@@ -21,6 +21,18 @@ RSS_FEEDS = [
     {"name": "The Verge AI", "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", "tag": "AI 外電"},
 ]
 
+# 備用圖庫關鍵字（當主關鍵字找不到未用過圖片時隨機輪替）
+FALLBACK_IMAGE_KEYWORDS = [
+    "futuristic technology",
+    "microchip circuit",
+    "data center server",
+    "modern tech workspace",
+    "digital network abstract",
+    "robotics engineering",
+    "smartphone hardware",
+    "cybersecurity code",
+]
+
 HISTORY_FILE = "scripts/history.json"
 POSTS_DIR = "content/posts"
 MAX_POSTS_PER_RUN = 5       # 每次執行總共發幾篇
@@ -31,28 +43,58 @@ MODEL_NAME = "gemini-3.5-flash-lite"
 client = genai.Client()  # 自動讀取環境變數 GEMINI_API_KEY
 
 
+def normalize_image_url(url):
+    """移除網址參數，僅保留圖片主路徑以便精準比對是否重複。"""
+    return str(url or "").split("?")[0].strip()
+
+
 def load_history():
-    """讀取歷史紀錄，自動相容舊版純網址陣列格式。"""
+    """讀取歷史紀錄，自動相容舊版格式。"""
     if os.path.exists(HISTORY_FILE):
         with open(HISTORY_FILE, "r", encoding="utf-8") as f:
             data = json.load(f)
         if isinstance(data, list):
-            return {"urls": data, "titles": []}
+            return {"urls": data, "titles": [], "images": []}
         if isinstance(data, dict):
             return {
                 "urls": data.get("urls", []),
                 "titles": data.get("titles", []),
+                "images": data.get("images", []),
             }
-    return {"urls": [], "titles": []}
+    return {"urls": [], "titles": [], "images": []}
 
 
 def save_history(history):
     payload = {
         "urls": history.get("urls", [])[-1000:],
         "titles": history.get("titles", [])[-200:],
+        "images": history.get("images", [])[-1000:],
     }
     with open(HISTORY_FILE, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
+
+
+def collect_existing_post_images():
+    """掃描 content/posts/ 內所有既有文章已使用的封面圖，避免跟舊文章撞圖。"""
+    used = set()
+    if not os.path.isdir(POSTS_DIR):
+        return used
+    pattern = re.compile(r'^\s*image:\s*"?([^"\s]+)"?', re.MULTILINE)
+    for fname in os.listdir(POSTS_DIR):
+        if not fname.endswith(".md"):
+            continue
+        fpath = os.path.join(POSTS_DIR, fname)
+        try:
+            with open(fpath, "r", encoding="utf-8") as f:
+                head = f.read(1500)
+            match = pattern.search(head)
+            if match:
+                norm = normalize_image_url(match.group(1))
+                if norm:
+                    used.add(norm)
+        except Exception:
+            continue
+    return used
 
 
 def yaml_escape(text):
@@ -103,33 +145,53 @@ def build_fallback_description(body):
     return plain[:115] + ("..." if len(plain) > 115 else "")
 
 
-def fetch_unsplash_image(keyword):
+def fetch_unsplash_image(keyword, used_images):
+    """抓取與主題相符且尚未在網站出現過的 Unsplash 橫幅圖片。"""
     access_key = os.environ.get("UNSPLASH_ACCESS_KEY", "").strip()
     if not access_key:
         return None, None
 
-    for query in [keyword, "technology"]:
-        try:
-            encoded = urllib.parse.quote(query)
-            url = f"https://api.unsplash.com/search/photos?query={encoded}&per_page=1&orientation=landscape"
-            req = urllib.request.Request(
-                url,
-                headers={
-                    "Authorization": f"Client-ID {access_key}",
-                    "Accept-Version": "v1",
-                },
-            )
-            with urllib.request.urlopen(req, timeout=10) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-            results = data.get("results", [])
-            if results:
-                photo = results[0]
-                img_url = photo["urls"]["regular"]
-                author = photo.get("user", {}).get("name", "Unsplash")
-                return img_url, f"Photo by {author} on Unsplash"
-        except Exception as e:
-            print(f"取得配圖失敗 ({query}): {e}")
-            break
+    fallbacks = FALLBACK_IMAGE_KEYWORDS.copy()
+    random.shuffle(fallbacks)
+    queries = [keyword] + fallbacks[:3]
+
+    for idx, query in enumerate(queries):
+        # 主關鍵字最多翻到第 2 頁，備用關鍵字查第 1 頁即可，節省 API 額度
+        pages = [1, 2] if idx == 0 else [1]
+        for page in pages:
+            try:
+                encoded = urllib.parse.quote(query)
+                url = (
+                    f"https://api.unsplash.com/search/photos"
+                    f"?query={encoded}&per_page=20&page={page}&orientation=landscape"
+                )
+                req = urllib.request.Request(
+                    url,
+                    headers={
+                        "Authorization": f"Client-ID {access_key}",
+                        "Accept-Version": "v1",
+                    },
+                )
+                with urllib.request.urlopen(req, timeout=10) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                results = data.get("results", [])
+                if not results:
+                    break
+
+                # 過濾掉所有已使用過的圖片
+                fresh_photos = [
+                    p for p in results
+                    if normalize_image_url(p.get("urls", {}).get("regular")) not in used_images
+                ]
+                if fresh_photos:
+                    # 從最相關的前 3 張未使用圖片中隨機挑一張，兼顧準確度與多樣性
+                    photo = random.choice(fresh_photos[:3])
+                    img_url = photo["urls"]["regular"]
+                    author = photo.get("user", {}).get("name", "Unsplash")
+                    return img_url, f"Photo by {author} on Unsplash"
+            except Exception as e:
+                print(f"取得配圖失敗 ({query}, p{page}): {e}")
+                return None, None
     return None, None
 
 
@@ -140,7 +202,7 @@ def generate_article(title, summary, link, source_name, max_retries=3):
 
     第一行固定輸出「TITLE: 」加上一個吸引人且包含關鍵字的繁體中文新聞標題（單行、不要加引號）。
     第二行固定輸出「DESCRIPTION: 」加上 80 到 120 字的繁體中文 SEO 搜尋摘要，精準點出新聞重點與關鍵字（單行、不要加引號）。
-    第三行固定輸出「IMAGE_KEYWORD: 」加上 2 到 3 個最貼合主題的英文關鍵字（例如 IMAGE_KEYWORD: microchip server）。
+    第三行固定輸出「IMAGE_KEYWORD: 」加上 2 到 3 個具體、有畫面感的英文攝影場景關鍵字，避免只寫 technology 或 ai（例如 IMAGE_KEYWORD: silicon wafer cleanroom 或 IMAGE_KEYWORD: electric car dashboard）。
     第四行起輸出純 Markdown 內文（約 650～800 字），必須包含以下三個 H2 區塊：
     ## 30 秒重點懶人包
     （以 3 點條列整理最核心結論）
@@ -162,7 +224,7 @@ def generate_article(title, summary, link, source_name, max_retries=3):
 
             zh_title = title
             description = ""
-            keyword = "technology"
+            keyword = "futuristic hardware"
             body_lines = []
             parsing_header = True
 
@@ -206,6 +268,16 @@ def main():
     history = load_history()
     seen_urls = history["urls"]
     recent_titles = history["titles"]
+    recorded_images = [normalize_image_url(u) for u in history["images"] if u]
+
+    # 合併 history.json 與既有文章內已使用過的封面圖
+    existing_post_images = collect_existing_post_images()
+    used_images = set(recorded_images) | existing_post_images
+    for img in existing_post_images:
+        if img not in recorded_images:
+            recorded_images.append(img)
+
+    print(f"已載入不重複圖片黑名單：共 {len(used_images)} 張")
 
     feeds = RSS_FEEDS.copy()
     random.shuffle(feeds)
@@ -254,7 +326,12 @@ def main():
                     seen_urls.append(link)
                     continue
 
-                img_url, img_caption = fetch_unsplash_image(keyword)
+                img_url, img_caption = fetch_unsplash_image(keyword, used_images)
+                if img_url:
+                    norm_img = normalize_image_url(img_url)
+                    used_images.add(norm_img)
+                    if norm_img not in recorded_images:
+                        recorded_images.append(norm_img)
 
                 tz_tw = timezone(timedelta(hours=8))
                 now = datetime.now(tz_tw)
@@ -297,13 +374,17 @@ def main():
 
                 source_count += 1
                 total_count += 1
-                print(f"已產出 [{feed_cfg['name']}]：{zh_title}")
+                print(f"已產出 [{feed_cfg['name']}]：{zh_title}（配圖關鍵字：{keyword}）")
                 time.sleep(4)
             except Exception as e:
                 print(f"處理失敗 {link}: {e}")
 
     if total_count > 0 or len(seen_urls) > 0:
-        save_history({"urls": seen_urls, "titles": recent_titles})
+        save_history({
+            "urls": seen_urls,
+            "titles": recent_titles,
+            "images": recorded_images,
+        })
 
 
 if __name__ == "__main__":

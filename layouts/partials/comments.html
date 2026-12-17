@@ -1,0 +1,469 @@
+{{- if eq .Section "posts" }}
+{{- $allPosts := where .Site.RegularPages "Section" "posts" }}
+
+{{- /* 預設縮圖：取用 hugo.toml 內的 images[0] */ -}}
+{{- $defaultImg := "" }}
+{{- with .Site.Params.images }}
+  {{- $defaultImg = index . 0 }}
+{{- end }}
+
+{{- /* 1. 延伸閱讀（5 篇） */ -}}
+{{- $furtherList := slice }}
+{{- $usedLinks := slice .RelPermalink }}
+{{- range (.Site.RegularPages.Related . | first 8) }}
+  {{- if and (eq .Section "posts") (lt (len $furtherList) 5) (not (in $usedLinks .RelPermalink)) }}
+    {{- $furtherList = $furtherList | append . }}
+    {{- $usedLinks = $usedLinks | append .RelPermalink }}
+  {{- end }}
+{{- end }}
+{{- range $allPosts }}
+  {{- if and (lt (len $furtherList) 5) (not (in $usedLinks .RelPermalink)) }}
+    {{- $furtherList = $furtherList | append . }}
+    {{- $usedLinks = $usedLinks | append .RelPermalink }}
+  {{- end }}
+{{- end }}
+
+{{- /* 2. 您也可能喜歡這些文章（8 篇，優先排除延伸閱讀避免重複） */ -}}
+{{- $recList := slice }}
+{{- $recLinks := slice .RelPermalink }}
+{{- range $allPosts }}
+  {{- if and (lt (len $recList) 8) (not (in $usedLinks .RelPermalink)) }}
+    {{- $recList = $recList | append . }}
+    {{- $recLinks = $recLinks | append .RelPermalink }}
+  {{- end }}
+{{- end }}
+{{- if lt (len $recList) 8 }}
+  {{- range $allPosts }}
+    {{- if and (lt (len $recList) 8) (not (in $recLinks .RelPermalink)) }}
+      {{- $recList = $recList | append . }}
+      {{- $recLinks = $recLinks | append .RelPermalink }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+
+<div class="tp-bottom-sections">
+  {{- if gt (len $furtherList) 0 }}
+  <section class="tp-further-reading" aria-label="延伸閱讀">
+    <h2 class="tp-sec-title">延伸閱讀</h2>
+    <ul class="tp-further-list">
+      {{- range $furtherList }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+
+  {{- if gt (len $recList) 0 }}
+  <section class="tp-recommend" aria-label="您也可能喜歡這些文章">
+    <h2 class="tp-sec-title">您也可能喜歡這些文章</h2>
+    <div class="tp-rec-grid">
+      {{- range $recList }}
+      {{- $thumb := $defaultImg }}
+      {{- with .Params.cover }}
+        {{- with .image }}
+          {{- $thumb = . }}
+        {{- end }}
+      {{- end }}
+      <a class="tp-rec-card" href="{{ .RelPermalink }}">
+        <div class="tp-rec-thumb">
+          {{- if $thumb }}
+          <img src="{{ $thumb }}" alt="{{ .Title }}" loading="lazy" decoding="async" />
+          {{- end }}
+        </div>
+        <div class="tp-rec-title">{{ .Title }}</div>
+      </a>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  <section class="tp-reply-section" aria-label="發表迴響">
+    <h2 class="tp-sec-title">發表迴響</h2>
+
+    <form id="tp-comment-form" class="tp-comment-form" novalidate>
+      <!-- 防機器人隱藏欄位 -->
+      <input type="text" name="hp" tabindex="-1" autocomplete="off" style="display:none;" />
+
+      <div class="tp-form-row">
+        <div class="tp-field">
+          <label for="tp-c-name">名稱 <span class="tp-req">*</span></label>
+          <input id="tp-c-name" name="name" type="text" maxlength="40" required />
+        </div>
+        <div class="tp-field">
+          <label for="tp-c-email">電子郵件 <span class="tp-hint">（不公開）</span></label>
+          <input id="tp-c-email" name="email" type="email" maxlength="100" />
+        </div>
+      </div>
+
+      <div class="tp-field">
+        <label for="tp-c-website">網站</label>
+        <input id="tp-c-website" name="website" type="url" maxlength="200" placeholder="https://" />
+      </div>
+
+      <div class="tp-textarea-wrap">
+        <textarea id="tp-c-content" name="content" rows="5" maxlength="1000" placeholder="撰寫留言..." required></textarea>
+        <button id="tp-c-submit" type="submit" class="tp-submit-btn">留言</button>
+      </div>
+
+      <div id="tp-c-status" class="tp-form-status" aria-live="polite"></div>
+    </form>
+
+    <div id="tp-comment-list" class="tp-comment-list"></div>
+  </section>
+</div>
+
+<style>
+  .tp-bottom-sections {
+    margin-top: 32px;
+  }
+  .tp-sec-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 28px 0 14px;
+    color: var(--primary);
+  }
+
+  /* 延伸閱讀 */
+  .tp-further-list {
+    margin: 0 0 24px 20px;
+    padding: 0;
+    list-style: square;
+  }
+  .tp-further-list li {
+    margin: 8px 0;
+    line-height: 1.6;
+  }
+  .tp-further-list a {
+    color: #0e8aa8;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .dark .tp-further-list a {
+    color: #38bdf8;
+  }
+  .tp-further-list a:hover {
+    opacity: 0.8;
+  }
+
+  /* 您也可能喜歡這些文章：4x2 網格 */
+  .tp-rec-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px 14px;
+    margin-bottom: 32px;
+  }
+  .tp-rec-card {
+    display: block;
+    text-decoration: none;
+    color: var(--primary);
+  }
+  .tp-rec-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--entry);
+    border: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+  .tp-rec-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.25s ease;
+  }
+  .tp-rec-card:hover .tp-rec-thumb img {
+    transform: scale(1.04);
+  }
+  .tp-rec-title {
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--secondary);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .tp-rec-card:hover .tp-rec-title {
+    color: var(--primary);
+    text-decoration: underline;
+  }
+
+  /* 發表迴響表單 */
+  .tp-comment-form {
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px;
+  }
+  .tp-comment-form * {
+    box-sizing: border-box;
+  }
+  .tp-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .tp-field {
+    margin-bottom: 14px;
+  }
+  .tp-field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+  .tp-req {
+    color: #ef4444;
+  }
+  .tp-hint {
+    font-weight: 400;
+    font-size: 12px;
+    color: var(--secondary);
+  }
+  .tp-field input {
+    width: 100%;
+    height: 38px;
+    padding: 6px 10px;
+    font-size: 14px;
+    color: var(--primary);
+    background: var(--theme);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+  }
+  .tp-textarea-wrap {
+    position: relative;
+    margin-top: 6px;
+  }
+  .tp-textarea-wrap textarea {
+    width: 100%;
+    min-height: 130px;
+    padding: 10px 12px 46px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--primary);
+    background: var(--theme);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    resize: vertical;
+    display: block;
+  }
+  .tp-submit-btn {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 5px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    background: #0b8ec9;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+  .tp-submit-btn:hover {
+    opacity: 0.9;
+  }
+  .tp-submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .tp-form-status {
+    margin-top: 10px;
+    font-size: 13px;
+    min-height: 18px;
+    color: var(--secondary);
+  }
+
+  /* 已送出留言列表 */
+  .tp-comment-list {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .tp-comment-item {
+    padding: 14px 16px;
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  .tp-comment-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 6px;
+    font-size: 13px;
+  }
+  .tp-comment-author {
+    font-weight: 700;
+    color: var(--primary);
+    text-decoration: none;
+  }
+  a.tp-comment-author:hover {
+    text-decoration: underline;
+  }
+  .tp-comment-date {
+    color: var(--secondary);
+    font-size: 12px;
+  }
+  .tp-comment-body {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--primary);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  @media (max-width: 768px) {
+    .tp-rec-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .tp-form-row {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    var form = document.getElementById("tp-comment-form");
+    var listEl = document.getElementById("tp-comment-list");
+    var statusEl = document.getElementById("tp-c-status");
+    var submitBtn = document.getElementById("tp-c-submit");
+    if (!form || !listEl) return;
+
+    var currentPath = window.location.pathname;
+
+    function formatTime(isoStr) {
+      try {
+        return new Date(isoStr).toLocaleString("zh-TW", {
+          timeZone: "Asia/Taipei",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        });
+      } catch (_) {
+        return "";
+      }
+    }
+
+    function createCommentNode(item) {
+      var card = document.createElement("div");
+      card.className = "tp-comment-item";
+
+      var meta = document.createElement("div");
+      meta.className = "tp-comment-meta";
+
+      var authorEl;
+      if (item.website && /^https?:\/\//i.test(item.website)) {
+        authorEl = document.createElement("a");
+        authorEl.href = item.website;
+        authorEl.target = "_blank";
+        authorEl.rel = "noopener noreferrer nofollow";
+      } else {
+        authorEl = document.createElement("span");
+      }
+      authorEl.className = "tp-comment-author";
+      authorEl.textContent = item.name || "訪客";
+
+      var dateEl = document.createElement("span");
+      dateEl.className = "tp-comment-date";
+      dateEl.textContent = formatTime(item.createdAt);
+
+      meta.appendChild(authorEl);
+      meta.appendChild(dateEl);
+
+      var bodyEl = document.createElement("p");
+      bodyEl.className = "tp-comment-body";
+      bodyEl.textContent = item.content || "";
+
+      card.appendChild(meta);
+      card.appendChild(bodyEl);
+      return card;
+    }
+
+    function loadComments() {
+      fetch("/api/comments?path=" + encodeURIComponent(currentPath))
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          listEl.innerHTML = "";
+          var items = (data && data.comments) || [];
+          items.forEach(function (item) {
+            listEl.appendChild(createCommentNode(item));
+          });
+        })
+        .catch(function () {});
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = form.elements.name.value.trim();
+      var email = form.elements.email.value.trim();
+      var website = form.elements.website.value.trim();
+      var content = form.elements.content.value.trim();
+      var hp = form.elements.hp.value;
+
+      if (!name) {
+        statusEl.textContent = "請先填寫名稱。";
+        form.elements.name.focus();
+        return;
+      }
+      if (!content) {
+        statusEl.textContent = "請輸入留言內容。";
+        form.elements.content.focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      statusEl.textContent = "傳送中...";
+
+      fetch("/api/comments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          path: currentPath,
+          name: name,
+          email: email,
+          website: website,
+          content: content,
+          hp: hp,
+        }),
+      })
+        .then(function (r) {
+          return r.json().then(function (data) {
+            return { ok: r.ok, data: data };
+          });
+        })
+        .then(function (res) {
+          if (!res.ok) {
+            statusEl.textContent = (res.data && res.data.error) || "留言送出失敗，請稍後再試。";
+            return;
+          }
+          if (res.data && res.data.comment) {
+            listEl.insertBefore(createCommentNode(res.data.comment), listEl.firstChild);
+          }
+          form.elements.content.value = "";
+          statusEl.textContent = "留言已送出！";
+        })
+        .catch(function () {
+          statusEl.textContent = "網路連線異常，請稍後再試。";
+        })
+        .finally(function () {
+          submitBtn.disabled = false;
+        });
+    });
+
+    loadComments();
+  })();
+</script>
+{{- end }}

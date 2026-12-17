@@ -1,6 +1,6 @@
 baseURL = "https://my-auto-blog-ezv.pages.dev/"
 languageCode = "zh-tw"
-title = "AI 科技自動快訊"
+title = "科技脈動 TechPulse"
 theme = "PaperMod"
 hasCJKLanguage = true
 timeZone = "Asia/Taipei"
@@ -19,8 +19,9 @@ timeZone = "Asia/Taipei"
   TocOpen = false
 
 [params.homeInfoParams]
-  Title = "歡迎來到 AI 科技自動快訊"
-  Content = "每日由自動化系統定時整理最新科技與 AI 趨勢。"
+  Title = "歡迎來到 科技脈動 TechPulse"
+  Content = "科技脈動 TechPulse｜每日掌握全球 AI 與產業核心動態
+透過自動化情報系統，每天定時為你追蹤人工智慧、半導體供應鏈與前沿科技的關鍵突破，用最精煉的快訊，帶你同步世界的創新節奏。"
 
 [outputs]
   home = ["HTML", "RSS", "JSON"]

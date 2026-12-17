@@ -26,6 +26,7 @@ jobs:
       - name: 執行爬蟲與 AI 寫文
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
         run: python scripts/generate_post.py
 
       - name: 將新文章與紀錄檔自動推送回倉庫

@@ -1,0 +1,116 @@
+{{- $pageurl := .Permalink }}
+{{- $title := .Title }}
+{{- $threadsText := printf "%s\n\n%s" $title $pageurl }}
+
+<div class="tp-share-wrap" aria-label="分享這篇文章">
+  <span class="tp-share-heading">分享這篇文章</span>
+  <div class="tp-share-list">
+    <a class="tp-share-btn tp-line" target="_blank" rel="noopener noreferrer"
+       aria-label="分享到 LINE"
+       href="https://social-plugins.line.me/lineit/share?url={{ $pageurl | urlquery }}&amp;text={{ $title | urlquery }}">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.52 1.46 4.77 3.74 6.24-.16.6-.59 2.15-.68 2.48-.11.41.15.4.32.29.13-.09 2.09-1.42 2.94-2 .54.08 1.1.12 1.68.12 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg>
+      <span>LINE</span>
+    </a>
+
+    <a class="tp-share-btn tp-threads" target="_blank" rel="noopener noreferrer"
+       aria-label="分享到 Threads"
+       href="https://www.threads.net/intent/post?text={{ $threadsText | urlquery }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg>
+      <span>Threads</span>
+    </a>
+
+    <a class="tp-share-btn tp-fb" target="_blank" rel="noopener noreferrer"
+       aria-label="分享到 Facebook"
+       href="https://www.facebook.com/sharer/sharer.php?u={{ $pageurl | urlquery }}">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      <span>Facebook</span>
+    </a>
+
+    <a class="tp-share-btn tp-x" target="_blank" rel="noopener noreferrer"
+       aria-label="分享到 X"
+       href="https://x.com/intent/tweet?text={{ $title | urlquery }}&amp;url={{ $pageurl | urlquery }}">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      <span>X</span>
+    </a>
+
+    <button type="button" class="tp-share-btn tp-copy"
+            aria-label="複製文章連結"
+            data-url="{{ $pageurl }}"
+            onclick="tpCopyShareUrl(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      <span class="tp-copy-text">複製連結</span>
+    </button>
+  </div>
+</div>
+
+<style>
+  .tp-share-wrap {
+    margin: 24px 0 16px;
+    padding: 16px;
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .tp-share-heading {
+    display: block;
+    font-size: 13px;
+    color: var(--secondary);
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .tp-share-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .tp-share-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    font-size: 14px;
+    line-height: 1;
+    color: var(--primary);
+    background: var(--theme);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .tp-share-btn svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+  .tp-share-btn:hover {
+    transform: translateY(-1px);
+  }
+  .tp-line:hover { border-color: #06c755; color: #06c755; }
+  .tp-threads:hover { border-color: var(--primary); }
+  .tp-fb:hover { border-color: #1877f2; color: #1877f2; }
+  .tp-x:hover { border-color: var(--primary); }
+  .tp-copy:hover { border-color: #38bdf8; color: #38bdf8; }
+</style>
+
+<script>
+  function tpCopyShareUrl(btn) {
+    var url = btn.getAttribute("data-url") || window.location.href;
+    var label = btn.querySelector(".tp-copy-text");
+    function done() {
+      if (!label) return;
+      label.textContent = "已複製！";
+      setTimeout(function () {
+        label.textContent = "複製連結";
+      }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done).catch(function () {
+        window.prompt("請手動複製連結：", url);
+      });
+    } else {
+      window.prompt("請手動複製連結：", url);
+    }
+  }
+</script>

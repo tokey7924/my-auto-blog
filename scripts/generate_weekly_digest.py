@@ -235,52 +235,60 @@ def generate_digest(posts, date_range_label, max_retries=3):
     {catalog_text}
     """
 
-    for attempt in range(1, max_retries + 1):
-        try:
-            resp = client.models.generate_content(model=MODEL_NAME, contents=prompt)
-            text = resp.text.strip()
+    last_error = None
+    for model_name in MODEL_CANDIDATES:
+        for attempt in range(1, 3):
+            try:
+                print(f"使用模型 {model_name} 生成週報（第 {attempt} 次）...")
+                resp = client.models.generate_content(model=model_name, contents=prompt)
+                text = resp.text.strip()
 
-            zh_title = f"科技脈動週報（{date_range_label}）：本週 AI 與 3C 科技焦點總整理"
-            description = ""
-            keyword = "futuristic technology abstract"
-            body_lines = []
-            parsing_header = True
+                zh_title = f"科技脈動週報（{date_range_label}）：本週 AI 與 3C 科技焦點總整理"
+                description = ""
+                keyword = "futuristic technology abstract"
+                body_lines = []
+                parsing_header = True
 
-            for line in text.splitlines():
-                stripped = line.strip()
-                upper = stripped.upper()
-                if parsing_header and upper.startswith("TITLE:"):
-                    val = stripped.split(":", 1)[1].strip().strip('"').strip("「」")
-                    if val:
-                        zh_title = val
-                elif parsing_header and upper.startswith("DESCRIPTION:"):
-                    val = stripped.split(":", 1)[1].strip().strip('"').strip("「」")
-                    if val:
-                        description = val
-                elif parsing_header and upper.startswith("IMAGE_KEYWORD:"):
-                    val = stripped.split(":", 1)[1].strip()
-                    if val:
-                        keyword = val
-                elif parsing_header and stripped == "":
-                    continue
+                for line in text.splitlines():
+                    stripped = line.strip()
+                    upper = stripped.upper()
+                    if parsing_header and upper.startswith("TITLE:"):
+                        val = stripped.split(":", 1)[1].strip().strip('"').strip("「」")
+                        if val:
+                            zh_title = val
+                    elif parsing_header and upper.startswith("DESCRIPTION:"):
+                        val = stripped.split(":", 1)[1].strip().strip('"').strip("「」")
+                        if val:
+                            description = val
+                    elif parsing_header and upper.startswith("IMAGE_KEYWORD:"):
+                        val = stripped.split(":", 1)[1].strip()
+                        if val:
+                            keyword = val
+                    elif parsing_header and stripped == "":
+                        continue
+                    else:
+                        parsing_header = False
+                        body_lines.append(line)
+
+                body = "\n".join(body_lines).strip() or text
+                if not description:
+                    plain = re.sub(r"[#>*`\[\]()_-]+", " ", body)
+                    plain = re.sub(r"\s+", " ", plain).strip()
+                    description = plain[:115] + ("..." if len(plain) > 115 else "")
+                return zh_title, description, keyword, body
+            except Exception as e:
+                last_error = e
+                err_msg = str(e)
+                if ("503" in err_msg or "429" in err_msg) and attempt < 2:
+                    wait_sec = 15
+                    print(f"模型 {model_name} 忙碌，等待 {wait_sec} 秒後重試...")
+                    time.sleep(wait_sec)
+                elif "503" in err_msg or "429" in err_msg or "404" in err_msg:
+                    print(f"模型 {model_name} 暫時無法使用，切換下一個備援模型...")
+                    break
                 else:
-                    parsing_header = False
-                    body_lines.append(line)
-
-            body = "\n".join(body_lines).strip() or text
-            if not description:
-                plain = re.sub(r"[#>*`\[\]()_-]+", " ", body)
-                plain = re.sub(r"\s+", " ", plain).strip()
-                description = plain[:115] + ("..." if len(plain) > 115 else "")
-            return zh_title, description, keyword, body
-        except Exception as e:
-            err_msg = str(e)
-            if ("503" in err_msg or "429" in err_msg) and attempt < max_retries:
-                wait_sec = attempt * 10
-                print(f"伺服器忙碌，等待 {wait_sec} 秒後第 {attempt + 1} 次重試...")
-                time.sleep(wait_sec)
-            else:
-                raise
+                    raise
+    raise last_error
 
 
 def main():

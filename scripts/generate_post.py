@@ -41,13 +41,19 @@ FALLBACK_IMAGE_KEYWORDS = [
     "cybersecurity code",
 ]
 
+# 模型備援清單（遇 503/429/404 自動往下切換）
+MODEL_CANDIDATES = [
+    "gemini-3.5-flash-lite",
+    "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
+]
+
 HISTORY_FILE = "scripts/history.json"
 POSTS_DIR = "content/posts"
-MAX_POSTS_PER_RUN = 4       # 每次執行總共發幾篇
+MAX_POSTS_PER_RUN = 5       # 每次執行總共發幾篇
 MAX_POSTS_PER_SOURCE = 1    # 單一來源每次最多抓幾篇
 RECENT_TITLE_LIMIT = 80     # 比對最近幾篇標題以防止撞題
 MAX_SOURCE_CHARS = 4500     # 餵給 AI 的原文最大字數上限
-MODEL_NAME = "gemini-3.5-flash-lite"
 
 client = genai.Client()  # 自動讀取環境變數 GEMINI_API_KEY
 
@@ -247,7 +253,7 @@ def fetch_unsplash_image(keyword, used_images):
     return None, None
 
 
-def generate_article(title, source_text, source_mode, link, source_name, max_retries=3):
+def generate_article(title, source_text, source_mode, link, source_name, attempts_per_model=2):
     prompt = f"""
     請根據以下新聞資訊，撰寫一篇繁體中文的科技快訊深度解讀文章（若原文為英文請直接翻譯並在地化）。
     重要原則：所有產品型號、規格、價格、時間點、官方引言與統計數據，必須嚴格依據下方提供的原文內容撰寫，切勿自行捏造原文未提及的數字或細節；請用獨立媒體編輯視角重新消化撰寫，不可直接複製貼上原句。
@@ -272,50 +278,68 @@ def generate_article(title, source_text, source_mode, link, source_name, max_ret
     {source_text}
     原始連結：{link}
     """
-    for attempt in range(1, max_retries + 1):
-        try:
-            resp = client.models.generate_content(model=MODEL_NAME, contents=prompt)
-            text = resp.text.strip()
 
-            zh_title = title
-            description = ""
-            keyword = "futuristic hardware"
-            body_lines = []
-            parsing_header = True
+    last_error = None
+    for model_name in MODEL_CANDIDATES:
+        for attempt in range(1, attempts_per_model + 1):
+            try:
+                print(f"使用模型 {model_name} 生成文章（第 {attempt} 次）...")
+                resp = client.models.generate_content(model=model_name, contents=prompt)
+                text = (resp.text or "").strip()
+                if not text:
+                    raise RuntimeError("模型回傳空白內容")
 
-            for line in text.splitlines():
-                stripped = line.strip()
-                upper = stripped.upper()
-                if parsing_header and upper.startswith("TITLE:"):
-                    val = stripped.split(":", 1)[1].strip().strip('"').strip("「」")
-                    if val:
-                        zh_title = val
-                elif parsing_header and upper.startswith("DESCRIPTION:"):
-                    val = stripped.split(":", 1)[1].strip().strip('"').strip("「」")
-                    if val:
-                        description = val
-                elif parsing_header and upper.startswith("IMAGE_KEYWORD:"):
-                    val = stripped.split(":", 1)[1].strip()
-                    if val:
-                        keyword = val
-                elif parsing_header and stripped == "":
-                    continue
+                zh_title = title
+                description = ""
+                keyword = "futuristic hardware"
+                body_lines = []
+                parsing_header = True
+
+                for line in text.splitlines():
+                    stripped = line.strip()
+                    upper = stripped.upper()
+                    if parsing_header and upper.startswith("TITLE:"):
+                        val = stripped.split(":", 1)[1].strip().strip('"').strip("「」")
+                        if val:
+                            zh_title = val
+                    elif parsing_header and upper.startswith("DESCRIPTION:"):
+                        val = stripped.split(":", 1)[1].strip().strip('"').strip("「」")
+                        if val:
+                            description = val
+                    elif parsing_header and upper.startswith("IMAGE_KEYWORD:"):
+                        val = stripped.split(":", 1)[1].strip()
+                        if val:
+                            keyword = val
+                    elif parsing_header and stripped == "":
+                        continue
+                    else:
+                        parsing_header = False
+                        body_lines.append(line)
+
+                body = "\n".join(body_lines).strip() or text
+                if not description:
+                    description = build_fallback_description(body)
+                return zh_title, description, keyword, body
+            except Exception as e:
+                last_error = e
+                err_msg = str(e)
+                is_busy = any(
+                    token in err_msg
+                    for token in ("503", "429", "UNAVAILABLE", "RESOURCE_EXHAUSTED", "空白內容")
+                )
+                is_missing = "404" in err_msg or "NOT_FOUND" in err_msg
+
+                if is_busy and attempt < attempts_per_model:
+                    wait_sec = 15
+                    print(f"模型 {model_name} 忙碌，等待 {wait_sec} 秒後重試...")
+                    time.sleep(wait_sec)
+                elif is_busy or is_missing:
+                    print(f"模型 {model_name} 暫時無法使用，切換下一個備援模型...")
+                    break
                 else:
-                    parsing_header = False
-                    body_lines.append(line)
+                    raise
 
-            body = "\n".join(body_lines).strip() or text
-            if not description:
-                description = build_fallback_description(body)
-            return zh_title, description, keyword, body
-        except Exception as e:
-            err_msg = str(e)
-            if ("503" in err_msg or "429" in err_msg) and attempt < max_retries:
-                wait_sec = attempt * 10
-                print(f"伺服器忙碌，等待 {wait_sec} 秒後第 {attempt + 1} 次重試...")
-                time.sleep(wait_sec)
-            else:
-                raise
+    raise last_error
 
 
 def main():

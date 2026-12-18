@@ -13,7 +13,11 @@ HISTORY_FILE = "scripts/history.json"
 LOOKBACK_DAYS = 7          # 回溯過去幾天內的文章
 MAX_INPUT_POSTS = 35       # 最多彙整最近幾篇作為週報素材
 MIN_REQUIRED_POSTS = 3     # 至少要有幾篇文章才產出週報
-MODEL_NAME = "gemini-3.5-flash-lite"
+MODEL_CANDIDATES = [
+    "gemini-3.5-flash-lite",
+    "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
+]
 
 FALLBACK_IMAGE_KEYWORDS = [
     "futuristic city skyline night",

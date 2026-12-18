@@ -1,5 +1,6 @@
 {{- if eq .Section "posts" }}
 {{- $allPosts := where .Site.RegularPages "Section" "posts" }}
+{{- $turnstileKey := .Site.Params.turnstileSiteKey | default "" }}
 
 {{- /* 預設縮圖：取用 hugo.toml 內的 images[0] */ -}}
 {{- $defaultImg := "" }}
@@ -80,7 +81,7 @@
   <section class="tp-reply-section" aria-label="發表迴響">
     <h2 class="tp-sec-title">發表迴響</h2>
 
-    <form id="tp-comment-form" class="tp-comment-form" novalidate>
+    <form id="tp-comment-form" class="tp-comment-form" data-turnstile="{{ if $turnstileKey }}1{{ else }}0{{ end }}" novalidate>
       <!-- 防機器人隱藏欄位 -->
       <input type="text" name="hp" tabindex="-1" autocomplete="off" style="display:none;" />
 
@@ -104,6 +105,12 @@
         <textarea id="tp-c-content" name="content" rows="5" maxlength="1000" placeholder="撰寫留言..." required></textarea>
         <button id="tp-c-submit" type="submit" class="tp-submit-btn">留言</button>
       </div>
+
+      {{- if $turnstileKey }}
+      <div class="tp-turnstile-wrap">
+        <div class="cf-turnstile" data-sitekey="{{ $turnstileKey }}" data-theme="auto" data-language="zh-tw"></div>
+      </div>
+      {{- end }}
 
       <div id="tp-c-status" class="tp-form-status" aria-live="polite"></div>
     </form>
@@ -271,6 +278,11 @@
     opacity: 0.5;
     cursor: not-allowed;
   }
+  .tp-turnstile-wrap {
+    margin-top: 12px;
+    min-height: 65px;
+    overflow-x: auto;
+  }
   .tp-form-status {
     margin-top: 10px;
     font-size: 13px;
@@ -331,6 +343,10 @@
   }
 </style>
 
+{{- if $turnstileKey }}
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+{{- end }}
+
 <script>
   (function () {
     var form = document.getElementById("tp-comment-form");
@@ -340,6 +356,13 @@
     if (!form || !listEl) return;
 
     var currentPath = window.location.pathname;
+    var useTurnstile = form.getAttribute("data-turnstile") === "1";
+
+    function resetTurnstile() {
+      if (useTurnstile && window.turnstile && typeof window.turnstile.reset === "function") {
+        window.turnstile.reset();
+      }
+    }
 
     function formatTime(isoStr) {
       try {
@@ -424,6 +447,16 @@
         return;
       }
 
+      var turnstileToken = "";
+      if (useTurnstile) {
+        var tokenInput = form.querySelector('input[name="cf-turnstile-response"]');
+        turnstileToken = tokenInput ? tokenInput.value.trim() : "";
+        if (!turnstileToken) {
+          statusEl.textContent = "人機驗證尚未完成，請稍候或勾選驗證框後再送出。";
+          return;
+        }
+      }
+
       submitBtn.disabled = true;
       statusEl.textContent = "傳送中...";
 
@@ -437,6 +470,7 @@
           website: website,
           content: content,
           hp: hp,
+          turnstileToken: turnstileToken,
         }),
       })
         .then(function (r) {
@@ -460,6 +494,7 @@
         })
         .finally(function () {
           submitBtn.disabled = false;
+          resetTurnstile();
         });
     });
 

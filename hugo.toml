@@ -20,8 +20,6 @@ timeZone = "Asia/Taipei"
   description = "每日掌握全球 AI、半導體供應鏈與 3C 科技核心動態。"
   images = ["/og-image.jpg.jpeg"]
   comments = true
-  ShowToc = true
-  TocOpen = false
 
 [params.homeInfoParams]
   Title = "歡迎來到 科技脈動 TechPulse"

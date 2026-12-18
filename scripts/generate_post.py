@@ -1,4 +1,5 @@
 import difflib
+import html
 import json
 import os
 import random
@@ -9,6 +10,13 @@ import urllib.request
 from datetime import datetime, timezone, timedelta
 import feedparser
 from google import genai
+
+try:
+    import trafilatura
+    from trafilatura.settings import use_config as trafilatura_use_config
+except ImportError:
+    trafilatura = None
+    trafilatura_use_config = None
 
 # 多來源 RSS 清單
 RSS_FEEDS = [
@@ -35,9 +43,10 @@ FALLBACK_IMAGE_KEYWORDS = [
 
 HISTORY_FILE = "scripts/history.json"
 POSTS_DIR = "content/posts"
-MAX_POSTS_PER_RUN = 5       # 每次執行總共發幾篇
+MAX_POSTS_PER_RUN = 4       # 每次執行總共發幾篇
 MAX_POSTS_PER_SOURCE = 1    # 單一來源每次最多抓幾篇
 RECENT_TITLE_LIMIT = 80     # 比對最近幾篇標題以防止撞題
+MAX_SOURCE_CHARS = 4500     # 餵給 AI 的原文最大字數上限
 MODEL_NAME = "gemini-3.5-flash-lite"
 
 client = genai.Client()  # 自動讀取環境變數 GEMINI_API_KEY
@@ -102,6 +111,52 @@ def yaml_escape(text):
     return " ".join(str(text or "").splitlines()).replace("\\", "\\\\").replace('"', '\\"').strip()
 
 
+def clean_html_text(raw_html):
+    text = html.unescape(str(raw_html or ""))
+    text = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", text, flags=re.IGNORECASE | re.DOTALL)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
+def get_rss_fallback_text(entry):
+    """優先讀取 RSS 內的完整 content 欄位，若無再退回 summary。"""
+    contents = entry.get("content")
+    if isinstance(contents, list) and contents:
+        val = contents[0].get("value", "")
+        cleaned = clean_html_text(val)
+        if cleaned:
+            return cleaned
+    return clean_html_text(entry.get("summary", ""))
+
+
+def fetch_article_text(url, entry):
+    """嘗試擷取原始新聞完整內文；若受防爬蟲阻擋則自動退回 RSS 內容。"""
+    fallback = get_rss_fallback_text(entry)
+
+    if trafilatura is not None:
+        try:
+            cfg = trafilatura_use_config()
+            cfg.set("DEFAULT", "DOWNLOAD_TIMEOUT", "12")
+            downloaded = trafilatura.fetch_url(url, config=cfg)
+            if downloaded:
+                extracted = trafilatura.extract(
+                    downloaded,
+                    include_comments=False,
+                    include_tables=True,
+                )
+                if extracted:
+                    cleaned_full = re.sub(r"\n{3,}", "\n\n", extracted).strip()
+                    if len(cleaned_full) >= max(180, len(fallback)):
+                        return cleaned_full[:MAX_SOURCE_CHARS], "完整原文"
+        except Exception as e:
+            print(f"擷取原文時發生例外，改用 RSS 摘要 ({url}): {e}")
+    else:
+        print("提醒：未安裝 trafilatura，目前改用 RSS 摘要（請確認 requirements.txt 已加入 trafilatura）。")
+
+    return fallback[:MAX_SOURCE_CHARS], "RSS 摘要"
+
+
 def normalize_title(text):
     return re.sub(r"[^\w\u4e00-\u9fff]+", "", str(text or "").lower())
 
@@ -156,7 +211,6 @@ def fetch_unsplash_image(keyword, used_images):
     queries = [keyword] + fallbacks[:3]
 
     for idx, query in enumerate(queries):
-        # 主關鍵字最多翻到第 2 頁，備用關鍵字查第 1 頁即可，節省 API 額度
         pages = [1, 2] if idx == 0 else [1]
         for page in pages:
             try:
@@ -178,13 +232,11 @@ def fetch_unsplash_image(keyword, used_images):
                 if not results:
                     break
 
-                # 過濾掉所有已使用過的圖片
                 fresh_photos = [
                     p for p in results
                     if normalize_image_url(p.get("urls", {}).get("regular")) not in used_images
                 ]
                 if fresh_photos:
-                    # 從最相關的前 3 張未使用圖片中隨機挑一張，兼顧準確度與多樣性
                     photo = random.choice(fresh_photos[:3])
                     img_url = photo["urls"]["regular"]
                     author = photo.get("user", {}).get("name", "Unsplash")
@@ -195,27 +247,30 @@ def fetch_unsplash_image(keyword, used_images):
     return None, None
 
 
-def generate_article(title, summary, link, source_name, max_retries=3):
+def generate_article(title, source_text, source_mode, link, source_name, max_retries=3):
     prompt = f"""
     請根據以下新聞資訊，撰寫一篇繁體中文的科技快訊深度解讀文章（若原文為英文請直接翻譯並在地化）。
+    重要原則：所有產品型號、規格、價格、時間點、官方引言與統計數據，必須嚴格依據下方提供的原文內容撰寫，切勿自行捏造原文未提及的數字或細節；請用獨立媒體編輯視角重新消化撰寫，不可直接複製貼上原句。
+
     輸出格式必須嚴格遵守以下四個部分，不要加任何開場白或程式碼區塊標記：
 
     第一行固定輸出「TITLE: 」加上一個吸引人且包含關鍵字的繁體中文新聞標題（單行、不要加引號）。
     第二行固定輸出「DESCRIPTION: 」加上 80 到 120 字的繁體中文 SEO 搜尋摘要，精準點出新聞重點與關鍵字（單行、不要加引號）。
     第三行固定輸出「IMAGE_KEYWORD: 」加上 2 到 3 個具體、有畫面感的英文攝影場景關鍵字，避免只寫 technology 或 ai（例如 IMAGE_KEYWORD: silicon wafer cleanroom 或 IMAGE_KEYWORD: electric car dashboard）。
-    第四行起輸出純 Markdown 內文（約 650～800 字），必須包含以下三個 H2 區塊：
+    第四行起輸出純 Markdown 內文（約 750～950 字），必須包含以下三個 H2 區塊：
     ## 30 秒重點懶人包
-    （以 3 點條列整理最核心結論）
+    （以 3 點條列整理最核心結論與關鍵數字）
     ## 事件脈絡與核心解析
-    （清楚說明技術細節、事件背景與關鍵數據）
+    （深入整理原文中的技術細節、產品規格、數據對比或關鍵背景）
     ## 產業與消費者影響觀察
-    （分析對科技產業鏈、競爭格局或一般消費者的實際影響）
+    （分析對科技產業鏈、競爭格局或台灣一般消費者的實際影響）
     文末請附上資料來源媒體名稱與原始連結。
 
     來源媒體：{source_name}
     原標題：{title}
-    摘要：{summary}
-    連結：{link}
+    原始內容（{source_mode}）：
+    {source_text}
+    原始連結：{link}
     """
     for attempt in range(1, max_retries + 1):
         try:
@@ -270,7 +325,6 @@ def main():
     recent_titles = history["titles"]
     recorded_images = [normalize_image_url(u) for u in history["images"] if u]
 
-    # 合併 history.json 與既有文章內已使用過的封面圖
     existing_post_images = collect_existing_post_images()
     used_images = set(recorded_images) | existing_post_images
     for img in existing_post_images:
@@ -306,21 +360,23 @@ def main():
             if source_count >= MAX_POSTS_PER_SOURCE or total_count >= MAX_POSTS_PER_RUN:
                 break
 
-            # 呼叫 API 前先用原標題檢查是否撞題，節省額度
             if is_duplicate_title(raw_title, recent_titles):
                 print(f"略過重複題材 [{feed_cfg['name']}]：{raw_title}")
                 seen_urls.append(link)
                 continue
 
             try:
+                source_text, source_mode = fetch_article_text(link, entry)
+                print(f"素材讀取 [{feed_cfg['name']}]：{source_mode}（{len(source_text)} 字）")
+
                 zh_title, description, keyword, body = generate_article(
                     raw_title,
-                    entry.get("summary", ""),
+                    source_text,
+                    source_mode,
                     link,
                     feed_cfg["name"],
                 )
 
-                # 外電翻譯後再檢查一次中文標題是否與近期文章撞題
                 if is_duplicate_title(zh_title, recent_titles):
                     print(f"略過重複翻譯題材 [{feed_cfg['name']}]：{zh_title}")
                     seen_urls.append(link)

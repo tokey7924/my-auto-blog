@@ -27,6 +27,33 @@ function toPublicComment(item) {
   };
 }
 
+async function verifyTurnstile(token, secret, clientIp) {
+  const formData = new URLSearchParams();
+  formData.append("secret", secret);
+  formData.append("response", token);
+  if (clientIp) {
+    formData.append("remoteip", clientIp);
+  }
+
+  const resp = await fetch(
+    "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: formData.toString(),
+    }
+  );
+
+  if (!resp.ok) {
+    return { success: false, codes: [`http-${resp.status}`] };
+  }
+  const data = await resp.json();
+  return {
+    success: Boolean(data && data.success),
+    codes: (data && data["error-codes"]) || [],
+  };
+}
+
 export async function onRequestGet({ request, env }) {
   if (!env.COMMENTS_KV) {
     return jsonResponse({ error: "留言資料庫尚未完成 KV 綁定" }, 503);
@@ -53,9 +80,27 @@ export async function onRequestPost({ request, env }) {
     return jsonResponse({ error: "請求格式錯誤" }, 400);
   }
 
-  // 隱藏陷阱欄位：若被機器人自動填入則靜默忽略
+  // 第一道防線：隱藏陷阱欄位（機器人自動填入即靜默忽略）
   if (body.hp && String(body.hp).trim() !== "") {
     return jsonResponse({ ok: true });
+  }
+
+  // 第二道防線：Cloudflare Turnstile 後端驗證
+  const turnstileSecret = String(env.TURNSTILE_SECRET_KEY || "").trim();
+  if (turnstileSecret) {
+    const turnstileToken = String(body.turnstileToken || "").trim();
+    if (!turnstileToken) {
+      return jsonResponse({ error: "請等待人機驗證完成後再送出留言" }, 400);
+    }
+    const clientIp = request.headers.get("CF-Connecting-IP") || "";
+    try {
+      const verify = await verifyTurnstile(turnstileToken, turnstileSecret, clientIp);
+      if (!verify.success) {
+        return jsonResponse({ error: "人機驗證未通過或已過期，請重新驗證後再試" }, 403);
+      }
+    } catch (_) {
+      return jsonResponse({ error: "人機驗證服務暫時異常，請稍後再試" }, 502);
+    }
   }
 
   const path = normalizePath(body.path);
@@ -96,7 +141,6 @@ export async function onRequestPost({ request, env }) {
   };
 
   list.unshift(newItem);
-  // 單篇文章最多保留最新 100 則留言
   await env.COMMENTS_KV.put(key, JSON.stringify(list.slice(0, 100)));
 
   return jsonResponse({ comment: toPublicComment(newItem) }, 201);

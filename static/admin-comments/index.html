@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>留言管理後台｜科技脈動 TechPulse</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #0ea5e9;
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 16px 60px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .login-box {
+      max-width: 420px;
+      margin: 60px auto;
+    }
+    .login-box h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+    .login-box p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    input[type="password"], input[type="search"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 16px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #334155;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+    .btn-danger:hover { background: var(--danger-hover); }
+    .login-submit {
+      width: 100%;
+      margin-top: 12px;
+    }
+    .status {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #fca5a5;
+      min-height: 20px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .toolbar input[type="search"] {
+      flex: 1 1 260px;
+    }
+    .stats {
+      font-size: 14px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .item-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .author {
+      color: var(--text);
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .item-body {
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .item-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .article-link {
+      color: #38bdf8;
+      text-decoration: none;
+      word-break: break-all;
+    }
+    .article-link:hover { text-decoration: underline; }
+    .empty {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      background: var(--panel);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+    }
+    .load-more-wrap {
+      margin-top: 18px;
+      text-align: center;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>留言管理後台</h1>
+      <div class="header-actions">
+        <a class="btn" href="/">返回網站首頁</a>
+        <button id="btn-refresh" class="btn" type="button" hidden>重新整理</button>
+        <button id="btn-logout" class="btn" type="button" hidden>登出</button>
+      </div>
+    </header>
+
+    <section id="login-view" class="card login-box">
+      <h2>管理員登入</h2>
+      <p>請輸入 Cloudflare Pages 設定的管理密碼（ADMIN_PASSWORD）。</p>
+      <form id="login-form">
+        <input id="pw-input" type="password" autocomplete="current-password" placeholder="輸入管理密碼" required />
+        <button id="btn-login" class="btn btn-primary login-submit" type="submit">登入管理介面</button>
+        <div id="login-status" class="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section id="admin-view" hidden>
+      <div class="toolbar">
+        <input id="search-input" type="search" placeholder="搜尋留言內容、名稱、Email 或文章網址..." />
+        <div id="stats-text" class="stats">載入中...</div>
+      </div>
+
+      <div id="admin-status" class="status" aria-live="polite"></div>
+      <div id="comment-list" class="list"></div>
+
+      <div id="load-more-wrap" class="load-more-wrap" hidden>
+        <button id="btn-load-more" class="btn" type="button">載入更多文章留言</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var SESSION_KEY = "tp_admin_comment_pw";
+      var loginView = document.getElementById("login-view");
+      var adminView = document.getElementById("admin-view");
+      var loginForm = document.getElementById("login-form");
+      var pwInput = document.getElementById("pw-input");
+      var btnLogin = document.getElementById("btn-login");
+      var loginStatus = document.getElementById("login-status");
+      var adminStatus = document.getElementById("admin-status");
+      var btnRefresh = document.getElementById("btn-refresh");
+      var btnLogout = document.getElementById("btn-logout");
+      var searchInput = document.getElementById("search-input");
+      var statsText = document.getElementById("stats-text");
+      var listEl = document.getElementById("comment-list");
+      var loadMoreWrap = document.getElementById("load-more-wrap");
+      var btnLoadMore = document.getElementById("btn-load-more");
+
+      var currentPassword = "";
+      var allComments = [];
+      var nextCursor = null;
+
+      function formatTime(isoStr) {
+        if (!isoStr) return "";
+        try {
+          return new Date(isoStr).toLocaleString("zh-TW", {
+            timeZone: "Asia/Taipei",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false,
+          });
+        } catch (_) {
+          return isoStr;
+        }
+      }
+
+      function showLoggedOut(msg) {
+        currentPassword = "";
+        allComments = [];
+        nextCursor = null;
+        try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
+        adminView.hidden = true;
+        btnRefresh.hidden = true;
+        btnLogout.hidden = true;
+        loginView.hidden = false;
+        pwInput.value = "";
+        loginStatus.textContent = msg || "";
+      }
+
+      function showLoggedIn() {
+        loginView.hidden = true;
+        adminView.hidden = false;
+        btnRefresh.hidden = false;
+        btnLogout.hidden = false;
+        loginStatus.textContent = "";
+      }
+
+      function renderList() {
+        var keyword = searchInput.value.trim().toLowerCase();
+        var filtered = allComments.filter(function (c) {
+          if (!keyword) return true;
+          return (
+            c.name.toLowerCase().indexOf(keyword) !== -1 ||
+            c.email.toLowerCase().indexOf(keyword) !== -1 ||
+            c.content.toLowerCase().indexOf(keyword) !== -1 ||
+            c.path.toLowerCase().indexOf(keyword) !== -1
+          );
+        });
+
+        var uniquePaths = new Set(allComments.map(function (c) { return c.path; }));
+        statsText.textContent =
+          "顯示 " + filtered.length + " / 共 " + allComments.length + " 則留言（涵蓋 " + uniquePaths.size + " 篇文章）";
+
+        listEl.innerHTML = "";
+        if (filtered.length === 0) {
+          var empty = document.createElement("div");
+          empty.className = "empty";
+          empty.textContent = allComments.length === 0 ? "目前全站沒有任何留言。" : "找不到符合搜尋條件的留言。";
+          listEl.appendChild(empty);
+          return;
+        }
+
+        filtered.forEach(function (item) {
+          var card = document.createElement("article");
+          card.className = "item";
+
+          var head = document.createElement("div");
+          head.className = "item-head";
+
+          var meta = document.createElement("div");
+          meta.className = "meta";
+
+          var author = document.createElement("span");
+          author.className = "author";
+          author.textContent = item.name;
+          meta.appendChild(author);
+
+          var timeSpan = document.createElement("span");
+          timeSpan.textContent = formatTime(item.createdAt);
+          meta.appendChild(timeSpan);
+
+          if (item.email) {
+            var emailSpan = document.createElement("span");
+            emailSpan.textContent = "Email: " + item.email;
+            meta.appendChild(emailSpan);
+          }
+
+          if (item.website && /^https?:\/\//i.test(item.website)) {
+            var siteLink = document.createElement("a");
+            siteLink.className = "article-link";
+            siteLink.href = item.website;
+            siteLink.target = "_blank";
+            siteLink.rel = "noopener noreferrer nofollow";
+            siteLink.textContent = item.website;
+            meta.appendChild(siteLink);
+          }
+
+          var delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-danger";
+          delBtn.textContent = "刪除";
+          delBtn.addEventListener("click", function () {
+            deleteComment(item, delBtn);
+          });
+
+          head.appendChild(meta);
+          head.appendChild(delBtn);
+
+          var body = document.createElement("p");
+          body.className = "item-body";
+          body.textContent = item.content;
+
+          var foot = document.createElement("div");
+          foot.className = "item-foot";
+
+          var postLink = document.createElement("a");
+          postLink.className = "article-link";
+          postLink.href = item.path.endsWith("/") ? item.path : item.path + "/";
+          postLink.target = "_blank";
+          postLink.rel = "noopener noreferrer";
+          postLink.textContent = "文章：" + item.path;
+
+          var idSpan = document.createElement("span");
+          idSpan.textContent = "ID: " + item.id;
+
+          foot.appendChild(postLink);
+          foot.appendChild(idSpan);
+
+          card.appendChild(head);
+          card.appendChild(body);
+          card.appendChild(foot);
+          listEl.appendChild(card);
+        });
+      }
+
+      function fetchComments(password, cursor, append) {
+        adminStatus.textContent = "";
+        var url = "/api/admin-comments" + (cursor ? "?cursor=" + encodeURIComponent(cursor) : "");
+        return fetch(url, {
+          method: "GET",
+          headers: { "X-Admin-Password": password },
+        })
+          .then(function (r) {
+            return r.json().then(function (data) {
+              return { status: r.status, ok: r.ok, data: data };
+            });
+          })
+          .then(function (res) {
+            if (!res.ok) {
+              var msg = (res.data && res.data.error) || "驗證失敗，請重試";
+              if (res.status === 401) {
+                showLoggedOut(msg);
+              } else {
+                adminStatus.textContent = msg;
+                loginStatus.textContent = msg;
+              }
+              return false;
+            }
+            currentPassword = password;
+            try { sessionStorage.setItem(SESSION_KEY, password); } catch (_) {}
+            showLoggedIn();
+
+            var incoming = (res.data && res.data.comments) || [];
+            if (append) {
+              allComments = allComments.concat(incoming);
+            } else {
+              allComments = incoming;
+            }
+            allComments.sort(function (a, b) {
+              return (Date.parse(b.createdAt) || 0) - (Date.parse(a.createdAt) || 0);
+            });
+
+            nextCursor = (res.data && res.data.nextCursor) || null;
+            loadMoreWrap.hidden = !nextCursor;
+            renderList();
+            return true;
+          })
+          .catch(function () {
+            var err = "網路連線異常，請稍後再試。";
+            loginStatus.textContent = err;
+            adminStatus.textContent = err;
+            return false;
+          });
+      }
+
+      function deleteComment(item, btn) {
+        var preview = item.content.slice(0, 40) + (item.content.length > 40 ? "..." : "");
+        if (!window.confirm("確定要永久刪除「" + item.name + "」的留言嗎？\n\n" + preview)) {
+          return;
+        }
+        btn.disabled = true;
+        btn.textContent = "刪除中...";
+        adminStatus.textContent = "";
+
+        fetch("/api/admin-comments", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Admin-Password": currentPassword,
+          },
+          body: JSON.stringify({ kvKey: item.kvKey, id: item.id }),
+        })
+          .then(function (r) {
+            return r.json().then(function (data) {
+              return { status: r.status, ok: r.ok, data: data };
+            });
+          })
+          .then(function (res) {
+            if (!res.ok) {
+              if (res.status === 401) {
+                showLoggedOut("登入憑證已失效，請重新輸入密碼。");
+                return;
+              }
+              adminStatus.textContent = (res.data && res.data.error) || "刪除失敗";
+              btn.disabled = false;
+              btn.textContent = "刪除";
+              return;
+            }
+            allComments = allComments.filter(function (c) {
+              return !(c.kvKey === item.kvKey && c.id === item.id);
+            });
+            renderList();
+          })
+          .catch(function () {
+            adminStatus.textContent = "網路連線異常，刪除失敗。";
+            btn.disabled = false;
+            btn.textContent = "刪除";
+          });
+      }
+
+      loginForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var pw = pwInput.value.trim();
+        if (!pw) return;
+        btnLogin.disabled = true;
+        loginStatus.textContent = "驗證中...";
+        fetchComments(pw, null, false).finally(function () {
+          btnLogin.disabled = false;
+        });
+      });
+
+      btnRefresh.addEventListener("click", function () {
+        if (!currentPassword) return;
+        btnRefresh.disabled = true;
+        fetchComments(currentPassword, null, false).finally(function () {
+          btnRefresh.disabled = false;
+        });
+      });
+
+      btnLoadMore.addEventListener("click", function () {
+        if (!currentPassword || !nextCursor) return;
+        btnLoadMore.disabled = true;
+        fetchComments(currentPassword, nextCursor, true).finally(function () {
+          btnLoadMore.disabled = false;
+        });
+      });
+
+      btnLogout.addEventListener("click", function () {
+        showLoggedOut("已安全登出。");
+      });
+
+      searchInput.addEventListener("input", renderList);
+
+      // 若同一分頁已登入過則自動恢復狀態
+      var savedPw = "";
+      try { savedPw = sessionStorage.getItem(SESSION_KEY) || ""; } catch (_) {}
+      if (savedPw) {
+        fetchComments(savedPw, null, false);
+      }
+    })();
+  </script>
+</body>
+</html>

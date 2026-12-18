@@ -77,7 +77,12 @@
     "https://www.cool3c.com/article/253519",
     "https://technews.tw/2026/12/18/three-appier-papers-accepted-to-iclr/",
     "https://www.ettoday.net/news/20261218/3290870.htm",
-    "https://techorange.com/2026/12/18/anthropic-launches-claude-conjectures/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss"
+    "https://techorange.com/2026/12/18/anthropic-launches-claude-conjectures/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://technews.tw/2026/12/19/stop-trusting-ai-dermatology-apps/",
+    "https://www.inside.com.tw/article/43189-claude-home-screen-widgets-ios-android-beta-pro-max-ultra-connected-app-usage-limits",
+    "https://techorange.com/2026/12/18/ai-pricing-tools/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://www.ithome.com.tw/news/181478",
+    "https://www.ettoday.net/news/20261218/3290857.htm"
   ],
   "titles": [
     "People are going viral turning GPT-6.3 Astra into a surveillance machine",
@@ -167,7 +172,17 @@
     "全新 3 款 iPhone 模型機曝光　蘋果首度移除「鏡頭島」",
     "蘋果 iPhone 18 系列模型機曝光：首度取消鏡頭島、iPhone 18e 升級動態島",
     "Anthropic 推「Claude Conjectures」：公開數百個 AI 生物學猜想，啟動最高 1 億美元補助實驗室驗證！",
-    "Anthropic 推 Claude Conjectures 公開數百個 AI 生物學猜想並砸 1 億美元補助實驗驗證"
+    "Anthropic 推 Claude Conjectures 公開數百個 AI 生物學猜想並砸 1 億美元補助實驗驗證",
+    "十款 AI 皮膚癌檢測 App 實測，沒有一款能同時通過準確度門檻",
+    "美國西北大學最新研究：十款 AI 皮膚癌檢測 App 實測全數未達準確度門檻",
+    "Claude 新增主畫面小工具功能，用說的就能做倒數、行程與計分板",
+    "Anthropic 推出 Claude 主畫面小工具功能，用對話就能打造專屬迷你 App",
+    "商品究竟該打幾折？從 Gap 到美妝品牌，用 AI 評估降價的必要性",
+    "告別盲目打折！Gap、Under Armour 等零售巨頭如何用 AI 守住毛利與定價權",
+    "繼Claude與Codex之後，Apple Xcode正式整合GitHub Copilot",
+    "Apple Xcode 27.3正式整合GitHub Copilot！開發者免外掛即可啟用AI代理人",
+    "FB、IG每天只能用2小時！Meta推出青少年管制措施　超時直接鎖",
+    "Meta祭出最強青少年社群禁令：FB與IG合併每日限用2小時、27年2月全面鎖死"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -247,6 +262,11 @@
     "https://images.unsplash.com/photo-1666214273506-c2984f1d3301",
     "https://images.unsplash.com/photo-1760712491426-ef0e797b8c52",
     "https://images.unsplash.com/photo-1643780668909-580822430155",
-    "https://images.unsplash.com/photo-1709120395858-92f1c7c577f5"
+    "https://images.unsplash.com/photo-1709120395858-92f1c7c577f5",
+    "https://images.unsplash.com/photo-1772550018808-ebbcc271726c",
+    "https://images.unsplash.com/photo-1596558450268-9c27524ba856",
+    "https://images.unsplash.com/photo-1594969155368-f19485a9d88c",
+    "https://images.unsplash.com/photo-1555066931-bf19f8fd1085",
+    "https://images.unsplash.com/photo-1511283408945-65a38c055808"
   ]
 }

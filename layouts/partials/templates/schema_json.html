@@ -1,0 +1,127 @@
+{{- $baseURL := "" | absURL -}}
+{{- $logoPath := "" -}}
+{{- with site.Params.assets -}}
+  {{- with .apple_touch_icon }}{{- $logoPath = . }}{{- end -}}
+{{- end -}}
+{{- if not $logoPath -}}
+  {{- with site.Params.label -}}
+    {{- with .icon }}{{- $logoPath = . }}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $logoPath -}}
+  {{- with site.Params.images -}}
+    {{- $logoPath = index . 0 -}}
+  {{- end -}}
+{{- end -}}
+{{- $logoURL := "" -}}
+{{- if $logoPath -}}
+  {{- $logoURL = $logoPath | absURL -}}
+{{- end -}}
+
+{{- $publisher := dict "@type" "NewsMediaOrganization" "name" site.Title "url" $baseURL -}}
+{{- if $logoURL -}}
+  {{- $publisher = merge $publisher (dict "logo" (dict "@type" "ImageObject" "url" $logoURL)) -}}
+{{- end -}}
+
+{{- if .IsHome -}}
+  {{- $homeDesc := "" -}}
+  {{- with site.Params.description }}{{- $homeDesc = . }}{{- end -}}
+  {{- $website := dict
+    "@type" "WebSite"
+    "name" site.Title
+    "url" $baseURL
+    "inLanguage" "zh-TW"
+    "description" $homeDesc
+    "potentialAction" (dict
+      "@type" "SearchAction"
+      "target" (printf "%s?q={search_term_string}" ("search/" | absURL))
+      "query-input" "required name=search_term_string"
+    )
+  -}}
+  {{- $graph := dict
+    "@context" "https://schema.org"
+    "@graph" (slice $website $publisher)
+  -}}
+  {{- printf "<script type=\"application/ld+json\">\n%s\n</script>" ($graph | jsonify (dict "indent" "  ")) | safeHTML -}}
+
+{{- else if and .IsPage (eq .Section "posts") -}}
+  {{- $desc := .Description -}}
+  {{- if not $desc -}}
+    {{- $desc = .Summary | plainify | truncate 150 -}}
+  {{- end -}}
+
+  {{- $imgURL := "" -}}
+  {{- with .Params.cover -}}
+    {{- with .image }}{{- $imgURL = . | absURL }}{{- end -}}
+  {{- end -}}
+  {{- if not $imgURL -}}
+    {{- with site.Params.images -}}
+      {{- $imgURL = (index . 0) | absURL -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $pubDate := .Date.Format "2006-01-02T15:04:05Z07:00" -}}
+  {{- $modDate := .Lastmod.Format "2006-01-02T15:04:05Z07:00" -}}
+  {{- if .Lastmod.IsZero -}}
+    {{- $modDate = $pubDate -}}
+  {{- end -}}
+
+  {{- $section := "科技新聞" -}}
+  {{- with .Params.tags -}}
+    {{- $section = index . 0 -}}
+  {{- end -}}
+
+  {{- $breadcrumb := dict
+    "@type" "BreadcrumbList"
+    "itemListElement" (slice
+      (dict "@type" "ListItem" "position" 1 "name" site.Title "item" $baseURL)
+      (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink)
+    )
+  -}}
+
+  {{- $article := dict
+    "@type" "NewsArticle"
+    "headline" .Title
+    "description" $desc
+    "datePublished" $pubDate
+    "dateModified" $modDate
+    "inLanguage" "zh-TW"
+    "articleSection" $section
+    "wordCount" .WordCount
+    "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+    "author" (dict "@type" "Organization" "name" site.Title "url" $baseURL)
+    "publisher" $publisher
+  -}}
+  {{- if $imgURL -}}
+    {{- $article = merge $article (dict "image" (slice $imgURL)) -}}
+  {{- end -}}
+  {{- with .Params.tags -}}
+    {{- $article = merge $article (dict "keywords" .) -}}
+  {{- end -}}
+
+  {{- $graph := dict
+    "@context" "https://schema.org"
+    "@graph" (slice $breadcrumb $article)
+  -}}
+  {{- printf "<script type=\"application/ld+json\">\n%s\n</script>" ($graph | jsonify (dict "indent" "  ")) | safeHTML -}}
+
+{{- else if .IsPage -}}
+  {{- $breadcrumb := dict
+    "@type" "BreadcrumbList"
+    "itemListElement" (slice
+      (dict "@type" "ListItem" "position" 1 "name" site.Title "item" $baseURL)
+      (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink)
+    )
+  -}}
+  {{- $webpage := dict
+    "@type" "WebPage"
+    "name" .Title
+    "url" .Permalink
+    "inLanguage" "zh-TW"
+  -}}
+  {{- $graph := dict
+    "@context" "https://schema.org"
+    "@graph" (slice $breadcrumb $webpage)
+  -}}
+  {{- printf "<script type=\"application/ld+json\">\n%s\n</script>" ($graph | jsonify (dict "indent" "  ")) | safeHTML -}}
+{{- end -}}

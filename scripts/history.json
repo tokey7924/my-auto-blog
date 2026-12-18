@@ -47,7 +47,12 @@
     "https://www.ithome.com.tw/news/181425",
     "https://www.ettoday.net/news/20261217/3290260.htm",
     "https://finance.technews.tw/2026/12/18/globalfoundries-secures-21-billion-in-financing-for-capacity-expansion/",
-    "https://techorange.com/2026/12/18/google-ftc-1-billion-coppa-gemini-default-on/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss"
+    "https://techorange.com/2026/12/18/google-ftc-1-billion-coppa-gemini-default-on/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://www.inside.com.tw/article/43213-byd-denza-z-nurburgring-production-ev-record-porsche",
+    "https://techorange.com/2026/12/18/mistral-5-nano-flash-open-weight-china/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://www.cool3c.com/article/254972",
+    "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law",
+    "https://technews.tw/2026/12/18/elon-musk-recalls-berkshire-legend-charlie-munger-calling-tesla-a-dumb-idea/"
   ],
   "titles": [
     "People are going viral turning GPT-6.3 Astra into a surveillance machine",
@@ -79,7 +84,17 @@
     "美國晶圓製造再擴張！繼台積電、三星之後，格羅方德獲 210 億美元融資進行擴產",
     "格羅方德海砸 210 億美元擴產！美國晶圓製造在地化再添關鍵拼圖",
     "Google 付 10 億美元和解兒少隱私案，FTC 點名 Gemini 預設開啟、搜尋 AI 關不掉",
-    "Google 砸 10 億美元和解兒少隱私案！Gemini 預設開啟與搜尋 AI 關不掉惹怒 FTC"
+    "Google 砸 10 億美元和解兒少隱私案！Gemini 預設開啟與搜尋 AI 關不掉惹怒 FTC",
+    "6 分 50.964 秒刷新紐柏林紀錄，比亞迪騰勢 Z 擊敗 Porsche Taycan Turbo GT",
+    "比亞迪騰勢 Z 狂飆紐柏林賽道 6 分 50 秒創紀錄 打敗保時捷登頂最速量產電動車",
+    "Mistral 5 拿下中國以外開放權重最高分，小模型 Nano 可在單張 GPU 運行、資安可自管",
+    "法國Mistral 5挑戰中國模型主導權！Nano與Flash開放權重模型登板",
+    "中國Sony率先公布全新開放式監聽耳機MDR-MV700，基於MDR-MV1技術價位更親民",
+    "中國Sony搶先全球發表MDR-MV700開放式監聽耳機，承襲專業技術且價格更親民",
+    "Meta’s massive AI data center is putting Congress’ new permitting law to the test",
+    "拒絕電費帳單飆漲！Meta 美國大型 AI 資料中心引爆能源與環評法規大戰",
+    "蒙格唱衰特斯拉、馬斯克看壞比亞迪，十多年後兩人都押對了",
+    "馬斯克回憶蒙格「特斯拉是個蠢主意」：十多年後兩大巨頭竟同時押對彼此"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -129,6 +144,11 @@
     "https://images.unsplash.com/photo-1744868562210-fffb7fa882d9",
     "https://images.unsplash.com/photo-1764347923709-fc48487f2486",
     "https://images.unsplash.com/photo-1655393001768-d946c97d6fd1",
-    "https://images.unsplash.com/photo-1675602488512-bdd631490fcb"
+    "https://images.unsplash.com/photo-1675602488512-bdd631490fcb",
+    "https://images.unsplash.com/photo-1550751827-4bd374c3f58b",
+    "https://images.unsplash.com/photo-1790660974699-b87a044388b8",
+    "https://images.unsplash.com/photo-1770515853604-4487b6370bc1",
+    "https://images.unsplash.com/photo-1630142895963-6996ae6b3a5b",
+    "https://images.unsplash.com/photo-1567789884554-0b844b597180"
   ]
 }

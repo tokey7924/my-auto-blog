@@ -48,11 +48,23 @@ MODEL_CANDIDATES = [
     "gemini-2.5-flash-lite",
 ]
 
+# 內鏈比對排除的泛用字詞，避免無關新聞誤配
+INTERNAL_LINK_STOP_TOKENS = {
+    "科技", "新聞", "快訊", "最新", "推出", "發布", "宣布", "公布", "正式",
+    "市場", "產業", "公司", "企業", "台灣", "全球", "美國", "中國", "日本",
+    "系統", "功能", "服務", "產品", "平台", "技術", "應用", "版本", "更新",
+    "使用", "用戶", "消費者", "手機", "電腦", "模型", "人工", "智慧", "焦點",
+    "週報", "本週", "整理", "分析", "觀察", "趨勢", "影響", "未來", "計畫",
+    "new", "the", "for", "and", "with", "from", "that", "this", "will",
+    "tech", "news", "update", "launch", "launches", "announces", "report",
+}
+
 HISTORY_FILE = "scripts/history.json"
 POSTS_DIR = "content/posts"
 MAX_POSTS_PER_RUN = 5       # 每次執行總共發幾篇
 MAX_POSTS_PER_SOURCE = 1    # 單一來源每次最多抓幾篇
 RECENT_TITLE_LIMIT = 80     # 比對最近幾篇標題以防止撞題
+RECENT_POST_SCAN_LIMIT = 80 # 內鏈候選掃描最近幾篇站內文章
 MAX_SOURCE_CHARS = 4500     # 餵給 AI 的原文最大字數上限
 
 client = genai.Client()  # 自動讀取環境變數 GEMINI_API_KEY
@@ -61,6 +73,20 @@ client = genai.Client()  # 自動讀取環境變數 GEMINI_API_KEY
 def normalize_image_url(url):
     """移除網址參數，僅保留圖片主路徑以便精準比對是否重複。"""
     return str(url or "").split("?")[0].strip()
+
+
+def optimize_unsplash_url(raw_url, width=1200, quality=78):
+    """保留 Unsplash 官方追蹤參數，加上 WebP/AVIF 自動轉檔與精準寬度壓縮。"""
+    if not raw_url or "images.unsplash.com" not in raw_url:
+        return raw_url
+    parsed = urllib.parse.urlsplit(raw_url)
+    params = dict(urllib.parse.parse_qsl(parsed.query, keep_blank_values=True))
+    params["auto"] = "format"
+    params["fit"] = "crop"
+    params["w"] = str(width)
+    params["q"] = str(quality)
+    new_query = urllib.parse.urlencode(params)
+    return urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, parsed.path, new_query, ""))
 
 
 def load_history():
@@ -110,6 +136,61 @@ def collect_existing_post_images():
         except Exception:
             continue
     return used
+
+
+def collect_recent_posts(limit=RECENT_POST_SCAN_LIMIT):
+    """掃描最近發布的站內文章標題與相對路徑，供自動穿插站內連結使用。"""
+    posts = []
+    if not os.path.isdir(POSTS_DIR):
+        return posts
+
+    title_re = re.compile(r'^\s*title:\s*"((?:[^"\\]|\\.)*)"\s*$', re.MULTILINE)
+    date_re = re.compile(r'^\s*date:\s*([^\s]+)', re.MULTILINE)
+    url_re = re.compile(r'^\s*url:\s*"?([^"\s]+)"?', re.MULTILINE)
+    slug_re = re.compile(r'^\s*slug:\s*"?([^"\s]+)"?', re.MULTILINE)
+    draft_re = re.compile(r'^\s*draft:\s*true\b', re.MULTILINE | re.IGNORECASE)
+
+    for fname in os.listdir(POSTS_DIR):
+        if not fname.endswith(".md"):
+            continue
+        fpath = os.path.join(POSTS_DIR, fname)
+        try:
+            with open(fpath, "r", encoding="utf-8") as f:
+                head = f.read(1500)
+            if draft_re.search(head):
+                continue
+
+            t_match = title_re.search(head)
+            if not t_match:
+                continue
+            title = t_match.group(1).replace('\\"', '"').replace("\\\\", "\\").strip()
+            if not title:
+                continue
+
+            d_match = date_re.search(head)
+            date_str = d_match.group(1).strip() if d_match else ""
+
+            u_match = url_re.search(head)
+            s_match = slug_re.search(head)
+            if u_match:
+                rel_path = u_match.group(1).strip()
+            elif s_match:
+                rel_path = f"/posts/{s_match.group(1).strip().lower()}/"
+            else:
+                stem = os.path.splitext(fname)[0].lower()
+                rel_path = f"/posts/{stem}/"
+
+            if not rel_path.startswith("/"):
+                rel_path = "/" + rel_path
+            if not rel_path.endswith("/"):
+                rel_path += "/"
+
+            posts.append({"title": title, "path": rel_path, "date": date_str})
+        except Exception:
+            continue
+
+    posts.sort(key=lambda x: x["date"], reverse=True)
+    return posts[:limit]
 
 
 def yaml_escape(text):
@@ -179,6 +260,54 @@ def extract_tokens(text):
     return eng_tokens | cjk_bigrams
 
 
+def find_related_posts(raw_title, source_text, recent_posts, max_candidates=8):
+    """依品牌詞與關鍵字重疊度，從近期站內文章挑出最相關的內鏈候選清單。"""
+    if not recent_posts:
+        return []
+    query_tokens = extract_tokens(f"{raw_title} {source_text[:1000]}") - INTERNAL_LINK_STOP_TOKENS
+    if not query_tokens:
+        return []
+
+    scored = []
+    for post in recent_posts:
+        post_tokens = extract_tokens(post["title"]) - INTERNAL_LINK_STOP_TOKENS
+        overlap = query_tokens & post_tokens
+        if not overlap:
+            continue
+        score = 0.0
+        for tok in overlap:
+            # 英文品牌或專有名詞（如 nvidia, openai, apple, tsmc）給予較高權重
+            if re.fullmatch(r"[a-z0-9]{3,}", tok):
+                score += 2.0
+            else:
+                score += 1.0
+        if score >= 1.0:
+            scored.append((score, post["date"], post))
+
+    scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
+    return [item[2] for item in scored[:max_candidates]]
+
+
+def sanitize_internal_links(body, allowed_paths):
+    """白名單防護：只保留確實存在於候選清單的站內連結，避免 AI 誤編網址產生 404。"""
+    normalized_allowed = {p.rstrip("/") + "/" for p in allowed_paths}
+
+    def repl(match):
+        anchor = match.group(1)
+        raw_target = match.group(2).strip()
+        rel_target = re.sub(r"^https?://[^/]+", "", raw_target)
+        norm_target = rel_target.rstrip("/") + "/"
+        if norm_target in normalized_allowed:
+            return f"[{anchor}]({norm_target})"
+        return anchor
+
+    return re.sub(
+        r"\[([^\]]+)\]\(((?:https?://techpulsetw\.com)?/posts/[^)\s]+)\)",
+        repl,
+        body,
+    )
+
+
 def is_duplicate_title(candidate_title, recent_titles):
     """比對標題字面相似度與關鍵字重疊度，過濾不同媒體報導的同一則新聞。"""
     norm_cand = normalize_title(candidate_title)
@@ -207,7 +336,7 @@ def build_fallback_description(body):
 
 
 def fetch_unsplash_image(keyword, used_images):
-    """抓取與主題相符且尚未在網站出現過的 Unsplash 橫幅圖片。"""
+    """抓取與主題相符且尚未在網站出現過的 Unsplash 橫幅圖片，並套用自動 WebP/AVIF 壓縮參數。"""
     access_key = os.environ.get("UNSPLASH_ACCESS_KEY", "").strip()
     if not access_key:
         return None, None
@@ -240,11 +369,14 @@ def fetch_unsplash_image(keyword, used_images):
 
                 fresh_photos = [
                     p for p in results
-                    if normalize_image_url(p.get("urls", {}).get("regular")) not in used_images
+                    if normalize_image_url(
+                        p.get("urls", {}).get("raw") or p.get("urls", {}).get("regular")
+                    ) not in used_images
                 ]
                 if fresh_photos:
                     photo = random.choice(fresh_photos[:3])
-                    img_url = photo["urls"]["regular"]
+                    raw_url = photo.get("urls", {}).get("raw") or photo.get("urls", {}).get("regular")
+                    img_url = optimize_unsplash_url(raw_url, width=1200, quality=78)
                     author = photo.get("user", {}).get("name", "Unsplash")
                     return img_url, f"Photo by {author} on Unsplash"
             except Exception as e:
@@ -253,7 +385,28 @@ def fetch_unsplash_image(keyword, used_images):
     return None, None
 
 
-def generate_article(title, source_text, source_mode, link, source_name, attempts_per_model=2):
+def generate_article(
+    title,
+    source_text,
+    source_mode,
+    link,
+    source_name,
+    related_posts=None,
+    attempts_per_model=2,
+):
+    related_posts = related_posts or []
+    internal_link_block = ""
+    if related_posts:
+        items_text = "\n".join(
+            f"- {p['title']} => {p['path']}" for p in related_posts
+        )
+        internal_link_block = f"""
+    站內既有相關文章候選清單（僅供內部連結參考）：
+    {items_text}
+
+    站內連結規則：若清單中有與本篇新聞屬於同一品牌、產品或技術脈絡的延伸閱讀，請在「事件脈絡與核心解析」或「產業與消費者影響觀察」段落中，自然融入 1 到 2 個 Markdown 超連結（格式為 `[自然錨點文字](清單中的相對路徑)`）。務必逐字照抄清單內的相對路徑、切勿捏造網址；若清單皆無直接關聯，請完全不要硬塞連結。
+    """
+
     prompt = f"""
     請根據以下新聞資訊，撰寫一篇繁體中文的科技快訊深度解讀文章（若原文為英文請直接翻譯並在地化）。
     重要原則：所有產品型號、規格、價格、時間點、官方引言與統計數據，必須嚴格依據下方提供的原文內容撰寫，切勿自行捏造原文未提及的數字或細節；請用獨立媒體編輯視角重新消化撰寫，不可直接複製貼上原句。
@@ -271,6 +424,7 @@ def generate_article(title, source_text, source_mode, link, source_name, attempt
     ## 產業與消費者影響觀察
     （分析對科技產業鏈、競爭格局或台灣一般消費者的實際影響）
     文末請附上資料來源媒體名稱與原始連結。
+    {internal_link_block}
 
     來源媒體：{source_name}
     原標題：{title}
@@ -279,6 +433,7 @@ def generate_article(title, source_text, source_mode, link, source_name, attempt
     原始連結：{link}
     """
 
+    allowed_paths = [p["path"] for p in related_posts]
     last_error = None
     for model_name in MODEL_CANDIDATES:
         for attempt in range(1, attempts_per_model + 1):
@@ -317,6 +472,7 @@ def generate_article(title, source_text, source_mode, link, source_name, attempt
                         body_lines.append(line)
 
                 body = "\n".join(body_lines).strip() or text
+                body = sanitize_internal_links(body, allowed_paths)
                 if not description:
                     description = build_fallback_description(body)
                 return zh_title, description, keyword, body
@@ -355,7 +511,8 @@ def main():
         if img not in recorded_images:
             recorded_images.append(img)
 
-    print(f"已載入不重複圖片黑名單：共 {len(used_images)} 張")
+    recent_posts = collect_recent_posts()
+    print(f"已載入不重複圖片黑名單：{len(used_images)} 張；站內內鏈索引：{len(recent_posts)} 篇")
 
     feeds = RSS_FEEDS.copy()
     random.shuffle(feeds)
@@ -391,7 +548,11 @@ def main():
 
             try:
                 source_text, source_mode = fetch_article_text(link, entry)
-                print(f"素材讀取 [{feed_cfg['name']}]：{source_mode}（{len(source_text)} 字）")
+                related_posts = find_related_posts(raw_title, source_text, recent_posts)
+                print(
+                    f"素材讀取 [{feed_cfg['name']}]：{source_mode}（{len(source_text)} 字，"
+                    f"匹配站內相關文章 {len(related_posts)} 篇）"
+                )
 
                 zh_title, description, keyword, body = generate_article(
                     raw_title,
@@ -399,6 +560,7 @@ def main():
                     source_mode,
                     link,
                     feed_cfg["name"],
+                    related_posts=related_posts,
                 )
 
                 if is_duplicate_title(zh_title, recent_titles):
@@ -451,6 +613,11 @@ def main():
                 recent_titles.append(raw_title)
                 if zh_title != raw_title:
                     recent_titles.append(zh_title)
+                recent_posts.insert(0, {
+                    "title": zh_title,
+                    "path": f"/posts/{slug.lower()}/",
+                    "date": now.strftime("%Y-%m-%dT%H:%M:%S+08:00"),
+                })
 
                 source_count += 1
                 total_count += 1

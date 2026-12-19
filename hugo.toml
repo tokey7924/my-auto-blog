@@ -75,7 +75,7 @@ timeZone = "Asia/Taipei"
 
 [[menu.main]]
   identifier = "about"
-  name = "關於本站"
+  name = "關於我們"
   url = "/about/"
   weight = 50
 

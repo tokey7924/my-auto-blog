@@ -2,3 +2,11 @@
 <link rel="dns-prefetch" href="https://images.unsplash.com">
 <meta name="google-site-verification" content="hDd2J6pczfUvdSU0kTieJ-wTcQD9z7gVvAjnaJps7s4" />
 <meta name="robots" content="max-image-preview:large">
+
+{{- if .IsHome }}
+  {{- range first 1 (where site.RegularPages "Section" "posts") }}
+    {{- with .Params.cover.image }}
+<link rel="preload" as="image" href="{{ . | relURL }}" fetchpriority="high" />
+    {{- end }}
+  {{- end }}
+{{- end }}

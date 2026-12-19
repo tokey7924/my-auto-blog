@@ -160,6 +160,106 @@
     updateProgress();
   })();
 </script>
+<script>
+  (function () {
+    var content = document.querySelector("article.post-single .post-content");
+    if (!content) return;
+
+    /* 1. 自動將「30 秒重點懶人包」章節封裝成高亮摘要卡片 */
+    if (!content.querySelector(".tp-tldr-card")) {
+      var headings = content.querySelectorAll("h2");
+      for (var i = 0; i < headings.length; i++) {
+        var h2 = headings[i];
+        var titleText = (h2.textContent || "").trim();
+        if (/懶人包|重點摘要|重點整理/.test(titleText)) {
+          var siblings = [];
+          var next = h2.nextElementSibling;
+          while (next && next.tagName !== "H2" && next.tagName !== "HR") {
+            siblings.push(next);
+            next = next.nextElementSibling;
+          }
+          if (siblings.length > 0) {
+            var card = document.createElement("section");
+            card.className = "tp-tldr-card";
+            card.setAttribute("aria-label", "文章重點懶人包");
+            h2.parentNode.insertBefore(card, h2);
+            card.appendChild(h2);
+            siblings.forEach(function (el) {
+              card.appendChild(el);
+            });
+          }
+          break;
+        }
+      }
+    }
+
+    /* 2. 在文章標題下方掛載字級切換列（小／中／大） */
+    var header = document.querySelector("article.post-single .post-header");
+    if (header && !header.querySelector(".tp-font-toolbar")) {
+      var STORAGE_KEY = "tp_article_font_size";
+      var sizes = [
+        { key: "sm", label: "小" },
+        { key: "md", label: "中" },
+        { key: "lg", label: "大" }
+      ];
+
+      var saved = "md";
+      try {
+        var stored = localStorage.getItem(STORAGE_KEY);
+        if (stored === "sm" || stored === "md" || stored === "lg") {
+          saved = stored;
+        }
+      } catch (_) {}
+
+      var toolbar = document.createElement("div");
+      toolbar.className = "tp-font-toolbar";
+      toolbar.setAttribute("role", "group");
+      toolbar.setAttribute("aria-label", "調整文章字體大小");
+
+      var label = document.createElement("span");
+      label.className = "tp-font-label";
+      label.textContent = "字級";
+      toolbar.appendChild(label);
+
+      var buttons = [];
+      function applySize(sizeKey, persist) {
+        content.setAttribute("data-font-size", sizeKey);
+        buttons.forEach(function (btn) {
+          var active = btn.getAttribute("data-size") === sizeKey;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        if (persist) {
+          try {
+            localStorage.setItem(STORAGE_KEY, sizeKey);
+          } catch (_) {}
+        }
+      }
+
+      sizes.forEach(function (item) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tp-font-btn";
+        btn.setAttribute("data-size", item.key);
+        btn.textContent = item.label;
+        btn.addEventListener("click", function () {
+          applySize(item.key, true);
+        });
+        buttons.push(btn);
+        toolbar.appendChild(btn);
+      });
+
+      var meta = header.querySelector(".post-meta");
+      if (meta) {
+        meta.insertAdjacentElement("afterend", toolbar);
+      } else {
+        header.appendChild(toolbar);
+      }
+
+      applySize(saved, false);
+    }
+  })();
+</script>
 {{- end }}
 
 <nav aria-label="頁尾導覽" style="text-align:center; padding: 10px 12px 26px; font-size: 13px; color: var(--secondary); display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px;">

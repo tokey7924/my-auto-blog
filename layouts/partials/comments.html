@@ -1,6 +1,7 @@
 {{- if eq .Section "posts" }}
 {{- $allPosts := where .Site.RegularPages "Section" "posts" }}
 {{- $turnstileKey := .Site.Params.turnstileSiteKey | default "" }}
+{{- $followItAction := .Site.Params.followItAction | default "" }}
 
 {{- /* 預設縮圖：取用 hugo.toml 內的 images[0] */ -}}
 {{- $defaultImg := "" }}
@@ -43,6 +44,22 @@
 {{- end }}
 
 <div class="tp-bottom-sections">
+  {{- if $followItAction }}
+  <section class="tp-subscribe-box" aria-label="訂閱科技脈動電子報">
+    <div class="tp-subscribe-head">
+      <h2 class="tp-subscribe-title">📩 免費訂閱《科技脈動》每日精選</h2>
+      <a class="tp-rss-badge" href="/index.xml" target="_blank" rel="noopener noreferrer">RSS 訂閱</a>
+    </div>
+    <p class="tp-subscribe-desc">
+      每天一封整理 AI 趨勢、半導體與 3C 焦點快訊，以及每週日晚間深度週報，零廣告、隨時可一鍵取消。
+    </p>
+    <form class="tp-subscribe-form" action="{{ $followItAction }}" method="post" target="_blank">
+      <input type="email" name="email" placeholder="輸入您的 Email 信箱..." aria-label="電子郵件信箱" required />
+      <button type="submit" class="tp-subscribe-btn">免費訂閱</button>
+    </form>
+    <p class="tp-subscribe-note">送出後將開啟確認頁，請至信箱點擊確認信即完成訂閱。</p>
+  </section>
+  {{- end }}
   {{- if gt (len $furtherList) 0 }}
   <section class="tp-further-reading" aria-label="延伸閱讀">
     <h2 class="tp-sec-title">延伸閱讀</h2>

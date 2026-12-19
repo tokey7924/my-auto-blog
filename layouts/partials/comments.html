@@ -59,21 +59,39 @@
     <h2 class="tp-sec-title">您也可能喜歡這些文章</h2>
     <div class="tp-rec-grid">
       {{- range $recList }}
-      {{- $thumb := $defaultImg }}
-      {{- with .Params.cover }}
-        {{- with .image }}
-          {{- $thumb = . }}
-        {{- end }}
-      {{- end }}
-      <a class="tp-rec-card" href="{{ .RelPermalink }}">
-        <div class="tp-rec-thumb">
-          {{- if $thumb }}
-          <img src="{{ $thumb }}" alt="{{ .Title }}" loading="lazy" decoding="async" />
-          {{- end }}
-        </div>
-        <div class="tp-rec-title">{{ .Title }}</div>
-      </a>
-      {{- end }}
+   {{- $thumb := $defaultImg }}
+   {{- with .Params.cover }}
+     {{- with .image }}
+       {{- $thumb = . }}
+     {{- end }}
+   {{- end }}
+   {{- if and $thumb (in $thumb "images.unsplash.com") }}
+     {{- $sep := cond (in $thumb "?") "&" "?" }}
+     {{- if in $thumb "w=" }}
+       {{- $thumb = replaceRE `([?&])w=[0-9]+` `${1}w=480` $thumb }}
+     {{- else }}
+       {{- $thumb = printf "%s%sw=480" $thumb $sep }}
+       {{- $sep = "&" }}
+     {{- end }}
+     {{- if in $thumb "q=" }}
+       {{- $thumb = replaceRE `([?&])q=[0-9]+` `${1}q=75` $thumb }}
+     {{- else }}
+       {{- $thumb = printf "%s%sq=75" $thumb $sep }}
+       {{- $sep = "&" }}
+     {{- end }}
+     {{- if not (in $thumb "auto=format") }}
+       {{- $thumb = printf "%s%sauto=format" $thumb $sep }}
+     {{- end }}
+   {{- end }}
+   <a class="tp-rec-card" href="{{ .RelPermalink }}">
+     <div class="tp-rec-thumb">
+       {{- if $thumb }}
+       <img src="{{ $thumb }}" alt="{{ .Title }}" width="480" height="300" loading="lazy" decoding="async" />
+       {{- end }}
+     </div>
+     <div class="tp-rec-title">{{ .Title }}</div>
+   </a>
+   {{- end }}
     </div>
   </section>
   {{- end }}

@@ -439,3 +439,153 @@ body.list main.main .post-entry.tag-entry .entry-cover {
   display: block !important;
   width: 100%;
 }
+
+/* ===== 第二部份：文章頁閱讀體驗升級（浮動導覽列、懶人包高亮卡片、字級切換） ===== */
+
+/* 1. 浮動毛玻璃頂部導覽列與目錄跳轉偏移補償 */
+html {
+  scroll-padding-top: 84px;
+}
+
+header.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--theme);
+  background: color-mix(in srgb, var(--theme) 86%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+#tp-read-progress {
+  z-index: 1000;
+}
+
+/* 2. 「30 秒重點懶人包」高亮摘要卡片 */
+.tp-tldr-card {
+  margin: 0 0 28px 0;
+  padding: 18px 22px 16px 22px;
+  background: rgba(14, 165, 233, 0.08);
+  border: 1px solid rgba(14, 165, 233, 0.3);
+  border-left: 4px solid #0ea5e9;
+  border-radius: 10px;
+}
+
+body:not(.dark) .tp-tldr-card {
+  background: rgba(14, 165, 233, 0.06);
+  border-color: rgba(14, 165, 233, 0.28);
+}
+
+.tp-tldr-card h2 {
+  margin-top: 0 !important;
+  margin-bottom: 12px !important;
+  font-size: 19px !important;
+  color: #38bdf8;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+body:not(.dark) .tp-tldr-card h2 {
+  color: #0284c7;
+}
+
+.tp-tldr-card h2::before {
+  content: "⚡";
+  font-size: 18px;
+  line-height: 1;
+}
+
+.tp-tldr-card ul,
+.tp-tldr-card ol {
+  margin: 0 !important;
+  padding-left: 20px;
+}
+
+.tp-tldr-card li {
+  margin-bottom: 8px;
+  line-height: 1.7;
+}
+
+.tp-tldr-card li:last-child,
+.tp-tldr-card p:last-child {
+  margin-bottom: 0;
+}
+
+.tp-tldr-card li::marker {
+  color: #0ea5e9;
+  font-weight: 700;
+}
+
+/* 3. 文章內文字體大小切換列 */
+.tp-font-toolbar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 4px 10px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--secondary);
+}
+
+.tp-font-label {
+  margin-right: 2px;
+  font-size: 12px;
+  user-select: none;
+}
+
+.tp-font-btn {
+  padding: 2px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tp-font-btn:hover {
+  color: var(--primary);
+}
+
+.tp-font-btn.is-active {
+  color: #ffffff;
+  background: #0ea5e9;
+}
+
+/* 三段字級對應樣式 */
+.post-content[data-font-size="sm"] {
+  font-size: 15.5px;
+  line-height: 1.75;
+}
+
+.post-content[data-font-size="md"] {
+  font-size: 18px;
+  line-height: 1.82;
+}
+
+.post-content[data-font-size="lg"] {
+  font-size: 20.5px;
+  line-height: 1.9;
+}
+
+.post-content[data-font-size="lg"] h2 {
+  font-size: 26px;
+}
+
+.post-content[data-font-size="lg"] h3 {
+  font-size: 22px;
+}
+
+@media (max-width: 600px) {
+  .tp-tldr-card {
+    padding: 15px 16px 14px 16px;
+  }
+}

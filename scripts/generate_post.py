@@ -5,6 +5,7 @@ import os
 import random
 import re
 import time
+import sys
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone, timedelta
@@ -517,6 +518,8 @@ def main():
     feeds = RSS_FEEDS.copy()
     random.shuffle(feeds)
     total_count = 0
+    failed_feeds = 0
+    gen_errors = 0
 
     for feed_cfg in feeds:
         if total_count >= MAX_POSTS_PER_RUN:
@@ -529,7 +532,13 @@ def main():
                 request_headers={"User-Agent": "Mozilla/5.0"},
             )
         except Exception as e:
-            print(f"無法讀取 {feed_cfg['name']}: {e}")
+            failed_feeds += 1
+            print(f"::warning::無法讀取 {feed_cfg['name']}: {e}")
+            continue
+
+        if not feed.entries:
+            failed_feeds += 1
+            print(f"::warning::RSS 來源 {feed_cfg['name']} 回傳空白或無法解析")
             continue
 
         source_count = 0
@@ -624,7 +633,8 @@ def main():
                 print(f"已產出 [{feed_cfg['name']}]：{zh_title}（配圖關鍵字：{keyword}）")
                 time.sleep(4)
             except Exception as e:
-                print(f"處理失敗 {link}: {e}")
+                gen_errors += 1
+                print(f"::warning::處理失敗 {link}: {e}")
 
     if total_count > 0 or len(seen_urls) > 0:
         save_history({
@@ -632,6 +642,14 @@ def main():
             "titles": recent_titles,
             "images": recorded_images,
         })
+        
+    if failed_feeds >= len(feeds):
+        print(f"::error::全部 {len(feeds)} 個 RSS 來源皆無法讀取或回傳空白")
+        sys.exit(1)
+
+    if total_count == 0 and gen_errors > 0:
+        print(f"::error::本次未產出任何新文章，且發生 {gen_errors} 次處理錯誤")
+        sys.exit(1)
 
 
 if __name__ == "__main__":

@@ -336,3 +336,54 @@
 })();
 </script>
 {{- end }}
+
+{{- /* 3. 首頁底部：精簡版橫幅訂閱列 */ -}}
+{{- if .IsHome }}
+{{- with .Site.Params.followItAction }}
+<template id="tp-home-sub-tpl">
+  <section class="tp-home-sub" aria-label="訂閱科技脈動每日精選">
+    <div class="tp-home-sub-text">
+      <div class="tp-home-sub-title">📩 訂閱《科技脈動》每日精選</div>
+      <p class="tp-home-sub-desc">每天一封 AI 趨勢、半導體與 3C 核心快訊，零廣告、隨時可一鍵取消。</p>
+    </div>
+    <form class="tp-home-sub-form" action="{{ . }}" method="post" target="_blank">
+      <input type="email" name="email" placeholder="輸入您的 Email 信箱..." aria-label="電子郵件信箱" required />
+      <button type="submit" class="tp-home-sub-btn">免費訂閱</button>
+    </form>
+  </section>
+</template>
+<script>
+  (function () {
+    var tpl = document.getElementById("tp-home-sub-tpl");
+    var main = document.querySelector("main.main");
+    if (!tpl || !main || main.querySelector(".tp-home-sub")) return;
+    var node = tpl.content.firstElementChild.cloneNode(true);
+    var pageFooter = main.querySelector("footer.page-footer");
+    if (pageFooter) {
+      pageFooter.insertAdjacentElement("beforebegin", node);
+    } else {
+      main.appendChild(node);
+    }
+  })();
+</script>
+{{- end }}
+{{- end }}
+
+{{- /* 4. 文章內頁：正文尾端「內容勘誤回報」快捷連結 */ -}}
+{{- if .IsPage }}
+<script>
+  (function () {
+    if (!/^\/posts\/.+/.test(window.location.pathname)) return;
+    var content = document.querySelector("article.post-single .post-content");
+    if (!content || content.querySelector(".tp-errata-bar")) return;
+
+    var bar = document.createElement("aside");
+    bar.className = "tp-errata-bar";
+    bar.setAttribute("aria-label", "內容勘誤回報");
+    bar.innerHTML =
+      '<span>🔎 發現文章規格、數據或翻譯有誤？歡迎協助我們維持內容品質。</span>' +
+      '<a href="/contact/">點此回報勘誤 →</a>';
+    content.appendChild(bar);
+  })();
+</script>
+{{- end }}

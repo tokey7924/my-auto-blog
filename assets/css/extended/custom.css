@@ -721,3 +721,27 @@ body:not(.dark) .tp-errata-bar a {
 .tp-errata-bar a:hover {
   text-decoration: underline;
 }
+
+/* 提升按鈕、膠囊與標籤文字對比度（符合 WCAG AA >= 4.5:1） */
+.tp-cat-pill.is-active,
+.tp-subscribe-btn,
+.tp-home-sub-btn,
+.tp-font-btn.is-active {
+  background: #0369a1 !important;
+  color: #ffffff !important;
+}
+
+.tp-weekly-pill {
+  background: #6d28d9 !important;
+  color: #ffffff !important;
+}
+
+body:not(.dark) .tp-rss-badge {
+  color: #0369a1;
+  border-color: rgba(3, 105, 161, 0.5);
+}
+
+body:not(.dark) .tp-rss-badge:hover {
+  background: #0369a1;
+  color: #ffffff;
+}

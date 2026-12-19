@@ -36,7 +36,7 @@
   })();
 </script>
 
-{{- /* 1. 首頁與標籤頁：頂部分類快速篩選列 */ -}}
+{{- /* 1. 首頁與標籤頁：頂部分類快速篩選列（反藍狀態改由瀏覽器端依實際網址判定，避開 PaperMod partialCached 快取共用） */ -}}
 {{- $showCatBar := false -}}
 {{- if .IsHome -}}
   {{- $showCatBar = true -}}
@@ -50,10 +50,9 @@
 {{- $tagsSection := site.GetPage "/tags" -}}
 {{- $allPosts := where site.RegularPages "Section" "posts" -}}
 {{- $cats := slice "每週週報" "AI 趨勢" "AI 外電" "科技產業" "3C 科技" "軟體與資安" -}}
-{{- $currentURL := .RelPermalink -}}
 
 <nav id="tp-cat-bar" class="tp-cat-bar" aria-label="文章分類快速篩選" hidden>
-  <a class="tp-cat-pill{{ if .IsHome }} is-active{{ end }}" href="{{ "" | relURL }}">
+  <a class="tp-cat-pill" href="{{ "/" | relURL }}">
     <span>全部</span>
     <span class="tp-cat-count">{{ len $allPosts }}</span>
   </a>
@@ -62,7 +61,7 @@
       {{- $target := $cat | urlize }}
       {{- range $tagsSection.Pages }}
         {{- if or (eq (.Data.Term | lower) ($target | lower)) (eq (.Title | lower) ($cat | lower)) }}
-  <a class="tp-cat-pill{{ if eq $currentURL .RelPermalink }} is-active{{ end }}" href="{{ .RelPermalink }}">
+  <a class="tp-cat-pill" href="{{ .RelPermalink }}">
     <span>{{ $cat }}</span>
     <span class="tp-cat-count">{{ len .Pages }}</span>
   </a>
@@ -77,6 +76,30 @@
     var bar = document.getElementById("tp-cat-bar");
     var main = document.querySelector("main.main");
     if (!bar || !main) return;
+
+    function normalizePath(raw) {
+      try {
+        var p = new URL(raw, window.location.origin).pathname;
+        try { p = decodeURIComponent(p); } catch (_) {}
+        p = p.toLowerCase().replace(/\/page\/\d+\/?$/, "").replace(/\/+$/, "");
+        return p || "/";
+      } catch (_) {
+        return "/";
+      }
+    }
+
+    var currentPath = normalizePath(window.location.href);
+    var active = null;
+    bar.querySelectorAll(".tp-cat-pill").forEach(function (pill) {
+      var pillPath = normalizePath(pill.getAttribute("href") || "/");
+      if (pillPath === currentPath) {
+        pill.classList.add("is-active");
+        active = pill;
+      } else {
+        pill.classList.remove("is-active");
+      }
+    });
+
     var homeInfo = main.querySelector(".home-info");
     if (homeInfo) {
       homeInfo.insertAdjacentElement("afterend", bar);
@@ -84,7 +107,6 @@
       main.insertBefore(bar, main.firstChild);
     }
     bar.hidden = false;
-    var active = bar.querySelector(".is-active");
     if (active && window.innerWidth <= 768 && active.scrollIntoView) {
       active.scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" });
     }
@@ -161,7 +183,7 @@
 
 {{- if or .IsHome (eq .Kind "term") (and (eq .Kind "section") (eq .Section "posts")) }}
 {{- $tagMap := dict }}
-{{- range .Paginator.Pages }}
+{{- range where site.RegularPages "Section" "posts" }}
   {{- if .Params.tags }}
     {{- $tagMap = merge $tagMap (dict .RelPermalink (index .Params.tags 0)) }}
   {{- end }}

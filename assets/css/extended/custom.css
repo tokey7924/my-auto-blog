@@ -433,3 +433,9 @@ body:not(.dark) .tp-weekly-cta      { color: #6d28d9; }
     display: none;
   }
 }
+
+/* 解除 PaperMod 預設在分類標籤頁（tag-entry）隱藏封面圖的限制 */
+body.list main.main .post-entry.tag-entry .entry-cover {
+  display: block !important;
+  width: 100%;
+}

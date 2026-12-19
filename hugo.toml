@@ -6,7 +6,7 @@ hasCJKLanguage = true
 timeZone = "Asia/Taipei"
 
 [pagination]
-  pagerSize = 10
+  pagerSize = 11
 
 [params]
   defaultTheme = "auto"

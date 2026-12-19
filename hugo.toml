@@ -81,5 +81,5 @@ timeZone = "Asia/Taipei"
 
 [params.label]
   text = "科技脈動 TechPulse"
-  icon = "/logo.jpg.jpeg"
+  icon = "/logo.jpg.webp"
   iconHeight = 32

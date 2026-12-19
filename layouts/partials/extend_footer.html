@@ -146,3 +146,69 @@
   <a href="/contact/" style="color: var(--secondary); text-decoration: none;">聯絡我們</a>
   <a href="/admin-comments/" rel="nofollow" style="color: var(--secondary); opacity: 0.65; text-decoration: none;">⚙️ 留言管理後台</a>
 </nav>
+
+{{- if .IsHome }}
+{{- range first 1 (where site.RegularPages "Params.tags" "intersect" (slice "每週週報")) }}
+<template id="tp-weekly-bar-tpl">
+  <a class="tp-weekly-bar" href="{{ .RelPermalink }}">
+    <span class="tp-weekly-pill">📌 本週焦點</span>
+    <span class="tp-weekly-title">{{ .Title }}</span>
+    <span class="tp-weekly-cta">閱讀週報 →</span>
+  </a>
+</template>
+{{- end }}
+{{- end }}
+
+{{- if or .IsHome (eq .Kind "term") (and (eq .Kind "section") (eq .Section "posts")) }}
+{{- $tagMap := dict }}
+{{- range .Paginator.Pages }}
+  {{- if .Params.tags }}
+    {{- $tagMap = merge $tagMap (dict .RelPermalink (index .Params.tags 0)) }}
+  {{- end }}
+{{- end }}
+<script>
+(function () {
+  var weeklyTpl = document.getElementById("tp-weekly-bar-tpl");
+  var homeInfo = document.querySelector("main.main > article.home-info");
+  if (weeklyTpl && homeInfo && !document.querySelector(".tp-weekly-bar")) {
+    homeInfo.insertAdjacentElement("afterend", weeklyTpl.content.firstElementChild.cloneNode(true));
+  }
+
+  var tagMap = {{ $tagMap | jsonify | safeJS }};
+  var colorClassMap = {
+    "每週週報": "tp-badge-weekly",
+    "AI 趨勢": "tp-badge-ai",
+    "AI 外電": "tp-badge-ai-global",
+    "科技產業": "tp-badge-industry",
+    "3C 科技": "tp-badge-3c",
+    "軟體與資安": "tp-badge-sec"
+  };
+
+  var cards = document.querySelectorAll("main.main > article.post-entry");
+  cards.forEach(function (card) {
+    if (card.querySelector(".tp-card-badge-row")) return;
+    var link = card.querySelector("a.entry-link");
+    var header = card.querySelector(".entry-header");
+    if (!link || !header) return;
+
+    var path = "";
+    try {
+      path = new URL(link.href, window.location.origin).pathname;
+    } catch (_) {
+      return;
+    }
+
+    var tag = tagMap[path] || tagMap[decodeURIComponent(path)];
+    if (!tag) return;
+
+    var row = document.createElement("div");
+    row.className = "tp-card-badge-row";
+    var badge = document.createElement("span");
+    badge.className = "tp-card-badge " + (colorClassMap[tag] || "tp-badge-default");
+    badge.textContent = tag;
+    row.appendChild(badge);
+    header.insertBefore(row, header.firstChild);
+  });
+})();
+</script>
+{{- end }}

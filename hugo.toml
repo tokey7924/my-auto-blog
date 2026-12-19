@@ -71,7 +71,7 @@ timeZone = "Asia/Taipei"
   favicon = "/favicon.svg"
   favicon16x16 = "/favicon.svg"
   favicon32x32 = "/favicon.svg"
-  apple_touch_icon = "/logo.jpg.jpeg"
+  apple_touch_icon = "/logo.webp"
 
 [[menu.main]]
   identifier = "about"

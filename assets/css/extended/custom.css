@@ -1240,3 +1240,19 @@ article.post-single .post-content img.tp-zoomable:hover {
     gap: 2px;
   }
 }
+
+/* ===== 版面穩定度與圖片尺寸固定（消除 CLS 與圖片寬高警示） ===== */
+.logo a img {
+  width: 32px !important;
+  height: 32px !important;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.post-single .entry-cover img,
+.post-entry .entry-cover img {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}

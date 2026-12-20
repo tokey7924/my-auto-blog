@@ -2532,3 +2532,60 @@ article.post-single .post-content img.tp-zoomable:hover {
   color: #fca5a5;
   border-color: rgba(252, 165, 165, 0.4);
 }
+
+/* ===== 深色模式補強：免費訂閱框、勘誤連結與延伸閱讀 ===== */
+
+/* 1. 免費訂閱卡片（同時涵蓋首頁與文章頁的 Follow.it 區塊） */
+:is([data-theme="dark"], .dark) :is(
+  [class*="tp-sub"],
+  [class*="tp-home-sub"],
+  [class^="tp-"]:not(.tp-bottom-sections):has(form[action*="follow.it"])
+) :is(p, small, [class*="desc"], [class*="note"], [class*="tip"], [class*="hint"]) {
+  color: #cbd5e1 !important;
+}
+
+:is([data-theme="dark"], .dark) :is(
+  [class*="tp-sub"],
+  [class*="tp-home-sub"],
+  [class^="tp-"]:not(.tp-bottom-sections):has(form[action*="follow.it"])
+) a {
+  color: #38bdf8 !important;
+  border-color: rgba(56, 189, 248, 0.45) !important;
+}
+
+:is([data-theme="dark"], .dark) :is(
+  [class*="tp-sub"],
+  [class*="tp-home-sub"],
+  [class^="tp-"]:not(.tp-bottom-sections):has(form[action*="follow.it"])
+) a:hover {
+  color: #7dd3fc !important;
+  border-color: #7dd3fc !important;
+}
+
+:is([data-theme="dark"], .dark) form[action*="follow.it"] input[type="email"] {
+  color: #f8fafc !important;
+  border-color: #475569;
+}
+
+:is([data-theme="dark"], .dark) form[action*="follow.it"] input[type="email"]::placeholder {
+  color: #94a3b8 !important;
+  opacity: 1;
+}
+
+/* 2. 勘誤回報連結 */
+:is([data-theme="dark"], .dark) .tp-errata-bar a {
+  color: #38bdf8 !important;
+}
+
+:is([data-theme="dark"], .dark) .tp-errata-bar a:hover {
+  color: #7dd3fc !important;
+}
+
+/* 3. 延伸閱讀與推薦文章連結 */
+:is([data-theme="dark"], .dark) .tp-bottom-sections li a {
+  color: #38bdf8 !important;
+}
+
+:is([data-theme="dark"], .dark) .tp-bottom-sections li a:hover {
+  color: #7dd3fc !important;
+}

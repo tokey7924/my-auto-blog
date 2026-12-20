@@ -764,3 +764,453 @@
     });
   })();
 </script>
+
+{{- /* 8. 全站「稍後閱讀」個人收藏夾 ＋ 文章頁「聽新聞」語音朗讀（Web Speech API） */ -}}
+<script>
+  (function () {
+    if (document.getElementById("tp-saved-fab")) return;
+
+    var BOOKMARK_KEY = "tp_saved_articles_v1";
+    var RATE_KEY = "tp_tts_rate_v1";
+    var isPostPage = /^\/posts\/.+/.test(window.location.pathname);
+
+    function loadBookmarks() {
+      try {
+        var raw = localStorage.getItem(BOOKMARK_KEY);
+        var arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveBookmarks(list) {
+      try {
+        localStorage.setItem(BOOKMARK_KEY, JSON.stringify(list));
+      } catch (_) {}
+    }
+
+    function isBookmarked(path) {
+      return loadBookmarks().some(function (item) {
+        return item && item.path === path;
+      });
+    }
+
+    /* ===== A. 全站右下角懸浮收藏鈕與側邊抽屜 ===== */
+    var fab = document.createElement("button");
+    fab.id = "tp-saved-fab";
+    fab.type = "button";
+    fab.className = "tp-saved-fab";
+    fab.setAttribute("aria-label", "開啟稍後閱讀收藏清單");
+    fab.innerHTML = '<span aria-hidden="true">🔖</span><span class="tp-saved-badge" hidden>0</span>';
+    document.body.appendChild(fab);
+
+    var badgeEl = fab.querySelector(".tp-saved-badge");
+    var backdrop = null;
+    var listContainer = null;
+    var clearBtn = null;
+    var drawerCloseBtn = null;
+    var lastFocused = null;
+    var syncArticleBtn = null;
+
+    function updateBadge() {
+      var count = loadBookmarks().length;
+      if (count > 0) {
+        badgeEl.textContent = count > 99 ? "99+" : String(count);
+        badgeEl.hidden = false;
+      } else {
+        badgeEl.hidden = true;
+      }
+      if (typeof syncArticleBtn === "function") syncArticleBtn();
+    }
+
+    function renderDrawerList() {
+      if (!listContainer) return;
+      var items = loadBookmarks();
+      listContainer.innerHTML = "";
+      if (clearBtn) clearBtn.style.display = items.length ? "inline-block" : "none";
+
+      if (!items.length) {
+        var empty = document.createElement("p");
+        empty.className = "tp-saved-empty";
+        empty.textContent = "目前還沒有收藏的文章。閱讀快訊時點擊標題下方的「🔖 收藏」，即可加入稍後閱讀清單。";
+        listContainer.appendChild(empty);
+        return;
+      }
+
+      var ul = document.createElement("ul");
+      ul.className = "tp-saved-list";
+
+      items.forEach(function (item) {
+        if (!item || typeof item.path !== "string" || item.path.charAt(0) !== "/") return;
+        var li = document.createElement("li");
+        li.className = "tp-saved-item";
+
+        var link = document.createElement("a");
+        link.className = "tp-saved-link";
+        link.href = item.path;
+        link.textContent = item.title || item.path;
+
+        var meta = document.createElement("div");
+        meta.className = "tp-saved-meta";
+
+        var dateSpan = document.createElement("span");
+        dateSpan.textContent = item.date ? "收藏於 " + item.date : "已收藏";
+
+        var removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "tp-saved-remove";
+        removeBtn.textContent = "移除";
+        removeBtn.addEventListener("click", function () {
+          var next = loadBookmarks().filter(function (x) { return x && x.path !== item.path; });
+          saveBookmarks(next);
+          updateBadge();
+          renderDrawerList();
+        });
+
+        meta.appendChild(dateSpan);
+        meta.appendChild(removeBtn);
+        li.appendChild(link);
+        li.appendChild(meta);
+        ul.appendChild(li);
+      });
+
+      listContainer.appendChild(ul);
+    }
+
+    function closeDrawer() {
+      if (!backdrop || backdrop.hidden) return;
+      backdrop.hidden = true;
+      document.documentElement.style.overflow = "";
+      if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+      lastFocused = null;
+    }
+
+    function openDrawer() {
+      if (!backdrop) {
+        backdrop = document.createElement("div");
+        backdrop.className = "tp-saved-backdrop";
+        backdrop.hidden = true;
+
+        var drawer = document.createElement("aside");
+        drawer.className = "tp-saved-drawer";
+        drawer.setAttribute("role", "dialog");
+        drawer.setAttribute("aria-modal", "true");
+        drawer.setAttribute("aria-label", "稍後閱讀收藏清單");
+
+        var header = document.createElement("div");
+        header.className = "tp-saved-header";
+
+        var title = document.createElement("h2");
+        title.className = "tp-saved-title";
+        title.textContent = "🔖 稍後閱讀清單";
+
+        drawerCloseBtn = document.createElement("button");
+        drawerCloseBtn.type = "button";
+        drawerCloseBtn.className = "tp-saved-close";
+        drawerCloseBtn.setAttribute("aria-label", "關閉收藏清單");
+        drawerCloseBtn.textContent = "✕";
+
+        header.appendChild(title);
+        header.appendChild(drawerCloseBtn);
+
+        listContainer = document.createElement("div");
+        listContainer.className = "tp-saved-body";
+
+        var footer = document.createElement("div");
+        footer.className = "tp-saved-footer";
+
+        clearBtn = document.createElement("button");
+        clearBtn.type = "button";
+        clearBtn.className = "tp-saved-clear";
+        clearBtn.textContent = "清空全部收藏";
+        clearBtn.addEventListener("click", function () {
+          if (window.confirm("確定要清空所有稍後閱讀的收藏嗎？")) {
+            saveBookmarks([]);
+            updateBadge();
+            renderDrawerList();
+          }
+        });
+        footer.appendChild(clearBtn);
+
+        drawer.appendChild(header);
+        drawer.appendChild(listContainer);
+        drawer.appendChild(footer);
+        backdrop.appendChild(drawer);
+        document.body.appendChild(backdrop);
+
+        drawerCloseBtn.addEventListener("click", closeDrawer);
+        backdrop.addEventListener("click", function (e) {
+          if (e.target === backdrop) closeDrawer();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") closeDrawer();
+        });
+      }
+
+      lastFocused = document.activeElement;
+      renderDrawerList();
+      backdrop.hidden = false;
+      document.documentElement.style.overflow = "hidden";
+      drawerCloseBtn.focus();
+    }
+
+    fab.addEventListener("click", openDrawer);
+    updateBadge();
+
+    /* ===== B. 文章頁：掛載「聽新聞」語音朗讀與「收藏」按鈕 ===== */
+    if (!isPostPage) return;
+
+    var header = document.querySelector("article.post-single .post-header");
+    var content = document.querySelector("article.post-single .post-content");
+    if (!header || !content) return;
+
+    var toolsRow = header.querySelector(".tp-tools-row");
+    if (!toolsRow) {
+      toolsRow = document.createElement("div");
+      toolsRow.className = "tp-tools-row";
+      var existingFontBar = header.querySelector(".tp-font-toolbar");
+      var metaEl = header.querySelector(".post-meta");
+      if (existingFontBar) {
+        existingFontBar.parentNode.insertBefore(toolsRow, existingFontBar);
+        toolsRow.appendChild(existingFontBar);
+      } else if (metaEl) {
+        metaEl.insertAdjacentElement("afterend", toolsRow);
+      } else {
+        header.appendChild(toolsRow);
+      }
+    }
+
+    /* B-1. 語音朗讀（Web Speech API 分段播放） */
+    if ("speechSynthesis" in window && "SpeechSynthesisUtterance" in window) {
+      var synth = window.speechSynthesis;
+      var rates = [1, 1.25, 1.5];
+      var rateIdx = 0;
+      try {
+        var savedRate = parseFloat(localStorage.getItem(RATE_KEY) || "1");
+        var foundIdx = rates.indexOf(savedRate);
+        if (foundIdx !== -1) rateIdx = foundIdx;
+      } catch (_) {}
+
+      var ttsBar = document.createElement("div");
+      ttsBar.className = "tp-tts-toolbar";
+      ttsBar.setAttribute("role", "group");
+      ttsBar.setAttribute("aria-label", "文章語音朗讀控制");
+
+      var playBtn = document.createElement("button");
+      playBtn.type = "button";
+      playBtn.className = "tp-tts-btn";
+      playBtn.textContent = "🔊 聽新聞";
+
+      var stopBtn = document.createElement("button");
+      stopBtn.type = "button";
+      stopBtn.className = "tp-tts-btn";
+      stopBtn.textContent = "⏹ 停止";
+      stopBtn.hidden = true;
+
+      var rateBtn = document.createElement("button");
+      rateBtn.type = "button";
+      rateBtn.className = "tp-tts-btn tp-tts-rate";
+      rateBtn.setAttribute("aria-label", "切換朗讀語速");
+      rateBtn.textContent = rates[rateIdx] + "x";
+
+      ttsBar.appendChild(playBtn);
+      ttsBar.appendChild(stopBtn);
+      ttsBar.appendChild(rateBtn);
+      toolsRow.appendChild(ttsBar);
+
+      var chunks = [];
+      var chunkIdx = 0;
+      var state = "idle"; // idle | playing | paused
+      var playToken = 0;
+      var preferredVoice = null;
+
+      function pickVoice() {
+        var voices = synth.getVoices ? synth.getVoices() : [];
+        preferredVoice =
+          voices.find(function (v) { return /zh[-_]TW/i.test(v.lang); }) ||
+          voices.find(function (v) { return /zh[-_]HK/i.test(v.lang); }) ||
+          voices.find(function (v) { return /^zh/i.test(v.lang); }) ||
+          null;
+      }
+      pickVoice();
+      if (typeof synth.onvoiceschanged !== "undefined") {
+        synth.onvoiceschanged = pickVoice;
+      }
+
+      function buildChunks() {
+        var parts = [];
+        var titleEl = header.querySelector(".post-title");
+        if (titleEl) {
+          var t = (titleEl.textContent || "").trim();
+          if (t) parts.push(t);
+        }
+
+        var clone = content.cloneNode(true);
+        clone.querySelectorAll(".tp-share-bar, .tp-errata-bar, .anchor, pre, script, style, table").forEach(function (el) {
+          el.remove();
+        });
+
+        clone.querySelectorAll("h2, h3, p, li, blockquote").forEach(function (el) {
+          if (el.closest("li") && el.tagName === "P") return;
+          var txt = (el.textContent || "").replace(/\s+/g, " ").trim();
+          if (txt) parts.push(txt);
+        });
+
+        var result = [];
+        parts.forEach(function (block) {
+          var sentences = block.match(/[^。！？!?;\n]+[。！？!?;]?/g) || [block];
+          var buf = "";
+          sentences.forEach(function (s) {
+            s = s.trim();
+            if (!s) return;
+            if ((buf + s).length <= 140) {
+              buf += (buf ? " " : "") + s;
+            } else {
+              if (buf) result.push(buf);
+              if (s.length <= 150) {
+                buf = s;
+              } else {
+                var sub = s.match(/[^，、,;]{1,120}[，、,;]?/g) || [s];
+                sub.forEach(function (piece) {
+                  if (piece.trim()) result.push(piece.trim());
+                });
+                buf = "";
+              }
+            }
+          });
+          if (buf) result.push(buf);
+        });
+        return result;
+      }
+
+      function updateTtsUi() {
+        if (state === "playing") {
+          playBtn.textContent = "⏸ 暫停";
+          playBtn.classList.add("is-playing");
+          playBtn.setAttribute("aria-pressed", "true");
+          stopBtn.hidden = false;
+        } else if (state === "paused") {
+          playBtn.textContent = "▶ 繼續朗讀";
+          playBtn.classList.remove("is-playing");
+          playBtn.setAttribute("aria-pressed", "false");
+          stopBtn.hidden = false;
+        } else {
+          playBtn.textContent = "🔊 聽新聞";
+          playBtn.classList.remove("is-playing");
+          playBtn.setAttribute("aria-pressed", "false");
+          stopBtn.hidden = true;
+        }
+      }
+
+      function speakFrom(index) {
+        if (index >= chunks.length) {
+          state = "idle";
+          chunkIdx = 0;
+          updateTtsUi();
+          return;
+        }
+        chunkIdx = index;
+        var myToken = ++playToken;
+        synth.cancel();
+
+        var utt = new SpeechSynthesisUtterance(chunks[index]);
+        utt.lang = "zh-TW";
+        utt.rate = rates[rateIdx];
+        if (preferredVoice) utt.voice = preferredVoice;
+
+        utt.onend = function () {
+          if (myToken !== playToken || state !== "playing") return;
+          speakFrom(index + 1);
+        };
+        utt.onerror = function () {
+          if (myToken !== playToken) return;
+          state = "idle";
+          chunkIdx = 0;
+          updateTtsUi();
+        };
+
+        synth.speak(utt);
+      }
+
+      playBtn.addEventListener("click", function () {
+        if (state === "playing") {
+          playToken++;
+          synth.cancel();
+          state = "paused";
+          updateTtsUi();
+          return;
+        }
+        if (!chunks.length) chunks = buildChunks();
+        if (!chunks.length) return;
+        state = "playing";
+        updateTtsUi();
+        speakFrom(chunkIdx);
+      });
+
+      stopBtn.addEventListener("click", function () {
+        playToken++;
+        synth.cancel();
+        state = "idle";
+        chunkIdx = 0;
+        updateTtsUi();
+      });
+
+      rateBtn.addEventListener("click", function () {
+        rateIdx = (rateIdx + 1) % rates.length;
+        rateBtn.textContent = rates[rateIdx] + "x";
+        try {
+          localStorage.setItem(RATE_KEY, String(rates[rateIdx]));
+        } catch (_) {}
+        if (state === "playing") {
+          speakFrom(chunkIdx);
+        }
+      });
+
+      window.addEventListener("pagehide", function () {
+        playToken++;
+        synth.cancel();
+      });
+    }
+
+    /* B-2. 文章頁收藏按鈕 */
+    var currentPath = window.location.pathname;
+    var titleNode = header.querySelector(".post-title");
+    var currentTitle = (titleNode ? titleNode.textContent : document.title).trim();
+
+    var bmBtn = document.createElement("button");
+    bmBtn.type = "button";
+    bmBtn.className = "tp-bookmark-btn";
+    toolsRow.appendChild(bmBtn);
+
+    syncArticleBtn = function () {
+      var saved = isBookmarked(currentPath);
+      bmBtn.classList.toggle("is-saved", saved);
+      bmBtn.setAttribute("aria-pressed", saved ? "true" : "false");
+      bmBtn.textContent = saved ? "★ 已收藏" : "🔖 收藏";
+    };
+    syncArticleBtn();
+
+    bmBtn.addEventListener("click", function () {
+      var list = loadBookmarks();
+      var exists = list.some(function (x) { return x && x.path === currentPath; });
+      if (exists) {
+        list = list.filter(function (x) { return x && x.path !== currentPath; });
+      } else {
+        var now = new Date();
+        var dateStr = now.getFullYear() + "-" +
+          String(now.getMonth() + 1).padStart(2, "0") + "-" +
+          String(now.getDate()).padStart(2, "0");
+        list.unshift({
+          path: currentPath,
+          title: currentTitle,
+          date: dateStr
+        });
+        if (list.length > 50) list = list.slice(0, 50);
+      }
+      saveBookmarks(list);
+      updateBadge();
+      if (backdrop && !backdrop.hidden) renderDrawerList();
+    });
+  })();
+</script>

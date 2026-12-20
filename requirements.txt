@@ -1,3 +1,4 @@
 feedparser
 google-genai
 trafilatura
+Pillow>=10.0.0

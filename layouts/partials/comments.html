@@ -176,7 +176,7 @@
     line-height: 1.6;
   }
   .tp-further-list a {
-    color: #0e8aa8;
+    color: #0369a1;
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -258,7 +258,11 @@
     margin-bottom: 6px;
   }
   .tp-req {
-    color: #ef4444;
+  color: #dc2626;
+}
+.dark .tp-req {
+  color: #f87171;
+}
   }
   .tp-hint {
     font-weight: 400;
@@ -300,7 +304,7 @@
     font-size: 14px;
     font-weight: 600;
     color: #ffffff;
-    background: #0b8ec9;
+    background: #0369a1;
     border: none;
     border-radius: 4px;
     cursor: pointer;
@@ -375,6 +379,22 @@
       grid-template-columns: 1fr;
       gap: 0;
     }
+  }
+  
+  /* 強化電子報訂閱說明與備註文字對比度（符合 WCAG AA >= 4.5:1） */
+  .tp-subscribe-desc {
+    color: #374151 !important;
+    opacity: 1 !important;
+  }
+  .tp-subscribe-note {
+    color: #4b5563 !important;
+    opacity: 1 !important;
+  }
+  .dark .tp-subscribe-desc {
+    color: #d1d5db !important;
+  }
+  .dark .tp-subscribe-note {
+    color: #cbd5e1 !important;
   }
 </style>
 

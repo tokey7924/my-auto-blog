@@ -998,3 +998,244 @@ article.post-single .post-content img.tp-zoomable:hover {
 .dark .tp-table-wrap tbody tr:hover {
   background: rgba(56, 189, 248, 0.09);
 }
+
+/* ===== 台灣讀者互動細節：在地化分享列、搜尋熱門標籤、客製化 404 頁 ===== */
+
+/* 1. 文章頁在地化快速分享列 */
+.tp-share-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin-top: 32px;
+  padding: 14px 16px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.tp-share-label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.tp-share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tp-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--primary) !important;
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.tp-share-btn:hover {
+  border-color: #0369a1;
+  color: #0369a1 !important;
+}
+
+.dark .tp-share-btn:hover {
+  border-color: #38bdf8;
+  color: #38bdf8 !important;
+}
+
+.tp-share-btn.is-copied {
+  background: #0369a1 !important;
+  border-color: #0369a1 !important;
+  color: #ffffff !important;
+}
+
+.tp-share-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.tp-dot-line { background: #06c755; }
+.tp-dot-threads { background: var(--primary); }
+.tp-dot-fb { background: #1877f2; }
+
+/* 2. 搜尋頁熱門關鍵字膠囊 */
+.tp-search-hot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 18px 0;
+}
+
+.tp-search-hot-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--secondary);
+  margin-right: 2px;
+}
+
+.tp-search-chip {
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.tp-search-chip:hover {
+  border-color: #0369a1;
+  color: #0369a1;
+}
+
+.dark .tp-search-chip:hover {
+  border-color: #38bdf8;
+  color: #38bdf8;
+}
+
+/* 3. 客製化 404 導流頁 */
+.tp-404-wrap {
+  max-width: 680px;
+  margin: 24px auto 40px auto;
+  padding: 28px 24px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.tp-404-code {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1;
+  color: #0369a1;
+  margin: 0 0 10px 0;
+}
+
+.dark .tp-404-code {
+  color: #38bdf8;
+}
+
+.tp-404-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0 0 8px 0;
+}
+
+.tp-404-desc {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--secondary);
+  margin: 0 0 20px 0;
+}
+
+.tp-404-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.tp-404-btn-primary,
+.tp-404-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none !important;
+  box-shadow: none !important;
+}
+
+.tp-404-btn-primary {
+  background: #0369a1;
+  color: #ffffff !important;
+}
+
+.tp-404-btn-primary:hover {
+  opacity: 0.92;
+}
+
+.tp-404-btn-secondary {
+  background: var(--theme);
+  color: var(--primary) !important;
+  border: 1px solid var(--border);
+}
+
+.tp-404-btn-secondary:hover {
+  border-color: #0369a1;
+}
+
+.tp-404-latest-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0 0 10px 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.tp-404-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tp-404-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.tp-404-list a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.tp-404-list a:hover {
+  color: #0369a1;
+  text-decoration: underline;
+}
+
+.dark .tp-404-list a:hover {
+  color: #38bdf8;
+}
+
+.tp-404-date {
+  flex-shrink: 0;
+  font-size: 12.5px;
+  color: var(--secondary);
+}
+
+@media (max-width: 600px) {
+  .tp-404-list li {
+    flex-direction: column;
+    gap: 2px;
+  }
+}

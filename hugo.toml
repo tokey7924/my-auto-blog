@@ -11,8 +11,8 @@ timeZone = "Asia/Taipei"
 [params]
   defaultTheme = "auto"
   DateFormat = "2006-01-02 15:04"
-  ShowReadingTime = false
-  ShowShareButtons = true
+  ShowReadingTime = true
+  ShowShareButtons = false
   ShowPostNavLinks = true
   ShowBreadCrumbs = true
   ShowToc = true

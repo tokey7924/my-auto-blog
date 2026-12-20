@@ -1,0 +1,55 @@
+<meta property="og:url" content="{{ .Permalink }}" />
+{{- with or site.Title site.Params.title }}
+<meta property="og:site_name" content="{{ . }}" />
+{{- end }}
+<meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}" />
+{{- with or .Description .Summary site.Params.description | plainify | htmlUnescape }}
+<meta property="og:description" content="{{ trim . "\n\r\t " }}" />
+{{- end }}
+<meta property="og:locale" content="{{ site.LanguageCode | default "zh-tw" }}" />
+{{- if .IsPage }}
+<meta property="og:type" content="article" />
+  {{- with .Section }}
+<meta property="article:section" content="{{ . }}" />
+  {{- end }}
+  {{- if not .PublishDate.IsZero }}
+<meta property="article:published_time" content="{{ .PublishDate.Format "2006-01-02T15:04:05-07:00" }}" />
+  {{- end }}
+  {{- if not .Lastmod.IsZero }}
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" }}" />
+  {{- end }}
+  {{- range first 6 (.GetTerms "tags") }}
+<meta property="article:tag" content="{{ .Page.Title }}" />
+  {{- end }}
+{{- else }}
+<meta property="og:type" content="website" />
+{{- end }}
+
+{{- $ogUrl := "" -}}
+{{- $isGeneratedOg := false -}}
+{{- with .File -}}
+  {{- $candidate := printf "og/%s.jpg" .ContentBaseName -}}
+  {{- if fileExists (printf "static/%s" $candidate) -}}
+    {{- $ogUrl = $candidate | absURL -}}
+    {{- $isGeneratedOg = true -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if not $ogUrl -}}
+  {{- if .Params.cover.image -}}
+    {{- $ogUrl = .Params.cover.image | absURL -}}
+  {{- else if .Params.images -}}
+    {{- $ogUrl = (index .Params.images 0) | absURL -}}
+  {{- else if site.Params.images -}}
+    {{- $ogUrl = (index site.Params.images 0) | absURL -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if $ogUrl }}
+<meta property="og:image" content="{{ $ogUrl }}" />
+  {{- if $isGeneratedOg }}
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+  {{- end }}
+{{- end }}

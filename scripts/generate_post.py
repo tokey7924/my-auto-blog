@@ -49,6 +49,33 @@ MODEL_CANDIDATES = [
     "gemini-2.5-flash-lite",
 ]
 
+# 第一層硬過濾：明確促銷、團購、廣編、抽獎與非科技話題（命中標題直接略過）
+HARD_PROMO_KEYWORDS = [
+    "廣編", "業配", "團購", "限時特賣", "超值優惠", "折扣碼", "優惠碼",
+    "買一送一", "免運", "領券", "下殺", "搶便宜", "必買清單", "好物推薦",
+    "開箱抽獎", "抽獎活動", "省錢攻略", "高cp值登場", "特價只要", "限時下殺",
+    "威力彩", "大樂透", "刮刮樂", "星座運勢", "生肖運勢",
+]
+
+# 第一層生活雜訊詞：若標題未同時包含科技核心詞則直接濾除
+LIFESTYLE_NOISE_KEYWORDS = [
+    "無印良品", "muji", "uniqlo", "ikea", "全聯", "好市多", "costco",
+    "7-eleven", "7-11", "全家便利", "星巴克", "麥當勞", "肯德基", "手搖飲",
+    "美食", "甜點", "零食", "飲料", "咖啡廳", "餐廳",
+    "毛毯", "棉被", "枕頭", "保暖衣", "發熱衣", "羽絨衣", "穿搭", "外套",
+    "彩妝", "保養品", "香水", "洗髮精", "球鞋", "背包", "行李箱",
+    "雨傘", "保溫杯", "馬克杯", "衛生紙", "洗衣精", "除濕盒",
+    "寵物", "貓砂", "旅遊", "飯店", "住宿", "機票", "出國必買",
+]
+
+# 科技核心救回詞（避免誤殺如「IKEA 推出 Matter 智慧感測器」等真正科技新聞）
+TECH_RESCUE_KEYWORDS = [
+    "ai", "人工智慧", "晶片", "半導體", "gpu", "npu", "伺服器", "算力",
+    "機器人", "資安", "漏洞", "駭客", "演算法", "模型", "軟體", "作業系統",
+    "app", "智慧家居", "matter", "電動車", "自駕", "5g", "6g", "雲端",
+    "衛星", "量子", "眼鏡", "耳機", "手機", "筆電", "顯示卡", "處理器",
+]
+
 # 內鏈比對排除的泛用字詞，避免無關新聞誤配
 INTERNAL_LINK_STOP_TOKENS = {
     "科技", "新聞", "快訊", "最新", "推出", "發布", "宣布", "公布", "正式",
@@ -63,10 +90,21 @@ INTERNAL_LINK_STOP_TOKENS = {
 HISTORY_FILE = "scripts/history.json"
 POSTS_DIR = "content/posts"
 MAX_POSTS_PER_RUN = 2       # 每次執行總共發幾篇
-MAX_POSTS_PER_SOURCE = 1    # 單一來源每次最多抓幾篇
+MAX_POSTS_PER_SOURCE = 1    # 單一來源每次最多發幾篇
+CANDIDATES_PER_SOURCE = 3   # 每個來源最多收幾則進入主編候選池
+MAX_TOTAL_CANDIDATES = 18   # 單次交給 AI 主編評估的最大候選數
 RECENT_TITLE_LIMIT = 80     # 比對最近幾篇標題以防止撞題
 RECENT_POST_SCAN_LIMIT = 80 # 內鏈候選掃描最近幾篇站內文章
 MAX_SOURCE_CHARS = 4500     # 餵給 AI 的原文最大字數上限
+
+# 備援排序權重（僅當所有 AI 模型都無法執行選題時使用）
+TAG_FALLBACK_PRIORITY = {
+    "AI 趨勢": 5,
+    "AI 外電": 5,
+    "科技產業": 4,
+    "軟體與資安": 3,
+    "3C 科技": 2,
+}
 
 client = genai.Client()  # 自動讀取環境變數 GEMINI_API_KEY
 
@@ -216,6 +254,129 @@ def get_rss_fallback_text(entry):
         if cleaned:
             return cleaned
     return clean_html_text(entry.get("summary", ""))
+
+
+def is_noise_article(title):
+    """第一層零成本過濾：剔除促銷團購、廣編與無關科技的生活消費雜訊。"""
+    title_low = str(title or "").lower()
+
+    for kw in HARD_PROMO_KEYWORDS:
+        if kw in title_low:
+            return True, f"促銷/非科技硬過濾：{kw}"
+
+    for kw in LIFESTYLE_NOISE_KEYWORDS:
+        if kw in title_low:
+            if not any(tech_kw in title_low for tech_kw in TECH_RESCUE_KEYWORDS):
+                return True, f"生活消費雜訊：{kw}"
+
+    return False, ""
+
+
+def extract_json_object(raw_text):
+    text = str(raw_text or "").strip()
+    fence = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", text, re.DOTALL)
+    if fence:
+        text = fence.group(1).strip()
+    else:
+        start = text.find("{")
+        end = text.rfind("}")
+        if start != -1 and end > start:
+            text = text[start : end + 1]
+    return json.loads(text)
+
+
+def select_top_candidates(candidates, target_count=MAX_POSTS_PER_RUN):
+    """第二層 AI 主編批次選題：濾除軟文雜訊、跨來源去重並挑選最具產業影響力新聞。"""
+    if not candidates:
+        return [], []
+
+    pick_limit = min(len(candidates), target_count + 2)
+    lines = []
+    for item in candidates:
+        lines.append(
+            f"[{item['id']}] 來源：{item['feed']['name']}（分類：{item['feed']['tag']}）\n"
+            f"標題：{item['raw_title']}\n"
+            f"摘要：{item['snippet'][:180]}"
+        )
+    pool_text = "\n\n".join(lines)
+
+    prompt = f"""你是台灣專業科技媒體《科技脈動 TechPulse》的主編。
+以下是剛從各科技媒體收集到的 {len(candidates)} 則候選新聞，請執行「多抓少寫」嚴格篩選：
+
+【篩選規則】
+1. 排除雜訊：凡屬生活百貨促銷、團購優惠、美食旅遊、穿搭家電特賣、業配軟文、單純抽獎或與科技產業關聯度低的新聞，一律歸入 `noise_ids`，絕對不要選用。
+2. 跨媒體去重：若有多則新聞報導同一事件，只保留資訊最完整的一則，不要重複挑選。
+3. 影響力排序（由高到低）：
+   - 第一優先：AI 模型發布、重大 AI 應用突破、半導體／晶片供應鏈、科技巨頭策略動態。
+   - 第二優先：具影響力的資安重大漏洞、作業系統重磅更新、旗艦 3C 硬體關鍵新品。
+   - 來源多元：盡量挑選不同來源媒體的報導，避免全集中在單一來源。
+4. 從符合標準的新聞中，依推薦順序選出最多 {pick_limit} 個編號放入 `selected`（前 {target_count} 個為主選，其餘作為備取；若整批都沒有夠格的科技新聞，`selected` 可為空陣列）。
+
+請只輸出純 JSON，不要加任何前言或解說，格式如下：
+{{
+  "selected": [3, 7, 1, 5],
+  "noise_ids": [2, 9],
+  "reason": "一句話簡述本次前兩名入選與排除雜訊的理由"
+}}
+
+【候選新聞清單】
+{pool_text}
+"""
+
+    by_id = {c["id"]: c for c in candidates}
+
+    for model_name in MODEL_CANDIDATES:
+        try:
+            print(f"[主編選題] 使用模型 {model_name} 評估 {len(candidates)} 則候選新聞...")
+            resp = client.models.generate_content(model=model_name, contents=prompt)
+            raw = (resp.text or "").strip()
+            if not raw:
+                raise RuntimeError("選題模型回傳空白")
+
+            data = extract_json_object(raw)
+            raw_selected = data.get("selected", [])
+            raw_noise = data.get("noise_ids", [])
+            reason = str(data.get("reason", "")).strip()
+
+            if not isinstance(raw_selected, list) or not isinstance(raw_noise, list):
+                raise ValueError("JSON 欄位格式不正確")
+
+            selected_ids = []
+            for x in raw_selected:
+                try:
+                    cid = int(x)
+                except (TypeError, ValueError):
+                    continue
+                if cid in by_id and cid not in selected_ids:
+                    selected_ids.append(cid)
+
+            selected_set = set(selected_ids)
+            noise_ids = []
+            for x in raw_noise:
+                try:
+                    cid = int(x)
+                except (TypeError, ValueError):
+                    continue
+                if cid in by_id and cid not in selected_set and cid not in noise_ids:
+                    noise_ids.append(cid)
+
+            print(f"[主編選題] 完成！入選排序：{selected_ids}；排除雜訊：{noise_ids}")
+            if reason:
+                print(f"[主編選題] 評語：{reason}")
+
+            return [by_id[i] for i in selected_ids], [by_id[i] for i in noise_ids]
+        except Exception as e:
+            print(f"::warning::[主編選題] 模型 {model_name} 失敗，嘗試下一個備援：{e}")
+            time.sleep(3)
+
+    # 若所有模型皆暫時無法回應選題，退回依科技分類權重排序（已通過第一層雜訊黑名單）
+    print("::warning::[主編選題] 所有模型選題失敗，退回分類權重備援排序")
+    fallback_sorted = sorted(
+        candidates,
+        key=lambda c: TAG_FALLBACK_PRIORITY.get(c["feed"]["tag"], 1),
+        reverse=True,
+    )
+    return fallback_sorted[:pick_limit], []
 
 
 def fetch_article_text(url, entry):
@@ -503,6 +664,7 @@ def main():
     os.makedirs(POSTS_DIR, exist_ok=True)
     history = load_history()
     seen_urls = history["urls"]
+    seen_url_set = set(seen_urls)
     recent_titles = history["titles"]
     recorded_images = [normalize_image_url(u) for u in history["images"] if u]
 
@@ -515,16 +677,15 @@ def main():
     recent_posts = collect_recent_posts()
     print(f"已載入不重複圖片黑名單：{len(used_images)} 張；站內內鏈索引：{len(recent_posts)} 篇")
 
+    # 階段一：跨全部來源收集候選新聞並執行第一層雜訊與撞題過濾
     feeds = RSS_FEEDS.copy()
     random.shuffle(feeds)
-    total_count = 0
     failed_feeds = 0
-    gen_errors = 0
+    per_feed_buckets = []
+    pool_titles = list(recent_titles)
+    history_dirty = False
 
     for feed_cfg in feeds:
-        if total_count >= MAX_POSTS_PER_RUN:
-            break
-
         print(f"讀取來源：{feed_cfg['name']}")
         try:
             feed = feedparser.parse(
@@ -541,111 +702,186 @@ def main():
             print(f"::warning::RSS 來源 {feed_cfg['name']} 回傳空白或無法解析")
             continue
 
-        source_count = 0
+        bucket = []
         for entry in feed.entries[:10]:
-            link = entry.get("link")
-            raw_title = entry.get("title", "科技快訊")
-            if not link or link in seen_urls:
-                continue
-            if source_count >= MAX_POSTS_PER_SOURCE or total_count >= MAX_POSTS_PER_RUN:
+            if len(bucket) >= CANDIDATES_PER_SOURCE:
                 break
+            link = entry.get("link")
+            raw_title = (entry.get("title") or "").strip()
+            if not link or not raw_title or link in seen_url_set:
+                continue
 
-            if is_duplicate_title(raw_title, recent_titles):
+            is_noise, noise_reason = is_noise_article(raw_title)
+            if is_noise:
+                print(f"略過雜訊 [{feed_cfg['name']}]（{noise_reason}）：{raw_title}")
+                seen_urls.append(link)
+                seen_url_set.add(link)
+                history_dirty = True
+                continue
+
+            if is_duplicate_title(raw_title, pool_titles):
                 print(f"略過重複題材 [{feed_cfg['name']}]：{raw_title}")
                 seen_urls.append(link)
+                seen_url_set.add(link)
+                history_dirty = True
                 continue
 
-            try:
-                source_text, source_mode = fetch_article_text(link, entry)
-                related_posts = find_related_posts(raw_title, source_text, recent_posts)
-                print(
-                    f"素材讀取 [{feed_cfg['name']}]：{source_mode}（{len(source_text)} 字，"
-                    f"匹配站內相關文章 {len(related_posts)} 篇）"
-                )
+            bucket.append({
+                "feed": feed_cfg,
+                "entry": entry,
+                "link": link,
+                "raw_title": raw_title,
+                "snippet": get_rss_fallback_text(entry)[:240],
+            })
+            pool_titles.append(raw_title)
 
-                zh_title, description, keyword, body = generate_article(
-                    raw_title,
-                    source_text,
-                    source_mode,
-                    link,
-                    feed_cfg["name"],
-                    related_posts=related_posts,
-                )
+        if bucket:
+            per_feed_buckets.append(bucket)
 
-                if is_duplicate_title(zh_title, recent_titles):
-                    print(f"略過重複翻譯題材 [{feed_cfg['name']}]：{zh_title}")
-                    seen_urls.append(link)
-                    continue
+    if failed_feeds >= len(feeds):
+        print(f"::error::全部 {len(feeds)} 個 RSS 來源皆無法讀取或回傳空白")
+        sys.exit(1)
 
-                img_url, img_caption = fetch_unsplash_image(keyword, used_images)
-                if img_url:
-                    norm_img = normalize_image_url(img_url)
-                    used_images.add(norm_img)
-                    if norm_img not in recorded_images:
-                        recorded_images.append(norm_img)
+    # 以輪詢交錯方式組裝候選池，確保各媒體來源公平進入主編選題
+    candidates = []
+    for round_idx in range(CANDIDATES_PER_SOURCE):
+        for bucket in per_feed_buckets:
+            if round_idx < len(bucket) and len(candidates) < MAX_TOTAL_CANDIDATES:
+                item = bucket[round_idx]
+                item["id"] = len(candidates) + 1
+                candidates.append(item)
 
-                tz_tw = timezone(timedelta(hours=8))
-                now = datetime.now(tz_tw)
-                slug = f"{now.strftime('%Y%m%d-%H%M%S')}-{total_count}"
+    print(f"初篩完成：共 {len(candidates)} 則候選新聞進入 AI 主編選題階段")
 
-                safe_title = yaml_escape(zh_title)
-                safe_desc = yaml_escape(description)
-                tags_json = json.dumps([feed_cfg["tag"], feed_cfg["name"]], ensure_ascii=False)
+    # 階段二：AI 主編批次選題
+    ranked_candidates, ai_noise_items = select_top_candidates(
+        candidates, target_count=MAX_POSTS_PER_RUN
+    )
 
-                cover_block = ""
-                if img_url:
-                    safe_caption = yaml_escape(img_caption)
-                    cover_block = (
-                        f"cover:\n"
-                        f'  image: "{img_url}"\n'
-                        f'  alt: "{safe_title}"\n'
-                        f'  caption: "{safe_caption}"\n'
-                        f"  relative: false\n"
-                    )
+    for noise_item in ai_noise_items:
+        if noise_item["link"] not in seen_url_set:
+            print(f"AI 主編封存雜訊 [{noise_item['feed']['name']}]：{noise_item['raw_title']}")
+            seen_urls.append(noise_item["link"])
+            seen_url_set.add(noise_item["link"])
+            history_dirty = True
 
-                front_matter = (
-                    f"---\n"
-                    f'title: "{safe_title}"\n'
-                    f'description: "{safe_desc}"\n'
-                    f"date: {now.strftime('%Y-%m-%dT%H:%M:%S+08:00')}\n"
-                    f"draft: false\n"
-                    f"tags: {tags_json}\n"
-                    f"{cover_block}"
-                    f"---\n\n"
-                )
+    # 階段三：依入選順位產出深度科技快訊（維持單一來源上限）
+    total_count = 0
+    gen_errors = 0
+    source_counts = {}
 
-                filepath = os.path.join(POSTS_DIR, f"{slug}.md")
-                with open(filepath, "w", encoding="utf-8") as f:
-                    f.write(front_matter + body)
+    for item in ranked_candidates:
+        if total_count >= MAX_POSTS_PER_RUN:
+            break
 
+        feed_cfg = item["feed"]
+        entry = item["entry"]
+        link = item["link"]
+        raw_title = item["raw_title"]
+
+        if source_counts.get(feed_cfg["name"], 0) >= MAX_POSTS_PER_SOURCE:
+            continue
+
+        if is_duplicate_title(raw_title, recent_titles):
+            print(f"略過重複題材 [{feed_cfg['name']}]：{raw_title}")
+            if link not in seen_url_set:
                 seen_urls.append(link)
-                recent_titles.append(raw_title)
-                if zh_title != raw_title:
-                    recent_titles.append(zh_title)
-                recent_posts.insert(0, {
-                    "title": zh_title,
-                    "path": f"/posts/{slug.lower()}/",
-                    "date": now.strftime("%Y-%m-%dT%H:%M:%S+08:00"),
-                })
+                seen_url_set.add(link)
+                history_dirty = True
+            continue
 
-                source_count += 1
-                total_count += 1
-                print(f"已產出 [{feed_cfg['name']}]：{zh_title}（配圖關鍵字：{keyword}）")
-                time.sleep(4)
-            except Exception as e:
-                gen_errors += 1
-                print(f"::warning::處理失敗 {link}: {e}")
+        try:
+            source_text, source_mode = fetch_article_text(link, entry)
+            related_posts = find_related_posts(raw_title, source_text, recent_posts)
+            print(
+                f"素材讀取 [{feed_cfg['name']}]：{source_mode}（{len(source_text)} 字，"
+                f"匹配站內相關文章 {len(related_posts)} 篇）"
+            )
 
-    if total_count > 0 or len(seen_urls) > 0:
+            zh_title, description, keyword, body = generate_article(
+                raw_title,
+                source_text,
+                source_mode,
+                link,
+                feed_cfg["name"],
+                related_posts=related_posts,
+            )
+
+            if is_duplicate_title(zh_title, recent_titles):
+                print(f"略過重複翻譯題材 [{feed_cfg['name']}]：{zh_title}")
+                if link not in seen_url_set:
+                    seen_urls.append(link)
+                    seen_url_set.add(link)
+                    history_dirty = True
+                continue
+
+            img_url, img_caption = fetch_unsplash_image(keyword, used_images)
+            if img_url:
+                norm_img = normalize_image_url(img_url)
+                used_images.add(norm_img)
+                if norm_img not in recorded_images:
+                    recorded_images.append(norm_img)
+
+            tz_tw = timezone(timedelta(hours=8))
+            now = datetime.now(tz_tw)
+            slug = f"{now.strftime('%Y%m%d-%H%M%S')}-{total_count}"
+
+            safe_title = yaml_escape(zh_title)
+            safe_desc = yaml_escape(description)
+            tags_json = json.dumps([feed_cfg["tag"], feed_cfg["name"]], ensure_ascii=False)
+
+            cover_block = ""
+            if img_url:
+                safe_caption = yaml_escape(img_caption)
+                cover_block = (
+                    f"cover:\n"
+                    f'  image: "{img_url}"\n'
+                    f'  alt: "{safe_title}"\n'
+                    f'  caption: "{safe_caption}"\n'
+                    f"  relative: false\n"
+                )
+
+            front_matter = (
+                f"---\n"
+                f'title: "{safe_title}"\n'
+                f'description: "{safe_desc}"\n'
+                f"date: {now.strftime('%Y-%m-%dT%H:%M:%S+08:00')}\n"
+                f"draft: false\n"
+                f"tags: {tags_json}\n"
+                f"{cover_block}"
+                f"---\n\n"
+            )
+
+            filepath = os.path.join(POSTS_DIR, f"{slug}.md")
+            with open(filepath, "w", encoding="utf-8") as f:
+                f.write(front_matter + body)
+
+            seen_urls.append(link)
+            seen_url_set.add(link)
+            recent_titles.append(raw_title)
+            if zh_title != raw_title:
+                recent_titles.append(zh_title)
+            recent_posts.insert(0, {
+                "title": zh_title,
+                "path": f"/posts/{slug.lower()}/",
+                "date": now.strftime("%Y-%m-%dT%H:%M:%S+08:00"),
+            })
+
+            source_counts[feed_cfg["name"]] = source_counts.get(feed_cfg["name"], 0) + 1
+            total_count += 1
+            history_dirty = True
+            print(f"已產出 [{feed_cfg['name']}]：{zh_title}（配圖關鍵字：{keyword}）")
+            time.sleep(4)
+        except Exception as e:
+            gen_errors += 1
+            print(f"::warning::處理失敗 {link}: {e}")
+
+    if history_dirty:
         save_history({
             "urls": seen_urls,
             "titles": recent_titles,
             "images": recorded_images,
         })
-        
-    if failed_feeds >= len(feeds):
-        print(f"::error::全部 {len(feeds)} 個 RSS 來源皆無法讀取或回傳空白")
-        sys.exit(1)
 
     if total_count == 0 and gen_errors > 0:
         print(f"::error::本次未產出任何新文章，且發生 {gen_errors} 次處理錯誤")

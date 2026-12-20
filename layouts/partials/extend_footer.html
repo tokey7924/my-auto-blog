@@ -37,14 +37,7 @@
 </script>
 
 {{- /* 1. 首頁與標籤頁：頂部分類快速篩選列（反藍狀態改由瀏覽器端依實際網址判定，避開 PaperMod partialCached 快取共用） */ -}}
-{{- $showCatBar := false -}}
-{{- if .IsHome -}}
-  {{- $showCatBar = true -}}
-{{- else if eq .Kind "term" -}}
-  {{- if eq .Data.Singular "tag" -}}
-    {{- $showCatBar = true -}}
-  {{- end -}}
-{{- end -}}
+{{- $showCatBar := and (eq .Kind "term") (eq .Data.Singular "tag") -}}
 
 {{- if $showCatBar }}
 {{- $tagsSection := site.GetPage "/tags" -}}

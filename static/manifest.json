@@ -1,0 +1,26 @@
+{
+  "name": "科技脈動 TechPulse",
+  "short_name": "科技脈動",
+  "description": "每日掌握全球 AI 趨勢、半導體供應鏈與 3C 科技核心快訊",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0369a1",
+  "lang": "zh-TW",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

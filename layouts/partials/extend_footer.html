@@ -264,18 +264,6 @@
   <a href="/admin-comments/" rel="nofollow" style="color: var(--secondary); text-decoration: none;">⚙️ 留言管理後台</a>
 </nav>
 
-{{- if .IsHome }}
-{{- range first 1 (where site.RegularPages "Params.tags" "intersect" (slice "每週週報")) }}
-<template id="tp-weekly-bar-tpl">
-  <a class="tp-weekly-bar" href="{{ .RelPermalink }}">
-    <span class="tp-weekly-pill">📌 本週焦點</span>
-    <span class="tp-weekly-title">{{ .Title }}</span>
-    <span class="tp-weekly-cta">閱讀週報 →</span>
-  </a>
-</template>
-{{- end }}
-{{- end }}
-
 {{- if or .IsHome (eq .Kind "term") (and (eq .Kind "section") (eq .Section "posts")) }}
 {{- $tagMap := dict }}
 {{- range where site.RegularPages "Section" "posts" }}
@@ -285,11 +273,6 @@
 {{- end }}
 <script>
 (function () {
-  var weeklyTpl = document.getElementById("tp-weekly-bar-tpl");
-  var homeInfo = document.querySelector("main.main > article.home-info");
-  if (weeklyTpl && homeInfo && !document.querySelector(".tp-weekly-bar")) {
-    homeInfo.insertAdjacentElement("afterend", weeklyTpl.content.firstElementChild.cloneNode(true));
-  }
 
   var tagMap = {{ $tagMap | jsonify | safeJS }};
   var colorClassMap = {

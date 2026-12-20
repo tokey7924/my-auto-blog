@@ -745,3 +745,44 @@ body:not(.dark) .tp-rss-badge:hover {
   background: #0369a1;
   color: #ffffff;
 }
+
+/* ===== 無障礙對比度優化（符合 WCAG AA >= 4.5:1） ===== */
+
+/* 1. 分類反藍膠囊、訂閱按鈕、字級切換鈕改用深科技藍 */
+.tp-cat-pill.is-active,
+.tp-subscribe-btn,
+.tp-home-sub-btn,
+.tp-font-btn.is-active {
+  background: #0369a1 !important;
+  color: #ffffff !important;
+}
+
+/* 2. 本週焦點紫色標籤加深 */
+.tp-weekly-pill {
+  background: #6d28d9 !important;
+  color: #ffffff !important;
+}
+
+/* 3. 淺色模式下加深連結、標題與分類徽章文字對比度 */
+body:not(.dark) .tp-tldr-card h2,
+body:not(.dark) .tp-errata-bar a,
+body:not(.dark) .tp-rss-badge {
+  color: #0369a1 !important;
+}
+
+body:not(.dark) .tp-rss-badge {
+  border-color: rgba(3, 105, 161, 0.5);
+}
+
+body:not(.dark) .tp-rss-badge:hover {
+  background: #0369a1;
+  color: #ffffff !important;
+}
+
+body:not(.dark) .tp-badge-3c {
+  color: #9a3412 !important;
+}
+
+body:not(.dark) .tp-badge-industry {
+  color: #065f46 !important;
+}

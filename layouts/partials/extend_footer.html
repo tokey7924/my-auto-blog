@@ -1214,3 +1214,201 @@
     });
   })();
 </script>
+
+{{- /* 9. 文章內頁：單擊文章回饋／心情投票（串接 /api/reactions） */ -}}
+{{- if .IsPage }}
+<script>
+  (function () {
+    if (!/^\/posts\/.+/.test(window.location.pathname)) return;
+    var content = document.querySelector("article.post-single .post-content");
+    if (!content || content.querySelector(".tp-react-bar")) return;
+
+    var STORAGE_KEY = "tp_post_reactions_v1";
+    var currentPath = window.location.pathname;
+    if (!currentPath.endsWith("/")) currentPath += "/";
+
+    var items = [
+      { key: "useful", emoji: "🔥", label: "實用" },
+      { key: "shock", emoji: "🤯", label: "震撼" },
+      { key: "watch", emoji: "👀", label: "觀望" }
+    ];
+
+    function loadVotedMap() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        var obj = raw ? JSON.parse(raw) : {};
+        return obj && typeof obj === "object" ? obj : {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function saveVoted(choice) {
+      try {
+        var map = loadVotedMap();
+        if (choice) {
+          map[currentPath] = choice;
+        } else {
+          delete map[currentPath];
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+      } catch (_) {}
+    }
+
+    var counts = { useful: 0, shock: 0, watch: 0 };
+    var myChoice = loadVotedMap()[currentPath] || "";
+    var busy = false;
+
+    var bar = document.createElement("section");
+    bar.className = "tp-react-bar";
+    bar.setAttribute("aria-label", "對這篇文章的看法");
+
+    var head = document.createElement("div");
+    head.className = "tp-react-head";
+
+    var title = document.createElement("span");
+    title.className = "tp-react-title";
+    title.textContent = "覺得這篇快訊如何？";
+
+    var note = document.createElement("span");
+    note.className = "tp-react-note";
+    note.setAttribute("aria-live", "polite");
+    note.textContent = "點一下表達看法，免登入";
+
+    head.appendChild(title);
+    head.appendChild(note);
+    bar.appendChild(head);
+
+    var group = document.createElement("div");
+    group.className = "tp-react-group";
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", "文章心情投票選項");
+
+    var btnMap = {};
+
+    function render() {
+      items.forEach(function (item) {
+        var ref = btnMap[item.key];
+        if (!ref) return;
+        var active = myChoice === item.key;
+        ref.btn.classList.toggle("is-active", active);
+        ref.btn.setAttribute("aria-pressed", active ? "true" : "false");
+        ref.btn.disabled = busy;
+        ref.count.textContent = String(counts[item.key] || 0);
+      });
+    }
+
+    items.forEach(function (item) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tp-react-btn";
+
+      var iconSpan = document.createElement("span");
+      iconSpan.setAttribute("aria-hidden", "true");
+      iconSpan.textContent = item.emoji;
+
+      var textSpan = document.createElement("span");
+      textSpan.textContent = item.label;
+
+      var countSpan = document.createElement("span");
+      countSpan.className = "tp-react-count";
+      countSpan.textContent = "0";
+
+      btn.appendChild(iconSpan);
+      btn.appendChild(textSpan);
+      btn.appendChild(countSpan);
+
+      btn.addEventListener("click", function () {
+        if (busy) return;
+        var prevChoice = myChoice;
+        var prevCounts = { useful: counts.useful, shock: counts.shock, watch: counts.watch };
+
+        var nextChoice = prevChoice === item.key ? "" : item.key;
+        var payload = { path: currentPath };
+        if (prevChoice) payload.remove = prevChoice;
+        if (nextChoice) payload.add = nextChoice;
+
+        /* 立即反應 UI（樂觀更新） */
+        if (prevChoice && counts[prevChoice] > 0) counts[prevChoice] -= 1;
+        if (nextChoice) counts[nextChoice] += 1;
+        myChoice = nextChoice;
+        busy = true;
+        render();
+
+        fetch("/api/reactions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        })
+          .then(function (r) {
+            return r.json().then(function (data) {
+              return { ok: r.ok, data: data };
+            });
+          })
+          .then(function (res) {
+            if (!res.ok || !res.data || !res.data.counts) {
+              throw new Error("failed");
+            }
+            counts = res.data.counts;
+            saveVoted(myChoice);
+            note.textContent = myChoice ? "感謝你的回饋！（再點一次可取消）" : "已取消投票";
+          })
+          .catch(function () {
+            counts = prevCounts;
+            myChoice = prevChoice;
+            note.textContent = "暫時無法記錄投票，請稍後再試";
+          })
+          .finally(function () {
+            busy = false;
+            render();
+          });
+      });
+
+      btnMap[item.key] = { btn: btn, count: countSpan };
+      group.appendChild(btn);
+    });
+
+    bar.appendChild(group);
+
+    var shareBar = content.querySelector(".tp-share-bar");
+    var errataBar = content.querySelector(".tp-errata-bar");
+    if (shareBar) {
+      shareBar.insertAdjacentElement("beforebegin", bar);
+    } else if (errataBar) {
+      errataBar.insertAdjacentElement("beforebegin", bar);
+    } else {
+      content.appendChild(bar);
+    }
+
+    render();
+
+    /* 捲動接近文末時才讀取 KV 票數，節省每日讀取配額 */
+    var fetched = false;
+    function fetchCounts() {
+      if (fetched) return;
+      fetched = true;
+      fetch("/api/reactions?path=" + encodeURIComponent(currentPath))
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (data && data.counts) {
+            counts = data.counts;
+            render();
+          }
+        })
+        .catch(function () {});
+    }
+
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; })) {
+          io.disconnect();
+          fetchCounts();
+        }
+      }, { rootMargin: "300px 0px" });
+      io.observe(bar);
+    } else {
+      fetchCounts();
+    }
+  })();
+</script>
+{{- end }}

@@ -1,0 +1,27 @@
+{{- define "main" }}
+<section class="tp-404-wrap" aria-label="找不到頁面">
+  <div class="tp-404-code">404</div>
+  <h1 class="tp-404-title">找不到您要造訪的頁面</h1>
+  <p class="tp-404-desc">
+    這篇文章可能已移動、刪除，或是網址輸入有誤。您可以返回首頁、使用站內搜尋，或直接瀏覽下方最新科技快訊。
+  </p>
+
+  <div class="tp-404-actions">
+    <a class="tp-404-btn-primary" href="{{ "/" | relURL }}">回到首頁</a>
+    <a class="tp-404-btn-secondary" href="{{ "/search/" | relURL }}">前往站內搜尋</a>
+  </div>
+
+  {{- $latest := first 5 (where site.RegularPages "Section" "posts") }}
+  {{- if gt (len $latest) 0 }}
+  <h2 class="tp-404-latest-title">最新科技快訊</h2>
+  <ul class="tp-404-list">
+    {{- range $latest }}
+    <li>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <span class="tp-404-date">{{ .Date.Format "2006-01-02" }}</span>
+    </li>
+    {{- end }}
+  </ul>
+  {{- end }}
+</section>
+{{- end }}

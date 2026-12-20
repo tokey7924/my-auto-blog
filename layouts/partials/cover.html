@@ -1,0 +1,56 @@
+{{- with .cxt -}}
+{{- if (and .Params.cover.image (not $.isHidden)) -}}
+  {{- $isSingle := false -}}
+  {{- if isset $ "IsSingle" -}}
+    {{- $isSingle = $.IsSingle -}}
+  {{- else if isset $ "IsHome" -}}
+    {{- $isSingle = not $.IsHome -}}
+  {{- end -}}
+
+  {{- $latestPosts := first 1 (where site.RegularPages "Section" "posts") -}}
+  {{- $isHero := false -}}
+  {{- if and (not $isSingle) (gt (len $latestPosts) 0) -}}
+    {{- $isHero = eq .RelPermalink (index $latestPosts 0).RelPermalink -}}
+  {{- end -}}
+  {{- $isPriority := or $isSingle $isHero -}}
+
+  {{- $img := .Params.cover.image -}}
+  {{- if in $img "images.unsplash.com" -}}
+    {{- $targetW := cond $isPriority "800" "640" -}}
+    {{- $sep := cond (in $img "?") "&" "?" -}}
+    {{- if in $img "w=" -}}
+      {{- $img = replaceRE `([?&])w=[0-9]+` (printf `${1}w=%s` $targetW) $img -}}
+    {{- else -}}
+      {{- $img = printf "%s%sw=%s" $img $sep $targetW -}}
+      {{- $sep = "&" -}}
+    {{- end -}}
+    {{- if in $img "q=" -}}
+      {{- $img = replaceRE `([?&])q=[0-9]+` `${1}q=75` $img -}}
+    {{- else -}}
+      {{- $img = printf "%s%sq=75" $img $sep -}}
+      {{- $sep = "&" -}}
+    {{- end -}}
+    {{- if not (in $img "auto=format") -}}
+      {{- $img = printf "%s%sauto=format" $img $sep -}}
+    {{- end -}}
+  {{- else if not (or (hasPrefix $img "http://") (hasPrefix $img "https://")) -}}
+    {{- $img = $img | relURL -}}
+  {{- end -}}
+
+  {{- $alt := (.Params.cover.alt | default .Params.cover.caption | default .Title | plainify) -}}
+<figure class="entry-cover">
+  <img
+    loading="{{ if $isPriority }}eager{{ else }}lazy{{ end }}"
+    decoding="async"
+    {{- if $isPriority }} fetchpriority="high"{{ end }}
+    src="{{ $img }}"
+    alt="{{ $alt }}"
+    width="1200"
+    height="675"
+  >
+  {{- if and $isSingle .Params.cover.caption }}
+  <figcaption>{{ .Params.cover.caption | markdownify }}</figcaption>
+  {{- end }}
+</figure>
+{{- end -}}
+{{- end -}}

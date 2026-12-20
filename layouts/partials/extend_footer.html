@@ -586,19 +586,59 @@
 </script>
 {{- end }}
 
-{{- /* 6. 在地化分享列（LINE / Threads / FB / 複製連結）與搜尋頁熱門關鍵字膠囊 */ -}}
+{{- /* 6. 在地化分享列（LINE / Threads / Instagram / FB / 複製連結）、預估閱讀時間標示與搜尋頁熱門關鍵字 */ -}}
 {{- if .IsPage }}
 <script>
   (function () {
     var pathname = window.location.pathname;
 
-    /* A. 文章頁文末：台灣讀者在地化快速分享列 */
+    /* A. 文章頁：補上「(預估閱讀時間)」＋在地化快速分享列 */
     if (/^\/posts\/.+/.test(pathname)) {
+      /* A-1. 在閱讀時間後方加上 (預估閱讀時間) */
+      var meta = document.querySelector("article.post-single .post-meta");
+      if (meta && (meta.textContent || "").indexOf("預估閱讀時間") === -1) {
+        var walker = document.createTreeWalker(meta, NodeFilter.SHOW_TEXT, null);
+        var textNode;
+        while ((textNode = walker.nextNode())) {
+          if (/\d+\s*(?:分鐘|mins?|minutes?)/i.test(textNode.nodeValue)) {
+            textNode.nodeValue = textNode.nodeValue.replace(
+              /(\d+)\s*(?:分鐘|mins?|minutes?)/i,
+              "$1 分鐘 (預估閱讀時間)"
+            );
+            break;
+          }
+        }
+      }
+
+      /* A-2. 文末在地化分享列（LINE / Threads / Instagram / Facebook / 複製連結） */
       var content = document.querySelector("article.post-single .post-content");
       if (content && !content.querySelector(".tp-share-bar")) {
         var pageUrl = window.location.href.split("#")[0];
         var titleEl = document.querySelector("article.post-single .post-title");
         var pageTitle = (titleEl ? titleEl.textContent : document.title).trim();
+
+        function fallbackCopy(text, onDone) {
+          var tmp = document.createElement("input");
+          tmp.value = text;
+          tmp.style.position = "fixed";
+          tmp.style.opacity = "0";
+          document.body.appendChild(tmp);
+          tmp.select();
+          try {
+            if (document.execCommand("copy") && onDone) onDone();
+          } catch (_) {}
+          document.body.removeChild(tmp);
+        }
+
+        function copyText(text, onDone) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(onDone).catch(function () {
+              fallbackCopy(text, onDone);
+            });
+          } else {
+            fallbackCopy(text, onDone);
+          }
+        }
 
         var bar = document.createElement("section");
         bar.className = "tp-share-bar";
@@ -640,36 +680,46 @@
           actions.appendChild(a);
         });
 
+        /* Instagram：自動複製文章網址並開啟 IG */
+        var igDefaultHtml = '<span class="tp-share-dot tp-dot-ig" aria-hidden="true"></span><span>Instagram</span>';
+        var igBtn = document.createElement("a");
+        igBtn.className = "tp-share-btn";
+        igBtn.href = "https://www.instagram.com/";
+        igBtn.target = "_blank";
+        igBtn.rel = "noopener noreferrer nofollow";
+        igBtn.innerHTML = igDefaultHtml;
+
+        var igTimer = null;
+        igBtn.addEventListener("click", function () {
+          copyText(pageUrl, function () {
+            igBtn.textContent = "✓ 已複製，可貼至 IG";
+            igBtn.classList.add("is-copied");
+            clearTimeout(igTimer);
+            igTimer = setTimeout(function () {
+              igBtn.innerHTML = igDefaultHtml;
+              igBtn.classList.remove("is-copied");
+            }, 2500);
+          });
+        });
+        actions.appendChild(igBtn);
+
+        /* 複製連結按鈕 */
         var copyBtn = document.createElement("button");
         copyBtn.type = "button";
         copyBtn.className = "tp-share-btn";
         copyBtn.textContent = "複製連結";
 
         var copyTimer = null;
-        function markCopied() {
-          copyBtn.textContent = "✓ 已複製連結";
-          copyBtn.classList.add("is-copied");
-          clearTimeout(copyTimer);
-          copyTimer = setTimeout(function () {
-            copyBtn.textContent = "複製連結";
-            copyBtn.classList.remove("is-copied");
-          }, 2000);
-        }
-
         copyBtn.addEventListener("click", function () {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(pageUrl).then(markCopied).catch(function () {});
-          } else {
-            var tmp = document.createElement("input");
-            tmp.value = pageUrl;
-            document.body.appendChild(tmp);
-            tmp.select();
-            try {
-              document.execCommand("copy");
-              markCopied();
-            } catch (_) {}
-            document.body.removeChild(tmp);
-          }
+          copyText(pageUrl, function () {
+            copyBtn.textContent = "✓ 已複製連結";
+            copyBtn.classList.add("is-copied");
+            clearTimeout(copyTimer);
+            copyTimer = setTimeout(function () {
+              copyBtn.textContent = "複製連結";
+              copyBtn.classList.remove("is-copied");
+            }, 2000);
+          });
         });
 
         actions.appendChild(copyBtn);

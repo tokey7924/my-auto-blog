@@ -1072,6 +1072,7 @@ article.post-single .post-content img.tp-zoomable:hover {
 .tp-dot-line { background: #06c755; }
 .tp-dot-threads { background: var(--primary); }
 .tp-dot-fb { background: #1877f2; }
+.tp-dot-ig { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
 
 /* 2. 搜尋頁熱門關鍵字膠囊 */
 .tp-search-hot {

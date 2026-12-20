@@ -768,3 +768,23 @@
   })();
 </script>
 {{- end }}
+
+{{- /* 7. 首頁與分類列表卡片：閱讀時間後方同步補上 (預估閱讀時間) */ -}}
+<script>
+  (function () {
+    document.querySelectorAll("article.post-entry .entry-footer").forEach(function (footer) {
+      if ((footer.textContent || "").indexOf("預估閱讀時間") !== -1) return;
+      var walker = document.createTreeWalker(footer, NodeFilter.SHOW_TEXT, null);
+      var textNode;
+      while ((textNode = walker.nextNode())) {
+        if (/\d+\s*(?:分鐘|mins?|minutes?)/i.test(textNode.nodeValue)) {
+          textNode.nodeValue = textNode.nodeValue.replace(
+            /(\d+)\s*(?:分鐘|mins?|minutes?)/i,
+            "$1 分鐘 (預估閱讀時間)"
+          );
+          break;
+        }
+      }
+    });
+  })();
+</script>

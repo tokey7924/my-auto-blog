@@ -6,7 +6,28 @@
 {{- if .IsHome }}
   {{- range first 1 (where site.RegularPages "Section" "posts") }}
     {{- with .Params.cover.image }}
-<link rel="preload" as="image" href="{{ . | relURL }}" fetchpriority="high" />
+      {{- $heroImg := . -}}
+      {{- if in $heroImg "images.unsplash.com" -}}
+        {{- $sep := cond (in $heroImg "?") "&" "?" -}}
+        {{- if in $heroImg "w=" -}}
+          {{- $heroImg = replaceRE `([?&])w=[0-9]+` `${1}w=800` $heroImg -}}
+        {{- else -}}
+          {{- $heroImg = printf "%s%sw=800" $heroImg $sep -}}
+          {{- $sep = "&" -}}
+        {{- end -}}
+        {{- if in $heroImg "q=" -}}
+          {{- $heroImg = replaceRE `([?&])q=[0-9]+` `${1}q=75` $heroImg -}}
+        {{- else -}}
+          {{- $heroImg = printf "%s%sq=75" $heroImg $sep -}}
+          {{- $sep = "&" -}}
+        {{- end -}}
+        {{- if not (in $heroImg "auto=format") -}}
+          {{- $heroImg = printf "%s%sauto=format" $heroImg $sep -}}
+        {{- end -}}
+      {{- else if not (or (hasPrefix $heroImg "http://") (hasPrefix $heroImg "https://")) -}}
+        {{- $heroImg = $heroImg | relURL -}}
+      {{- end }}
+<link rel="preload" as="image" href="{{ $heroImg }}" fetchpriority="high" />
     {{- end }}
   {{- end }}
 {{- end }}

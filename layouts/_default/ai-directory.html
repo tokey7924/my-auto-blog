@@ -1,0 +1,222 @@
+{{- define "main" }}
+{{- $data := site.Data.ai_directory -}}
+
+{{- /* 1. 輸出 FAQPage 結構化資料（強化 Google 搜尋摘要辨識） */ -}}
+{{- if and $data $data.faqs -}}
+  {{- $faqEntities := slice -}}
+  {{- range $data.faqs -}}
+    {{- $faqEntities = $faqEntities | append (dict
+      "@type" "Question"
+      "name" .q
+      "acceptedAnswer" (dict "@type" "Answer" "text" .a)
+    ) -}}
+  {{- end -}}
+  {{- $faqSchema := dict
+    "@context" "https://schema.org"
+    "@type" "FAQPage"
+    "mainEntity" $faqEntities
+  -}}
+  {{- printf `<script type="application/ld+json">%s</script>` ($faqSchema | jsonify) | safeHTML -}}
+{{- end -}}
+
+<article class="tp-dir-page">
+  <header class="tp-dir-hero">
+    <div class="tp-dir-eyebrow">
+      <span class="tp-dir-pill">常青整理指南</span>
+      {{- with $data.updated }}
+      <span class="tp-dir-updated">最後校訂：{{ . }}</span>
+      {{- end }}
+    </div>
+    <h1 class="tp-dir-h1">{{ .Title }}</h1>
+    <p class="tp-dir-lead">{{ .Description }}</p>
+    <nav class="tp-dir-jump" aria-label="頁面章節快速跳轉">
+      <a href="#llm-compare">主流 AI 模型比較</a>
+      <a href="#ai-tools-list">精選工具導覽</a>
+      <a href="#ai-faq">常見挑選問題</a>
+      <a href="#ai-latest-news">最新 AI 焦點報導</a>
+    </nav>
+  </header>
+
+  {{- /* 區塊一：主流 AI 模型比較表 */ -}}
+  {{- if and $data $data.models }}
+  <section id="llm-compare" class="tp-dir-section" aria-labelledby="tp-sec-models">
+    <div class="tp-dir-sec-head">
+      <h2 id="tp-sec-models" class="tp-dir-h2">主流大型語言模型（LLM）比較總覽</h2>
+      <p class="tp-dir-sec-desc">橫向整理目前台灣讀者最常接觸的六大 AI 模型家族特色與免費門檻，表格在手機上可左右滑動檢視。</p>
+    </div>
+
+    <div class="tp-table-wrap" role="region" aria-label="主流 AI 模型比較表，可左右滑動" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th>模型家族</th>
+            <th>開發商</th>
+            <th>核心優勢</th>
+            <th>免費門檻</th>
+            <th>推薦用途</th>
+            <th>官方入口</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{- range $data.models }}
+          <tr>
+            <td><strong>{{ .name }}</strong></td>
+            <td>{{ .provider }}</td>
+            <td>{{ .strength }}</td>
+            <td>{{ .free_tier }}</td>
+            <td>{{ .best_for }}</td>
+            <td><a class="tp-dir-ext" href="{{ .url }}" target="_blank" rel="noopener noreferrer">前往官網 ↗</a></td>
+          </tr>
+          {{- end }}
+        </tbody>
+      </table>
+    </div>
+    <p class="tp-dir-footnote">註：各平台免費額度、訂閱方案與 API 定價常隨版本更新調整，最新費率請以各官方網站公告為準。</p>
+  </section>
+  {{- end }}
+
+  {{- /* 區塊二：精選實用 AI 工具導覽（純前端即時分類篩選＋關鍵字搜尋） */ -}}
+  {{- if and $data $data.tools }}
+  <section id="ai-tools-list" class="tp-dir-section" aria-labelledby="tp-sec-tools">
+    <div class="tp-dir-sec-head">
+      <h2 id="tp-sec-tools" class="tp-dir-h2">精選 AI 實用工具導覽</h2>
+      <p class="tp-dir-sec-desc">點擊分類或輸入關鍵字（例如「免費」「開源」「配音」「程式」），即時篩選最符合需求的工具。</p>
+    </div>
+
+    <div class="tp-dir-controls">
+      <div class="tp-dir-filters" role="group" aria-label="依類別篩選 AI 工具">
+        <button type="button" class="tp-dir-filter is-active" data-filter="all" aria-pressed="true">全部（{{ len $data.tools }}）</button>
+        <button type="button" class="tp-dir-filter" data-filter="free-only" aria-pressed="false">免費／開源優先</button>
+        {{- range $data.categories }}
+        <button type="button" class="tp-dir-filter" data-filter="{{ . }}" aria-pressed="false">{{ . }}</button>
+        {{- end }}
+      </div>
+      <div class="tp-dir-search-wrap">
+        <label class="sr-only" for="tp-dir-search">搜尋 AI 工具名稱或關鍵字</label>
+        <input id="tp-dir-search" class="tp-dir-search" type="search" placeholder="輸入關鍵字篩選工具（如：免費、程式、開源）..." autocomplete="off" />
+      </div>
+    </div>
+
+    <div id="tp-dir-grid" class="tp-dir-grid">
+      {{- range $data.tools }}
+      {{- $tierClass := "tp-badge-free" -}}
+      {{- if eq .tier "oss" -}}{{- $tierClass = "tp-badge-oss" -}}
+      {{- else if eq .tier "paid" -}}{{- $tierClass = "tp-badge-paid" -}}
+      {{- end -}}
+      <article
+        class="tp-tool-card"
+        data-cat="{{ .category }}"
+        data-tier="{{ .tier }}"
+        data-search="{{ lower (printf "%s %s %s %s %s" .name .category .tier_label .desc (delimit .tags " ")) }}"
+      >
+        <div class="tp-tool-top">
+          <h3 class="tp-tool-name">
+            <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
+          </h3>
+          <span class="tp-tool-badge {{ $tierClass }}">{{ .tier_label }}</span>
+        </div>
+        <div class="tp-tool-cat">{{ .category }}</div>
+        <p class="tp-tool-desc">{{ .desc }}</p>
+        <div class="tp-tool-foot">
+          <div class="tp-tool-tags">
+            {{- range .tags }}
+            <span class="tp-tool-tag">#{{ . }}</span>
+            {{- end }}
+          </div>
+          <a class="tp-tool-go" href="{{ .url }}" target="_blank" rel="noopener noreferrer" aria-label="前往 {{ .name }} 官方網站">前往使用 →</a>
+        </div>
+      </article>
+      {{- end }}
+    </div>
+    <p id="tp-dir-empty" class="tp-dir-empty" hidden>找不到符合條件的工具，請嘗試切換分類或更換關鍵字。</p>
+  </section>
+  {{- end }}
+
+  {{- /* 區塊三：常見挑選指南 FAQ */ -}}
+  {{- if and $data $data.faqs }}
+  <section id="ai-faq" class="tp-dir-section" aria-labelledby="tp-sec-faq">
+    <div class="tp-dir-sec-head">
+      <h2 id="tp-sec-faq" class="tp-dir-h2">AI 模型與工具挑選常見問題（FAQ）</h2>
+    </div>
+    <div class="tp-faq-list">
+      {{- range $idx, $item := $data.faqs }}
+      <details class="tp-faq-item"{{ if eq $idx 0 }} open{{ end }}>
+        <summary class="tp-faq-q">{{ $item.q }}</summary>
+        <p class="tp-faq-a">{{ $item.a }}</p>
+      </details>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  {{- /* 區塊四：自動串接站內最新 AI 相關報導（強化內部連結 SEO） */ -}}
+  {{- $aiPosts := where (where site.RegularPages "Section" "posts") "Params.tags" "intersect" (slice "AI 趨勢" "AI 外電" "每週週報") -}}
+  {{- if gt (len $aiPosts) 0 }}
+  <section id="ai-latest-news" class="tp-dir-section" aria-labelledby="tp-sec-news">
+    <div class="tp-dir-sec-head">
+      <h2 id="tp-sec-news" class="tp-dir-h2">最新 AI 趨勢與深度報導</h2>
+      <p class="tp-dir-sec-desc">追蹤各大 AI 模型最新發布與產業動態，與這份工具導覽搭配服用。</p>
+    </div>
+    <ul class="tp-dir-news-list">
+      {{- range first 6 $aiPosts }}
+      <li>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        <span class="tp-dir-news-date">{{ .Date.Format "2006-01-02" }}</span>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+</article>
+
+<script>
+  (function () {
+    var grid = document.getElementById("tp-dir-grid");
+    var searchInput = document.getElementById("tp-dir-search");
+    var emptyEl = document.getElementById("tp-dir-empty");
+    if (!grid) return;
+
+    var cards = Array.prototype.slice.call(grid.querySelectorAll(".tp-tool-card"));
+    var buttons = Array.prototype.slice.call(document.querySelectorAll(".tp-dir-filter"));
+    var activeFilter = "all";
+
+    function applyFilter() {
+      var kw = (searchInput ? searchInput.value : "").trim().toLowerCase();
+      var visible = 0;
+
+      cards.forEach(function (card) {
+        var cat = card.getAttribute("data-cat") || "";
+        var tier = card.getAttribute("data-tier") || "";
+        var haystack = card.getAttribute("data-search") || "";
+
+        var matchCat =
+          activeFilter === "all" ||
+          (activeFilter === "free-only" ? (tier === "free" || tier === "oss") : cat === activeFilter);
+        var matchKw = !kw || haystack.indexOf(kw) !== -1;
+
+        var show = matchCat && matchKw;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+
+      if (emptyEl) emptyEl.hidden = visible > 0;
+    }
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activeFilter = btn.getAttribute("data-filter") || "all";
+        buttons.forEach(function (b) {
+          var isAct = b === btn;
+          b.classList.toggle("is-active", isAct);
+          b.setAttribute("aria-pressed", isAct ? "true" : "false");
+        });
+        applyFilter();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener("input", applyFilter);
+    }
+  })();
+</script>
+{{- end }}

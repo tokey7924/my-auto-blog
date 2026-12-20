@@ -62,7 +62,7 @@ INTERNAL_LINK_STOP_TOKENS = {
 
 HISTORY_FILE = "scripts/history.json"
 POSTS_DIR = "content/posts"
-MAX_POSTS_PER_RUN = 5       # 每次執行總共發幾篇
+MAX_POSTS_PER_RUN = 2       # 每次執行總共發幾篇
 MAX_POSTS_PER_SOURCE = 1    # 單一來源每次最多抓幾篇
 RECENT_TITLE_LIMIT = 80     # 比對最近幾篇標題以防止撞題
 RECENT_POST_SCAN_LIMIT = 80 # 內鏈候選掃描最近幾篇站內文章

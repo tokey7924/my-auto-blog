@@ -56,6 +56,12 @@ timeZone = "Asia/Taipei"
   weight = 20
 
 [[menu.main]]
+  identifier = "ai-tools"
+  name = "AI 工具導覽"
+  url = "/ai-tools/"
+  weight = 25
+
+[[menu.main]]
   identifier = "archives"
   name = "文章歸檔"
   url = "/archives/"

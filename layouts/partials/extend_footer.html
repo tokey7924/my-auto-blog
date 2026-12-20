@@ -1412,3 +1412,144 @@
   })();
 </script>
 {{- end }}
+
+{{- /* 10. 「本週最多人看 Top 5」熱門排行（自動記錄文章瀏覽並於首頁／文末顯示） */ -}}
+<script>
+  (function () {
+    var pathname = window.location.pathname;
+    var isHome = pathname === "/" || pathname === "/index.html";
+    var isPost = /^\/posts\/.+/.test(pathname);
+    if (!isHome && !isPost) return;
+
+    /* A. 文章頁：延遲 800ms 記錄一次本工作階段瀏覽（不搶首屏資源、同頁重整不重複計數） */
+    if (isPost && !navigator.webdriver) {
+      var normPath = pathname.endsWith("/") ? pathname : pathname + "/";
+      var seenKey = "tp_pop_seen:" + normPath;
+      var alreadyRecorded = false;
+      try {
+        alreadyRecorded = sessionStorage.getItem(seenKey) === "1";
+      } catch (_) {}
+
+      if (!alreadyRecorded) {
+        var titleEl = document.querySelector("article.post-single .post-title");
+        var postTitle = (titleEl ? titleEl.textContent : document.title).trim();
+        if (postTitle) {
+          setTimeout(function () {
+            try {
+              sessionStorage.setItem(seenKey, "1");
+            } catch (_) {}
+            fetch("/api/popular", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              keepalive: true,
+              body: JSON.stringify({ path: normPath, title: postTitle }),
+            }).catch(function () {});
+          }, 800);
+        }
+      }
+    }
+
+    /* B. 首頁與文章頁底部：掛載 Top 5 容器，捲動接近時讀取並渲染 */
+    if (document.getElementById("tp-popular-box")) return;
+
+    var mountAnchor = null;
+    var mountMode = "beforebegin";
+
+    if (isHome) {
+      var main = document.querySelector("main.main");
+      if (!main) return;
+      mountAnchor = main.querySelector(".tp-home-sub") || main.querySelector("footer.page-footer");
+      if (!mountAnchor) {
+        mountAnchor = main;
+        mountMode = "beforeend";
+      }
+    } else if (isPost) {
+      var bottom = document.querySelector(".tp-bottom-sections");
+      if (!bottom) return;
+      mountAnchor = bottom.querySelector(".tp-recommend") || bottom.querySelector(".tp-reply-section");
+      if (!mountAnchor) {
+        mountAnchor = bottom;
+        mountMode = "beforeend";
+      }
+    }
+
+    var box = document.createElement("section");
+    box.id = "tp-popular-box";
+    box.className = "tp-popular-box";
+    box.setAttribute("aria-label", "本週最多人看 Top 5 熱門排行");
+    box.hidden = true;
+    mountAnchor.insertAdjacentElement(mountMode, box);
+
+    var loaded = false;
+    function loadPopular() {
+      if (loaded) return;
+      loaded = true;
+      fetch("/api/popular?limit=5")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          var items = (data && Array.isArray(data.items) && data.items) || [];
+          if (!items.length) return;
+
+          var head = document.createElement("div");
+          head.className = "tp-popular-head";
+
+          var h2 = document.createElement("h2");
+          h2.className = "tp-popular-title";
+          h2.textContent = "🔥 本週最多人看 Top 5";
+
+          var sub = document.createElement("span");
+          sub.className = "tp-popular-sub";
+          sub.textContent = "依每週站內閱讀熱度更新";
+
+          head.appendChild(h2);
+          head.appendChild(sub);
+
+          var ol = document.createElement("ol");
+          ol.className = "tp-popular-list";
+
+          items.forEach(function (item, idx) {
+            if (!item || typeof item.path !== "string" || item.path.charAt(0) !== "/") return;
+            var li = document.createElement("li");
+            li.className = "tp-popular-item";
+
+            var rank = document.createElement("span");
+            rank.className = "tp-popular-rank" + (idx < 3 ? " is-top" : "");
+            rank.textContent = String(idx + 1);
+
+            var a = document.createElement("a");
+            a.className = "tp-popular-link";
+            a.href = item.path;
+            a.textContent = item.title || item.path;
+
+            var views = document.createElement("span");
+            views.className = "tp-popular-views";
+            views.textContent = item.views + " 次閱讀";
+
+            li.appendChild(rank);
+            li.appendChild(a);
+            li.appendChild(views);
+            ol.appendChild(li);
+          });
+
+          if (!ol.children.length) return;
+          box.innerHTML = "";
+          box.appendChild(head);
+          box.appendChild(ol);
+          box.hidden = false;
+        })
+        .catch(function () {});
+    }
+
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; })) {
+          io.disconnect();
+          loadPopular();
+        }
+      }, { rootMargin: "600px 0px" });
+      io.observe(mountAnchor);
+    } else {
+      loadPopular();
+    }
+  })();
+</script>

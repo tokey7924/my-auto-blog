@@ -1,0 +1,49 @@
+name: Auto Update AI Tools Directory
+
+on:
+  schedule:
+    # 台灣時間每月 1 號 09:30（UTC 每月 1 號 01:30）
+    - cron: '30 1 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-directory:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 下載專案程式碼
+        uses: actions/checkout@v4
+
+      - name: 設定 Python 環境
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 安裝 Gemini 套件
+        run: pip install google-genai
+
+      - name: 自動校訂 AI 模型與工具導覽資料
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/update_ai_directory.py
+
+      - name: 提交並推送更新後的常青專頁
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/ai_directory.json content/ai-tools.md
+          if git diff --staged --quiet; then
+            echo "pushed=false" >> $GITHUB_OUTPUT
+            echo "本次導覽資料無變更"
+          else
+            git commit -m "chore: auto update AI tools directory"
+            git push
+            echo "pushed=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: 通知 IndexNow 重新索引更新內容
+        if: steps.commit.outputs.pushed == 'true'
+        run: python scripts/ping_indexnow.py

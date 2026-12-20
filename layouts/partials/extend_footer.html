@@ -387,3 +387,201 @@
   })();
 </script>
 {{- end }}
+
+{{- /* 5. 文章內頁：桌機右側浮動目錄、內文圖片燈箱、規格表格響應式包裝 */ -}}
+{{- if .IsPage }}
+<script>
+  (function () {
+    if (!/^\/posts\/.+/.test(window.location.pathname)) return;
+    var article = document.querySelector("article.post-single");
+    var content = article && article.querySelector(".post-content");
+    if (!content) return;
+
+    /* A. 規格表格自動包覆橫向捲動容器 */
+    content.querySelectorAll("table").forEach(function (table) {
+      if (table.parentElement && table.parentElement.classList.contains("tp-table-wrap")) return;
+      var wrap = document.createElement("div");
+      wrap.className = "tp-table-wrap";
+      wrap.setAttribute("role", "region");
+      wrap.setAttribute("aria-label", "資料表格，可左右滑動檢視");
+      wrap.setAttribute("tabindex", "0");
+      table.parentNode.insertBefore(wrap, table);
+      wrap.appendChild(table);
+    });
+
+    /* B. 內文圖片點擊放大燈箱（無套件、點擊圖片時才建立 DOM） */
+    var lightbox = null;
+    var lbImg = null;
+    var lbCaption = null;
+    var lbClose = null;
+    var lastFocused = null;
+
+    function closeLightbox() {
+      if (!lightbox || lightbox.hidden) return;
+      lightbox.hidden = true;
+      document.documentElement.style.overflow = "";
+      if (lastFocused && typeof lastFocused.focus === "function") {
+        lastFocused.focus();
+      }
+      lastFocused = null;
+    }
+
+    function openLightbox(imgEl) {
+      if (!lightbox) {
+        lightbox = document.createElement("div");
+        lightbox.id = "tp-lightbox";
+        lightbox.className = "tp-lightbox";
+        lightbox.setAttribute("role", "dialog");
+        lightbox.setAttribute("aria-modal", "true");
+        lightbox.setAttribute("aria-label", "圖片放大檢視");
+        lightbox.hidden = true;
+
+        lbClose = document.createElement("button");
+        lbClose.type = "button";
+        lbClose.className = "tp-lightbox-close";
+        lbClose.setAttribute("aria-label", "關閉圖片預覽");
+        lbClose.textContent = "✕";
+
+        lbImg = document.createElement("img");
+        lbImg.className = "tp-lightbox-img";
+        lbImg.alt = "";
+
+        lbCaption = document.createElement("div");
+        lbCaption.className = "tp-lightbox-caption";
+
+        lightbox.appendChild(lbClose);
+        lightbox.appendChild(lbImg);
+        lightbox.appendChild(lbCaption);
+        document.body.appendChild(lightbox);
+
+        lbClose.addEventListener("click", closeLightbox);
+        lbImg.addEventListener("click", closeLightbox);
+        lightbox.addEventListener("click", function (e) {
+          if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") closeLightbox();
+        });
+      }
+
+      lastFocused = document.activeElement;
+      lbImg.src = imgEl.currentSrc || imgEl.src;
+      lbImg.alt = imgEl.alt || "文章圖片放大檢視";
+      var cap = (imgEl.alt || "").trim();
+      lbCaption.textContent = cap;
+      lbCaption.style.display = cap ? "block" : "none";
+
+      lightbox.hidden = false;
+      document.documentElement.style.overflow = "hidden";
+      lbClose.focus();
+    }
+
+    content.querySelectorAll("img").forEach(function (img) {
+      var parentLink = img.closest("a[href]");
+      if (parentLink && !/\.(png|jpe?g|webp|gif|avif)(\?.*)?$/i.test(parentLink.getAttribute("href") || "")) {
+        return;
+      }
+      img.classList.add("tp-zoomable");
+      img.addEventListener("click", function (e) {
+        if (parentLink) e.preventDefault();
+        openLightbox(img);
+      });
+    });
+
+    /* C. 寬螢幕右側浮動目錄（自動偵測右側空間，絕不遮擋內文） */
+    var headings = Array.prototype.slice.call(content.querySelectorAll("h2, h3")).filter(function (h) {
+      return (h.textContent || "").trim().length > 0;
+    });
+
+    if (headings.length >= 2 && !document.getElementById("tp-sticky-toc")) {
+      var toc = document.createElement("aside");
+      toc.id = "tp-sticky-toc";
+      toc.className = "tp-sticky-toc";
+      toc.setAttribute("aria-label", "文章章節目錄");
+      toc.hidden = true;
+
+      var tocTitle = document.createElement("div");
+      tocTitle.className = "tp-sticky-toc-title";
+      tocTitle.textContent = "文章目錄";
+      toc.appendChild(tocTitle);
+
+      var list = document.createElement("ul");
+      list.className = "tp-sticky-toc-list";
+      var linkMap = [];
+
+      headings.forEach(function (h, idx) {
+        if (!h.id) h.id = "tp-sec-" + idx;
+        var clone = h.cloneNode(true);
+        clone.querySelectorAll(".anchor").forEach(function (a) { a.remove(); });
+        var label = (clone.textContent || "").trim();
+        if (!label) return;
+
+        var li = document.createElement("li");
+        if (h.tagName === "H3") li.className = "is-sub";
+
+        var a = document.createElement("a");
+        a.href = "#" + h.id;
+        a.textContent = label;
+        li.appendChild(a);
+        list.appendChild(li);
+        linkMap.push({ heading: h, link: a });
+      });
+
+      if (linkMap.length >= 2) {
+        toc.appendChild(list);
+        document.body.appendChild(toc);
+
+        function positionToc() {
+          var rect = article.getBoundingClientRect();
+          var spaceRight = window.innerWidth - rect.right - 36;
+          if (window.innerWidth >= 1240 && spaceRight >= 200) {
+            toc.style.left = Math.round(rect.right + 24) + "px";
+            toc.style.width = Math.min(240, Math.floor(spaceRight)) + "px";
+            toc.hidden = false;
+          } else {
+            toc.hidden = true;
+          }
+        }
+
+        var ticking = false;
+        function updateActive() {
+          ticking = false;
+          if (toc.hidden) return;
+          var activeIdx = 0;
+          for (var i = 0; i < linkMap.length; i++) {
+            if (linkMap[i].heading.getBoundingClientRect().top <= 130) {
+              activeIdx = i;
+            } else {
+              break;
+            }
+          }
+          linkMap.forEach(function (item, idx) {
+            var isAct = idx === activeIdx;
+            item.link.classList.toggle("is-active", isAct);
+            if (isAct) {
+              item.link.setAttribute("aria-current", "true");
+            } else {
+              item.link.removeAttribute("aria-current");
+            }
+          });
+        }
+
+        function onScroll() {
+          if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(updateActive);
+          }
+        }
+
+        positionToc();
+        updateActive();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", function () {
+          positionToc();
+          onScroll();
+        }, { passive: true });
+      }
+    }
+  })();
+</script>
+{{- end }}

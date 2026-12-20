@@ -1,0 +1,28 @@
+{{- $twImg := "" -}}
+{{- with .File -}}
+  {{- $candidate := printf "og/%s.jpg" .ContentBaseName -}}
+  {{- if fileExists (printf "static/%s" $candidate) -}}
+    {{- $twImg = $candidate | absURL -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if not $twImg -}}
+  {{- if .Params.cover.image -}}
+    {{- $twImg = .Params.cover.image | absURL -}}
+  {{- else if .Params.images -}}
+    {{- $twImg = (index .Params.images 0) | absURL -}}
+  {{- else if site.Params.images -}}
+    {{- $twImg = (index site.Params.images 0) | absURL -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if $twImg }}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="{{ $twImg }}" />
+{{- else }}
+<meta name="twitter:card" content="summary" />
+{{- end }}
+<meta name="twitter:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}" />
+{{- with or .Description .Summary site.Params.description | plainify | htmlUnescape }}
+<meta name="twitter:description" content="{{ trim . "\n\r\t " }}" />
+{{- end }}

@@ -585,3 +585,136 @@
   })();
 </script>
 {{- end }}
+
+{{- /* 6. 在地化分享列（LINE / Threads / FB / 複製連結）與搜尋頁熱門關鍵字膠囊 */ -}}
+{{- if .IsPage }}
+<script>
+  (function () {
+    var pathname = window.location.pathname;
+
+    /* A. 文章頁文末：台灣讀者在地化快速分享列 */
+    if (/^\/posts\/.+/.test(pathname)) {
+      var content = document.querySelector("article.post-single .post-content");
+      if (content && !content.querySelector(".tp-share-bar")) {
+        var pageUrl = window.location.href.split("#")[0];
+        var titleEl = document.querySelector("article.post-single .post-title");
+        var pageTitle = (titleEl ? titleEl.textContent : document.title).trim();
+
+        var bar = document.createElement("section");
+        bar.className = "tp-share-bar";
+        bar.setAttribute("aria-label", "分享這篇文章");
+
+        var label = document.createElement("span");
+        label.className = "tp-share-label";
+        label.textContent = "分享這篇快訊";
+        bar.appendChild(label);
+
+        var actions = document.createElement("div");
+        actions.className = "tp-share-actions";
+
+        var targets = [
+          {
+            name: "LINE",
+            dot: "tp-dot-line",
+            href: "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(pageUrl)
+          },
+          {
+            name: "Threads",
+            dot: "tp-dot-threads",
+            href: "https://www.threads.net/intent/post?text=" + encodeURIComponent(pageTitle + " " + pageUrl)
+          },
+          {
+            name: "Facebook",
+            dot: "tp-dot-fb",
+            href: "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(pageUrl)
+          }
+        ];
+
+        targets.forEach(function (t) {
+          var a = document.createElement("a");
+          a.className = "tp-share-btn";
+          a.href = t.href;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer nofollow";
+          a.innerHTML = '<span class="tp-share-dot ' + t.dot + '" aria-hidden="true"></span><span>' + t.name + "</span>";
+          actions.appendChild(a);
+        });
+
+        var copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "tp-share-btn";
+        copyBtn.textContent = "複製連結";
+
+        var copyTimer = null;
+        function markCopied() {
+          copyBtn.textContent = "✓ 已複製連結";
+          copyBtn.classList.add("is-copied");
+          clearTimeout(copyTimer);
+          copyTimer = setTimeout(function () {
+            copyBtn.textContent = "複製連結";
+            copyBtn.classList.remove("is-copied");
+          }, 2000);
+        }
+
+        copyBtn.addEventListener("click", function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(pageUrl).then(markCopied).catch(function () {});
+          } else {
+            var tmp = document.createElement("input");
+            tmp.value = pageUrl;
+            document.body.appendChild(tmp);
+            tmp.select();
+            try {
+              document.execCommand("copy");
+              markCopied();
+            } catch (_) {}
+            document.body.removeChild(tmp);
+          }
+        });
+
+        actions.appendChild(copyBtn);
+        bar.appendChild(actions);
+
+        var errata = content.querySelector(".tp-errata-bar");
+        if (errata) {
+          errata.insertAdjacentElement("beforebegin", bar);
+        } else {
+          content.appendChild(bar);
+        }
+      }
+    }
+
+    /* B. 站內搜尋頁：熱門關鍵字快捷膠囊 */
+    if (/^\/search\/?$/.test(pathname)) {
+      var input = document.getElementById("searchInput");
+      if (input && !document.querySelector(".tp-search-hot")) {
+        var keywords = ["AI", "NVIDIA", "台積電", "蘋果", "Google", "半導體", "資安", "週報"];
+        var wrap = document.createElement("div");
+        wrap.className = "tp-search-hot";
+        wrap.setAttribute("aria-label", "熱門搜尋關鍵字");
+
+        var hotLabel = document.createElement("span");
+        hotLabel.className = "tp-search-hot-label";
+        hotLabel.textContent = "熱門關鍵字：";
+        wrap.appendChild(hotLabel);
+
+        keywords.forEach(function (kw) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tp-search-chip";
+          btn.textContent = kw;
+          btn.addEventListener("click", function () {
+            input.value = kw;
+            input.focus();
+            input.dispatchEvent(new Event("input", { bubbles: true }));
+            input.dispatchEvent(new KeyboardEvent("keyup", { bubbles: true }));
+          });
+          wrap.appendChild(btn);
+        });
+
+        input.insertAdjacentElement("afterend", wrap);
+      }
+    }
+  })();
+</script>
+{{- end }}

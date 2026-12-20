@@ -765,12 +765,24 @@ def main():
             seen_url_set.add(noise_item["link"])
             history_dirty = True
 
-    # 階段三：依入選順位產出深度科技快訊（維持單一來源上限）
+    # 階段三：優先分散不同來源，若當輪其他來源缺好文則自動以同來源入選文補位
+    primary_candidates = []
+    overflow_candidates = []
+    seen_sources = set()
+    for item in ranked_candidates:
+        src_name = item["feed"]["name"]
+        if src_name not in seen_sources:
+            seen_sources.add(src_name)
+            primary_candidates.append(item)
+        else:
+            overflow_candidates.append(item)
+    ordered_candidates = primary_candidates + overflow_candidates
+
     total_count = 0
     gen_errors = 0
     source_counts = {}
 
-    for item in ranked_candidates:
+    for item in ordered_candidates:
         if total_count >= MAX_POSTS_PER_RUN:
             break
 
@@ -778,9 +790,6 @@ def main():
         entry = item["entry"]
         link = item["link"]
         raw_title = item["raw_title"]
-
-        if source_counts.get(feed_cfg["name"], 0) >= MAX_POSTS_PER_SOURCE:
-            continue
 
         if is_duplicate_title(raw_title, recent_titles):
             print(f"略過重複題材 [{feed_cfg['name']}]：{raw_title}")

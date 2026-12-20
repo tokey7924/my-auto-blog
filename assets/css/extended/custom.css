@@ -1672,3 +1672,135 @@ article.post-single .post-content img.tp-zoomable:hover {
   background: rgba(0, 0, 0, 0.25);
   color: #ffffff;
 }
+
+/* ===== 內容探索：本週最多人看 Top 5 熱門排行 ===== */
+.tp-popular-box {
+  grid-column: 1 / -1;
+  margin: 22px 0 8px 0;
+  padding: 18px 20px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+@media (min-width: 769px) {
+  body.list main.main:has(> article.post-entry) > .tp-popular-box {
+    margin: 4px 0 0 0;
+  }
+}
+
+.tp-popular-box[hidden] {
+  display: none !important;
+}
+
+.tp-popular-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tp-popular-title {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.tp-popular-sub {
+  font-size: 12.5px;
+  color: #4b5563;
+}
+
+.dark .tp-popular-sub {
+  color: #cbd5e1;
+}
+
+.tp-popular-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tp-popular-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tp-popular-rank {
+  flex: 0 0 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  border-radius: 6px;
+  color: var(--primary);
+  background: var(--theme);
+  border: 1px solid var(--border);
+}
+
+.tp-popular-rank.is-top {
+  background: #0369a1;
+  border-color: #0369a1;
+  color: #ffffff;
+}
+
+.tp-popular-link {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--primary);
+  text-decoration: none;
+  box-shadow: none !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tp-popular-link:hover {
+  color: #0369a1;
+  text-decoration: underline;
+}
+
+.dark .tp-popular-link:hover {
+  color: #38bdf8;
+}
+
+.tp-popular-views {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #4b5563;
+  white-space: nowrap;
+}
+
+.dark .tp-popular-views {
+  color: #cbd5e1;
+}
+
+@media (max-width: 600px) {
+  .tp-popular-box {
+    padding: 16px;
+  }
+  .tp-popular-item {
+    align-items: flex-start;
+  }
+  .tp-popular-views {
+    display: none;
+  }
+}

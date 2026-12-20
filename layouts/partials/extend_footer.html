@@ -1553,3 +1553,261 @@
     }
   })();
 </script>
+
+{{- /* 11. 科技名詞自動白話解釋卡（Glossary Tooltip）＋ PWA Service Worker 註冊 */ -}}
+<script>
+  (function () {
+    /* A. PWA Service Worker 註冊（於頁面載入完成後執行，零首屏負擔） */
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/sw.js").catch(function () {});
+      });
+    }
+
+    /* B. 文章頁：科技名詞自動白話解釋卡（每詞每篇僅標註首次出現） */
+    if (!/^\/posts\/.+/.test(window.location.pathname)) return;
+    var content = document.querySelector("article.post-single .post-content");
+    if (!content || content.dataset.tpGlossaryDone === "1") return;
+    content.dataset.tpGlossaryDone = "1";
+
+    var GLOSSARY = [
+      { term: "CoWoS", cat: "半導體", desc: "台積電主導的先進封裝技術，將運算晶片與高頻寬記憶體緊密整合在同一基板，大幅提升 AI 晶片傳輸速度。" },
+      { term: "HBM", cat: "半導體", desc: "高頻寬記憶體（High Bandwidth Memory），將記憶體立體堆疊來大幅增加資料頻寬，是 AI 伺服器的關鍵零組件。" },
+      { term: "EUV", cat: "半導體", desc: "極紫外光微影設備，由荷蘭艾司摩爾（ASML）獨家量產，是用於製造 5 奈米以下先進晶片的核心機台。" },
+      { term: "GAA", cat: "半導體", desc: "環繞式閘極（Gate-All-Around）電晶體架構，2 奈米世代開始採用，能有效降低漏電並兼顧效能與省電。" },
+      { term: "矽光子", cat: "半導體", desc: "用「光訊號」取代傳統銅線電訊號傳輸資料的晶片技術，可大幅降低 AI 資料中心的功耗與傳輸延遲。" },
+      { term: "先進封裝", cat: "半導體", desc: "將多顆不同功能的晶片緊密堆疊或並排封裝，突破傳統單一晶片微縮的物理極限並提升整體運算效率。" },
+      { term: "NPU", cat: "AI 硬體", desc: "神經網路處理器，專門針對 AI 運算設計的低功耗晶片，能讓手機與筆電在離線狀態下流暢執行 AI 功能。" },
+      { term: "TPU", cat: "AI 硬體", desc: "Google 自行研發的張量處理單元（Tensor Processing Unit），專為加速深度學習訓練與 AI 模型推論打造。" },
+      { term: "ASIC", cat: "AI 硬體", desc: "特殊應用積體電路，針對特定任務量身客製的專用晶片，在執行固定 AI 運算時往往比通用 GPU 更省電。" },
+      { term: "CUDA", cat: "AI 生態", desc: "NVIDIA 推出的平行運算平台與開發工具，是全球 AI 軟體與模型開發最廣泛依賴的底層護城河。" },
+      { term: "SoC", cat: "3C 硬體", desc: "系統單晶片（System on a Chip），將 CPU、GPU、NPU 與通訊模組全數整合進單一晶片，常見於手機與平板。" },
+      { term: "LLM", cat: "AI 模型", desc: "大型語言模型（Large Language Model），透過海量文本訓練而成，能理解指令、撰寫文章、翻譯與寫程式。" },
+      { term: "SLM", cat: "AI 模型", desc: "小型語言模型（Small Language Model），參數量精簡、耗電低，可直接部署在手機或筆電本機端快速運行。" },
+      { term: "VLM", cat: "AI 模型", desc: "視覺語言模型（Vision-Language Model），能同時看懂圖片、截圖或影片並以自然語言回答問題的 AI 模型。" },
+      { term: "MoE", cat: "AI 架構", desc: "混合專家模型（Mixture of Experts），每次提問只喚醒最擅長該領域的部分子模型，能大幅降低算力成本。" },
+      { term: "RAG", cat: "AI 應用", desc: "檢索增強生成，讓 AI 回答前先即時查詢外部資料庫或最新文件，能顯著減少胡說八道（幻覺）的機率。" },
+      { term: "MCP", cat: "AI 協定", desc: "模型上下文協定（Model Context Protocol），讓 AI 助理能透過統一標準直接安全連接檔案、資料庫與外部工具。" },
+      { term: "AGI", cat: "AI 趨勢", desc: "通用人工智慧，指具備與人類同等跨領域理解、推理與學習能力的 AI，是目前各大 AI 實驗室的長期目標。" },
+      { term: "Agentic AI", cat: "AI 趨勢", desc: "代理型 AI，不只被動回答問題，還能自主拆解步驟、呼叫外部工具並連續執行任務直到達成目標。" },
+      { term: "AI Agent", cat: "AI 趨勢", desc: "AI 代理人，能理解最終目標並自動規劃流程、操作軟體或串接 API 幫你完成工作流程的智慧助理。" },
+      { term: "多模態", cat: "AI 能力", desc: "指 AI 能同時處理並理解文字、圖片、語音與影片等多種格式資訊，不再侷限於單純的文字對話。" },
+      { term: "邊緣運算", cat: "技術架構", desc: "將資料處理與 AI 運算直接放在手機、車機或感測器等終端裝置完成，不需全部回傳雲端，兼顧低延遲與隱私。" },
+      { term: "主權 AI", cat: "AI 趨勢", desc: "由國家或地區自主掌握運算中心、模型與在地語料資料，確保關鍵技術與文化資料不完全受制於外部企業。" },
+      { term: "算力", cat: "AI 基礎", desc: "電腦與資料中心處理資料與訓練 AI 的運算能力總稱，通常取決於 GPU／專用晶片數量與互連頻寬。" },
+      { term: "MicroLED", cat: "顯示技術", desc: "微發光二極體螢幕，具備極高亮度、低功耗與不易烙印特性，被視為 OLED 之後的下一代旗艦顯示技術。" },
+      { term: "Wi-Fi 7", cat: "網路通訊", desc: "最新一代無線網路標準（802.11be），支援 320MHz 頻寬與多頻段同時傳輸，大幅降低延遲並提升網速上限。" },
+      { term: "零信任", cat: "資安", desc: "Zero Trust 資安架構，核心原則為「永不預設信任、永遠驗證」，不論內外網每次存取資源都需重新確認權限。" },
+      { term: "零日漏洞", cat: "資安", desc: "Zero-Day 漏洞，指軟體原廠尚未發現或來不及釋出修補程式前，就已被駭客掌握並可能利用的高危安全破口。" }
+    ];
+
+    /* 依字數由長到短排序，避免短詞搶先截斷長詞 */
+    GLOSSARY.sort(function (a, b) { return b.term.length - a.term.length; });
+
+    function isAsciiWord(ch) {
+      return Boolean(ch && /[A-Za-z0-9_]/.test(ch));
+    }
+
+    var SKIP_SELECTOR = "a, code, pre, script, style, button, h1, h2, h3, h4, h5, h6, figcaption, .tp-share-bar, .tp-react-bar, .tp-errata-bar, .tp-glossary-term";
+    var textNodes = [];
+    var walker = document.createTreeWalker(content, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        var parent = node.parentElement;
+        if (!parent || parent.closest(SKIP_SELECTOR)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+
+    var currentNode;
+    while ((currentNode = walker.nextNode())) {
+      textNodes.push(currentNode);
+    }
+
+    var matched = {};
+    var glossaryByTerm = {};
+    GLOSSARY.forEach(function (g) { glossaryByTerm[g.term] = g; });
+
+    function findEarliestMatch(str) {
+      var best = null;
+      for (var i = 0; i < GLOSSARY.length; i++) {
+        var item = GLOSSARY[i];
+        if (matched[item.term]) continue;
+        var idx = str.indexOf(item.term);
+        while (idx !== -1) {
+          var firstCh = item.term.charAt(0);
+          var lastCh = item.term.charAt(item.term.length - 1);
+          var leftOk = !isAsciiWord(firstCh) || !isAsciiWord(str.charAt(idx - 1));
+          var rightOk = !isAsciiWord(lastCh) || !isAsciiWord(str.charAt(idx + item.term.length));
+          if (leftOk && rightOk) {
+            if (!best || idx < best.index || (idx === best.index && item.term.length > best.item.term.length)) {
+              best = { index: idx, item: item };
+            }
+            break;
+          }
+          idx = str.indexOf(item.term, idx + 1);
+        }
+      }
+      return best;
+    }
+
+    var annotatedCount = 0;
+    textNodes.forEach(function (node) {
+      var text = node.nodeValue;
+      var firstHit = findEarliestMatch(text);
+      if (!firstHit) return;
+
+      var frag = document.createDocumentFragment();
+      var cursor = 0;
+      var hit = firstHit;
+
+      while (hit) {
+        var absIdx = cursor + hit.index;
+        if (absIdx > cursor) {
+          frag.appendChild(document.createTextNode(text.slice(cursor, absIdx)));
+        }
+
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tp-glossary-term";
+        btn.setAttribute("data-term", hit.item.term);
+        btn.setAttribute("aria-expanded", "false");
+        btn.textContent = hit.item.term;
+        frag.appendChild(btn);
+
+        matched[hit.item.term] = true;
+        annotatedCount++;
+        cursor = absIdx + hit.item.term.length;
+        hit = cursor < text.length ? findEarliestMatch(text.slice(cursor)) : null;
+      }
+
+      if (cursor < text.length) {
+        frag.appendChild(document.createTextNode(text.slice(cursor)));
+      }
+      node.parentNode.replaceChild(frag, node);
+    });
+
+    if (!annotatedCount) return;
+
+    /* 單一浮動解釋卡（點擊或懸停時才定位顯示） */
+    var pop = document.createElement("div");
+    pop.id = "tp-glossary-pop";
+    pop.className = "tp-glossary-pop";
+    pop.setAttribute("role", "dialog");
+    pop.setAttribute("aria-label", "科技名詞白話解釋");
+    pop.hidden = true;
+    pop.innerHTML =
+      '<div class="tp-glossary-head">' +
+        '<div class="tp-glossary-title-wrap">' +
+          '<span class="tp-glossary-title"></span>' +
+          '<span class="tp-glossary-cat"></span>' +
+        "</div>" +
+        '<button type="button" class="tp-glossary-close" aria-label="關閉名詞解說">✕</button>' +
+      "</div>" +
+      '<p class="tp-glossary-desc"></p>';
+    document.body.appendChild(pop);
+
+    var popTitle = pop.querySelector(".tp-glossary-title");
+    var popCat = pop.querySelector(".tp-glossary-cat");
+    var popDesc = pop.querySelector(".tp-glossary-desc");
+    var popClose = pop.querySelector(".tp-glossary-close");
+
+    var activeBtn = null;
+    var pinned = false;
+    var hideTimer = null;
+
+    function closePop() {
+      clearTimeout(hideTimer);
+      if (activeBtn) {
+        activeBtn.setAttribute("aria-expanded", "false");
+        activeBtn = null;
+      }
+      pinned = false;
+      pop.hidden = true;
+    }
+
+    function positionPop(targetBtn) {
+      var rect = targetBtn.getBoundingClientRect();
+      pop.style.left = "0px";
+      pop.style.top = "0px";
+      pop.hidden = false;
+
+      var popW = pop.offsetWidth;
+      var popH = pop.offsetHeight;
+      var margin = 12;
+
+      var left = rect.left + rect.width / 2 - popW / 2;
+      if (left < margin) left = margin;
+      if (left + popW > window.innerWidth - margin) {
+        left = window.innerWidth - popW - margin;
+      }
+
+      var top = rect.top - popH - 10;
+      if (top < margin) {
+        top = rect.bottom + 10;
+      }
+      if (top + popH > window.innerHeight - margin) {
+        top = Math.max(margin, window.innerHeight - popH - margin);
+      }
+
+      pop.style.left = Math.round(left) + "px";
+      pop.style.top = Math.round(top) + "px";
+    }
+
+    function openPop(targetBtn, isPinned) {
+      var info = glossaryByTerm[targetBtn.getAttribute("data-term")];
+      if (!info) return;
+      clearTimeout(hideTimer);
+      if (activeBtn && activeBtn !== targetBtn) {
+        activeBtn.setAttribute("aria-expanded", "false");
+      }
+      activeBtn = targetBtn;
+      pinned = Boolean(isPinned);
+      activeBtn.setAttribute("aria-expanded", "true");
+      popTitle.textContent = info.term;
+      popCat.textContent = info.cat;
+      popDesc.textContent = info.desc;
+      positionPop(targetBtn);
+    }
+
+    function scheduleClose() {
+      if (pinned) return;
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(closePop, 180);
+    }
+
+    content.querySelectorAll(".tp-glossary-term").forEach(function (btn) {
+      btn.addEventListener("mouseenter", function () {
+        if (!pinned) openPop(btn, false);
+      });
+      btn.addEventListener("mouseleave", scheduleClose);
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (activeBtn === btn && pinned && !pop.hidden) {
+          closePop();
+        } else {
+          openPop(btn, true);
+        }
+      });
+    });
+
+    pop.addEventListener("mouseenter", function () { clearTimeout(hideTimer); });
+    pop.addEventListener("mouseleave", scheduleClose);
+    popClose.addEventListener("click", closePop);
+
+    document.addEventListener("click", function (e) {
+      if (!pop.hidden && !pop.contains(e.target) && e.target !== activeBtn) {
+        closePop();
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closePop();
+    });
+    window.addEventListener("scroll", function () {
+      if (!pop.hidden) closePop();
+    }, { passive: true });
+    window.addEventListener("resize", function () {
+      if (!pop.hidden && activeBtn) positionPop(activeBtn);
+    }, { passive: true });
+  })();
+</script>

@@ -85,7 +85,7 @@ export async function onRequestGet({ request, env }) {
   return jsonResponse(
     { ok: true, items },
     200,
-    "public, max-age=300, s-maxage=300"
+    items.length > 0 ? "public, max-age=60, s-maxage=60" : "no-store"
   );
 }
 

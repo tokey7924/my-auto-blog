@@ -2408,3 +2408,127 @@ article.post-single .post-content img.tp-zoomable:hover {
     gap: 2px;
   }
 }
+
+/* ===== 深色模式相容修正（支援 PaperMod data-theme="dark"） ===== */
+
+/* 1. AI 工具導覽常青頁：副標、說明、標籤、日期與連結 */
+:is([data-theme="dark"], .dark) .tp-dir-lead,
+:is([data-theme="dark"], .dark) .tp-faq-a {
+  color: #e5e7eb;
+}
+
+:is([data-theme="dark"], .dark) .tp-dir-updated,
+:is([data-theme="dark"], .dark) .tp-dir-sec-desc,
+:is([data-theme="dark"], .dark) .tp-dir-footnote,
+:is([data-theme="dark"], .dark) .tp-tool-cat,
+:is([data-theme="dark"], .dark) .tp-tool-tag,
+:is([data-theme="dark"], .dark) .tp-dir-news-date,
+:is([data-theme="dark"], .dark) .tp-dir-empty {
+  color: #cbd5e1;
+}
+
+:is([data-theme="dark"], .dark) .tp-dir-ext,
+:is([data-theme="dark"], .dark) .tp-tool-go {
+  color: #38bdf8;
+}
+
+:is([data-theme="dark"], .dark) .tp-dir-jump a:hover,
+:is([data-theme="dark"], .dark) .tp-dir-filter:hover,
+:is([data-theme="dark"], .dark) .tp-tool-name a:hover,
+:is([data-theme="dark"], .dark) .tp-dir-news-list a:hover {
+  border-color: #38bdf8;
+  color: #38bdf8;
+}
+
+:is([data-theme="dark"], .dark) .tp-tool-card:hover {
+  border-color: #38bdf8;
+}
+
+:is([data-theme="dark"], .dark) .tp-dir-search:focus {
+  outline-color: #38bdf8;
+}
+
+/* 2. AI 工具狀態徽章（改為深色半透明底＋高亮度文字） */
+:is([data-theme="dark"], .dark) .tp-badge-free {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+  border-color: rgba(110, 231, 183, 0.4);
+}
+
+:is([data-theme="dark"], .dark) .tp-badge-oss {
+  background: rgba(139, 92, 246, 0.2);
+  color: #c4b5fd;
+  border-color: rgba(196, 181, 253, 0.4);
+}
+
+:is([data-theme="dark"], .dark) .tp-badge-paid {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fcd34d;
+  border-color: rgba(252, 211, 77, 0.4);
+}
+
+/* 3. 同步修正全站其餘元件的深色模式對比度 */
+:is([data-theme="dark"], .dark) .tp-react-note,
+:is([data-theme="dark"], .dark) .tp-popular-sub,
+:is([data-theme="dark"], .dark) .tp-popular-views {
+  color: #cbd5e1;
+}
+
+:is([data-theme="dark"], .dark) .tp-react-count {
+  color: #e2e8f0;
+}
+
+:is([data-theme="dark"], .dark) .tp-404-code,
+:is([data-theme="dark"], .dark) .tp-glossary-title {
+  color: #38bdf8;
+}
+
+:is([data-theme="dark"], .dark) .tp-glossary-term {
+  border-bottom-color: #38bdf8;
+}
+
+:is([data-theme="dark"], .dark) .tp-glossary-term:hover,
+:is([data-theme="dark"], .dark) .tp-glossary-term:focus-visible,
+:is([data-theme="dark"], .dark) .tp-glossary-term[aria-expanded="true"] {
+  background: rgba(56, 189, 248, 0.18);
+  color: #38bdf8;
+}
+
+:is([data-theme="dark"], .dark) .tp-glossary-pop {
+  border-color: #38bdf8;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+:is([data-theme="dark"], .dark) .tp-sticky-toc-list a.is-active {
+  color: #38bdf8;
+  border-left-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+}
+
+:is([data-theme="dark"], .dark) .tp-table-wrap thead th {
+  background: rgba(56, 189, 248, 0.15);
+  border-bottom-color: rgba(56, 189, 248, 0.4);
+}
+
+:is([data-theme="dark"], .dark) .tp-table-wrap tbody tr:hover {
+  background: rgba(56, 189, 248, 0.1);
+}
+
+:is([data-theme="dark"], .dark) .tp-share-btn:hover,
+:is([data-theme="dark"], .dark) .tp-search-chip:hover,
+:is([data-theme="dark"], .dark) .tp-bookmark-btn:hover,
+:is([data-theme="dark"], .dark) .tp-react-btn:hover {
+  border-color: #38bdf8;
+  color: #38bdf8 !important;
+}
+
+:is([data-theme="dark"], .dark) .tp-popular-link:hover,
+:is([data-theme="dark"], .dark) .tp-saved-link:hover,
+:is([data-theme="dark"], .dark) .tp-404-list a:hover {
+  color: #38bdf8;
+}
+
+:is([data-theme="dark"], .dark) .tp-saved-remove {
+  color: #fca5a5;
+  border-color: rgba(252, 165, 165, 0.4);
+}

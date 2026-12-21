@@ -1,0 +1,260 @@
+{{- $stocks := slice
+  (dict "symbol" "2330.TW" "label" "台積電" "sub" "2330.TW" "url" "https://finance.yahoo.com/quote/2330.TW/")
+  (dict "symbol" "2454.TW" "label" "聯發科" "sub" "2454.TW" "url" "https://finance.yahoo.com/quote/2454.TW/")
+  (dict "symbol" "NVDA" "label" "NVIDIA" "sub" "NVDA" "url" "https://finance.yahoo.com/quote/NVDA/")
+  (dict "symbol" "TSM" "label" "台積電 ADR" "sub" "TSM" "url" "https://finance.yahoo.com/quote/TSM/")
+  (dict "symbol" "AMD" "label" "AMD" "sub" "AMD" "url" "https://finance.yahoo.com/quote/AMD/")
+  (dict "symbol" "AVGO" "label" "博通" "sub" "AVGO" "url" "https://finance.yahoo.com/quote/AVGO/")
+-}}
+{{- $cryptos := slice
+  (dict "symbol" "BTC" "label" "比特幣" "sub" "BTC / USD" "url" "https://www.coingecko.com/zh-tw/coins/bitcoin")
+  (dict "symbol" "ETH" "label" "以太幣" "sub" "ETH / USD" "url" "https://www.coingecko.com/zh-tw/coins/ethereum")
+  (dict "symbol" "SOL" "label" "Solana" "sub" "SOL / USD" "url" "https://www.coingecko.com/zh-tw/coins/solana")
+  (dict "symbol" "BNB" "label" "BNB" "sub" "BNB / USD" "url" "https://www.coingecko.com/zh-tw/coins/bnb")
+  (dict "symbol" "XRP" "label" "瑞波幣" "sub" "XRP / USD" "url" "https://www.coingecko.com/zh-tw/coins/xrp")
+  (dict "symbol" "DOGE" "label" "狗狗幣" "sub" "DOGE / USD" "url" "https://www.coingecko.com/zh-tw/coins/dogecoin")
+-}}
+
+<section class="tp-mkt-board" id="tp-mkt-board" data-scheme="tw" aria-label="AI 半導體類股與加密貨幣即時行情">
+  <div class="tp-mkt-head">
+    <div class="tp-mkt-tabs" role="tablist" aria-label="切換即時行情類別">
+      <button type="button" id="tp-mkt-tab-stocks" class="tp-mkt-tab is-active" role="tab" aria-selected="true" aria-controls="tp-mkt-panel-stocks" data-tab="stocks">
+        AI 半導體類股
+      </button>
+      <button type="button" id="tp-mkt-tab-crypto" class="tp-mkt-tab" role="tab" aria-selected="false" aria-controls="tp-mkt-panel-crypto" data-tab="crypto">
+        加密貨幣即時
+      </button>
+    </div>
+
+    <div class="tp-mkt-tools">
+      <span class="tp-mkt-time" id="tp-mkt-time">載入行情中…</span>
+      <button type="button" class="tp-mkt-btn" id="tp-mkt-scheme" title="切換漲跌配色習慣">紅漲綠跌</button>
+      <button type="button" class="tp-mkt-btn" id="tp-mkt-refresh" aria-label="重新整理報價" title="重新整理報價">↻</button>
+    </div>
+  </div>
+
+  {{- /* 分頁 1：AI 半導體類股 */ -}}
+  <div id="tp-mkt-panel-stocks" class="tp-mkt-grid" role="tabpanel" aria-labelledby="tp-mkt-tab-stocks">
+    {{- range $stocks }}
+    <a class="tp-mkt-card" data-kind="stock" data-symbol="{{ .symbol }}" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+      <div class="tp-mkt-top">
+        <span class="tp-mkt-name">{{ .label }}</span>
+        <span class="tp-mkt-state" data-role="state"></span>
+      </div>
+      <div class="tp-mkt-sub">{{ .sub }}</div>
+      <div class="tp-mkt-price" data-role="price">--</div>
+      <div class="tp-mkt-chg is-flat" data-role="chg">--</div>
+    </a>
+    {{- end }}
+  </div>
+
+  {{- /* 分頁 2：加密貨幣即時 */ -}}
+  <div id="tp-mkt-panel-crypto" class="tp-mkt-grid" role="tabpanel" aria-labelledby="tp-mkt-tab-crypto" hidden>
+    {{- range $cryptos }}
+    <a class="tp-mkt-card" data-kind="crypto" data-symbol="{{ .symbol }}" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+      <div class="tp-mkt-top">
+        <span class="tp-mkt-name">{{ .label }}</span>
+        <span class="tp-mkt-state" data-role="state">24H</span>
+      </div>
+      <div class="tp-mkt-sub">{{ .sub }}</div>
+      <div class="tp-mkt-price" data-role="price">--</div>
+      <div class="tp-mkt-chg is-flat" data-role="chg">--</div>
+    </a>
+    {{- end }}
+  </div>
+</section>
+
+<script>
+  (function () {
+    var board = document.getElementById("tp-mkt-board");
+    if (!board) return;
+
+    var tabBtns = Array.prototype.slice.call(board.querySelectorAll(".tp-mkt-tab"));
+    var panels = {
+      stocks: document.getElementById("tp-mkt-panel-stocks"),
+      crypto: document.getElementById("tp-mkt-panel-crypto")
+    };
+    var timeEl = document.getElementById("tp-mkt-time");
+    var schemeBtn = document.getElementById("tp-mkt-scheme");
+    var refreshBtn = document.getElementById("tp-mkt-refresh");
+
+    // 1. 讀取使用者偏好的漲跌配色（tw=紅漲綠跌、intl=綠漲紅跌）
+    var scheme = "tw";
+    try {
+      var savedScheme = localStorage.getItem("tp_mkt_scheme");
+      if (savedScheme === "intl" || savedScheme === "tw") scheme = savedScheme;
+    } catch (e) {}
+
+    function applyScheme(next) {
+      scheme = next;
+      board.setAttribute("data-scheme", scheme);
+      if (schemeBtn) {
+        schemeBtn.textContent = scheme === "tw" ? "紅漲綠跌" : "綠漲紅跌";
+      }
+      try { localStorage.setItem("tp_mkt_scheme", scheme); } catch (e) {}
+    }
+    applyScheme(scheme);
+
+    if (schemeBtn) {
+      schemeBtn.addEventListener("click", function () {
+        applyScheme(scheme === "tw" ? "intl" : "tw");
+      });
+    }
+
+    // 2. 分頁切換（記住最後停留分頁）
+    function switchTab(key) {
+      if (!panels[key]) key = "stocks";
+      tabBtns.forEach(function (btn) {
+        var active = btn.getAttribute("data-tab") === key;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      Object.keys(panels).forEach(function (k) {
+        if (panels[k]) panels[k].hidden = k !== key;
+      });
+      try { localStorage.setItem("tp_mkt_tab", key); } catch (e) {}
+    }
+
+    tabBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        switchTab(btn.getAttribute("data-tab"));
+      });
+    });
+
+    try {
+      var savedTab = localStorage.getItem("tp_mkt_tab");
+      if (savedTab === "crypto") switchTab("crypto");
+    } catch (e) {}
+
+    // 3. 格式化價格與漲跌幅
+    function fmtPrice(val, currency, kind) {
+      if (typeof val !== "number" || !isFinite(val)) return "--";
+      if (currency === "TWD") {
+        var maxDec = val >= 100 ? 1 : 2;
+        return "NT$" + val.toLocaleString("en-US", {
+          minimumFractionDigits: 0,
+          maximumFractionDigits: maxDec
+        });
+      }
+      if (kind === "crypto") {
+        if (val >= 1000) {
+          return "$" + val.toLocaleString("en-US", { maximumFractionDigits: 0 });
+        }
+        if (val >= 1) {
+          return "$" + val.toLocaleString("en-US", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+          });
+        }
+        return "$" + val.toLocaleString("en-US", {
+          minimumFractionDigits: 4,
+          maximumFractionDigits: 4
+        });
+      }
+      return "$" + val.toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function updateCards(kind, list) {
+      if (!Array.isArray(list)) return;
+      var bySym = {};
+      list.forEach(function (item) {
+        if (item && item.symbol) bySym[item.symbol] = item;
+      });
+
+      var cards = board.querySelectorAll('.tp-mkt-card[data-kind="' + kind + '"]');
+      cards.forEach(function (card) {
+        var sym = card.getAttribute("data-symbol");
+        var item = bySym[sym];
+        if (!item) return;
+
+        var priceEl = card.querySelector('[data-role="price"]');
+        var chgEl = card.querySelector('[data-role="chg"]');
+        var stateEl = card.querySelector('[data-role="state"]');
+
+        if (stateEl && item.state) {
+          stateEl.textContent = item.state;
+        }
+        if (priceEl) {
+          priceEl.textContent = fmtPrice(item.price, item.currency, kind);
+        }
+        if (chgEl) {
+          var pct = item.changePct;
+          if (typeof pct === "number" && isFinite(pct)) {
+            var cls = "is-flat";
+            var arrow = "";
+            if (pct > 0.005) {
+              cls = "is-up";
+              arrow = "▲ +";
+            } else if (pct < -0.005) {
+              cls = "is-down";
+              arrow = "▼ ";
+            }
+            chgEl.className = "tp-mkt-chg " + cls;
+            chgEl.textContent = arrow + pct.toFixed(2) + "%";
+          } else {
+            chgEl.className = "tp-mkt-chg is-flat";
+            chgEl.textContent = "--";
+          }
+        }
+      });
+    }
+
+    function renderPayload(data) {
+      if (!data) return;
+      updateCards("stock", data.stocks);
+      updateCards("crypto", data.crypto);
+      if (timeEl && data.updatedAt) {
+        timeEl.textContent = "更新 " + data.updatedAt;
+      }
+    }
+
+    // 先讀取本地端上次報價（避免重新整理時閃白）
+    try {
+      var cachedRaw = localStorage.getItem("tp_mkt_last_data");
+      if (cachedRaw) renderPayload(JSON.parse(cachedRaw));
+    } catch (e) {}
+
+    var loading = false;
+    function fetchMarket() {
+      if (loading) return;
+      loading = true;
+      if (refreshBtn) refreshBtn.classList.add("is-spin");
+
+      fetch("/api/market")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (data && data.ok) {
+            renderPayload(data);
+            try { localStorage.setItem("tp_mkt_last_data", JSON.stringify(data)); } catch (e) {}
+          } else if (timeEl && timeEl.textContent === "載入行情中…") {
+            timeEl.textContent = "報價暫時無法取得";
+          }
+        })
+        .catch(function () {
+          if (timeEl && timeEl.textContent === "載入行情中…") {
+            timeEl.textContent = "連線逾時，請稍後重試";
+          }
+        })
+        .finally(function () {
+          loading = false;
+          if (refreshBtn) refreshBtn.classList.remove("is-spin");
+        });
+    }
+
+    if (refreshBtn) {
+      refreshBtn.addEventListener("click", fetchMarket);
+    }
+
+    fetchMarket();
+
+    // 停留在前景分頁時每 60 秒自動刷新
+    setInterval(function () {
+      if (document.visibilityState === "visible") {
+        fetchMarket();
+      }
+    }, 60000);
+  })();
+</script>

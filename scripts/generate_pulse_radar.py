@@ -17,8 +17,6 @@ TW_TZ = timezone(timedelta(hours=8))
 
 MODEL_CANDIDATES = [
     "gemini-3.5-flash-lite",
-    "gemini-2.5-flash",
-    "gemini-2.5-flash-lite",
 ]
 
 # 固定五維雷達軸線名稱（順序對應前端五角形頂點）
@@ -345,29 +343,39 @@ def validate_and_normalize(raw_data: object, posts: list[dict]) -> tuple[bool, s
 
 def generate_ai_radar(client: genai.Client, posts: list[dict], now_tw: datetime) -> dict | None:
     prompt = build_prompt(posts, now_tw)
+    retry_waits = [12, 25, 40]  # 遇 503/429 尖峰塞車時的退避等待秒數
+
     for model_name in MODEL_CANDIDATES:
-        try:
-            print(f"[RADAR] 使用模型 {model_name} 分析 {len(posts)} 篇站內快訊...")
-            resp = client.models.generate_content(
-                model=model_name,
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    temperature=0.25,
-                    response_mime_type="application/json",
-                ),
-            )
-            raw = getattr(resp, "text", None)
-            if not raw:
-                raise ValueError("模型回傳空內容")
-            parsed = extract_json_object(raw)
-            ok, reason, normalized = validate_and_normalize(parsed, posts)
-            if not ok:
-                raise ValueError(f"驗證未通過：{reason}")
-            print(f"[RADAR] 模型 {model_name} 分析成功（情緒指數：{normalized['sentiment_score']}）")
-            return normalized
-        except Exception as e:
-            print(f"[RADAR] 模型 {model_name} 失敗，嘗試下一個備援：{e}", file=sys.stderr)
-            time.sleep(2)
+        max_attempts = len(retry_waits) + 1
+        for attempt in range(1, max_attempts + 1):
+            try:
+                print(f"[RADAR] 使用模型 {model_name} 分析 {len(posts)} 篇站內快訊（第 {attempt}/{max_attempts} 次）...")
+                resp = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        temperature=0.25,
+                        response_mime_type="application/json",
+                    ),
+                )
+                raw = getattr(resp, "text", None)
+                if not raw:
+                    raise ValueError("模型回傳空內容")
+                parsed = extract_json_object(raw)
+                ok, reason, normalized = validate_and_normalize(parsed, posts)
+                if not ok:
+                    raise ValueError(f"驗證未通過：{reason}")
+                print(f"[RADAR] 模型 {model_name} 分析成功（情緒指數：{normalized['sentiment_score']}）")
+                return normalized
+            except Exception as e:
+                err_msg = str(e)
+                print(f"[RADAR] 模型 {model_name} 第 {attempt} 次失敗：{err_msg}", file=sys.stderr)
+                if "404" in err_msg or "NOT_FOUND" in err_msg:
+                    break
+                if attempt < max_attempts:
+                    wait_sec = retry_waits[attempt - 1]
+                    print(f"[RADAR] 模型忙碌或暫時失敗，等待 {wait_sec} 秒後重試...")
+                    time.sleep(wait_sec)
     return None
 
 

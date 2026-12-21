@@ -4261,3 +4261,213 @@ article.post-single .post-content img.tp-zoomable:hover {
 :is([data-theme="dark"], .dark) .tp-quiz-stats {
   color: #38bdf8;
 }
+
+/* ===== 首頁即時行情看板（AI 半導體類股 & 加密貨幣） ===== */
+.tp-mkt-board {
+  margin: 12px 0 8px 0;
+  padding: 13px 15px 15px 15px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.tp-mkt-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.tp-mkt-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tp-mkt-tab {
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.tp-mkt-tab:hover {
+  border-color: #0369a1;
+  color: #0369a1;
+}
+
+.tp-mkt-tab.is-active {
+  background: #0369a1;
+  border-color: #0369a1;
+  color: #ffffff !important;
+}
+
+.tp-mkt-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tp-mkt-time {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.tp-mkt-btn {
+  padding: 3px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.tp-mkt-btn:hover {
+  border-color: #0369a1;
+  color: #0369a1;
+}
+
+.tp-mkt-btn.is-spin {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.tp-mkt-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tp-mkt-grid[hidden] {
+  display: none !important;
+}
+
+.tp-mkt-card {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 11px;
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: none !important;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+
+.tp-mkt-card:hover {
+  border-color: #0369a1;
+  transform: translateY(-1px);
+}
+
+.tp-mkt-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.tp-mkt-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tp-mkt-state {
+  flex: 0 0 auto;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #4b5563;
+}
+
+.tp-mkt-sub {
+  font-size: 11px;
+  color: #64748b;
+  margin-bottom: 6px;
+}
+
+.tp-mkt-price {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+.tp-mkt-chg {
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-mkt-chg.is-flat {
+  color: #64748b;
+}
+
+/* 漲跌顏色：tw = 紅漲綠跌，intl = 綠漲紅跌 */
+.tp-mkt-board[data-scheme="tw"] .tp-mkt-chg.is-up,
+.tp-mkt-board[data-scheme="intl"] .tp-mkt-chg.is-down {
+  color: #dc2626;
+}
+
+.tp-mkt-board[data-scheme="tw"] .tp-mkt-chg.is-down,
+.tp-mkt-board[data-scheme="intl"] .tp-mkt-chg.is-up {
+  color: #059669;
+}
+
+/* 深色模式高對比修正 */
+:is([data-theme="dark"], .dark) .tp-mkt-time,
+:is([data-theme="dark"], .dark) .tp-mkt-state,
+:is([data-theme="dark"], .dark) .tp-mkt-sub,
+:is([data-theme="dark"], .dark) .tp-mkt-chg.is-flat {
+  color: #cbd5e1;
+}
+
+:is([data-theme="dark"], .dark) .tp-mkt-tab:hover,
+:is([data-theme="dark"], .dark) .tp-mkt-btn:hover {
+  border-color: #38bdf8;
+  color: #38bdf8;
+}
+
+:is([data-theme="dark"], .dark) .tp-mkt-card:hover {
+  border-color: #38bdf8;
+}
+
+:is([data-theme="dark"], .dark) .tp-mkt-board[data-scheme="tw"] .tp-mkt-chg.is-up,
+:is([data-theme="dark"], .dark) .tp-mkt-board[data-scheme="intl"] .tp-mkt-chg.is-down {
+  color: #f87171;
+}
+
+:is([data-theme="dark"], .dark) .tp-mkt-board[data-scheme="tw"] .tp-mkt-chg.is-down,
+:is([data-theme="dark"], .dark) .tp-mkt-board[data-scheme="intl"] .tp-mkt-chg.is-up {
+  color: #34d399;
+}
+
+@media (max-width: 900px) {
+  .tp-mkt-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .tp-mkt-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tp-mkt-tools {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

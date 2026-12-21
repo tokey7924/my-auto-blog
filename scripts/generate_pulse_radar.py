@@ -341,11 +341,47 @@ def validate_and_normalize(raw_data: object, posts: list[dict]) -> tuple[bool, s
     }
 
 
+def discover_backup_models(client: genai.Client, primary_models: list[str], max_total: int = 4) -> list[str]:
+    candidates = list(primary_models)
+    skip_tokens = (
+        "embedding", "imagen", "veo", "tts", "audio", "live", "image",
+        "robotics", "computer-use", "deep-research", "aqa", "2.5", "1.5", "1.0",
+    )
+    try:
+        found = []
+        for m in client.models.list():
+            name = str(getattr(m, "name", "") or "").replace("models/", "").strip()
+            if not name.startswith("gemini-") or name in candidates:
+                continue
+            low = name.lower()
+            if any(tok in low for tok in skip_tokens):
+                continue
+            actions = (
+                getattr(m, "supported_actions", None)
+                or getattr(m, "supported_generation_methods", None)
+                or []
+            )
+            if actions and "generateContent" not in actions:
+                continue
+            found.append(name)
+        found.sort(key=lambda x: ("flash" not in x.lower(), "lite" not in x.lower(), x))
+        for name in found:
+            if len(candidates) >= max_total:
+                break
+            candidates.append(name)
+    except Exception as e:
+        print(f"[RADAR] 自動偵測備援模型略過：{e}")
+    return candidates
+
+
 def generate_ai_radar(client: genai.Client, posts: list[dict], now_tw: datetime) -> dict | None:
     prompt = build_prompt(posts, now_tw)
     retry_waits = [12, 25, 40]  # 遇 503/429 尖峰塞車時的退避等待秒數
 
-    for model_name in MODEL_CANDIDATES:
+    models_to_try = discover_backup_models(client, MODEL_CANDIDATES)
+    print(f"[RADAR] 本次啟用模型清單：{models_to_try}")
+
+    for model_name in models_to_try:
         max_attempts = len(retry_waits) + 1
         for attempt in range(1, max_attempts + 1):
             try:

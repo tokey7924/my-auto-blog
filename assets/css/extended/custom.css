@@ -4767,3 +4767,43 @@ article.post-single .post-content img.tp-zoomable:hover {
     font-size: 13px;
   }
 }
+
+/* ===== 導覽列「AI 工具導覽」重點引流微亮點 ===== */
+#menu a[href*="/ai-tools"] {
+  color: #0f766e;
+  font-weight: 700;
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.08) 0%, rgba(16, 185, 129, 0.13) 100%);
+  border-color: rgba(16, 185, 129, 0.32);
+}
+
+#menu a[href*="/ai-tools"]::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0284c7, #10b981);
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.55);
+  flex: 0 0 auto;
+}
+
+#menu a[href*="/ai-tools"]:hover,
+#menu a[href*="/ai-tools"]:has(.active) {
+  color: #065f46;
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.14) 0%, rgba(16, 185, 129, 0.22) 100%);
+  border-color: rgba(16, 185, 129, 0.55);
+}
+
+:is([data-theme="dark"], .dark) #menu a[href*="/ai-tools"] {
+  color: #6ee7b7;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.12) 0%, rgba(16, 185, 129, 0.18) 100%);
+  border-color: rgba(52, 211, 153, 0.38);
+}
+
+:is([data-theme="dark"], .dark) #menu a[href*="/ai-tools"]:hover,
+:is([data-theme="dark"], .dark) #menu a[href*="/ai-tools"]:has(.active) {
+  color: #a7f3d0;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.2) 0%, rgba(16, 185, 129, 0.28) 100%);
+  border-color: rgba(52, 211, 153, 0.65);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+}

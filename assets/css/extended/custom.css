@@ -3118,3 +3118,632 @@ article.post-single .post-content img.tp-zoomable:hover {
     margin-left: 0;
   }
 }
+
+/* ===== 科技脈動風向儀（/trends/ 與首頁精簡條） ===== */
+.tp-radar-page {
+  margin: 8px 0 40px 0;
+}
+
+.tp-radar-takeaway {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 15px;
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-left: 4px solid #0369a1;
+  border-radius: 8px;
+}
+
+.tp-radar-takeaway-tag {
+  flex: 0 0 auto;
+  padding: 2px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  background: #0369a1;
+  border-radius: 999px;
+  margin-top: 2px;
+}
+
+.tp-radar-takeaway p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.tp-radar-top-grid,
+.tp-radar-bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.tp-radar-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 22px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.tp-radar-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.tp-radar-h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.tp-radar-meta {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+/* 情緒半圓溫度計 SVG */
+.tp-gauge-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 6px 0 12px 0;
+}
+
+.tp-gauge-svg {
+  width: 100%;
+  max-width: 270px;
+  height: auto;
+}
+
+.tp-gauge-track {
+  stroke: #e2e8f0;
+}
+
+.tp-gauge-num {
+  font-size: 38px;
+  font-weight: 800;
+  fill: var(--primary);
+}
+
+.tp-gauge-label {
+  font-size: 14px;
+  font-weight: 700;
+  fill: #0369a1;
+}
+
+.tp-gauge-axis {
+  font-size: 11px;
+  font-weight: 600;
+  fill: #4b5563;
+}
+
+.tp-cat-mix {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.tp-cat-mix-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #4b5563;
+  margin-bottom: 8px;
+}
+
+.tp-cat-mix-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tp-cat-mix-pill {
+  padding: 3px 10px;
+  font-size: 12px;
+  color: var(--primary);
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+/* 五維雷達圖 SVG */
+.tp-pent-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1 1 auto;
+}
+
+.tp-pent-svg {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+}
+
+.tp-pent-grid {
+  fill: none;
+  stroke: #cbd5e1;
+  stroke-width: 1;
+}
+
+.tp-pent-axis {
+  stroke: #cbd5e1;
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.tp-pent-area {
+  fill: rgba(3, 105, 161, 0.22);
+  stroke: #0369a1;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.tp-pent-dot {
+  fill: #0369a1;
+  stroke: var(--entry);
+  stroke-width: 2;
+}
+
+.tp-pent-lbl {
+  font-size: 12.5px;
+  font-weight: 700;
+  fill: var(--primary);
+}
+
+.tp-pent-val {
+  font-size: 11.5px;
+  font-weight: 700;
+  fill: #0369a1;
+}
+
+/* 五大領域短評列 */
+.tp-radar-sector-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.tp-sector-mini {
+  padding: 12px 13px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.tp-sector-mini-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 13.5px;
+  color: var(--primary);
+}
+
+.tp-sector-mini-score {
+  font-weight: 800;
+  color: #0369a1;
+}
+
+.tp-sector-mini p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #4b5563;
+}
+
+/* 熱門議題溫度卡片 */
+.tp-hot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tp-hot-card {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.tp-hot-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.tp-hot-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.tp-hot-rank {
+  font-size: 13px;
+  font-weight: 800;
+  color: #0369a1;
+}
+
+.tp-hot-name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--primary);
+}
+
+.tp-sent-badge {
+  flex: 0 0 auto;
+  padding: 2px 9px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.tp-sent-bullish { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+.tp-sent-neutral { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+.tp-sent-cautious { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+
+.tp-hot-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.tp-hot-bar {
+  flex: 1 1 auto;
+  height: 7px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.tp-hot-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #0369a1, #38bdf8);
+  border-radius: 999px;
+}
+
+.tp-hot-score {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 700;
+  color: #4b5563;
+}
+
+.tp-hot-brief {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--primary);
+  flex: 1 1 auto;
+}
+
+.tp-hot-link {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0369a1;
+  text-decoration: none;
+  box-shadow: none !important;
+}
+
+.tp-hot-link:hover {
+  text-decoration: underline;
+}
+
+/* 近 7 日柱狀圖 */
+.tp-daily-chart {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  align-items: end;
+  min-height: 175px;
+  padding-top: 8px;
+}
+
+.tp-daily-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+}
+
+.tp-daily-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.tp-daily-track {
+  width: 100%;
+  max-width: 28px;
+  height: 115px;
+  display: flex;
+  align-items: flex-end;
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.tp-daily-fill {
+  width: 100%;
+  background: #0369a1;
+  border-radius: 4px 4px 0 0;
+}
+
+.tp-daily-date {
+  font-size: 11.5px;
+  color: #4b5563;
+}
+
+/* 觀察點清單 */
+.tp-watch-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tp-watch-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.tp-watch-list strong {
+  display: block;
+  font-size: 14.5px;
+  color: var(--primary);
+  margin-bottom: 2px;
+}
+
+.tp-watch-list p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #4b5563;
+}
+
+.tp-sig-pill {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border-radius: 6px;
+  margin-top: 2px;
+}
+
+.tp-sig-opp { background: #ecfdf5; color: #047857; }
+.tp-sig-risk { background: #fef2f2; color: #b91c1c; }
+.tp-sig-trend { background: #e0f2fe; color: #0369a1; }
+
+/* 首頁精簡版風向條 */
+.tp-home-radar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 14px 0 6px 0;
+  padding: 13px 16px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-left: 4px solid #0369a1;
+  border-radius: 10px;
+}
+
+.tp-home-radar-left {
+  flex: 0 0 auto;
+  padding-right: 14px;
+  border-right: 1px solid var(--border);
+}
+
+.tp-home-radar-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #0369a1;
+  margin-bottom: 2px;
+}
+
+.tp-home-radar-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #10b981;
+}
+
+.tp-home-radar-score strong {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.tp-home-radar-score span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.tp-home-radar-mid {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.tp-home-radar-sum {
+  margin: 0 0 6px 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--primary);
+}
+
+.tp-home-radar-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tp-home-radar-chip {
+  padding: 2px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: none !important;
+}
+
+.tp-home-radar-chip:hover {
+  border-color: #0369a1;
+  color: #0369a1;
+}
+
+.tp-home-radar-go {
+  flex: 0 0 auto;
+  padding: 7px 13px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff !important;
+  background: #0369a1;
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: none !important;
+  white-space: nowrap;
+}
+
+/* 深色模式高對比修正 */
+:is([data-theme="dark"], .dark) .tp-radar-meta,
+:is([data-theme="dark"], .dark) .tp-cat-mix-title,
+:is([data-theme="dark"], .dark) .tp-sector-mini p,
+:is([data-theme="dark"], .dark) .tp-hot-score,
+:is([data-theme="dark"], .dark) .tp-daily-date,
+:is([data-theme="dark"], .dark) .tp-watch-list p,
+:is([data-theme="dark"], .dark) .tp-home-radar-score span {
+  color: #cbd5e1;
+}
+
+:is([data-theme="dark"], .dark) .tp-gauge-track {
+  stroke: #334155;
+}
+
+:is([data-theme="dark"], .dark) .tp-gauge-axis {
+  fill: #cbd5e1;
+}
+
+:is([data-theme="dark"], .dark) .tp-gauge-label,
+:is([data-theme="dark"], .dark) .tp-pent-val {
+  fill: #38bdf8;
+}
+
+:is([data-theme="dark"], .dark) .tp-pent-grid,
+:is([data-theme="dark"], .dark) .tp-pent-axis {
+  stroke: #475569;
+}
+
+:is([data-theme="dark"], .dark) .tp-pent-area {
+  fill: rgba(56, 189, 248, 0.22);
+  stroke: #38bdf8;
+}
+
+:is([data-theme="dark"], .dark) .tp-pent-dot {
+  fill: #38bdf8;
+}
+
+:is([data-theme="dark"], .dark) .tp-sector-mini-score,
+:is([data-theme="dark"], .dark) .tp-hot-rank,
+:is([data-theme="dark"], .dark) .tp-hot-link,
+:is([data-theme="dark"], .dark) .tp-home-radar-badge {
+  color: #38bdf8;
+}
+
+:is([data-theme="dark"], .dark) .tp-radar-takeaway,
+:is([data-theme="dark"], .dark) .tp-home-radar {
+  border-left-color: #38bdf8;
+}
+
+:is([data-theme="dark"], .dark) .tp-daily-fill {
+  background: #38bdf8;
+}
+
+:is([data-theme="dark"], .dark) .tp-sent-bullish,
+:is([data-theme="dark"], .dark) .tp-sig-opp {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+  border-color: rgba(110, 231, 183, 0.4);
+}
+
+:is([data-theme="dark"], .dark) .tp-sent-neutral {
+  background: rgba(148, 163, 184, 0.2);
+  color: #e2e8f0;
+  border-color: rgba(148, 163, 184, 0.35);
+}
+
+:is([data-theme="dark"], .dark) .tp-sent-cautious,
+:is([data-theme="dark"], .dark) .tp-sig-risk {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+  border-color: rgba(252, 165, 165, 0.4);
+}
+
+:is([data-theme="dark"], .dark) .tp-sig-trend {
+  background: rgba(56, 189, 248, 0.2);
+  color: #7dd3fc;
+}
+
+:is([data-theme="dark"], .dark) .tp-home-radar-chip:hover {
+  border-color: #38bdf8;
+  color: #38bdf8;
+}
+
+@media (max-width: 820px) {
+  .tp-radar-top-grid,
+  .tp-radar-bottom-grid,
+  .tp-hot-grid {
+    grid-template-columns: 1fr;
+  }
+  .tp-radar-sector-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tp-home-radar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .tp-home-radar-left {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-right: 0;
+    padding-bottom: 8px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .tp-home-radar-go {
+    text-align: center;
+  }
+}

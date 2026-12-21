@@ -9,8 +9,10 @@ from google import genai
 from google.genai import types
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-DATA_PATH = ROOT_DIR / "data" / "ai_directory.json"
-PAGE_PATH = ROOT_DIR / "content" / "ai-tools.md"
+DIR_DATA_PATH = ROOT_DIR / "data" / "ai_directory.json"
+DIR_PAGE_PATH = ROOT_DIR / "content" / "ai-tools.md"
+CALC_DATA_PATH = ROOT_DIR / "data" / "ai_calculator.json"
+CALC_PAGE_PATH = ROOT_DIR / "content" / "ai-calculator.md"
 POSTS_DIR = ROOT_DIR / "content" / "posts"
 
 TW_TZ = timezone(timedelta(hours=8))
@@ -23,6 +25,10 @@ FALLBACK_MODELS = [
 ]
 
 VALID_TIERS = {"free", "oss", "paid"}
+
+
+def is_number(val: object) -> bool:
+    return isinstance(val, (int, float)) and not isinstance(val, bool)
 
 
 def collect_recent_ai_headlines(limit: int = 20) -> list[str]:
@@ -66,11 +72,10 @@ def is_valid_https_url(url: object) -> bool:
 
 
 def validate_directory(data: object) -> tuple[bool, str]:
-    """嚴格驗證 JSON 結構，確保絕對不會破壞 Hugo 建置或頁面排版"""
+    """嚴格驗證 ai_directory.json 結構，確保不破壞導覽頁建置與篩選"""
     if not isinstance(data, dict):
         return False, "根節點不是 JSON 物件"
 
-    # 1. categories
     categories = data.get("categories")
     if not isinstance(categories, list) or len(categories) < 4:
         return False, "categories 欄位缺失或少於 4 項"
@@ -80,7 +85,6 @@ def validate_directory(data: object) -> tuple[bool, str]:
             return False, "categories 含有空白項目"
         cat_set.add(c.strip())
 
-    # 2. models
     models = data.get("models")
     if not isinstance(models, list) or len(models) < 5:
         return False, "models 欄位缺失或少於 5 項"
@@ -93,7 +97,6 @@ def validate_directory(data: object) -> tuple[bool, str]:
         if not is_valid_https_url(m.get("url")):
             return False, f"models[{idx}].url 非合法 https 網址"
 
-    # 3. tools
     tools = data.get("tools")
     if not isinstance(tools, list) or len(tools) < 10:
         return False, "tools 欄位缺失或少於 10 項"
@@ -113,7 +116,6 @@ def validate_directory(data: object) -> tuple[bool, str]:
         if not is_valid_https_url(t.get("url")):
             return False, f"tools[{idx}].url 非合法 https 網址"
 
-    # 4. faqs
     faqs = data.get("faqs")
     if not isinstance(faqs, list) or len(faqs) < 3:
         return False, "faqs 欄位缺失或少於 3 題"
@@ -128,7 +130,72 @@ def validate_directory(data: object) -> tuple[bool, str]:
     return True, "OK"
 
 
-def build_prompt(current_data: dict, recent_headlines: list[str], ym_str: str) -> str:
+def validate_calculator(data: object) -> tuple[bool, str]:
+    """嚴格驗證 ai_calculator.json 結構與數值合理性，防止前端試算表出錯"""
+    if not isinstance(data, dict):
+        return False, "根節點不是 JSON 物件"
+
+    fx = data.get("default_fx_twd")
+    if not is_number(fx) or not (20.0 <= float(fx) <= 50.0):
+        return False, f"default_fx_twd ({fx}) 超出合理台幣匯率區間"
+    data["default_fx_twd"] = round(float(fx), 2)
+
+    ratio = data.get("zh_char_to_token")
+    if not is_number(ratio) or not (1.0 <= float(ratio) <= 3.0):
+        return False, f"zh_char_to_token ({ratio}) 超出合理區間"
+    data["zh_char_to_token"] = round(float(ratio), 2)
+
+    api_models = data.get("api_models")
+    if not isinstance(api_models, list) or len(api_models) < 6:
+        return False, "api_models 欄位缺失或少於 6 項"
+    for idx, m in enumerate(api_models):
+        if not isinstance(m, dict):
+            return False, f"api_models[{idx}] 不是物件"
+        for k in ("name", "provider", "tier", "note"):
+            if not isinstance(m.get(k), str) or not m[k].strip():
+                return False, f"api_models[{idx}].{k} 缺失或為空"
+        in_p = m.get("input_per_1m")
+        out_p = m.get("output_per_1m")
+        if not is_number(in_p) or not (0.0 <= float(in_p) <= 200.0):
+            return False, f"api_models[{idx}].input_per_1m ({in_p}) 數值異常"
+        if not is_number(out_p) or not (0.0 <= float(out_p) <= 500.0):
+            return False, f"api_models[{idx}].output_per_1m ({out_p}) 數值異常"
+        m["input_per_1m"] = round(float(in_p), 3)
+        m["output_per_1m"] = round(float(out_p), 3)
+
+    local_tiers = data.get("local_tiers")
+    if not isinstance(local_tiers, list) or len(local_tiers) < 4:
+        return False, "local_tiers 欄位缺失或少於 4 項"
+    for idx, t in enumerate(local_tiers):
+        if not isinstance(t, dict):
+            return False, f"local_tiers[{idx}] 不是物件"
+        for k in ("label", "examples", "use_case", "ollama_cmd"):
+            if not isinstance(t.get(k), str) or not t[k].strip():
+                return False, f"local_tiers[{idx}].{k} 缺失或為空"
+        params = t.get("params")
+        if not is_number(params) or not (1 <= float(params) <= 1000):
+            return False, f"local_tiers[{idx}].params ({params}) 數值異常"
+        t["params"] = int(round(float(params)))
+        cmd = t["ollama_cmd"].strip()
+        if not cmd.startswith("ollama run ") or "\n" in cmd or len(cmd) > 80:
+            return False, f"local_tiers[{idx}].ollama_cmd ({cmd}) 格式不合法"
+        t["ollama_cmd"] = cmd
+
+    faqs = data.get("faqs")
+    if not isinstance(faqs, list) or len(faqs) < 3:
+        return False, "faqs 欄位缺失或少於 3 題"
+    for idx, f in enumerate(faqs):
+        if not isinstance(f, dict):
+            return False, f"faqs[{idx}] 不是物件"
+        if not isinstance(f.get("q"), str) or not f["q"].strip():
+            return False, f"faqs[{idx}].q 缺失"
+        if not isinstance(f.get("a"), str) or not f["a"].strip():
+            return False, f"faqs[{idx}].a 缺失"
+
+    return True, "OK"
+
+
+def build_directory_prompt(current_data: dict, recent_headlines: list[str], ym_str: str) -> str:
     headlines_block = "\n".join(recent_headlines) if recent_headlines else "（無近期標題）"
     current_json = json.dumps(current_data, ensure_ascii=False, indent=2)
 
@@ -138,7 +205,7 @@ def build_prompt(current_data: dict, recent_headlines: list[str], ym_str: str) -
 【更新規則（務必嚴格遵守）】
 1. 全文使用台灣繁體中文與台灣科技圈慣用語（例如：軟體、影片、算力、開源、本機）。
 2. `updated` 必須固定設為 `"{ym_str}"`。
-3. `models` 維持 6～7 個台灣讀者最常使用的主流模型家族（如 Google Gemini、OpenAI ChatGPT/GPT、Anthropic Claude、DeepSeek、Meta Llama、xAI Grok 等），請將 `strength`、`free_tier`、`best_for` 更新為目前最新世代與實際特色，語句精煉不誇大。
+3. `models` 維持 6～7 個台灣讀者最常使用的主流模型家族（如 Google Gemini、OpenAI ChatGPT/GPT、Anthropic Claude、DeepSeek、Meta Llama、xAI Grok 等），將 `strength`、`free_tier`、`best_for` 更新為目前最新世代與實際特色，語句精煉不誇大。
 4. `categories` 維持這 6 個分類名稱不變：`["對話與寫作", "搜尋與研究", "程式開發", "圖像與設計", "影音與語音", "本機與開源"]`。
 5. `tools` 維持 14～16 個高實用度工具：
    - 保留核心主流工具並更新過時描述，可適度替換或新增 1～2 個近期爆紅且穩定的工具。
@@ -157,25 +224,52 @@ def build_prompt(current_data: dict, recent_headlines: list[str], ym_str: str) -
 """
 
 
-def generate_updated_directory(client: genai.Client, prompt: str) -> dict:
+def build_calculator_prompt(current_data: dict, recent_headlines: list[str], ym_str: str) -> str:
+    headlines_block = "\n".join(recent_headlines) if recent_headlines else "（無近期標題）"
+    current_json = json.dumps(current_data, ensure_ascii=False, indent=2)
+
+    return f"""你是台灣專業科技媒體《科技脈動 TechPulse》的主編，現在是 {ym_str}。
+請透過搜尋查核最新資訊，校訂並更新下方這份互動式計算機資料檔（data/ai_calculator.json），確保 API 費率、台幣匯率與本機開源大模型代表清單皆反映最新現況。
+
+【更新規則（務必嚴格遵守）】
+1. 全文使用台灣繁體中文與台灣科技圈慣用語。
+2. `updated` 必須固定設為 `"{ym_str}"`。
+3. `default_fx_twd` 請更新為目前接近市場行情的美元兌新台幣匯率數字（例如 32.5），`zh_char_to_token` 維持 `1.6`。
+4. `api_models` 維持 8～10 個台灣開發者最常比較的代表性 API 模型（涵蓋 Google Gemini、OpenAI、Anthropic Claude、DeepSeek 等輕量、主力與旗艦級距）：
+   - `input_per_1m` 與 `output_per_1m` 必須為純數字（單位：美元 / 百萬標準 Tokens，嚴禁加上 `$` 符號或文字）。
+   - 若主流模型已換代（例如最新世代 Flash / GPT / Claude / DeepSeek），請更新名稱與對應官方標準單價；查不到確切新價時保留現有可靠參考值，勿憑空杜撰。
+5. `local_tiers` 維持 5 個本機參數級距（約 4B、8B、14B、32B、70B）：
+   - `params` 必須是純整數。
+   - 更新 `examples` 與 `ollama_cmd` 為目前 Ollama 官方庫中最新且繁中表現優良的熱門開源模型（`ollama_cmd` 必須以 `"ollama run "` 開頭且為真實存在於 Ollama Library 的名稱）。
+6. `faqs` 維持 4 題與 API 計費、Token 換算、Ollama 量化或顯卡／Mac 記憶體選擇相關的實用問答。
+7. 僅輸出合法的純 JSON 物件，不要加任何前言、結語或額外說明文字。
+
+【本站近期最新報導標題參考】
+{headlines_block}
+
+【目前現有資料檔（請以此為基礎校訂更新）】
+{current_json}
+"""
+
+
+def generate_validated_json(client: genai.Client, prompt: str, validator_fn, label: str) -> dict:
     last_err = None
 
     for model_name in FALLBACK_MODELS:
-        # 優先嘗試：啟用 Google Search 連網查核最新模型與工具資訊
         modes = [
             ("search", types.GenerateContentConfig(
-                temperature=0.3,
+                temperature=0.25,
                 tools=[types.Tool(google_search=types.GoogleSearch())],
             )),
             ("json", types.GenerateContentConfig(
-                temperature=0.3,
+                temperature=0.25,
                 response_mime_type="application/json",
             )),
         ]
 
         for mode_label, cfg in modes:
             try:
-                print(f"[AI-DIR] 嘗試模型 {model_name}（模式：{mode_label}）...")
+                print(f"[{label}] 嘗試模型 {model_name}（模式：{mode_label}）...")
                 resp = client.models.generate_content(
                     model=model_name,
                     contents=prompt,
@@ -186,26 +280,26 @@ def generate_updated_directory(client: genai.Client, prompt: str) -> dict:
                     raise ValueError("模型回傳空內容")
 
                 parsed = extract_json_object(raw)
-                ok, reason = validate_directory(parsed)
+                ok, reason = validator_fn(parsed)
                 if not ok:
                     raise ValueError(f"JSON 驗證未通過：{reason}")
 
-                print(f"[AI-DIR] 模型 {model_name}（{mode_label}）產出並驗證成功！")
+                print(f"[{label}] 模型 {model_name}（{mode_label}）產出並驗證成功！")
                 return parsed
             except Exception as e:
                 last_err = e
-                print(f"[AI-DIR] 模型 {model_name}（{mode_label}）失敗：{e}", file=sys.stderr)
+                print(f"[{label}] 模型 {model_name}（{mode_label}）失敗：{e}", file=sys.stderr)
                 time.sleep(2)
 
-    raise RuntimeError(f"所有備援模型皆無法產出合法資料：{last_err}")
+    raise RuntimeError(f"[{label}] 所有備援模型皆無法產出合法資料：{last_err}")
 
 
-def update_page_front_matter(now_tw: datetime) -> None:
+def update_page_front_matter(page_path: Path, now_tw: datetime, label: str) -> None:
     """跨年時自動更新標題年份，並寫入最新 lastmod 通知搜尋引擎"""
-    if not PAGE_PATH.is_file():
+    if not page_path.is_file():
         return
 
-    raw = PAGE_PATH.read_text(encoding="utf-8")
+    raw = page_path.read_text(encoding="utf-8")
     m = re.match(r"^(---\r?\n)(.*?)(\r?\n---)(.*)$", raw, re.DOTALL)
     if not m:
         return
@@ -240,41 +334,80 @@ def update_page_front_matter(now_tw: datetime) -> None:
             flags=re.MULTILINE,
         )
 
-    PAGE_PATH.write_text(prefix + fm + suffix + body, encoding="utf-8")
-    print(f"[AI-DIR] 已更新 {PAGE_PATH.relative_to(ROOT_DIR)}（年份 {year_str} / lastmod {lastmod_str}）")
+    page_path.write_text(prefix + fm + suffix + body, encoding="utf-8")
+    print(f"[{label}] 已更新 {page_path.relative_to(ROOT_DIR)}（lastmod {lastmod_str}）")
+
+
+def run_directory_update(client: genai.Client, recent_headlines: list[str], now_tw: datetime, ym_str: str) -> bool:
+    if not DIR_DATA_PATH.is_file():
+        print(f"[AI-DIR] 略過：找不到 {DIR_DATA_PATH}", file=sys.stderr)
+        return False
+
+    current_data = json.loads(DIR_DATA_PATH.read_text(encoding="utf-8"))
+    prompt = build_directory_prompt(current_data, recent_headlines, ym_str)
+    updated_data = generate_validated_json(client, prompt, validate_directory, "AI-DIR")
+    updated_data["updated"] = ym_str
+
+    DIR_DATA_PATH.write_text(
+        json.dumps(updated_data, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(
+        f"[AI-DIR] 已寫入 {DIR_DATA_PATH.relative_to(ROOT_DIR)}："
+        f"{len(updated_data['models'])} 個模型、{len(updated_data['tools'])} 個工具、{len(updated_data['faqs'])} 題 FAQ"
+    )
+    update_page_front_matter(DIR_PAGE_PATH, now_tw, "AI-DIR")
+    return True
+
+
+def run_calculator_update(client: genai.Client, recent_headlines: list[str], now_tw: datetime, ym_str: str) -> bool:
+    if not CALC_DATA_PATH.is_file():
+        print(f"[AI-CALC] 略過：找不到 {CALC_DATA_PATH}", file=sys.stderr)
+        return False
+
+    current_data = json.loads(CALC_DATA_PATH.read_text(encoding="utf-8"))
+    prompt = build_calculator_prompt(current_data, recent_headlines, ym_str)
+    updated_data = generate_validated_json(client, prompt, validate_calculator, "AI-CALC")
+    updated_data["updated"] = ym_str
+
+    CALC_DATA_PATH.write_text(
+        json.dumps(updated_data, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(
+        f"[AI-CALC] 已寫入 {CALC_DATA_PATH.relative_to(ROOT_DIR)}："
+        f"匯率 {updated_data['default_fx_twd']}、{len(updated_data['api_models'])} 個 API 模型、{len(updated_data['local_tiers'])} 個本機級距"
+    )
+    update_page_front_matter(CALC_PAGE_PATH, now_tw, "AI-CALC")
+    return True
 
 
 def main() -> None:
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
-        print("[AI-DIR] 錯誤：未設定 GEMINI_API_KEY 環境變數", file=sys.stderr)
+        print("[ERROR] 未設定 GEMINI_API_KEY 環境變數", file=sys.stderr)
         sys.exit(1)
 
-    if not DATA_PATH.is_file():
-        print(f"[AI-DIR] 錯誤：找不到現有資料檔 {DATA_PATH}", file=sys.stderr)
-        sys.exit(1)
-
-    current_data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     now_tw = datetime.now(TW_TZ)
     ym_str = now_tw.strftime("%Y-%m")
-
     recent_headlines = collect_recent_ai_headlines(limit=20)
-    prompt = build_prompt(current_data, recent_headlines, ym_str)
-
     client = genai.Client(api_key=api_key)
-    updated_data = generate_updated_directory(client, prompt)
-    updated_data["updated"] = ym_str
 
-    DATA_PATH.write_text(
-        json.dumps(updated_data, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
-    print(
-        f"[AI-DIR] 已寫入 {DATA_PATH.relative_to(ROOT_DIR)}："
-        f"{len(updated_data['models'])} 個模型、{len(updated_data['tools'])} 個工具、{len(updated_data['faqs'])} 題 FAQ"
-    )
+    results = {}
+    for name, fn in (
+        ("AI-DIR", run_directory_update),
+        ("AI-CALC", run_calculator_update),
+    ):
+        try:
+            results[name] = fn(client, recent_headlines, now_tw, ym_str)
+        except Exception as e:
+            results[name] = False
+            print(f"::warning::[{name}] 更新失敗（不影響其他檔案）：{e}", file=sys.stderr)
+        time.sleep(3)
 
-    update_page_front_matter(now_tw)
+    if not any(results.values()):
+        print("::error::常青工具導覽與計算機資料皆未能成功更新", file=sys.stderr)
+        sys.exit(1)
 
 
 if __name__ == "__main__":

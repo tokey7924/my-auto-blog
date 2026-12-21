@@ -7,8 +7,8 @@
       "name": "Gemini 2.5 Flash-Lite",
       "provider": "Google",
       "tier": "極致省錢",
-      "input_per_1m": 0.10,
-      "output_per_1m": 0.40,
+      "input_per_1m": 0.1,
+      "output_per_1m": 0.4,
       "note": "適合大量分類、爬蟲初篩、高頻率自動摘要"
     },
     {
@@ -16,7 +16,7 @@
       "provider": "OpenAI",
       "tier": "輕量高 CP",
       "input_per_1m": 0.15,
-      "output_per_1m": 0.60,
+      "output_per_1m": 0.6,
       "note": "穩定通用小模型，適合客服對話與結構化輸出"
     },
     {
@@ -24,15 +24,15 @@
       "provider": "DeepSeek",
       "tier": "高性價比",
       "input_per_1m": 0.27,
-      "output_per_1m": 1.10,
+      "output_per_1m": 1.1,
       "note": "中文理解與程式撰寫成本極具優勢"
     },
     {
       "name": "Gemini 2.5 Flash",
       "provider": "Google",
       "tier": "主力平衡",
-      "input_per_1m": 0.30,
-      "output_per_1m": 2.50,
+      "input_per_1m": 0.3,
+      "output_per_1m": 2.5,
       "note": "速度與推理品質均衡，長上下文支援佳"
     },
     {
@@ -48,23 +48,23 @@
       "provider": "Google",
       "tier": "旗艦長文",
       "input_per_1m": 1.25,
-      "output_per_1m": 10.00,
+      "output_per_1m": 10.0,
       "note": "百萬級上下文與複雜專案分析主力"
     },
     {
       "name": "GPT-4o",
       "provider": "OpenAI",
       "tier": "旗艦多模態",
-      "input_per_1m": 2.50,
-      "output_per_1m": 10.00,
+      "input_per_1m": 2.5,
+      "output_per_1m": 10.0,
       "note": "全能旗艦主力，生態系與外掛支援度最高"
     },
     {
       "name": "Claude Sonnet 系列",
       "provider": "Anthropic",
       "tier": "程式與長文",
-      "input_per_1m": 3.00,
-      "output_per_1m": 15.00,
+      "input_per_1m": 3.0,
+      "output_per_1m": 15.0,
       "note": "繁體中文行文細膩、大型程式碼重構首選"
     }
   ],

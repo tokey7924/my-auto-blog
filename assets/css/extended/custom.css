@@ -4672,3 +4672,98 @@ article.post-single .post-content img.tp-zoomable:hover {
   background: #f8fafc;
   border-color: #e2e8f0;
 }
+
+/* ===== 右上角導覽標籤列美化（懸浮膠囊導覽列） ===== */
+.nav {
+  align-items: center;
+}
+
+#menu {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  line-height: 1.2;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+  scrollbar-width: none;
+}
+
+#menu::-webkit-scrollbar {
+  display: none;
+}
+
+#menu li {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+#menu li + li {
+  margin-inline-start: 0;
+}
+
+#menu a {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #475569;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+#menu a:hover {
+  color: #0369a1;
+  background: rgba(2, 132, 199, 0.08);
+}
+
+/* 移除 PaperMod 預設文字底線，改由外層膠囊呈現目前頁面 */
+#menu .active {
+  border-bottom: none;
+  font-weight: 700;
+  color: inherit;
+}
+
+#menu a:has(.active) {
+  color: #0369a1;
+  background: rgba(2, 132, 199, 0.12);
+  border-color: rgba(2, 132, 199, 0.28);
+}
+
+/* 深色模式高對比與微光調校 */
+:is([data-theme="dark"], .dark) #menu {
+  border-color: rgba(148, 163, 184, 0.22);
+  box-shadow: none;
+}
+
+:is([data-theme="dark"], .dark) #menu a {
+  color: #cbd5e1;
+}
+
+:is([data-theme="dark"], .dark) #menu a:hover {
+  color: #e0f2fe;
+  background: rgba(56, 189, 248, 0.12);
+}
+
+:is([data-theme="dark"], .dark) #menu a:has(.active) {
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.42);
+}
+
+@media (max-width: 768px) {
+  #menu {
+    max-width: calc(100% - var(--gap) * 2);
+    margin-bottom: 10px;
+  }
+  #menu a {
+    padding: 5px 10px;
+    font-size: 13px;
+  }
+}

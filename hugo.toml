@@ -24,8 +24,8 @@ timeZone = "Asia/Taipei"
   followItAction = "https://api.follow.it/subscription-form/WGJtSGlIRDB5ZjFSUVk2cVdKcW53WjBCc2ZMY1h6bC9jMXl2bkNNZWt2ZW5qSkNFTU9rZFlaUUExUjFzS3JzTURZVys3M2p4M2NNY05DZHFDVmhybjlyM0N5czNTNCtiL3ZEVzNHU1FFRUVVbjU5MnZyZHdhbHpYaTVTbllra3Z8YU1seHZ1bGJIdHlBc0VKMms2eHJPKzE1OHVKaGwwRUk5dnBuMGlDSHN2UT0=/8"
 
 [params.homeInfoParams]
-  Title = "歡迎來到 科技脈動 TechPulse"
-  Content = "科技脈動 TechPulse | 每日掌握全球 AI 與產業核心動態\n\n透過自動化情報系統，每天定時為你追蹤人工智慧、半導體供應鏈與前沿科技的關鍵突破，用最精煉的快訊，帶你同步世界的創新節奏。"
+  Title = "AI・半導體・前沿科技情報"
+  Content = "每日為你過濾雜訊，精選全球 AI 模型、半導體供應鏈與前沿 3C 重點快訊\n\n結合即時盤勢、產業風向雷達與實用試算工具，快速掌握關鍵科技局勢。"
 
 [params.fuseOpts]
   isCaseSensitive = false

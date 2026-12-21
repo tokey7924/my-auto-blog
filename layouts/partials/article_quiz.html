@@ -1,7 +1,7 @@
 {{- $quiz := .Params.quiz -}}
 {{- if and $quiz $quiz.question $quiz.options (ge (len $quiz.options) 3) -}}
 {{- $ans := int ($quiz.answer | default 0) -}}
-{{- $slug := strings.Trim "/" .RelPermalink -}}
+{{- $slug := strings.Trim .RelPermalink "/" -}}
 {{- $letters := slice "A" "B" "C" -}}
 
 <section
@@ -43,9 +43,16 @@
     var box = document.getElementById("tp-quiz");
     if (!box) return;
 
-    var slug = box.getAttribute("data-slug") || "";
+    var slug = (box.getAttribute("data-slug") || window.location.pathname || "")
+      .replace(/^\/+|\/+$/g, "")
+      .toLowerCase();
+    if (!slug) return;
+
     var correctIdx = parseInt(box.getAttribute("data-answer"), 10);
     if (isNaN(correctIdx) || correctIdx < 0 || correctIdx > 2) correctIdx = 0;
+
+    // 清除先前因空 slug 寫入的舊快取鍵，避免干擾
+    try { localStorage.removeItem("tp_quiz_v1:"); } catch (e) {}
 
     var storageKey = "tp_quiz_v1:" + slug;
     var buttons = Array.prototype.slice.call(box.querySelectorAll(".tp-quiz-opt"));
@@ -122,7 +129,6 @@
       if (resultEl) resultEl.hidden = false;
     }
 
-    // 載入頁面時先檢查是否曾作答，並讀取目前作答人數
     var saved = readSaved();
     if (saved && typeof saved.choice === "number") {
       revealChoice(saved.choice);

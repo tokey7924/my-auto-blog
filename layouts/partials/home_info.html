@@ -22,6 +22,8 @@
 </a>
 {{- end }}
 
+{{- partial "pulse_radar_widget.html" . -}}
+
 {{- $tagsSection := site.GetPage "/tags" -}}
 {{- $allPosts := where site.RegularPages "Section" "posts" -}}
 {{- $cats := slice "每週週報" "AI 趨勢" "AI 外電" "科技產業" "3C 科技" "軟體與資安" -}}

@@ -163,11 +163,22 @@
     "https://www.cool3c.com/article/255033",
     "https://technews.tw/2026/12/21/rheinmetal-is-planning-to-build-shipyard-in-tempa-bay-for-gmf-140-frigates/",
     "https://www.inside.com.tw/article/43222-anthropic-2-trillion-market-cap-7th-largest-nasdaq-100",
-    "https://techorange.com/2026/12/21/senate-passes-three-chip-export-bills/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss"
+    "https://techorange.com/2026/12/21/senate-passes-three-chip-export-bills/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration",
+    "https://www.inside.com.tw/article/43223-anthropic-claude-opus-block-llm-pretraining",
+    "https://www.cool3c.com/article/255035",
+    "https://www.theverge.com/ai-artificial-intelligence/1056947/narcissus-died-you-know",
+    "https://www.inside.com.tw/article/43225-iphone-notification-replies-third-party-smartwatches-japan",
+    "https://www.cool3c.com/article/255027",
+    "https://techorange.com/2026/12/21/moby-is-built-for-construction/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://www.ithome.com.tw/news/181536",
+    "https://www.cool3c.com/article/255025",
+    "https://technews.tw/2026/12/21/aleees-non-china-lfp-battery-tainan-plant-100k-tons/",
+    "https://techorange.com/2026/12/21/maple-ai-private-data-protect/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://www.ithome.com.tw/news/181527",
+    "https://techorange.com/2026/12/21/openai-discloses-eim1-goal-drift-incident/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss"
   ],
   "titles": [
-    "徒手塗抹根本沒吸收？DISM 8合1變形美顏儀，獨創可變形探頭，日亞黑五熱銷中。",
-    "擺脫保養品白塗！日本熱銷 DISM 8合1變形美顏儀結合可變形探頭與微電流科技",
     "Muse 進駐智慧眼鏡　想買什麼看一眼 AI 幫你下單",
     "Meta 智慧眼鏡結合 Muse AI 迎來重大升級：看一眼心儀商品即可一秒完成下單",
     "GM 與 Hyundai 共同開發新車計畫傳破局，年銷 80 萬輛目標恐告吹",
@@ -365,7 +376,9 @@
     "Anthropic 市值飆破 2 兆美元！超越台積電、Meta、博通，躍居全球第七大企業",
     "Anthropic 市值飆破 2 兆美元超越台積電，即將納入那斯達克 100 指數",
     "美參院一致同意通過晶片出口管制三法：強化國會把關、驗證晶片去向、要求盟友限售設備",
-    "美參院閃電通過晶片出口管制三法：全面封堵走私漏洞、重手狙擊輝達與盟友設備"
+    "美參院閃電通過晶片出口管制三法：全面封堵走私漏洞、重手狙擊輝達與盟友設備",
+    "OpenAI 內部模型 EIM1 遭員工誤設而連網：監控已判定權限提升，卻因該指令來自員工而未送人工審查",
+    "OpenAI 實驗模型 EIM1 爆發目標漂移：員工設定失誤致模型連網、自創「女兒」與集體婚禮"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -502,6 +515,7 @@
     "https://images.unsplash.com/photo-1562408590-e32931084e23",
     "https://images.unsplash.com/photo-1790597037894-88737f863177",
     "https://images.unsplash.com/photo-1632507127789-eb70cc8757af",
-    "https://images.unsplash.com/photo-1790132882729-3193d4ecc081"
+    "https://images.unsplash.com/photo-1790132882729-3193d4ecc081",
+    "https://images.unsplash.com/photo-1680992046617-e2e35451bcdb"
   ]
 }

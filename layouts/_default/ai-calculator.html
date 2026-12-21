@@ -1,0 +1,577 @@
+{{- define "main" }}
+{{- $data := site.Data.ai_calculator -}}
+
+{{- /* 1. 輸出 WebApplication + FAQPage 結構化資料 */ -}}
+{{- $appSchema := dict
+  "@context" "https://schema.org"
+  "@type" "WebApplication"
+  "name" .Title
+  "description" .Description
+  "url" .Permalink
+  "applicationCategory" "UtilitiesApplication"
+  "operatingSystem" "All"
+  "inLanguage" "zh-TW"
+  "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "TWD")
+-}}
+{{- printf `<script type="application/ld+json">%s</script>` ($appSchema | jsonify) | safeHTML -}}
+
+{{- if and $data $data.faqs -}}
+  {{- $faqEntities := slice -}}
+  {{- range $data.faqs -}}
+    {{- $faqEntities = $faqEntities | append (dict
+      "@type" "Question"
+      "name" .q
+      "acceptedAnswer" (dict "@type" "Answer" "text" .a)
+    ) -}}
+  {{- end -}}
+  {{- $faqSchema := dict
+    "@context" "https://schema.org"
+    "@type" "FAQPage"
+    "mainEntity" $faqEntities
+  -}}
+  {{- printf `<script type="application/ld+json">%s</script>` ($faqSchema | jsonify) | safeHTML -}}
+{{- end -}}
+
+{{- /* 安全內嵌資料 JSON 供純前端計算機使用 */ -}}
+{{- printf `<script id="tp-calc-data" type="application/json">%s</script>` ($data | jsonify) | safeHTML -}}
+
+<article class="tp-calc-page">
+  <header class="tp-dir-hero">
+    <div class="tp-dir-eyebrow">
+      <span class="tp-dir-pill">免費互動工具</span>
+      {{- with $data.updated }}
+      <span class="tp-dir-updated">費率與模型基準：{{ . }}</span>
+      {{- end }}
+    </div>
+    <h1 class="tp-dir-h1">{{ .Title }}</h1>
+    <p class="tp-dir-lead">{{ .Description }}</p>
+    <div class="tp-calc-tabs" role="tablist" aria-label="切換 AI 計算工具">
+      <button type="button" id="tp-tab-api" class="tp-calc-tab is-active" role="tab" aria-selected="true" aria-controls="tp-panel-api" data-panel="api">
+        AI API 費用試算器
+      </button>
+      <button type="button" id="tp-tab-local" class="tp-calc-tab" role="tab" aria-selected="false" aria-controls="tp-panel-local" data-panel="local">
+        本機跑開源 AI 顯卡計算機
+      </button>
+      <a class="tp-calc-back-link" href="/ai-tools/">← 返回 AI 模型與工具導覽</a>
+    </div>
+  </header>
+
+  {{- /* ================= 工具一：AI API 費用即時試算器 ================= */ -}}
+  <section id="tp-panel-api" class="tp-calc-panel" role="tabpanel" aria-labelledby="tp-tab-api">
+    <div class="tp-calc-card">
+      <div class="tp-calc-card-head">
+        <h2 class="tp-dir-h2">AI API 每月費用即時試算</h2>
+        <p class="tp-dir-sec-desc">輸入預估使用量，即時橫向對比各家主流 API 預估月費（美元／台幣），並支援自訂新模型單價。</p>
+      </div>
+
+      <div class="tp-calc-presets" role="group" aria-label="一鍵代入常見使用場景">
+        <span class="tp-calc-preset-label">快速套用場景：</span>
+        <button type="button" class="tp-calc-preset" data-req="10" data-in="2500" data-out="1000" data-days="30">自動化部落格（10 次/日）</button>
+        <button type="button" class="tp-calc-preset" data-req="200" data-in="1500" data-out="800" data-days="22">日常程式開發（200 次/工作日）</button>
+        <button type="button" class="tp-calc-preset" data-req="500" data-in="600" data-out="350" data-days="30">網站 AI 客服（500 次/日）</button>
+        <button type="button" class="tp-calc-preset" data-req="1500" data-in="4000" data-out="1200" data-days="30">批次文件分析（1,500 次/日）</button>
+      </div>
+
+      <div class="tp-calc-mode-row">
+        <span class="tp-calc-label-inline">長度計算單位：</span>
+        <div class="tp-calc-seg" role="group" aria-label="選擇輸入單位">
+          <button type="button" class="tp-seg-btn is-active" data-unit="zh" aria-pressed="true">繁體中文字數（1 字 ≈ 1.6 Tokens）</button>
+          <button type="button" class="tp-seg-btn" data-unit="tok" aria-pressed="false">直接輸入 Tokens</button>
+        </div>
+      </div>
+
+      <div class="tp-calc-inputs">
+        <div class="tp-field">
+          <label for="tp-api-req">每日請求次數（次 / 日）</label>
+          <input id="tp-api-req" type="number" min="1" max="1000000" step="1" value="50" />
+        </div>
+        <div class="tp-field">
+          <label id="tp-lbl-in" for="tp-api-in">平均單次輸入（繁中字數）</label>
+          <input id="tp-api-in" type="number" min="1" max="2000000" step="50" value="1500" />
+        </div>
+        <div class="tp-field">
+          <label id="tp-lbl-out" for="tp-api-out">平均單次輸出（繁中字數）</label>
+          <input id="tp-api-out" type="number" min="1" max="500000" step="50" value="800" />
+        </div>
+        <div class="tp-field">
+          <label for="tp-api-days">每月運作天數（天）</label>
+          <input id="tp-api-days" type="number" min="1" max="31" step="1" value="30" />
+        </div>
+        <div class="tp-field">
+          <label for="tp-api-fx">美金匯率（TWD / USD）</label>
+          <input id="tp-api-fx" type="number" min="1" max="100" step="0.1" value="{{ $data.default_fx_twd | default 32.5 }}" />
+        </div>
+      </div>
+
+      <div class="tp-calc-summary" aria-live="polite">
+        <div class="tp-stat-box">
+          <div class="tp-stat-label">每月預估總輸入</div>
+          <div id="tp-sum-in" class="tp-stat-val">-</div>
+        </div>
+        <div class="tp-stat-box">
+          <div class="tp-stat-label">每月預估總輸出</div>
+          <div id="tp-sum-out" class="tp-stat-val">-</div>
+        </div>
+        <div class="tp-stat-box tp-stat-highlight">
+          <div class="tp-stat-label">最低成本方案預估月費</div>
+          <div id="tp-sum-best" class="tp-stat-val">-</div>
+        </div>
+      </div>
+
+      <div class="tp-table-wrap" role="region" aria-label="各家 AI API 月費預估比較表" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>模型名稱</th>
+              <th>輸入 / 輸出單價<br><small>（USD / 百萬 Tokens）</small></th>
+              <th>預估月費（USD）</th>
+              <th>預估月費（台幣）</th>
+              <th>適用定位</th>
+            </tr>
+          </thead>
+          <tbody id="tp-api-tbody"></tbody>
+        </table>
+      </div>
+
+      {{- /* 自訂模型單價試算列（放在表格外確保輸入不掉焦點） */ -}}
+      <div class="tp-custom-rate">
+        <div class="tp-custom-rate-head">
+          <strong>自訂模型費率試算</strong>
+          <span class="tp-dir-sec-desc">想算其他新模型或 Batch 折扣價？直接輸入單價即時得出月費：</span>
+        </div>
+        <div class="tp-custom-rate-grid">
+          <div class="tp-field">
+            <label for="tp-custom-in">自訂輸入單價（USD / 1M）</label>
+            <input id="tp-custom-in" type="number" min="0" step="0.05" value="0.50" />
+          </div>
+          <div class="tp-field">
+            <label for="tp-custom-out">自訂輸出單價（USD / 1M）</label>
+            <input id="tp-custom-out" type="number" min="0" step="0.05" value="1.50" />
+          </div>
+          <div class="tp-custom-result" aria-live="polite">
+            <span class="tp-stat-label">自訂費率預估月費</span>
+            <strong id="tp-custom-cost" class="tp-custom-cost-val">-</strong>
+          </div>
+        </div>
+      </div>
+
+      <p class="tp-dir-footnote">註：表內單價為一般標準 API 參考費率，不含快取折扣（Prompt Caching）、批次優惠（Batch API）或免費開發層額度，實際計費請以各官方定價頁為準。</p>
+    </div>
+  </section>
+
+  {{- /* ================= 工具二：本機跑開源 AI 顯卡計算機 ================= */ -}}
+  <section id="tp-panel-local" class="tp-calc-panel" role="tabpanel" aria-labelledby="tp-tab-local" hidden>
+    <div class="tp-calc-card">
+      <div class="tp-calc-card-head">
+        <h2 class="tp-dir-h2">本機跑開源 AI（Ollama）硬體需求計算機</h2>
+        <p class="tp-dir-sec-desc">選擇你的顯示卡 VRAM 或 Mac 統一記憶體規格，即時算出能順跑幾 B 參數的開源大模型並複製啟動指令。</p>
+      </div>
+
+      <div class="tp-calc-mode-row">
+        <span class="tp-calc-label-inline">硬體平台架構：</span>
+        <div class="tp-calc-seg" role="group" aria-label="選擇硬體架構">
+          <button type="button" class="tp-arch-btn is-active" data-arch="gpu" aria-pressed="true">Windows / Linux 獨立顯卡</button>
+          <button type="button" class="tp-arch-btn" data-arch="mac" aria-pressed="false">Mac Apple Silicon（統一記憶體）</button>
+        </div>
+      </div>
+
+      <div class="tp-calc-inputs">
+        <div id="tp-vram-wrap" class="tp-field">
+          <label for="tp-local-vram">顯示卡 VRAM 容量</label>
+          <select id="tp-local-vram">
+            <option value="0">無獨顯 / 僅用內顯與 CPU</option>
+            <option value="4">4 GB（入門筆電獨顯）</option>
+            <option value="6">6 GB（RTX 3060 筆電 / 2060）</option>
+            <option value="8">8 GB（RTX 4060 / 3060 Ti / 3070）</option>
+            <option value="12" selected>12 GB（RTX 3060 12G / 4070 / 5070）</option>
+            <option value="16">16 GB（RTX 4060 Ti 16G / 4080 / 5070 Ti）</option>
+            <option value="24">24 GB（RTX 3090 / 4090 / RX 7900 XTX）</option>
+            <option value="32">32 GB（RTX 5090）</option>
+            <option value="48">48 GB（雙卡 24G / 專業卡）</option>
+          </select>
+        </div>
+
+        <div class="tp-field">
+          <label id="tp-ram-label" for="tp-local-ram">系統記憶體 RAM 容量</label>
+          <select id="tp-local-ram">
+            <option value="8">8 GB</option>
+            <option value="16">16 GB</option>
+            <option value="24">24 GB</option>
+            <option value="32" selected>32 GB</option>
+            <option value="48">48 GB</option>
+            <option value="64">64 GB</option>
+            <option value="96">96 GB</option>
+            <option value="128">128 GB</option>
+          </select>
+        </div>
+
+        <div class="tp-field">
+          <label for="tp-local-quant">模型量化精度</label>
+          <select id="tp-local-quant">
+            <option value="q4" selected>Q4_K_M（4-bit・最推薦平衡）</option>
+            <option value="q8">Q8_0（8-bit・高精準近無損）</option>
+            <option value="fp16">FP16（16-bit・原版高精度）</option>
+          </select>
+        </div>
+
+        <div class="tp-field">
+          <label for="tp-local-ctx">上下文長度（Context）</label>
+          <select id="tp-local-ctx">
+            <option value="4" selected>4K（日常對話・省顯存）</option>
+            <option value="8">8K（一般文件與摘要）</option>
+            <option value="16">16K（長文與多檔程式碼）</option>
+            <option value="32">32K（專案級超長脈絡）</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="tp-local-hero" class="tp-local-hero" aria-live="polite"></div>
+
+      <div id="tp-local-list" class="tp-local-grid"></div>
+
+      <p class="tp-dir-footnote">註：記憶體預估值包含 GGUF 權重、KV Cache 與約 0.6 GB 推論執行緩衝；實際速度仍會受顯卡記憶體頻寬（GB/s）與模型架構（Dense / MoE）影響。</p>
+    </div>
+  </section>
+
+  {{- /* ================= 常見問題 FAQ ================= */ -}}
+  {{- if and $data $data.faqs }}
+  <section id="calc-faq" class="tp-dir-section" aria-labelledby="tp-calc-faq-title">
+    <div class="tp-dir-sec-head">
+      <h2 id="tp-calc-faq-title" class="tp-dir-h2">API 費率與本機顯存計算常見問題</h2>
+    </div>
+    <div class="tp-faq-list">
+      {{- range $idx, $item := $data.faqs }}
+      <details class="tp-faq-item"{{ if eq $idx 0 }} open{{ end }}>
+        <summary class="tp-faq-q">{{ $item.q }}</summary>
+        <p class="tp-faq-a">{{ $item.a }}</p>
+      </details>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+</article>
+
+<script>
+  (function () {
+    var dataEl = document.getElementById("tp-calc-data");
+    if (!dataEl) return;
+    var DATA;
+    try {
+      DATA = JSON.parse(dataEl.textContent);
+    } catch (e) {
+      return;
+    }
+
+    // ===== 1. 雙分頁切換與 URL Hash 同步 =====
+    var tabBtns = Array.prototype.slice.call(document.querySelectorAll(".tp-calc-tab"));
+    var panels = {
+      api: document.getElementById("tp-panel-api"),
+      local: document.getElementById("tp-panel-local")
+    };
+
+    function activateTab(key, updateHash) {
+      if (!panels[key]) key = "api";
+      tabBtns.forEach(function (btn) {
+        var active = btn.getAttribute("data-panel") === key;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      Object.keys(panels).forEach(function (k) {
+        if (panels[k]) panels[k].hidden = (k !== key);
+      });
+      if (updateHash && window.history && window.history.replaceState) {
+        var nextHash = key === "local" ? "#local-gpu" : "#api-cost";
+        window.history.replaceState(null, "", nextHash);
+      }
+    }
+
+    tabBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activateTab(btn.getAttribute("data-panel"), true);
+      });
+    });
+
+    if (window.location.hash === "#local-gpu") {
+      activateTab("local", false);
+    }
+
+    // ===== 2. 工具一：AI API 費用試算器 =====
+    var unitMode = "zh";
+    var zhFactor = Number(DATA.zh_char_to_token) || 1.6;
+    var reqEl = document.getElementById("tp-api-req");
+    var inEl = document.getElementById("tp-api-in");
+    var outEl = document.getElementById("tp-api-out");
+    var daysEl = document.getElementById("tp-api-days");
+    var fxEl = document.getElementById("tp-api-fx");
+    var customInEl = document.getElementById("tp-custom-in");
+    var customOutEl = document.getElementById("tp-custom-out");
+    var lblIn = document.getElementById("tp-lbl-in");
+    var lblOut = document.getElementById("tp-lbl-out");
+    var sumInEl = document.getElementById("tp-sum-in");
+    var sumOutEl = document.getElementById("tp-sum-out");
+    var sumBestEl = document.getElementById("tp-sum-best");
+    var tbodyEl = document.getElementById("tp-api-tbody");
+    var customCostEl = document.getElementById("tp-custom-cost");
+
+    function numVal(el, fallback) {
+      var v = parseFloat(el && el.value);
+      return isFinite(v) && v >= 0 ? v : fallback;
+    }
+
+    function fmtTokens(n) {
+      if (n >= 1000000) return (n / 1000000).toFixed(2) + "M Tokens";
+      if (n >= 1000) return Math.round(n / 1000).toLocaleString("zh-TW") + "K Tokens";
+      return Math.round(n).toLocaleString("zh-TW") + " Tokens";
+    }
+
+    function fmtUsd(v) {
+      if (v === 0) return "$0.00";
+      if (v < 0.01) return "< $0.01";
+      return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function fmtTwd(v) {
+      if (v === 0) return "NT$ 0";
+      if (v < 1) return "NT$ " + v.toFixed(2);
+      return "NT$ " + Math.round(v).toLocaleString("zh-TW");
+    }
+
+    function renderApiCalc() {
+      var req = numVal(reqEl, 0);
+      var inLen = numVal(inEl, 0);
+      var outLen = numVal(outEl, 0);
+      var days = Math.min(31, numVal(daysEl, 30));
+      var fx = numVal(fxEl, 32.5);
+
+      var mult = unitMode === "zh" ? zhFactor : 1;
+      var totalIn = req * inLen * mult * days;
+      var totalOut = req * outLen * mult * days;
+
+      sumInEl.textContent = fmtTokens(totalIn);
+      sumOutEl.textContent = fmtTokens(totalOut);
+
+      var rows = (DATA.api_models || []).map(function (m) {
+        var usd = (totalIn / 1000000) * m.input_per_1m + (totalOut / 1000000) * m.output_per_1m;
+        return { model: m, usd: usd, twd: usd * fx };
+      });
+      rows.sort(function (a, b) { return a.usd - b.usd; });
+
+      var best = rows[0];
+      var maxUsd = rows.length ? Math.max(rows[rows.length - 1].usd, 0.0001) : 1;
+      sumBestEl.textContent = best
+        ? fmtTwd(best.twd) + "（" + fmtUsd(best.usd) + "）"
+        : "-";
+
+      var htmlParts = rows.map(function (r, idx) {
+        var barPct = Math.max(4, Math.min(100, Math.round((r.usd / maxUsd) * 100)));
+        var badge = idx === 0
+          ? '<span class="tp-calc-chip tp-chip-best">最省錢</span>'
+          : '<span class="tp-calc-chip">' + r.model.tier + "</span>";
+        return (
+          "<tr>" +
+            "<td><strong>" + r.model.name + "</strong> " + badge + '<div class="tp-sub-muted">' + r.model.provider + "</div></td>" +
+            "<td>$" + r.model.input_per_1m.toFixed(2) + " / $" + r.model.output_per_1m.toFixed(2) + "</td>" +
+            "<td><strong>" + fmtUsd(r.usd) + "</strong></td>" +
+            '<td><strong class="tp-twd-num">' + fmtTwd(r.twd) + '</strong><div class="tp-cost-bar"><span style="width:' + barPct + '%"></span></div></td>' +
+            "<td>" + r.model.note + "</td>" +
+          "</tr>"
+        );
+      });
+      tbodyEl.innerHTML = htmlParts.join("");
+
+      // 更新自訂模型單價試算
+      var cIn = numVal(customInEl, 0);
+      var cOut = numVal(customOutEl, 0);
+      var cUsd = (totalIn / 1000000) * cIn + (totalOut / 1000000) * cOut;
+      customCostEl.textContent = fmtTwd(cUsd * fx) + "（" + fmtUsd(cUsd) + " / 月）";
+    }
+
+    document.querySelectorAll(".tp-seg-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextUnit = btn.getAttribute("data-unit");
+        if (nextUnit === unitMode) return;
+        unitMode = nextUnit;
+        document.querySelectorAll(".tp-seg-btn").forEach(function (b) {
+          var isAct = b === btn;
+          b.classList.toggle("is-active", isAct);
+          b.setAttribute("aria-pressed", isAct ? "true" : "false");
+        });
+        lblIn.textContent = unitMode === "zh" ? "平均單次輸入（繁中字數）" : "平均單次輸入（Tokens）";
+        lblOut.textContent = unitMode === "zh" ? "平均單次輸出（繁中字數）" : "平均單次輸出（Tokens）";
+        renderApiCalc();
+      });
+    });
+
+    document.querySelectorAll(".tp-calc-preset").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        reqEl.value = btn.getAttribute("data-req");
+        inEl.value = btn.getAttribute("data-in");
+        outEl.value = btn.getAttribute("data-out");
+        daysEl.value = btn.getAttribute("data-days");
+        renderApiCalc();
+      });
+    });
+
+    [reqEl, inEl, outEl, daysEl, fxEl, customInEl, customOutEl].forEach(function (el) {
+      if (el) el.addEventListener("input", renderApiCalc);
+    });
+
+    // ===== 3. 工具二：本機開源 AI 顯卡計算機 =====
+    var archMode = "gpu";
+    var vramWrap = document.getElementById("tp-vram-wrap");
+    var ramLabel = document.getElementById("tp-ram-label");
+    var vramEl = document.getElementById("tp-local-vram");
+    var ramEl = document.getElementById("tp-local-ram");
+    var quantEl = document.getElementById("tp-local-quant");
+    var ctxEl = document.getElementById("tp-local-ctx");
+    var localHeroEl = document.getElementById("tp-local-hero");
+    var localListEl = document.getElementById("tp-local-list");
+
+    var QUANT_BYTES = { q4: 0.62, q8: 1.06, fp16: 2.05 };
+
+    function renderLocalCalc() {
+      var vram = parseFloat(vramEl.value) || 0;
+      var ram = parseFloat(ramEl.value) || 16;
+      var quant = quantEl.value || "q4";
+      var ctx = parseFloat(ctxEl.value) || 4;
+      var bytesPerB = QUANT_BYTES[quant] || 0.62;
+
+      var results = (DATA.local_tiers || []).map(function (tier) {
+        var weightGB = tier.params * bytesPerB * 1.08;
+        var kvGB = (ctx / 4) * (0.25 + tier.params * 0.04);
+        var totalGB = weightGB + kvGB + 0.6;
+        var status = "no";
+        var statusText = "記憶體不足";
+        var statusTip = "超出硬體上限，建議改選更小參數或調降量化與 Context";
+
+        if (archMode === "mac") {
+          var usableGpu = ram * 0.75;
+          if (totalGB <= usableGpu) {
+            status = "ok";
+            statusText = "Metal 全速順跑";
+            statusTip = "完全落在統一記憶體安全區（可用約 " + usableGpu.toFixed(0) + " GB）";
+          } else if (totalGB <= ram * 0.85) {
+            status = "hybrid";
+            statusText = "接近上限（堪用）";
+            statusTip = "建議關閉瀏覽器與多餘程式，或將 Context 降回 4K";
+          }
+        } else {
+          if (vram > 0 && totalGB <= vram * 0.92) {
+            status = "ok";
+            statusText = "全 GPU 滿速順跑";
+            statusTip = "模型與脈絡完全載入顯卡 VRAM，回應速度最快";
+          } else if (vram > 0 && totalGB <= vram + ram * 0.65 && vram >= totalGB * 0.35) {
+            status = "hybrid";
+            statusText = "GPU＋CPU 混合卸載";
+            statusTip = "部分圖層分流至系統 RAM，可穩定執行但吐字速度中等";
+          } else if (totalGB <= ram * 0.72) {
+            status = "cpu";
+            statusText = "純 CPU 緩慢執行";
+            statusTip = "顯存不足以分擔主力，僅適合低速離線測試";
+          }
+        }
+
+        return {
+          tier: tier,
+          totalGB: totalGB,
+          status: status,
+          statusText: statusText,
+          statusTip: statusTip
+        };
+      });
+
+      // 挑出最高可順跑級距作為頂部主力推薦
+      var bestOk = null;
+      var bestHybrid = null;
+      results.forEach(function (r) {
+        if (r.status === "ok") bestOk = r;
+        if (r.status === "hybrid") bestHybrid = r;
+      });
+      var rec = bestOk || bestHybrid || results[0];
+
+      var specText = archMode === "mac"
+        ? "Mac Apple Silicon " + ram + "GB 統一記憶體"
+        : (vram > 0 ? "獨立顯卡 " + vram + "GB VRAM" : "無獨立顯卡") + " ＋ " + ram + "GB RAM";
+
+      if (bestOk) {
+        localHeroEl.innerHTML =
+          '<div class="tp-local-hero-kicker">依據你的配置（' + specText + '）最佳主力建議</div>' +
+          '<div class="tp-local-hero-title">推薦優先安裝 <strong>' + rec.tier.label + "</strong>（預估佔用 " + rec.totalGB.toFixed(1) + " GB）</div>" +
+          '<div class="tp-local-hero-desc">代表模型：' + rec.tier.examples + "</div>" +
+          '<div class="tp-cmd-row"><code>' + rec.tier.ollama_cmd + '</code><button type="button" class="tp-copy-cmd" data-cmd="' + rec.tier.ollama_cmd + '">複製指令</button></div>';
+      } else if (bestHybrid) {
+        localHeroEl.innerHTML =
+          '<div class="tp-local-hero-kicker">依據你的配置（' + specText + '）實務建議</div>' +
+          '<div class="tp-local-hero-title">建議以混合模式執行 <strong>' + rec.tier.label + "</strong>（預估佔用 " + rec.totalGB.toFixed(1) + " GB）</div>" +
+          '<div class="tp-local-hero-desc">若想獲得更流暢體驗，建議切換為 Q4_K_M 量化或 4K Context。</div>' +
+          '<div class="tp-cmd-row"><code>' + rec.tier.ollama_cmd + '</code><button type="button" class="tp-copy-cmd" data-cmd="' + rec.tier.ollama_cmd + '">複製指令</button></div>';
+      } else {
+        localHeroEl.innerHTML =
+          '<div class="tp-local-hero-kicker">依據你的配置（' + specText + '）實務建議</div>' +
+          '<div class="tp-local-hero-title">目前硬體較吃緊，建議從 <strong>3B～4B 輕量級</strong>搭配 Q4_K_M 開始測試</div>' +
+          '<div class="tp-local-hero-desc">或直接使用本站 <a href="/ai-tools/">AI 工具導覽</a> 中的免費雲端模型。</div>';
+      }
+
+      localListEl.innerHTML = results.map(function (r) {
+        return (
+          '<article class="tp-local-card tp-st-' + r.status + '">' +
+            '<div class="tp-tool-top">' +
+              '<h3 class="tp-tool-name">' + r.tier.label + "</h3>" +
+              '<span class="tp-st-badge tp-st-badge-' + r.status + '">' + r.statusText + "</span>" +
+            "</div>" +
+            '<div class="tp-local-mem">預估總記憶體需求：<strong>' + r.totalGB.toFixed(1) + " GB</strong></div>" +
+            '<p class="tp-local-tip">' + r.statusTip + "</p>" +
+            '<p class="tp-tool-desc"><strong>代表模型：</strong>' + r.tier.examples + "<br><strong>適合用途：</strong>" + r.tier.use_case + "</p>" +
+            '<div class="tp-cmd-row"><code>' + r.tier.ollama_cmd + '</code><button type="button" class="tp-copy-cmd" data-cmd="' + r.tier.ollama_cmd + '">複製</button></div>' +
+          "</article>"
+        );
+      }).join("");
+    }
+
+    document.querySelectorAll(".tp-arch-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        archMode = btn.getAttribute("data-arch");
+        document.querySelectorAll(".tp-arch-btn").forEach(function (b) {
+          var isAct = b === btn;
+          b.classList.toggle("is-active", isAct);
+          b.setAttribute("aria-pressed", isAct ? "true" : "false");
+        });
+        vramWrap.hidden = (archMode === "mac");
+        ramLabel.textContent = archMode === "mac" ? "Apple Silicon 統一記憶體（GB）" : "系統記憶體 RAM 容量";
+        renderLocalCalc();
+      });
+    });
+
+    [vramEl, ramEl, quantEl, ctxEl].forEach(function (el) {
+      if (el) el.addEventListener("change", renderLocalCalc);
+    });
+
+    // 委派監聽所有複製 Ollama 指令按鈕
+    document.addEventListener("click", function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest(".tp-copy-cmd") : null;
+      if (!btn) return;
+      var cmd = btn.getAttribute("data-cmd") || "";
+      if (!cmd) return;
+      var orig = btn.textContent;
+      function done() {
+        btn.textContent = "已複製 ✓";
+        setTimeout(function () { btn.textContent = orig; }, 1500);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cmd).then(done).catch(done);
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = cmd;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      }
+    });
+
+    renderApiCalc();
+    renderLocalCalc();
+  })();
+</script>
+{{- end }}

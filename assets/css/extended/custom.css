@@ -2589,3 +2589,532 @@ article.post-single .post-content img.tp-zoomable:hover {
 :is([data-theme="dark"], .dark) .tp-bottom-sections li a:hover {
   color: #7dd3fc !important;
 }
+
+/* ===== 互動微工具專頁：AI API 試算器與本機顯卡計算機 ===== */
+.tp-calc-page {
+  margin: 8px 0 40px 0;
+}
+
+.tp-calc-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.tp-calc-tab {
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.tp-calc-tab:hover {
+  border-color: #0369a1;
+  color: #0369a1;
+}
+
+.tp-calc-tab.is-active {
+  background: #0369a1;
+  border-color: #0369a1;
+  color: #ffffff !important;
+}
+
+.tp-calc-back-link {
+  margin-left: auto;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #0369a1;
+  text-decoration: none;
+  box-shadow: none !important;
+}
+
+.tp-calc-back-link:hover {
+  text-decoration: underline;
+}
+
+.tp-calc-panel[hidden] {
+  display: none !important;
+}
+
+.tp-calc-card {
+  padding: 22px 24px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.tp-calc-card-head {
+  margin-bottom: 16px;
+}
+
+.tp-calc-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tp-calc-preset-label,
+.tp-calc-label-inline {
+  font-size: 13px;
+  font-weight: 700;
+  color: #4b5563;
+}
+
+.tp-calc-preset {
+  padding: 5px 11px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.tp-calc-preset:hover {
+  border-color: #0369a1;
+  color: #0369a1;
+}
+
+.tp-calc-mode-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.tp-calc-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tp-seg-btn,
+.tp-arch-btn {
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.tp-seg-btn.is-active,
+.tp-arch-btn.is-active {
+  background: #0369a1;
+  border-color: #0369a1;
+  color: #ffffff !important;
+}
+
+.tp-calc-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.tp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tp-field[hidden] {
+  display: none !important;
+}
+
+.tp-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.tp-field input,
+.tp-field select {
+  height: 40px;
+  padding: 6px 12px;
+  font-size: 14px;
+  color: var(--primary);
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.tp-field input:focus,
+.tp-field select:focus {
+  outline: 2px solid #0369a1;
+  outline-offset: 1px;
+}
+
+.tp-calc-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.tp-stat-box {
+  padding: 14px 16px;
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.tp-stat-highlight {
+  border-color: #0369a1;
+}
+
+.tp-stat-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #4b5563;
+  margin-bottom: 4px;
+}
+
+.tp-stat-val {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.tp-calc-chip {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 7px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #334155;
+  vertical-align: middle;
+}
+
+.tp-chip-best {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.tp-sub-muted {
+  font-size: 12px;
+  color: #4b5563;
+  margin-top: 2px;
+}
+
+.tp-twd-num {
+  color: #0369a1;
+}
+
+.tp-cost-bar {
+  width: 100%;
+  max-width: 120px;
+  height: 5px;
+  margin-top: 5px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.tp-cost-bar span {
+  display: block;
+  height: 100%;
+  background: #0369a1;
+  border-radius: 999px;
+}
+
+.tp-custom-rate {
+  margin-top: 18px;
+  padding: 16px;
+  background: var(--theme);
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+}
+
+.tp-custom-rate-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tp-custom-rate-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.tp-custom-result {
+  padding: 8px 12px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.tp-custom-cost-val {
+  font-size: 16px;
+  color: #0369a1;
+}
+
+/* 本機開源 AI 推薦卡與狀態格 */
+.tp-local-hero {
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  background: var(--theme);
+  border: 1px solid #0369a1;
+  border-left: 4px solid #0369a1;
+  border-radius: 10px;
+}
+
+.tp-local-hero-kicker {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0369a1;
+  margin-bottom: 4px;
+}
+
+.tp-local-hero-title {
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.tp-local-hero-desc {
+  font-size: 13.5px;
+  color: #4b5563;
+  margin-bottom: 10px;
+}
+
+.tp-local-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tp-local-card {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.tp-local-mem {
+  font-size: 13.5px;
+  color: var(--primary);
+  margin: 4px 0 6px 0;
+}
+
+.tp-local-tip {
+  margin: 0 0 10px 0;
+  font-size: 13px;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+.tp-st-badge {
+  flex: 0 0 auto;
+  padding: 2px 9px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.tp-st-badge-ok { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+.tp-st-badge-hybrid { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+.tp-st-badge-cpu { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
+.tp-st-badge-no { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+
+.tp-cmd-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-top: auto;
+}
+
+.tp-cmd-row code {
+  font-size: 12.5px;
+  background: transparent !important;
+  padding: 0;
+  color: var(--primary);
+  overflow-x: auto;
+}
+
+.tp-copy-cmd {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  background: #0369a1;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.tp-copy-cmd:hover {
+  opacity: 0.9;
+}
+
+/* AI 工具導覽頁互連橫幅 */
+.tp-calc-promo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 22px 0 6px 0;
+  padding: 16px 20px;
+  background: var(--entry);
+  border: 1px solid #0369a1;
+  border-left: 4px solid #0369a1;
+  border-radius: 10px;
+}
+
+.tp-calc-promo-title {
+  margin: 0 0 4px 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.tp-calc-promo-desc {
+  margin: 0;
+  font-size: 13.5px;
+  color: #4b5563;
+}
+
+.tp-calc-promo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tp-calc-promo-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff !important;
+  background: #0369a1;
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: none !important;
+}
+
+.tp-calc-promo-btn.is-outline {
+  color: #0369a1 !important;
+  background: var(--theme);
+  border: 1px solid #0369a1;
+}
+
+/* 深色模式高對比修正 */
+:is([data-theme="dark"], .dark) .tp-calc-preset-label,
+:is([data-theme="dark"], .dark) .tp-calc-label-inline,
+:is([data-theme="dark"], .dark) .tp-stat-label,
+:is([data-theme="dark"], .dark) .tp-sub-muted,
+:is([data-theme="dark"], .dark) .tp-local-hero-desc,
+:is([data-theme="dark"], .dark) .tp-local-tip,
+:is([data-theme="dark"], .dark) .tp-calc-promo-desc {
+  color: #cbd5e1;
+}
+
+:is([data-theme="dark"], .dark) .tp-calc-back-link,
+:is([data-theme="dark"], .dark) .tp-twd-num,
+:is([data-theme="dark"], .dark) .tp-custom-cost-val,
+:is([data-theme="dark"], .dark) .tp-local-hero-kicker {
+  color: #38bdf8;
+}
+
+:is([data-theme="dark"], .dark) .tp-calc-tab:hover,
+:is([data-theme="dark"], .dark) .tp-calc-preset:hover {
+  border-color: #38bdf8;
+  color: #38bdf8;
+}
+
+:is([data-theme="dark"], .dark) .tp-stat-highlight,
+:is([data-theme="dark"], .dark) .tp-local-hero,
+:is([data-theme="dark"], .dark) .tp-calc-promo {
+  border-color: #38bdf8;
+}
+
+:is([data-theme="dark"], .dark) .tp-cost-bar span {
+  background: #38bdf8;
+}
+
+:is([data-theme="dark"], .dark) .tp-calc-chip {
+  background: rgba(148, 163, 184, 0.2);
+  color: #e2e8f0;
+}
+
+:is([data-theme="dark"], .dark) .tp-chip-best,
+:is([data-theme="dark"], .dark) .tp-st-badge-ok {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+  border-color: rgba(110, 231, 183, 0.4);
+}
+
+:is([data-theme="dark"], .dark) .tp-st-badge-hybrid {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fcd34d;
+  border-color: rgba(252, 211, 77, 0.4);
+}
+
+:is([data-theme="dark"], .dark) .tp-st-badge-cpu {
+  background: rgba(249, 115, 22, 0.2);
+  color: #fdba74;
+  border-color: rgba(253, 186, 116, 0.4);
+}
+
+:is([data-theme="dark"], .dark) .tp-st-badge-no {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+  border-color: rgba(252, 165, 165, 0.4);
+}
+
+:is([data-theme="dark"], .dark) .tp-calc-promo-btn.is-outline {
+  color: #38bdf8 !important;
+  border-color: #38bdf8;
+}
+
+:is([data-theme="dark"], .dark) .tp-field input:focus,
+:is([data-theme="dark"], .dark) .tp-field select:focus {
+  outline-color: #38bdf8;
+}
+
+@media (max-width: 760px) {
+  .tp-calc-card {
+    padding: 18px 16px;
+  }
+  .tp-calc-summary,
+  .tp-custom-rate-grid,
+  .tp-local-grid {
+    grid-template-columns: 1fr;
+  }
+  .tp-calc-back-link {
+    margin-left: 0;
+  }
+}

@@ -1,0 +1,216 @@
+{{- define "main" }}
+{{- $data := site.Data.pulse_radar -}}
+
+<article class="tp-radar-page">
+  <header class="tp-dir-hero">
+    <div class="tp-dir-eyebrow">
+      <span class="tp-dir-pill">獨家數據情報</span>
+      {{- with $data.updated }}
+      <span class="tp-dir-updated">最近更新：{{ . }}（{{ $data.period_label }}・分析 {{ $data.analyzed_count }} 篇報導）</span>
+      {{- end }}
+    </div>
+    <h1 class="tp-dir-h1">{{ .Title }}</h1>
+    <p class="tp-dir-lead">{{ .Description }}</p>
+    {{- with $data.summary }}
+    <div class="tp-radar-takeaway">
+      <span class="tp-radar-takeaway-tag">本週主旋律</span>
+      <p>{{ . }}</p>
+    </div>
+    {{- end }}
+  </header>
+
+  {{- if $data }}
+  {{- /* ===== 上排雙核心視覺：半圓情緒溫度計 + 五維科技雷達圖 ===== */ -}}
+  <div class="tp-radar-top-grid">
+    {{- /* 1. 產業情緒溫度計（純 SVG pathLength="100"） */ -}}
+    {{- $score := $data.sentiment_score | default 50 -}}
+    <section class="tp-radar-card" aria-labelledby="tp-radar-sent-title">
+      <div class="tp-radar-card-head">
+        <h2 id="tp-radar-sent-title" class="tp-radar-h2">產業情緒溫度計</h2>
+        <span class="tp-radar-meta">0 警戒 ↔ 100 樂觀</span>
+      </div>
+      <div class="tp-gauge-wrap">
+        <svg class="tp-gauge-svg" viewBox="0 0 240 138" role="img" aria-label="本週科技產業情緒指數 {{ $score }} 分，定位為 {{ $data.sentiment_label }}">
+          <defs>
+            <linearGradient id="tpGaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ef4444" />
+              <stop offset="45%" stop-color="#f59e0b" />
+              <stop offset="75%" stop-color="#0284c7" />
+              <stop offset="100%" stop-color="#10b981" />
+            </linearGradient>
+          </defs>
+          <path d="M 24 116 A 96 96 0 0 1 216 116" fill="none" class="tp-gauge-track" stroke-width="18" stroke-linecap="round" pathLength="100" />
+          <path d="M 24 116 A 96 96 0 0 1 216 116" fill="none" stroke="url(#tpGaugeGrad)" stroke-width="18" stroke-linecap="round" pathLength="100" stroke-dasharray="{{ $score }} 100" />
+          <text x="120" y="92" text-anchor="middle" class="tp-gauge-num">{{ $score }}</text>
+          <text x="120" y="114" text-anchor="middle" class="tp-gauge-label">{{ $data.sentiment_label }}</text>
+          <text x="24" y="134" text-anchor="start" class="tp-gauge-axis">警戒 0</text>
+          <text x="120" y="134" text-anchor="middle" class="tp-gauge-axis">中性 50</text>
+          <text x="216" y="134" text-anchor="end" class="tp-gauge-axis">樂觀 100</text>
+        </svg>
+      </div>
+      {{- /* 領域分佈比例條 */ -}}
+      {{- with $data.category_share }}
+      <div class="tp-cat-mix">
+        <div class="tp-cat-mix-title">近期報導領域佔比</div>
+        <div class="tp-cat-mix-tags">
+          {{- range . }}
+          <span class="tp-cat-mix-pill">{{ .name }} <strong>{{ .pct }}%</strong></span>
+          {{- end }}
+        </div>
+      </div>
+      {{- end }}
+    </section>
+
+    {{- /* 2. 五維科技雷達圖（純 SVG 五角形座標計算） */ -}}
+    <section class="tp-radar-card" aria-labelledby="tp-radar-pent-title">
+      <div class="tp-radar-card-head">
+        <h2 id="tp-radar-pent-title" class="tp-radar-h2">五大領域熱度雷達</h2>
+        <span class="tp-radar-meta">滿分 100</span>
+      </div>
+      {{- $axes := slice
+        (dict "dx" 0.0 "dy" -1.0 "lx" 190 "ly" 34 "anchor" "middle")
+        (dict "dx" 0.9511 "dy" -0.3090 "lx" 278 "ly" 114 "anchor" "start")
+        (dict "dx" 0.5878 "dy" 0.8090 "lx" 246 "ly" 236 "anchor" "middle")
+        (dict "dx" -0.5878 "dy" 0.8090 "lx" 134 "ly" 236 "anchor" "middle")
+        (dict "dx" -0.9511 "dy" -0.3090 "lx" 102 "ly" 114 "anchor" "end")
+      -}}
+      {{- $pts := slice -}}
+      {{- $dots := slice -}}
+      {{- range $i, $sec := first 5 $data.sectors -}}
+        {{- $ax := index $axes $i -}}
+        {{- $ratio := div (float ($sec.score | default 50)) 100.0 -}}
+        {{- $px := add 190.0 (mul (mul $ratio 82.0) $ax.dx) -}}
+        {{- $py := add 142.0 (mul (mul $ratio 82.0) $ax.dy) -}}
+        {{- $pts = $pts | append (printf "%.1f,%.1f" $px $py) -}}
+        {{- $dots = $dots | append (dict "x" (printf "%.1f" $px) "y" (printf "%.1f" $py) "sec" $sec "ax" $ax) -}}
+      {{- end -}}
+      <div class="tp-pent-wrap">
+        <svg class="tp-pent-svg" viewBox="0 0 380 264" role="img" aria-label="五大科技領域熱度雷達圖">
+          {{- /* 背景同心五角格線（33% / 66% / 100%） */ -}}
+          <polygon points="190,60 268.0,116.7 238.2,208.3 141.8,208.3 112.0,116.7" class="tp-pent-grid" />
+          <polygon points="190,87.9 241.5,125.3 221.8,185.8 158.2,185.8 138.5,125.3" class="tp-pent-grid" />
+          <polygon points="190,114.9 215.7,133.6 205.9,163.9 174.1,163.9 164.3,133.6" class="tp-pent-grid" />
+          {{- /* 軸線 */ -}}
+          <line x1="190" y1="142" x2="190" y2="60" class="tp-pent-axis" />
+          <line x1="190" y1="142" x2="268.0" y2="116.7" class="tp-pent-axis" />
+          <line x1="190" y1="142" x2="238.2" y2="208.3" class="tp-pent-axis" />
+          <line x1="190" y1="142" x2="141.8" y2="208.3" class="tp-pent-axis" />
+          <line x1="190" y1="142" x2="112.0" y2="116.7" class="tp-pent-axis" />
+          {{- /* 數據多邊形與頂點 */ -}}
+          <polygon points="{{ delimit $pts " " }}" class="tp-pent-area" />
+          {{- range $dots }}
+          <circle cx="{{ .x }}" cy="{{ .y }}" r="4.5" class="tp-pent-dot" />
+          <text x="{{ .ax.lx }}" y="{{ .ax.ly }}" text-anchor="{{ .ax.anchor }}" class="tp-pent-lbl">{{ .sec.name }}</text>
+          <text x="{{ .ax.lx }}" y="{{ add .ax.ly 15 }}" text-anchor="{{ .ax.anchor }}" class="tp-pent-val">{{ .sec.score }}</text>
+          {{- end }}
+        </svg>
+      </div>
+    </section>
+  </div>
+
+  {{- /* ===== 領域短評條列 ===== */ -}}
+  {{- with $data.sectors }}
+  <section class="tp-radar-sector-strip" aria-label="五大領域短評">
+    {{- range . }}
+    <div class="tp-sector-mini">
+      <div class="tp-sector-mini-top">
+        <strong>{{ .name }}</strong>
+        <span class="tp-sector-mini-score">{{ .score }}</span>
+      </div>
+      <p>{{ .note }}</p>
+    </div>
+    {{- end }}
+  </section>
+  {{- end }}
+
+  {{- /* ===== 本週熱門議題溫度排行 ===== */ -}}
+  {{- with $data.hot_topics }}
+  <section class="tp-dir-section" aria-labelledby="tp-radar-hot-title">
+    <div class="tp-dir-sec-head">
+      <h2 id="tp-radar-hot-title" class="tp-dir-h2">本週熱門議題溫度排行</h2>
+      <p class="tp-dir-sec-desc">依據站內近期報導密度與產業影響力排序，點擊卡片即可直接閱讀對應深度解析。</p>
+    </div>
+    <div class="tp-hot-grid">
+      {{- range $idx, $t := . }}
+      {{- $sentLabel := "中性演進" -}}
+      {{- $sentCls := "tp-sent-neutral" -}}
+      {{- if eq $t.sentiment "bullish" -}}
+        {{- $sentLabel = "偏多突破" -}}{{- $sentCls = "tp-sent-bullish" -}}
+      {{- else if eq $t.sentiment "cautious" -}}
+        {{- $sentLabel = "風險警戒" -}}{{- $sentCls = "tp-sent-cautious" -}}
+      {{- end -}}
+      <article class="tp-hot-card">
+        <div class="tp-hot-head">
+          <div class="tp-hot-title-wrap">
+            <span class="tp-hot-rank">#{{ add $idx 1 }}</span>
+            <h3 class="tp-hot-name">{{ $t.name }}</h3>
+          </div>
+          <span class="tp-sent-badge {{ $sentCls }}">{{ $sentLabel }}</span>
+        </div>
+        <div class="tp-hot-bar-row">
+          <div class="tp-hot-bar" aria-hidden="true"><span style="width: {{ $t.heat }}%;"></span></div>
+          <span class="tp-hot-score">熱度 {{ $t.heat }}</span>
+        </div>
+        <p class="tp-hot-brief">{{ $t.brief }}</p>
+        {{- if $t.related_url }}
+        <a class="tp-hot-link" href="{{ $t.related_url }}">延伸閱讀：{{ $t.related_title | default "查看相關報導" }} →</a>
+        {{- end }}
+      </article>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  {{- /* ===== 下排：近 7 日發文脈動 + 關鍵觀察點 ===== */ -}}
+  <div class="tp-radar-bottom-grid">
+    {{- with $data.daily_trend }}
+    {{- $maxDaily := 1 -}}
+    {{- range . }}{{- if gt .count $maxDaily }}{{- $maxDaily = .count }}{{- end }}{{- end -}}
+    <section class="tp-radar-card" aria-labelledby="tp-radar-daily-title">
+      <div class="tp-radar-card-head">
+        <h2 id="tp-radar-daily-title" class="tp-radar-h2">近 7 日站內快訊量能</h2>
+        <span class="tp-radar-meta">每日精選篇數</span>
+      </div>
+      <div class="tp-daily-chart" role="list">
+        {{- range . }}
+        {{- $pct := div (mul (float .count) 100.0) (float $maxDaily) -}}
+        {{- if lt $pct 8.0 }}{{- $pct = 8.0 }}{{- end -}}
+        <div class="tp-daily-col" role="listitem">
+          <span class="tp-daily-num">{{ .count }}</span>
+          <div class="tp-daily-track">
+            <div class="tp-daily-fill" style="height: {{ printf "%.0f" $pct }}%;"></div>
+          </div>
+          <span class="tp-daily-date">{{ .date }}</span>
+        </div>
+        {{- end }}
+      </div>
+    </section>
+    {{- end }}
+
+    {{- with $data.watch_signals }}
+    <section class="tp-radar-card" aria-labelledby="tp-radar-watch-title">
+      <div class="tp-radar-card-head">
+        <h2 id="tp-radar-watch-title" class="tp-radar-h2">接下來關鍵觀察點</h2>
+        <span class="tp-radar-meta">編輯室雷達</span>
+      </div>
+      <ul class="tp-watch-list">
+        {{- range . }}
+        {{- $sigText := "趨勢" -}}{{- $sigCls := "tp-sig-trend" -}}
+        {{- if eq .type "opportunity" -}}{{- $sigText = "機會" -}}{{- $sigCls = "tp-sig-opp" -}}
+        {{- else if eq .type "risk" -}}{{- $sigText = "風險" -}}{{- $sigCls = "tp-sig-risk" -}}
+        {{- end -}}
+        <li>
+          <span class="tp-sig-pill {{ $sigCls }}">{{ $sigText }}</span>
+          <div>
+            <strong>{{ .title }}</strong>
+            <p>{{ .text }}</p>
+          </div>
+        </li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+  </div>
+  {{- end }}
+</article>
+{{- end }}

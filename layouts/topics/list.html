@@ -1,0 +1,59 @@
+{{- define "main" }}
+{{- $data := site.Data.topic_hubs -}}
+
+<article class="tp-hub-page">
+  <header class="tp-dir-hero">
+    <div class="tp-dir-eyebrow">
+      <span class="tp-dir-pill">專題脈絡追蹤</span>
+      {{- with $data.updated }}
+      <span class="tp-dir-updated">時間軸最後校訂：{{ . }}</span>
+      {{- end }}
+    </div>
+    <h1 class="tp-dir-h1">{{ .Title }}</h1>
+    <p class="tp-dir-lead">{{ .Description }}</p>
+  </header>
+
+  {{- if and $data $data.topics }}
+  <section class="tp-hub-grid" aria-label="追蹤中的科技巨頭專題">
+    {{- range $t := $data.topics }}
+      {{- /* 動態計算站內最新累積篇數，確保跟即時發文同步 */ -}}
+      {{- $count := 0 -}}
+      {{- range where site.RegularPages "Section" "posts" -}}
+        {{- $hay := lower (printf "%s %s %s" .Title (delimit (.Params.tags | default slice) " ") (.Description | default "")) -}}
+        {{- $hit := false -}}
+        {{- range $t.keywords -}}
+          {{- if in $hay (lower .) -}}{{- $hit = true -}}{{- end -}}
+        {{- end -}}
+        {{- if $hit -}}{{- $count = add $count 1 -}}{{- end -}}
+      {{- end -}}
+    <article class="tp-hub-card">
+      <div class="tp-hub-card-top">
+        <div>
+          <h2 class="tp-hub-name"><a href="/topics/{{ $t.slug }}/">{{ $t.name }}</a></h2>
+          <div class="tp-hub-sub">{{ $t.subtitle }}</div>
+        </div>
+        <span class="tp-hub-status">{{ $t.status }}</span>
+      </div>
+      <p class="tp-hub-overview">{{ $t.overview }}</p>
+
+      {{- with $t.timeline }}
+      <ul class="tp-hub-preview">
+        {{- range first 2 . }}
+        <li>
+          <span class="tp-hub-preview-date">{{ .date }}</span>
+          <span class="tp-hub-preview-txt">{{ .milestone }}</span>
+        </li>
+        {{- end }}
+      </ul>
+      {{- end }}
+
+      <div class="tp-hub-card-foot">
+        <span class="tp-hub-count">累計收錄 {{ $count }} 篇報導</span>
+        <a class="tp-hub-go" href="/topics/{{ $t.slug }}/">查看完整時間軸 →</a>
+      </div>
+    </article>
+    {{- end }}
+  </section>
+  {{- end }}
+</article>
+{{- end }}

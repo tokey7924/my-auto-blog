@@ -30,6 +30,11 @@ jobs:
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
         run: python scripts/generate_post.py
 
+      - name: 更新科技脈動風向儀數據
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/generate_pulse_radar.py
+
       - name: 安裝繁中字型並自動產生社群分享 OG 縮圖
         run: |
           sudo apt-get update -qq
@@ -42,6 +47,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add content/posts scripts/history.json
+          if [ -f data/pulse_radar.json ]; then git add data/pulse_radar.json; fi
           if [ -d static/og ]; then git add static/og; fi
           if git diff --staged --quiet; then
             echo "pushed=false" >> $GITHUB_OUTPUT

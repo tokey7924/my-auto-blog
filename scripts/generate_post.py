@@ -42,11 +42,9 @@ FALLBACK_IMAGE_KEYWORDS = [
     "cybersecurity code",
 ]
 
-# 模型備援清單（遇 503/429/404 自動往下切換）
+# 主力模型（啟動時會自動偵測並補入帳號目前可用的其他備援模型）
 MODEL_CANDIDATES = [
     "gemini-3.5-flash-lite",
-    "gemini-2.5-flash",
-    "gemini-2.5-flash-lite",
 ]
 
 # 第一層硬過濾：明確促銷、團購、廣編、抽獎與非科技話題（命中標題直接略過）
@@ -107,6 +105,46 @@ TAG_FALLBACK_PRIORITY = {
 }
 
 client = genai.Client()  # 自動讀取環境變數 GEMINI_API_KEY
+
+
+def discover_backup_models(primary_models, max_total=4):
+    """自動向 API 查詢此金鑰目前可用的 Gemini 文字模型作為備援，避免寫死過期型號撞 404。"""
+    candidates = list(primary_models)
+    skip_tokens = (
+        "embedding", "imagen", "veo", "tts", "audio", "live", "image",
+        "robotics", "computer-use", "deep-research", "aqa", "2.5", "1.5", "1.0",
+    )
+    try:
+        found = []
+        for m in client.models.list():
+            name = str(getattr(m, "name", "") or "").replace("models/", "").strip()
+            if not name.startswith("gemini-") or name in candidates:
+                continue
+            low = name.lower()
+            if any(tok in low for tok in skip_tokens):
+                continue
+            actions = (
+                getattr(m, "supported_actions", None)
+                or getattr(m, "supported_generation_methods", None)
+                or []
+            )
+            if actions and "generateContent" not in actions:
+                continue
+            found.append(name)
+
+        # 優先排列 flash 系列，其次其他文字模型
+        found.sort(key=lambda x: ("flash" not in x.lower(), "lite" not in x.lower(), x))
+        for name in found:
+            if len(candidates) >= max_total:
+                break
+            candidates.append(name)
+    except Exception as e:
+        print(f"自動偵測備援模型略過：{e}")
+    return candidates
+
+
+MODEL_CANDIDATES = discover_backup_models(MODEL_CANDIDATES)
+print(f"本次啟用模型清單：{MODEL_CANDIDATES}")
 
 
 def normalize_image_url(url):
@@ -554,7 +592,7 @@ def generate_article(
     link,
     source_name,
     related_posts=None,
-    attempts_per_model=2,
+    attempts_per_model=3,
 ):
     related_posts = related_posts or []
     internal_link_block = ""
@@ -648,7 +686,7 @@ def generate_article(
                 is_missing = "404" in err_msg or "NOT_FOUND" in err_msg
 
                 if is_busy and attempt < attempts_per_model:
-                    wait_sec = 15
+                    wait_sec = 15 * attempt  # 第 1 次等 15 秒、第 2 次等 30 秒
                     print(f"模型 {model_name} 忙碌，等待 {wait_sec} 秒後重試...")
                     time.sleep(wait_sec)
                 elif is_busy or is_missing:

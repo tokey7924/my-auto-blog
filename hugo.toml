@@ -25,7 +25,7 @@ timeZone = "Asia/Taipei"
 
 [params.homeInfoParams]
   Title = "科技脈動 TechPulse"
-  Content = "每日為你過濾雜訊，精選全球 AI 模型、半導體供應鏈與前沿 3C 重點快訊，結合即時盤勢、產業風向雷達與實用試算工具，快速掌握關鍵科技局勢。"
+  Content = "每日為你過濾雜訊，精選全球 AI 模型、半導體供應鏈與前沿 3C 重點快訊\n\n結合即時盤勢、產業風向雷達與實用試算工具，快速掌握關鍵科技局勢。"
 
 [params.fuseOpts]
   isCaseSensitive = false

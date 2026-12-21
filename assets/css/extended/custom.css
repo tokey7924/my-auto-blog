@@ -4666,3 +4666,9 @@ article.post-single .post-content img.tp-zoomable:hover {
 .first-entry.home-info .entry-content {
   margin-bottom: 0;
 }
+
+/* 淺色模式微調：讓行情看板內的 6 張報價卡與白底外框拉出微層次 */
+:root:not([data-theme="dark"]):not(.dark) .tp-mkt-card {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}

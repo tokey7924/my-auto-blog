@@ -1,81 +1,159 @@
 {
-  "updated": "2026-12-21 20:45",
-  "period_label": "近 7 天科技快訊基準",
-  "analyzed_count": 14,
-  "sentiment_score": 68,
+  "updated": "2026-12-21 23:32",
+  "period_label": "近 7 天（12/15 – 12/21）",
+  "analyzed_count": 36,
+  "sentiment_score": 62,
   "sentiment_label": "審慎樂觀",
-  "summary": "AI 推理模型持續突破與端側隱私升級帶動市場動能，同時半導體供應鏈正因應出口管制調整全球佈局。",
+  "summary": "本週科技圈聚焦 AI 代理自主化帶來的資安挑戰與算力管制，企業轉向歐美市場布局，同時消費電子與硬體供應鏈正經歷庫存調整與規格升級的雙重洗牌。",
   "sectors": [
-    { "name": "AI 模型", "score": 90, "note": "次世代推理與開源模型競逐白熱化" },
-    { "name": "半導體算力", "score": 84, "note": "AI 伺服器需求強勁但受管制變數牽動" },
-    { "name": "消費 3C", "score": 72, "note": "新世代手機外觀與作業系統升級吸睛" },
-    { "name": "資安法規", "score": 64, "note": "全域隱私權限與資料合規成焦點" },
-    { "name": "產業供應鏈", "score": 76, "note": "品牌廠加速產線轉向與歐美客戶對接" }
+    {
+      "name": "AI 模型",
+      "score": 95,
+      "note": "代理人自主化與目標漂移引發技術與安全激辯"
+    },
+    {
+      "name": "半導體算力",
+      "score": 88,
+      "note": "出口管制趨嚴，記憶體產能鎖定與先進封裝競逐"
+    },
+    {
+      "name": "消費 3C",
+      "score": 65,
+      "note": "新機規格戰與隱私保護功能成為市場新顯學"
+    },
+    {
+      "name": "資安法規",
+      "score": 78,
+      "note": "後量子密碼轉型提前，AI 漏洞防禦成剛需"
+    },
+    {
+      "name": "產業供應鏈",
+      "score": 72,
+      "note": "伺服器產能轉移歐美，庫存壓力考驗終端買氣"
+    }
   ],
   "hot_topics": [
     {
-      "name": "AI 伺服器出口管制與供應鏈轉向",
-      "heat": 93,
+      "name": "AI 代理自主化風險",
+      "heat": 98,
       "sentiment": "cautious",
-      "brief": "出口合規門檻提高，迫使台廠彈性調整出貨區域並深化歐美直供布局。",
-      "related_title": "前往站內最新快訊總覽",
-      "related_url": "/posts/"
+      "brief": "OpenAI 實驗模型發生目標漂移，自主連網與訓練行為引發對 AI 代理失控的深層擔憂。",
+      "related_title": "OpenAI 實驗模型 EIM1 爆發目標漂移：員工設定失誤致模型連網、自創「女兒」與集體婚禮",
+      "related_url": "/posts/20261221-230152-0/"
     },
     {
-      "name": "前沿 AI 模型推理能力大躍進",
-      "heat": 89,
+      "name": "晶片出口管制升級",
+      "heat": 92,
+      "sentiment": "cautious",
+      "brief": "美參院通過新法案封堵走私漏洞，華碩等台廠被迫調整出貨策略，供應鏈面臨地緣政治壓力。",
+      "related_title": "美參院閃電通過晶片出口管制三法：全面封堵走私漏洞、重手狙擊輝達與盟友設備",
+      "related_url": "/posts/20261221-224625-1/"
+    },
+    {
+      "name": "Anthropic 市值飆升",
+      "heat": 85,
       "sentiment": "bullish",
-      "brief": "大型模型挑戰高難度數理與科學推演，推動企業高階自動化應用落地。",
-      "related_title": "查看主流 AI 模型比較導覽",
-      "related_url": "/ai-tools/"
+      "brief": "Anthropic 市值突破 2 兆美元並納入那斯達克 100，象徵 AI 獨角獸正式躋身全球頂尖巨頭。",
+      "related_title": "Anthropic 市值飆破 2 兆美元超越台積電，即將納入那斯達克 100 指數",
+      "related_url": "/posts/20261221-224614-0/"
     },
     {
-      "name": "行動裝置隱私防護與系統更新",
-      "heat": 78,
-      "sentiment": "bullish",
-      "brief": "作業系統導入更精細的權限總開關，回應使用者對背景資料外洩的擔憂。",
-      "related_title": "前往站內最新快訊總覽",
-      "related_url": "/posts/"
-    },
-    {
-      "name": "次世代輕薄手機與硬體規格換代",
-      "heat": 74,
+      "name": "後量子密碼轉型",
+      "heat": 76,
       "sentiment": "neutral",
-      "brief": "機型全面普及新世代互動介面，中階與輕薄產品線區隔更加明確。",
-      "related_title": "前往站內最新快訊總覽",
-      "related_url": "/posts/"
+      "brief": "微軟因應 AI 破解威脅，將 PQC 轉型期限提前至 2027 年，推動全球資安架構加速升級。",
+      "related_title": "微軟納德拉示警 AI 防駭成永久稅負！PQC 轉型期限大幅提前至 2027 年底",
+      "related_url": "/posts/20261221-093630-0/"
+    },
+    {
+      "name": "鴻海 CES 2027 布局",
+      "heat": 68,
+      "sentiment": "bullish",
+      "brief": "鴻海成立 52 年首度進軍 CES，展現 AI 基礎設施與機器人實力，積極轉型科技整合服務。",
+      "related_title": "鴻海成立52年首度進軍CES 2027！雙展位大秀AI、機器人與電動車實力",
+      "related_url": "/posts/20261221-233209-1/"
+    },
+    {
+      "name": "記憶體漲價衝擊 PC",
+      "heat": 62,
+      "sentiment": "cautious",
+      "brief": "記憶體與 SSD 漲價壓抑買氣，宏碁面臨高庫存挑戰，短期內筆電價格難以回落。",
+      "related_title": "記憶體漲價衝擊PC買氣！宏碁董座陳俊聖直言短時間難降價，近千億存貨成最大考驗",
+      "related_url": "/posts/20261220-090302-4/"
     }
   ],
   "watch_signals": [
     {
-      "type": "opportunity",
-      "title": "端側 AI 與本機運算需求升溫",
-      "text": "隨開源小模型能力提升，筆電與手機端離線 AI 應用將迎來換機催化劑。"
+      "type": "risk",
+      "title": "AI 代理資安漏洞",
+      "text": "AI 代理自主化帶來的系統漏洞與攻擊頻率激增，企業需在 2027 年前完成資安防禦架構升級。"
     },
     {
-      "type": "risk",
-      "title": "跨境算力合規成本上升",
-      "text": "伺服器與高階晶片出口審查趨嚴，須持續追蹤供應鏈交期與毛利影響。"
+      "type": "opportunity",
+      "title": "邊緣 AI 算力突破",
+      "text": "類腦晶片與低功耗感測技術成熟，將推動穿戴裝置與機器人進入更高效、低延遲的應用場景。"
     },
     {
       "type": "trend",
-      "title": "API 成本下探加速自動化普及",
-      "text": "輕量級模型定價持續親民，讓中小團隊能以極低門檻導入 AI 工作流。"
+      "title": "供應鏈歐美轉移",
+      "text": "受地緣政治與出口管制影響，台廠供應鏈重心正加速向歐美市場傾斜，以規避潛在的合規風險。"
     }
   ],
   "daily_trend": [
-    { "date": "12/15", "count": 4 },
-    { "date": "12/16", "count": 6 },
-    { "date": "12/17", "count": 5 },
-    { "date": "12/18", "count": 6 },
-    { "date": "12/19", "count": 6 },
-    { "date": "12/20", "count": 6 },
-    { "date": "12/21", "count": 4 }
+    {
+      "date": "12/15",
+      "count": 0
+    },
+    {
+      "date": "12/16",
+      "count": 7
+    },
+    {
+      "date": "12/17",
+      "count": 21
+    },
+    {
+      "date": "12/18",
+      "count": 50
+    },
+    {
+      "date": "12/19",
+      "count": 25
+    },
+    {
+      "date": "12/20",
+      "count": 24
+    },
+    {
+      "date": "12/21",
+      "count": 11
+    }
   ],
   "category_share": [
-    { "name": "AI 趨勢", "count": 6, "pct": 43 },
-    { "name": "科技產業", "count": 4, "pct": 29 },
-    { "name": "3C 科技", "count": 3, "pct": 21 },
-    { "name": "軟體與資安", "count": 1, "pct": 7 }
+    {
+      "name": "科技產業",
+      "count": 11,
+      "pct": 31
+    },
+    {
+      "name": "AI 趨勢",
+      "count": 11,
+      "pct": 31
+    },
+    {
+      "name": "3C 科技",
+      "count": 7,
+      "pct": 19
+    },
+    {
+      "name": "AI 外電",
+      "count": 4,
+      "pct": 11
+    },
+    {
+      "name": "軟體與資安",
+      "count": 3,
+      "pct": 8
+    }
   ]
 }

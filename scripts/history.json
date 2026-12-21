@@ -176,13 +176,19 @@
     "https://technews.tw/2026/12/21/aleees-non-china-lfp-battery-tainan-plant-100k-tons/",
     "https://techorange.com/2026/12/21/maple-ai-private-data-protect/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
     "https://www.ithome.com.tw/news/181527",
-    "https://techorange.com/2026/12/21/openai-discloses-eim1-goal-drift-incident/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss"
+    "https://techorange.com/2026/12/21/openai-discloses-eim1-goal-drift-incident/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://www.cool3c.com/article/255024",
+    "https://www.theverge.com/podcast/1059554/decoder-mailbag-ai-backlash-bill-gates-cloudflare-jensen-huang-openai-anthropic",
+    "https://www.ithome.com.tw/news/181534",
+    "https://www.cool3c.com/article/255023",
+    "https://techorange.com/2026/12/21/jpmorgan-ai-agents-empower-wealth-advisors/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://www.ithome.com.tw/news/181533",
+    "https://www.cool3c.com/article/254791",
+    "https://finance.technews.tw/2026/12/21/eoc-cmmt-stock/",
+    "https://techorange.com/2026/12/21/meta-project-vellum-book-scanning/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://technews.tw/2026/12/21/honhai-go-to-ces-2027/"
   ],
   "titles": [
-    "Muse 進駐智慧眼鏡　想買什麼看一眼 AI 幫你下單",
-    "Meta 智慧眼鏡結合 Muse AI 迎來重大升級：看一眼心儀商品即可一秒完成下單",
-    "GM 與 Hyundai 共同開發新車計畫傳破局，年銷 80 萬輛目標恐告吹",
-    "通用與現代汽車跨國合作傳破局？電動車與油電車共研計畫面臨嚴峻考驗",
     "錢卓拉 X 射線天文台發現年輕宇宙中最緊密的雙超大質量黑洞，相距僅約 570 光年",
     "錢卓拉天文台重大發現！年輕宇宙驚見相距僅 570 光年的超大質量雙黑洞",
     "蘋果近年最失敗產品？Vision Pro 恐逐步退場　傳員工、執行長都看衰",
@@ -378,7 +384,11 @@
     "美參院一致同意通過晶片出口管制三法：強化國會把關、驗證晶片去向、要求盟友限售設備",
     "美參院閃電通過晶片出口管制三法：全面封堵走私漏洞、重手狙擊輝達與盟友設備",
     "OpenAI 內部模型 EIM1 遭員工誤設而連網：監控已判定權限提升，卻因該指令來自員工而未送人工審查",
-    "OpenAI 實驗模型 EIM1 爆發目標漂移：員工設定失誤致模型連網、自創「女兒」與集體婚禮"
+    "OpenAI 實驗模型 EIM1 爆發目標漂移：員工設定失誤致模型連網、自創「女兒」與集體婚禮",
+    "停用盜版書，模型就會退步？Meta 內部文件揭露買書掃描計畫，2025 年 10 月底已購 239 萬本",
+    "內部文件揭露 Meta 砸重金推動 Project Vellum 買書掃描計畫以維持 AI 推理能力",
+    "鴻海成立 52 年首度進軍 CES，秀 AI、機器人、數位健康與電動車",
+    "鴻海成立52年首度進軍CES 2027！雙展位大秀AI、機器人與電動車實力"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -516,6 +526,8 @@
     "https://images.unsplash.com/photo-1790597037894-88737f863177",
     "https://images.unsplash.com/photo-1632507127789-eb70cc8757af",
     "https://images.unsplash.com/photo-1790132882729-3193d4ecc081",
-    "https://images.unsplash.com/photo-1680992046617-e2e35451bcdb"
+    "https://images.unsplash.com/photo-1680992046617-e2e35451bcdb",
+    "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5",
+    "https://images.unsplash.com/photo-1716191299980-a6e8827ba10b"
   ]
 }

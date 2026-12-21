@@ -1,0 +1,39 @@
+name: Update Tech Pulse Radar
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-radar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 下載專案程式碼
+        uses: actions/checkout@v5
+
+      - name: 設定 Python 環境
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: 安裝 Gemini 套件
+        run: pip install google-genai
+
+      - name: 重新計算科技脈動風向儀數據
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/generate_pulse_radar.py
+
+      - name: 提交並推送更新後的風向儀資料
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ -f data/pulse_radar.json ]; then git add data/pulse_radar.json; fi
+          if git diff --staged --quiet; then
+            echo "本次風向儀資料無變更"
+          else
+            git commit -m "chore: update tech pulse radar"
+            git push
+          fi

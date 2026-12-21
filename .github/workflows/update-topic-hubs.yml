@@ -1,0 +1,51 @@
+name: Auto Update Tech Topic Hubs
+
+on:
+  schedule:
+    # 台灣時間每週日 20:30（UTC 週日 12:30，排在每週週報後 30 分鐘）
+    - cron: '30 12 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-topic-hubs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 下載專案程式碼
+        uses: actions/checkout@v5
+
+      - name: 設定 Python 環境
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: 安裝 Gemini 套件
+        run: pip install google-genai
+
+      - name: 自動更新科技巨頭事件演進時間軸
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/generate_topic_hubs.py
+
+      - name: 提交並推送專題時間軸與頁面
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for p in data/topic_hubs.json content/topics; do
+            if [ -e "$p" ]; then git add "$p"; fi
+          done
+          if git diff --staged --quiet; then
+            echo "pushed=false" >> $GITHUB_OUTPUT
+            echo "本次專題時間軸無變更"
+          else
+            git commit -m "chore: auto update tech topic hubs timeline"
+            git push
+            echo "pushed=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: 通知 IndexNow 即時索引專題頁
+        if: steps.commit.outputs.pushed == 'true'
+        run: python scripts/ping_indexnow.py

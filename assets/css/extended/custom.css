@@ -4657,3 +4657,12 @@ article.post-single .post-content img.tp-zoomable:hover {
     gap: 7px;
   }
 }
+
+/* 收斂首頁 Hero 卡片底部空白，讓上下留白對稱 */
+.first-entry.home-info .entry-footer:not(:has(a, button)) {
+  display: none;
+}
+
+.first-entry.home-info .entry-content {
+  margin-bottom: 0;
+}

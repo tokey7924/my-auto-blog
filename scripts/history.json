@@ -157,11 +157,15 @@
     "https://www.cool3c.com/article/255028",
     "https://www.ithome.com.tw/news/181528",
     "https://techorange.com/2026/12/21/ucsc-matmul-free-llm-loihi2/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
-    "https://technews.tw/2026/12/21/google-makes-cloud-based-vibe-coding-free-even-with-your-computer-switched-off/"
+    "https://technews.tw/2026/12/21/google-makes-cloud-based-vibe-coding-free-even-with-your-computer-switched-off/",
+    "https://techorange.com/2026/12/21/anthropic-blocks-claude-pretraining-research/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://technews.tw/2026/12/21/a-perfect-crater-on-mars/",
+    "https://www.cool3c.com/article/255033",
+    "https://technews.tw/2026/12/21/rheinmetal-is-planning-to-build-shipyard-in-tempa-bay-for-gmf-140-frigates/",
+    "https://www.inside.com.tw/article/43222-anthropic-2-trillion-market-cap-7th-largest-nasdaq-100",
+    "https://techorange.com/2026/12/21/senate-passes-three-chip-export-bills/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss"
   ],
   "titles": [
-    "People are going viral turning GPT-6.3 Astra into a surveillance machine",
-    "迷因與真實的交界：OpenAI 最新旗艦模型 GPT-6.3 Astra 遭網友惡搞為「全能監控機器",
     "徒手塗抹根本沒吸收？DISM 8合1變形美顏儀，獨創可變形探頭，日亞黑五熱銷中。",
     "擺脫保養品白塗！日本熱銷 DISM 8合1變形美顏儀結合可變形探頭與微電流科技",
     "Muse 進駐智慧眼鏡　想買什麼看一眼 AI 幫你下單",
@@ -357,7 +361,11 @@
     "AI 推論不靠 GPU 的另一條路？加州大學研究團隊拿掉矩陣乘法，在英特爾類腦晶片上能耗比邊緣 GPU 少 28 倍",
     "AI 擺脫矩陣乘法！加州大學聯手英特爾類腦晶片 Loihi 2，能耗比邊緣 GPU 大降 28 倍",
     "Google 開放免費用戶使用 Antigravity 遠端代理，關機後雲端仍可持續寫程式",
-    "Google 重磅開放 Antigravity 遠端 AI 代理免費用戶可用，關機後雲端持續寫程式"
+    "Google 重磅開放 Antigravity 遠端 AI 代理免費用戶可用，關機後雲端持續寫程式",
+    "Anthropic 市值飆破 2 兆美元！超越台積電、Meta、博通，躍居全球第七大企業",
+    "Anthropic 市值飆破 2 兆美元超越台積電，即將納入那斯達克 100 指數",
+    "美參院一致同意通過晶片出口管制三法：強化國會把關、驗證晶片去向、要求盟友限售設備",
+    "美參院閃電通過晶片出口管制三法：全面封堵走私漏洞、重手狙擊輝達與盟友設備"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -492,6 +500,8 @@
     "https://images.unsplash.com/photo-1608547492716-3be0649de9bf",
     "https://images.unsplash.com/photo-1488229297570-58520851e868",
     "https://images.unsplash.com/photo-1562408590-e32931084e23",
-    "https://images.unsplash.com/photo-1790597037894-88737f863177"
+    "https://images.unsplash.com/photo-1790597037894-88737f863177",
+    "https://images.unsplash.com/photo-1632507127789-eb70cc8757af",
+    "https://images.unsplash.com/photo-1790132882729-3193d4ecc081"
   ]
 }

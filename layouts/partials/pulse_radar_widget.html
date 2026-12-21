@@ -1,0 +1,25 @@
+{{- with site.Data.pulse_radar }}
+<section class="tp-home-radar" aria-label="本週科技脈動風向儀摘要">
+  <div class="tp-home-radar-left">
+    <div class="tp-home-radar-badge">
+      <span class="tp-home-radar-dot" aria-hidden="true"></span>
+      <span>科技風向儀</span>
+    </div>
+    <div class="tp-home-radar-score">
+      <strong>{{ .sentiment_score }}</strong>
+      <span>/ 100・{{ .sentiment_label }}</span>
+    </div>
+  </div>
+  <div class="tp-home-radar-mid">
+    <p class="tp-home-radar-sum">{{ .summary }}</p>
+    {{- with .hot_topics }}
+    <div class="tp-home-radar-chips">
+      {{- range first 3 . }}
+      <a class="tp-home-radar-chip" href="{{ .related_url | default "/trends/" }}"># {{ .name }}</a>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+  <a class="tp-home-radar-go" href="/trends/">完整雷達 →</a>
+</section>
+{{- end }}

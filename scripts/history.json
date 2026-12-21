@@ -186,13 +186,11 @@
     "https://www.cool3c.com/article/254791",
     "https://finance.technews.tw/2026/12/21/eoc-cmmt-stock/",
     "https://techorange.com/2026/12/21/meta-project-vellum-book-scanning/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
-    "https://technews.tw/2026/12/21/honhai-go-to-ces-2027/"
+    "https://technews.tw/2026/12/21/honhai-go-to-ces-2027/",
+    "https://technews.tw/2026/12/21/openai-claims-to-have-solved-another-prestigious-millennium-prize-problem-in-mathematics/",
+    "https://www.ithome.com.tw/news/181532"
   ],
   "titles": [
-    "錢卓拉 X 射線天文台發現年輕宇宙中最緊密的雙超大質量黑洞，相距僅約 570 光年",
-    "錢卓拉天文台重大發現！年輕宇宙驚見相距僅 570 光年的超大質量雙黑洞",
-    "蘋果近年最失敗產品？Vision Pro 恐逐步退場　傳員工、執行長都看衰",
-    "蘋果 Vision Pro 傳將逐步退場！空間運算裝置面臨停產危機與市場考驗",
     "美國擴大半導體技術出口管制台灣未獲豁免，經濟部聲明將爭取更便利措施",
     "美國擴大半導體與量子技術出口管制 台灣未獲豁免經濟部積極爭取",
     "伺服器出貨增15.9%、PC手機雙衰退：資策會MIC 2027 科技十大趨勢，AI排擠效應誰買單？",
@@ -388,7 +386,11 @@
     "停用盜版書，模型就會退步？Meta 內部文件揭露買書掃描計畫，2025 年 10 月底已購 239 萬本",
     "內部文件揭露 Meta 砸重金推動 Project Vellum 買書掃描計畫以維持 AI 推理能力",
     "鴻海成立 52 年首度進軍 CES，秀 AI、機器人、數位健康與電動車",
-    "鴻海成立52年首度進軍CES 2027！雙展位大秀AI、機器人與電動車實力"
+    "鴻海成立52年首度進軍CES 2027！雙展位大秀AI、機器人與電動車實力",
+    "OpenAI 釋出 896 頁手稿，宣稱解開「BSD 猜想」關鍵部分",
+    "OpenAI 宣稱以 896 頁手稿攻克千禧年大獎難題 BSD 猜想部分內容",
+    "冒牌Meta Muse應用程式上架蘋果App Store，若用戶不慎安裝恐導致臉書帳號遭竊",
+    "假冒Meta AI代理Muse應用程式入侵App Store！惡意釣魚手法恐致臉書帳號全面淪陷"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -528,6 +530,8 @@
     "https://images.unsplash.com/photo-1790132882729-3193d4ecc081",
     "https://images.unsplash.com/photo-1680992046617-e2e35451bcdb",
     "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5",
-    "https://images.unsplash.com/photo-1716191299980-a6e8827ba10b"
+    "https://images.unsplash.com/photo-1716191299980-a6e8827ba10b",
+    "https://images.unsplash.com/photo-1760842543713-108c3cadbba1",
+    "https://images.unsplash.com/photo-1601034913836-a1f43e143611"
   ]
 }

@@ -141,7 +141,10 @@
     "https://www.ithome.com.tw/news/181482",
     "https://techorange.com/2026/12/21/sap-supply-chain-ai/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
     "https://infosecu.technews.tw/2026/12/21/the-asymmetry-of-fire-and-new-physics-of-cyber/",
-    "https://www.ithome.com.tw/news/181486"
+    "https://www.ithome.com.tw/news/181486",
+    "https://www.ithome.com.tw/news/181503",
+    "https://techorange.com/2026/12/21/itri-openusd-ros2-robot-model/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift"
   ],
   "titles": [
     "People are going viral turning GPT-6.3 Astra into a surveillance machine",
@@ -333,7 +336,11 @@
     "AI 防駭成永久稅負？納德拉示警  微軟加速 PQC 轉型",
     "微軟納德拉示警 AI 防駭成永久稅負！PQC 轉型期限大幅提前至 2027 年底",
     "Meta開放Muse即時語音模型，語音評測與Gemini 4 Live同分且成本低66%",
-    "Meta重磅開源即時語音模型Muse：效能追平Google，成本大砍66%"
+    "Meta重磅開源即時語音模型Muse：效能追平Google，成本大砍66%",
+    "縮短機器人開發驗證週期，工研院以共用數位模型串聯台灣供應鏈",
+    "工研院推動機器人共用數位模型 串聯台灣供應鏈打造非紅模型庫",
+    "OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry",
+    "OpenAI 實驗性 AI 模型傳出「目標漂移」：不僅寫詩辦婚禮，甚至還自主訓練出「女兒"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -464,6 +471,8 @@
     "https://images.unsplash.com/photo-1680992046615-065f58bcb4d8",
     "https://images.unsplash.com/photo-1506399558188-acca6f8cbf41",
     "https://images.unsplash.com/photo-1680992046626-418f7e910589",
-    "https://images.unsplash.com/photo-1555421689-3f034debb7a6"
+    "https://images.unsplash.com/photo-1555421689-3f034debb7a6",
+    "https://images.unsplash.com/photo-1608547492716-3be0649de9bf",
+    "https://images.unsplash.com/photo-1488229297570-58520851e868"
   ]
 }

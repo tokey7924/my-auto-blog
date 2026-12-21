@@ -19,8 +19,6 @@ TW_TZ = timezone(timedelta(hours=8))
 
 # 與現有自動化流程一致的模型備援順序
 FALLBACK_MODELS = [
-    "gemini-2.5-flash",
-    "gemini-2.5-flash-lite",
     "gemini-3.5-flash-lite",
 ]
 

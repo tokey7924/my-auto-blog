@@ -1,0 +1,140 @@
+{{- define "main" }}
+{{- $data := site.Data.topic_hubs -}}
+{{- $key := .Params.topic_key | default .File.ContentBaseName -}}
+{{- $topic := false -}}
+{{- if and $data $data.topics -}}
+  {{- range $data.topics -}}
+    {{- if eq .slug $key -}}
+      {{- $topic = . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* 動態從站內所有文章比對該巨頭報導（新文上線即刻同步收錄） */ -}}
+{{- $matched := slice -}}
+{{- if $topic -}}
+  {{- range where site.RegularPages "Section" "posts" -}}
+    {{- $hay := lower (printf "%s %s %s" .Title (delimit (.Params.tags | default slice) " ") (.Description | default "")) -}}
+    {{- $hit := false -}}
+    {{- range $topic.keywords -}}
+      {{- if in $hay (lower .) -}}{{- $hit = true -}}{{- end -}}
+    {{- end -}}
+    {{- if $hit -}}
+      {{- $matched = $matched | append . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* 輸出 BreadcrumbList + CollectionPage 結構化資料 */ -}}
+{{- $crumb := dict
+  "@context" "https://schema.org"
+  "@type" "BreadcrumbList"
+  "itemListElement" (slice
+    (dict "@type" "ListItem" "position" 1 "name" "首頁" "item" site.BaseURL)
+    (dict "@type" "ListItem" "position" 2 "name" "專題追蹤" "item" (printf "%stopics/" site.BaseURL))
+    (dict "@type" "ListItem" "position" 3 "name" (cond (ne $topic false) $topic.name .Title) "item" .Permalink)
+  )
+-}}
+{{- printf `<script type="application/ld+json">%s</script>` ($crumb | jsonify) | safeHTML -}}
+
+{{- $col := dict
+  "@context" "https://schema.org"
+  "@type" "CollectionPage"
+  "name" .Title
+  "description" .Description
+  "url" .Permalink
+  "inLanguage" "zh-TW"
+-}}
+{{- printf `<script type="application/ld+json">%s</script>` ($col | jsonify) | safeHTML -}}
+
+<article class="tp-hub-page">
+  <nav class="tp-hub-crumb" aria-label="麵包屑導覽">
+    <a href="/">首頁</a>
+    <span aria-hidden="true">/</span>
+    <a href="/topics/">專題追蹤</a>
+    <span aria-hidden="true">/</span>
+    <span>{{ if $topic }}{{ $topic.name }}{{ else }}{{ .Title }}{{ end }}</span>
+  </nav>
+
+  {{- if $topic }}
+  <header class="tp-dir-hero">
+    <div class="tp-dir-eyebrow">
+      <span class="tp-dir-pill">{{ $topic.status }}</span>
+      <span class="tp-dir-updated">站內累計 {{ len $matched }} 篇報導・時間軸更新：{{ $data.updated }}</span>
+    </div>
+    <h1 class="tp-dir-h1">{{ $topic.name }} 事件演進時間軸</h1>
+    <p class="tp-dir-lead">{{ $topic.subtitle }}</p>
+    {{- with $topic.overview }}
+    <div class="tp-radar-takeaway">
+      <span class="tp-radar-takeaway-tag">編輯室總評</span>
+      <p>{{ . }}</p>
+    </div>
+    {{- end }}
+  </header>
+
+  {{- /* ===== 1. 關鍵大事記垂直時間軸 ===== */ -}}
+  <section class="tp-dir-section" aria-labelledby="tp-tl-title">
+    <div class="tp-dir-sec-head">
+      <h2 id="tp-tl-title" class="tp-dir-h2">近期關鍵大事記時間軸</h2>
+      <p class="tp-dir-sec-desc">依時間由新到舊精選核心事件節點，快速掌握 { {{ $topic.name }} } 的最新發展脈絡。</p>
+    </div>
+    {{- if $topic.timeline }}
+    <ol class="tp-timeline">
+      {{- range $topic.timeline }}
+      <li class="tp-tl-item">
+        <div class="tp-tl-dot" aria-hidden="true"></div>
+        <div class="tp-tl-card">
+          <div class="tp-tl-date">{{ .date }}</div>
+          <h3 class="tp-tl-milestone">{{ .milestone }}</h3>
+          <p class="tp-tl-detail">{{ .detail }}</p>
+          {{- if .url }}
+          <a class="tp-tl-link" href="{{ .url }}">閱讀完整深度報導 →</a>
+          {{- end }}
+        </div>
+      </li>
+      {{- end }}
+    </ol>
+    {{- else }}
+    <p class="tp-dir-sec-desc">目前尚未累積足夠的新聞節點，隨著新報導上線將自動補齊時間軸。</p>
+    {{- end }}
+  </section>
+
+  {{- /* ===== 2. 站內所有相關報導全收錄 ===== */ -}}
+  <section class="tp-dir-section" aria-labelledby="tp-hub-posts-title">
+    <div class="tp-dir-sec-head">
+      <h2 id="tp-hub-posts-title" class="tp-dir-h2">{{ $topic.name }} 站內報導全收錄（{{ len $matched }} 篇）</h2>
+      <p class="tp-dir-sec-desc">每次新快訊發布即自動歸檔於此，無需手動整理。</p>
+    </div>
+    {{- if $matched }}
+    <ul class="tp-dir-news-list">
+      {{- range first 30 $matched }}
+      <li>
+        <a href="{{ .RelPermalink }}">
+          <span class="tp-dir-news-title">{{ .Title }}</span>
+          <time class="tp-dir-news-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+        </a>
+      </li>
+      {{- end }}
+    </ul>
+    {{- else }}
+    <p class="tp-dir-sec-desc">目前尚無相關報導，敬請期待後續快訊更新。</p>
+    {{- end }}
+  </section>
+
+  {{- /* ===== 3. 橫向切換其他追蹤巨頭（強化站內連結網） ===== */ -}}
+  <section class="tp-dir-section" aria-labelledby="tp-hub-other-title">
+    <div class="tp-dir-sec-head">
+      <h2 id="tp-hub-other-title" class="tp-dir-h2">切換其他科技巨頭專題</h2>
+    </div>
+    <div class="tp-hub-switch">
+      {{- range $data.topics }}
+        {{- if ne .slug $key }}
+        <a class="tp-hub-switch-pill" href="/topics/{{ .slug }}/">{{ .name }} →</a>
+        {{- end }}
+      {{- end }}
+      <a class="tp-hub-switch-pill is-all" href="/topics/">查看全部專題總覽</a>
+    </div>
+  </section>
+  {{- end }}
+</article>
+{{- end }}

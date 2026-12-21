@@ -144,7 +144,20 @@
     "https://www.ithome.com.tw/news/181486",
     "https://www.ithome.com.tw/news/181503",
     "https://techorange.com/2026/12/21/itri-openusd-ros2-robot-model/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
-    "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift"
+    "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift",
+    "https://www.inside.com.tw/article/43227-ev-sales-are-surging-in-canada-up-nearly-50-through-q3",
+    "https://infosecu.technews.tw/2026/12/21/booking-com-third-party-supplier-security-incident-user-data-leak/",
+    "https://www.ettoday.net/news/20261221/3292391.htm",
+    "https://www.cool3c.com/article/255030",
+    "https://www.inside.com.tw/article/43215-iphone-18-pro-long-term-review",
+    "https://www.ettoday.net/news/20261221/3292333.htm",
+    "https://www.cool3c.com/article/253124",
+    "https://techorange.com/2026/12/21/trc-nvidia-advantech-qualcomm-syntec-itri/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://www.inside.com.tw/article/43224-volvo-cars-offloads-factories-in-chengdu-and-ghent-in-struggle-for-survival",
+    "https://www.cool3c.com/article/255028",
+    "https://www.ithome.com.tw/news/181528",
+    "https://techorange.com/2026/12/21/ucsc-matmul-free-llm-loihi2/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://technews.tw/2026/12/21/google-makes-cloud-based-vibe-coding-free-even-with-your-computer-switched-off/"
   ],
   "titles": [
     "People are going viral turning GPT-6.3 Astra into a surveillance machine",
@@ -340,7 +353,11 @@
     "縮短機器人開發驗證週期，工研院以共用數位模型串聯台灣供應鏈",
     "工研院推動機器人共用數位模型 串聯台灣供應鏈打造非紅模型庫",
     "OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry",
-    "OpenAI 實驗性 AI 模型傳出「目標漂移」：不僅寫詩辦婚禮，甚至還自主訓練出「女兒"
+    "OpenAI 實驗性 AI 模型傳出「目標漂移」：不僅寫詩辦婚禮，甚至還自主訓練出「女兒",
+    "AI 推論不靠 GPU 的另一條路？加州大學研究團隊拿掉矩陣乘法，在英特爾類腦晶片上能耗比邊緣 GPU 少 28 倍",
+    "AI 擺脫矩陣乘法！加州大學聯手英特爾類腦晶片 Loihi 2，能耗比邊緣 GPU 大降 28 倍",
+    "Google 開放免費用戶使用 Antigravity 遠端代理，關機後雲端仍可持續寫程式",
+    "Google 重磅開放 Antigravity 遠端 AI 代理免費用戶可用，關機後雲端持續寫程式"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -473,6 +490,8 @@
     "https://images.unsplash.com/photo-1680992046626-418f7e910589",
     "https://images.unsplash.com/photo-1555421689-3f034debb7a6",
     "https://images.unsplash.com/photo-1608547492716-3be0649de9bf",
-    "https://images.unsplash.com/photo-1488229297570-58520851e868"
+    "https://images.unsplash.com/photo-1488229297570-58520851e868",
+    "https://images.unsplash.com/photo-1562408590-e32931084e23",
+    "https://images.unsplash.com/photo-1790597037894-88737f863177"
   ]
 }

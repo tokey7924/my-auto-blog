@@ -53,25 +53,25 @@ timeZone = "Asia/Taipei"
   identifier = "tags"
   name = "分類標籤"
   url = "/tags/"
-  weight = 20
+  weight = 30
 
 [[menu.main]]
   identifier = "ai-tools"
   name = "AI 工具導覽"
   url = "/ai-tools/"
-  weight = 25
+  weight = 20
 
 [[menu.main]]
   identifier = "archives"
   name = "文章歸檔"
   url = "/archives/"
-  weight = 30
+  weight = 40
 
 [[menu.main]]
   identifier = "search"
   name = "站內搜尋"
   url = "/search/"
-  weight = 40
+  weight = 50
 
 [params.assets]
   favicon = "/favicon.svg"
@@ -83,7 +83,7 @@ timeZone = "Asia/Taipei"
   identifier = "about"
   name = "關於我們"
   url = "/about/"
-  weight = 50
+  weight = 60
 
 [params.label]
   text = "科技脈動 TechPulse"

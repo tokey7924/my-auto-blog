@@ -1,0 +1,126 @@
+{
+  "updated": "2026-12",
+  "default_fx_twd": 32.5,
+  "zh_char_to_token": 1.6,
+  "api_models": [
+    {
+      "name": "Gemini 2.5 Flash-Lite",
+      "provider": "Google",
+      "tier": "極致省錢",
+      "input_per_1m": 0.10,
+      "output_per_1m": 0.40,
+      "note": "適合大量分類、爬蟲初篩、高頻率自動摘要"
+    },
+    {
+      "name": "GPT-4o mini",
+      "provider": "OpenAI",
+      "tier": "輕量高 CP",
+      "input_per_1m": 0.15,
+      "output_per_1m": 0.60,
+      "note": "穩定通用小模型，適合客服對話與結構化輸出"
+    },
+    {
+      "name": "DeepSeek-V3 (Chat)",
+      "provider": "DeepSeek",
+      "tier": "高性價比",
+      "input_per_1m": 0.27,
+      "output_per_1m": 1.10,
+      "note": "中文理解與程式撰寫成本極具優勢"
+    },
+    {
+      "name": "Gemini 2.5 Flash",
+      "provider": "Google",
+      "tier": "主力平衡",
+      "input_per_1m": 0.30,
+      "output_per_1m": 2.50,
+      "note": "速度與推理品質均衡，長上下文支援佳"
+    },
+    {
+      "name": "DeepSeek-R1 (Reasoner)",
+      "provider": "DeepSeek",
+      "tier": "平價推理",
+      "input_per_1m": 0.55,
+      "output_per_1m": 2.19,
+      "note": "主打深度思考鏈，適合數理與邏輯推演"
+    },
+    {
+      "name": "Gemini 2.5 Pro",
+      "provider": "Google",
+      "tier": "旗艦長文",
+      "input_per_1m": 1.25,
+      "output_per_1m": 10.00,
+      "note": "百萬級上下文與複雜專案分析主力"
+    },
+    {
+      "name": "GPT-4o",
+      "provider": "OpenAI",
+      "tier": "旗艦多模態",
+      "input_per_1m": 2.50,
+      "output_per_1m": 10.00,
+      "note": "全能旗艦主力，生態系與外掛支援度最高"
+    },
+    {
+      "name": "Claude Sonnet 系列",
+      "provider": "Anthropic",
+      "tier": "程式與長文",
+      "input_per_1m": 3.00,
+      "output_per_1m": 15.00,
+      "note": "繁體中文行文細膩、大型程式碼重構首選"
+    }
+  ],
+  "local_tiers": [
+    {
+      "label": "3B～4B 輕量級",
+      "params": 4,
+      "examples": "Gemma 3 4B、Llama 3.2 3B、Qwen 2.5 3B",
+      "use_case": "老舊筆電離線筆記、簡易翻譯、極速單句補全",
+      "ollama_cmd": "ollama run gemma3:4b"
+    },
+    {
+      "label": "7B～9B 入門主力",
+      "params": 8,
+      "examples": "Llama 3.1 8B、Qwen 2.5 7B、DeepSeek-R1 8B",
+      "use_case": "日常離線問答、文章潤稿、中小型腳本除錯",
+      "ollama_cmd": "ollama run qwen2.5:7b"
+    },
+    {
+      "label": "12B～14B 甜區級距",
+      "params": 14,
+      "examples": "Qwen 2.5 14B、Gemma 3 12B、DeepSeek-R1 14B",
+      "use_case": "繁體中文流暢度大幅躍升，個人電腦最推主力級距",
+      "ollama_cmd": "ollama run qwen2.5:14b"
+    },
+    {
+      "label": "27B～32B 進階專業",
+      "params": 32,
+      "examples": "Qwen 2.5 32B、DeepSeek-R1 32B、Gemma 3 27B",
+      "use_case": "深度邏輯推理、長篇寫作與專業程式碼生成",
+      "ollama_cmd": "ollama run deepseek-r1:32b"
+    },
+    {
+      "label": "70B 旗艦開源",
+      "params": 70,
+      "examples": "Llama 3.3 70B、DeepSeek-R1 70B、Qwen 2.5 72B",
+      "use_case": "接近雲端旗艦水準，適合工作站或高階 Mac Studio",
+      "ollama_cmd": "ollama run llama3.3:70b"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "1 個繁體中文字大概等於多少 Tokens？為什麼估算結果跟帳單略有差異？",
+      "a": "多數主流模型（Gemini、GPT、Claude）處理繁體中文時，平均 1 個中文字約消耗 1.5～2 個 Tokens，英文則是約 1 個單字等於 1.3 個 Tokens。本試算器採用 1.6 倍作為通用基準；實際計費還會受到系統提示詞（System Prompt）、對話歷史疊加與快取折扣（Prompt Caching）影響。"
+    },
+    {
+      "q": "本機跑 Ollama 時，為什麼顯卡 VRAM 夠了還是偶爾爆顯存？",
+      "a": "除了模型權重本身，對話上下文（Context Window）所佔用的 KV Cache 與 CUDA/Metal 執行環境同樣會吃掉顯存。當你把 Context 從 4K 拉高到 16K 或 32K 時，額外記憶體需求會成倍成長，因此保留至少 10%～15% 的緩衝空間最穩妥。"
+    },
+    {
+      "q": "Q4_K_M、Q8_0、FP16 量化精度差在哪？一般玩家該選哪一個？",
+      "a": "絕大多數家用顯卡與 Mac 玩家直接選 Q4_K_M（4-bit 量化）即可，它能把體積壓縮到原版的四分之一左右，同時保留絕大部分推理與語言能力；若顯存非常充裕且重視極致精準度再考慮 Q8_0。"
+    },
+    {
+      "q": "Mac Apple Silicon 的統一記憶體跟 Windows 獨立顯卡算法有什麼不同？",
+      "a": "Windows 電腦的 GPU 只能優先使用顯卡內建的 VRAM（超過就會回退到較慢的系統記憶體做混合卸載）；Mac 的 M 系列晶片則是 CPU 與 GPU 共用同一塊高速統一記憶體，macOS 預設允許 GPU 使用約 75% 的總記憶體，因此在 32GB 或 64GB 以上的機型上非常適合跑 14B～70B 大模型。"
+    }
+  ]
+}

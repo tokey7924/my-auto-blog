@@ -1,0 +1,162 @@
+{{- $quiz := .Params.quiz -}}
+{{- if and $quiz $quiz.question $quiz.options (ge (len $quiz.options) 3) -}}
+{{- $ans := int ($quiz.answer | default 0) -}}
+{{- $slug := strings.Trim "/" .RelPermalink -}}
+{{- $letters := slice "A" "B" "C" -}}
+
+<section
+  class="tp-quiz-card"
+  id="tp-quiz"
+  data-slug="{{ $slug }}"
+  data-answer="{{ $ans }}"
+  aria-labelledby="tp-quiz-heading"
+>
+  <div class="tp-quiz-head">
+    <span class="tp-quiz-pill">文末隨堂考</span>
+    <span class="tp-quiz-meta" id="tp-quiz-meta">讀完這篇，10 秒測測核心重點</span>
+  </div>
+
+  <h3 id="tp-quiz-heading" class="tp-quiz-q">{{ $quiz.question }}</h3>
+
+  <div class="tp-quiz-options" role="group" aria-label="隨堂考選項">
+    {{- range $idx, $opt := first 3 $quiz.options }}
+    <button type="button" class="tp-quiz-opt" data-idx="{{ $idx }}">
+      <span class="tp-quiz-bar" aria-hidden="true"></span>
+      <span class="tp-quiz-letter">{{ index $letters $idx }}</span>
+      <span class="tp-quiz-text">{{ $opt }}</span>
+      <span class="tp-quiz-pct" aria-hidden="true"></span>
+    </button>
+    {{- end }}
+  </div>
+
+  <div class="tp-quiz-result" id="tp-quiz-result" hidden aria-live="polite">
+    <div class="tp-quiz-verdict" id="tp-quiz-verdict"></div>
+    {{- with $quiz.explain }}
+    <p class="tp-quiz-explain">{{ . }}</p>
+    {{- end }}
+    <div class="tp-quiz-stats" id="tp-quiz-stats"></div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var box = document.getElementById("tp-quiz");
+    if (!box) return;
+
+    var slug = box.getAttribute("data-slug") || "";
+    var correctIdx = parseInt(box.getAttribute("data-answer"), 10);
+    if (isNaN(correctIdx) || correctIdx < 0 || correctIdx > 2) correctIdx = 0;
+
+    var storageKey = "tp_quiz_v1:" + slug;
+    var buttons = Array.prototype.slice.call(box.querySelectorAll(".tp-quiz-opt"));
+    var resultEl = document.getElementById("tp-quiz-result");
+    var verdictEl = document.getElementById("tp-quiz-verdict");
+    var statsEl = document.getElementById("tp-quiz-stats");
+    var metaEl = document.getElementById("tp-quiz-meta");
+    var letters = ["A", "B", "C"];
+    var locked = false;
+
+    function readSaved() {
+      try {
+        var raw = localStorage.getItem(storageKey);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function writeSaved(payload) {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(payload));
+      } catch (e) {}
+    }
+
+    function applyStats(stats) {
+      if (!stats || typeof stats.total !== "number" || stats.total <= 0) return;
+      var total = stats.total;
+      var correctRate = Math.round(((stats.correct || 0) / total) * 100);
+
+      if (metaEl) {
+        metaEl.textContent = "已有 " + total.toLocaleString("zh-TW") + " 位讀者挑戰";
+      }
+
+      if (!locked) return;
+
+      if (statsEl) {
+        statsEl.textContent =
+          "已有 " + correctRate + "% 讀者答對（共 " + total.toLocaleString("zh-TW") + " 人作答）";
+      }
+
+      var counts = Array.isArray(stats.counts) ? stats.counts : [0, 0, 0];
+      buttons.forEach(function (btn, idx) {
+        var pct = Math.round(((counts[idx] || 0) / total) * 100);
+        var bar = btn.querySelector(".tp-quiz-bar");
+        var pctEl = btn.querySelector(".tp-quiz-pct");
+        if (bar) bar.style.width = pct + "%";
+        if (pctEl) pctEl.textContent = pct + "%";
+      });
+    }
+
+    function revealChoice(chosenIdx) {
+      locked = true;
+      var isCorrect = chosenIdx === correctIdx;
+
+      buttons.forEach(function (btn, idx) {
+        btn.disabled = true;
+        btn.classList.remove("is-correct", "is-wrong", "is-chosen");
+        if (idx === correctIdx) {
+          btn.classList.add("is-correct");
+        }
+        if (idx === chosenIdx) {
+          btn.classList.add("is-chosen");
+          if (!isCorrect) btn.classList.add("is-wrong");
+        }
+      });
+
+      if (verdictEl) {
+        verdictEl.className = "tp-quiz-verdict " + (isCorrect ? "is-ok" : "is-miss");
+        verdictEl.textContent = isCorrect
+          ? "答對了！你精準抓到這篇的核心重點。"
+          : "差一點！正確答案是選項 " + letters[correctIdx] + "。";
+      }
+      if (resultEl) resultEl.hidden = false;
+    }
+
+    // 載入頁面時先檢查是否曾作答，並讀取目前作答人數
+    var saved = readSaved();
+    if (saved && typeof saved.choice === "number") {
+      revealChoice(saved.choice);
+    }
+
+    fetch("/api/quiz?slug=" + encodeURIComponent(slug))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (data && data.ok) applyStats(data);
+      })
+      .catch(function () {});
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (locked) return;
+        var idx = parseInt(btn.getAttribute("data-idx"), 10);
+        if (isNaN(idx)) return;
+        var isCorrect = idx === correctIdx;
+
+        revealChoice(idx);
+        writeSaved({ choice: idx, isCorrect: isCorrect });
+
+        fetch("/api/quiz", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ slug: slug, choice: idx, isCorrect: isCorrect })
+        })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            if (data && data.ok) applyStats(data);
+          })
+          .catch(function () {});
+      });
+    });
+  })();
+</script>
+{{- end -}}

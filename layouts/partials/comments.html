@@ -1,3 +1,4 @@
+{{- partial "article_quiz.html" . -}}
 {{- if eq .Section "posts" }}
 {{- $allPosts := where .Site.RegularPages "Section" "posts" }}
 {{- $turnstileKey := .Site.Params.turnstileSiteKey | default "" }}

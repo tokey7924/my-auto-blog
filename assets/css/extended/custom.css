@@ -3747,3 +3747,306 @@ article.post-single .post-content img.tp-zoomable:hover {
     text-align: center;
   }
 }
+
+/* ===== 重大實體事件演進時間軸（Topic Hubs） ===== */
+.tp-hub-page {
+  margin: 8px 0 42px 0;
+}
+
+.tp-hub-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.tp-hub-crumb a {
+  color: #0369a1;
+  text-decoration: none;
+  box-shadow: none !important;
+}
+
+.tp-hub-crumb a:hover {
+  text-decoration: underline;
+}
+
+.tp-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.tp-hub-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: border-color 0.15s ease;
+}
+
+.tp-hub-card:hover {
+  border-color: #0369a1;
+}
+
+.tp-hub-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.tp-hub-name {
+  margin: 0 0 3px 0;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.tp-hub-name a {
+  color: var(--primary);
+  text-decoration: none;
+  box-shadow: none !important;
+}
+
+.tp-hub-name a:hover {
+  color: #0369a1;
+}
+
+.tp-hub-sub {
+  font-size: 12.5px;
+  color: #4b5563;
+}
+
+.tp-hub-status {
+  flex: 0 0 auto;
+  padding: 2px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #0369a1;
+  background: #e0f2fe;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.tp-hub-overview {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--primary);
+}
+
+.tp-hub-preview {
+  list-style: none;
+  margin: 0 0 14px 0;
+  padding: 10px 12px;
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tp-hub-preview li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.tp-hub-preview-date {
+  flex: 0 0 auto;
+  font-weight: 700;
+  color: #0369a1;
+}
+
+.tp-hub-preview-txt {
+  color: var(--primary);
+}
+
+.tp-hub-card-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tp-hub-count {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.tp-hub-go {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0369a1;
+  text-decoration: none;
+  box-shadow: none !important;
+}
+
+.tp-hub-go:hover {
+  text-decoration: underline;
+}
+
+/* 垂直大事記時間軸 */
+.tp-timeline {
+  list-style: none;
+  margin: 14px 0 0 0;
+  padding: 0 0 0 22px;
+  position: relative;
+}
+
+.tp-timeline::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--border);
+}
+
+.tp-tl-item {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.tp-tl-item:last-child {
+  margin-bottom: 0;
+}
+
+.tp-tl-dot {
+  position: absolute;
+  left: -21px;
+  top: 18px;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #0369a1;
+  border: 2px solid var(--theme);
+  box-sizing: border-box;
+}
+
+.tp-tl-card {
+  padding: 15px 18px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.tp-tl-date {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 1px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0369a1;
+  background: #e0f2fe;
+  border-radius: 6px;
+}
+
+.tp-tl-milestone {
+  margin: 0 0 6px 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--primary);
+}
+
+.tp-tl-detail {
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #4b5563;
+}
+
+.tp-tl-link {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0369a1;
+  text-decoration: none;
+  box-shadow: none !important;
+}
+
+.tp-tl-link:hover {
+  text-decoration: underline;
+}
+
+/* 底部切換其他巨頭專題 */
+.tp-hub-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tp-hub-switch-pill {
+  padding: 7px 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: none !important;
+}
+
+.tp-hub-switch-pill:hover {
+  border-color: #0369a1;
+  color: #0369a1;
+}
+
+.tp-hub-switch-pill.is-all {
+  background: #0369a1;
+  border-color: #0369a1;
+  color: #ffffff !important;
+}
+
+/* 深色模式高對比修正 */
+:is([data-theme="dark"], .dark) .tp-hub-crumb,
+:is([data-theme="dark"], .dark) .tp-hub-sub,
+:is([data-theme="dark"], .dark) .tp-hub-count,
+:is([data-theme="dark"], .dark) .tp-tl-detail {
+  color: #cbd5e1;
+}
+
+:is([data-theme="dark"], .dark) .tp-hub-crumb a,
+:is([data-theme="dark"], .dark) .tp-hub-name a:hover,
+:is([data-theme="dark"], .dark) .tp-hub-preview-date,
+:is([data-theme="dark"], .dark) .tp-hub-go,
+:is([data-theme="dark"], .dark) .tp-tl-link,
+:is([data-theme="dark"], .dark) .tp-hub-switch-pill:hover {
+  color: #38bdf8;
+}
+
+:is([data-theme="dark"], .dark) .tp-hub-card:hover,
+:is([data-theme="dark"], .dark) .tp-hub-switch-pill:hover {
+  border-color: #38bdf8;
+}
+
+:is([data-theme="dark"], .dark) .tp-hub-status,
+:is([data-theme="dark"], .dark) .tp-tl-date {
+  background: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
+}
+
+:is([data-theme="dark"], .dark) .tp-tl-dot {
+  background: #38bdf8;
+}
+
+@media (max-width: 780px) {
+  .tp-hub-grid {
+    grid-template-columns: 1fr;
+  }
+}

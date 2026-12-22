@@ -5498,3 +5498,105 @@ article.post-single .post-content img.tp-zoomable:hover {
     font-size: 28px;
   }
 }
+
+/* ===== 導覽列「半導體股」與「加密貨幣」微光底色＋點選反色 ===== */
+
+/* 1. 半導體股（科技藍微光膠囊） */
+#menu a[href*="#stocks"] {
+  color: #0369a1;
+  font-weight: 700;
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.08) 0%, rgba(56, 189, 248, 0.15) 100%);
+  border-color: rgba(2, 132, 199, 0.32);
+}
+
+#menu a[href*="#stocks"]::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  box-shadow: 0 0 6px rgba(2, 132, 199, 0.55);
+  flex: 0 0 auto;
+}
+
+#menu a[href*="#stocks"]:hover {
+  color: #075985;
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.14) 0%, rgba(56, 189, 248, 0.24) 100%);
+  border-color: rgba(2, 132, 199, 0.55);
+}
+
+/* 2. 加密貨幣（琥珀金微光膠囊） */
+#menu a[href*="#crypto"] {
+  color: #b45309;
+  font-weight: 700;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.09) 0%, rgba(234, 88, 12, 0.14) 100%);
+  border-color: rgba(217, 119, 6, 0.34);
+}
+
+#menu a[href*="#crypto"]::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
+  box-shadow: 0 0 6px rgba(245, 158, 11, 0.55);
+  flex: 0 0 auto;
+}
+
+#menu a[href*="#crypto"]:hover {
+  color: #92400e;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.16) 0%, rgba(234, 88, 12, 0.24) 100%);
+  border-color: rgba(217, 119, 6, 0.58);
+}
+
+/* 3. 深色模式平時微光底色 */
+:is([data-theme="dark"], .dark) #menu a[href*="#stocks"] {
+  color: #7dd3fc;
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.14) 0%, rgba(56, 189, 248, 0.2) 100%);
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+:is([data-theme="dark"], .dark) #menu a[href*="#stocks"]:hover {
+  color: #e0f2fe;
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.22) 0%, rgba(56, 189, 248, 0.3) 100%);
+  border-color: rgba(56, 189, 248, 0.68);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.22);
+}
+
+:is([data-theme="dark"], .dark) #menu a[href*="#crypto"] {
+  color: #fcd34d;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.14) 0%, rgba(234, 88, 12, 0.18) 100%);
+  border-color: rgba(251, 191, 36, 0.4);
+}
+
+:is([data-theme="dark"], .dark) #menu a[href*="#crypto"]:hover {
+  color: #fef3c7;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.22) 0%, rgba(234, 88, 12, 0.28) 100%);
+  border-color: rgba(251, 191, 36, 0.68);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.22);
+}
+
+/* 4. 點選停留中：實心高對比反色狀態（深／淺色模式通用） */
+#menu a[href*="#stocks"].tp-nav-active,
+:is([data-theme="dark"], .dark) #menu a[href*="#stocks"].tp-nav-active {
+  color: #ffffff;
+  background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
+  border-color: #38bdf8;
+  box-shadow: 0 0 12px rgba(14, 165, 233, 0.38);
+}
+
+#menu a[href*="#crypto"].tp-nav-active,
+:is([data-theme="dark"], .dark) #menu a[href*="#crypto"].tp-nav-active {
+  color: #ffffff;
+  background: linear-gradient(135deg, #c2410c 0%, #d97706 100%);
+  border-color: #fbbf24;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.38);
+}
+
+#menu a[href*="#stocks"].tp-nav-active::before,
+#menu a[href*="#crypto"].tp-nav-active::before {
+  background: #ffffff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
+}

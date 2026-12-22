@@ -1,0 +1,153 @@
+{
+  "synergy": [
+    {
+      "pain": "算力高度集中於少數科技巨頭",
+      "solution": "DePIN 去中心化算力市場",
+      "desc": "透過代幣激勵把全球閒置 GPU 與資料中心串聯成開放算力網，讓中小開發團隊以更低成本租用推論與渲染資源。"
+    },
+    {
+      "pain": "AI 代理無法開設銀行帳戶或自動結算",
+      "solution": "加密錢包與可程式化穩定幣支付",
+      "desc": "區塊鏈天然支援 24 小時微支付與智能合約自動分潤，讓自主 AI 代理能直接付費呼叫 API、購買資料或完成鏈上交易。"
+    },
+    {
+      "pain": "深偽內容氾濫、模型黑箱難辨真偽",
+      "solution": "鏈上內容簽章、真人驗證與 zkML",
+      "desc": "結合零知識證明與不可竄改帳本，既可證明「訊息由真人或特定機構簽發」，也能驗證 AI 推論過程未被暗中調包。"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "depin-compute",
+      "category": "infra",
+      "categoryLabel": "底層算力與儲存",
+      "title": "去中心化 GPU 算力網路（DePIN Compute）",
+      "tagline": "把全球閒置顯示卡變成共享 AI 超算池",
+      "summary": "AI 訓練與 3D 渲染最昂貴的瓶頸是高階 GPU。DePIN 算力協議透過點對點調度與代幣結算，媒合全球資料中心與礦場的閒置顯卡，提供比傳統雲端更彈性、低成本的算力租賃。",
+      "useCases": [
+        "開源模型微調（Fine-tuning）與分散式推論節點",
+        "影視動畫、3D 建模與生成式影音分散式渲染",
+        "跨區域低延遲邊緣運算與抗單點故障部署"
+      ],
+      "tokens": ["RENDER", "AKT", "ICP"],
+      "cryptoFilter": "crypto-ai"
+    },
+    {
+      "id": "decentralized-ai",
+      "category": "model",
+      "categoryLabel": "AI 模型與代理",
+      "title": "去中心化 AI 協作網路（Decentralized AI）",
+      "tagline": "用開放市場機制篩選出最強開源模型",
+      "summary": "不同於單一公司封閉訓練大模型，去中心化 AI 網路將翻譯、程式碼生成、金融預測拆成多個專業子網路（Subnets），由驗證節點替模型表現打分，表現最優者自動獲得代幣獎勵。",
+      "useCases": [
+        "多子網路專業化開源模型競賽與自動路由",
+        "防審查、無單一企業關停風險的開放推論 API",
+        "結合鏈抽象讓用戶免懂私鑰即可使用鏈上 AI 服務"
+      ],
+      "tokens": ["TAO", "NEAR"],
+      "cryptoFilter": "crypto-ai"
+    },
+    {
+      "id": "ai-agents",
+      "category": "model",
+      "categoryLabel": "AI 模型與代理",
+      "title": "自主 AI 代理與鏈上金融（AI Agents & DeFAI）",
+      "tagline": "給 AI 一個錢包，讓代理自動跨協議執行任務",
+      "summary": "當 AI Agent 擁有鏈上加密錢包與智能合約權限後，便能根據自然語言指令自動監控市場、跨鏈尋找最佳流動性、付費呼叫外部數據 API，甚至與其他 AI 代理進行機器對機器（M2M）結算。",
+      "useCases": [
+        "自然語言操作 DeFi：一句話完成換幣、質押與風控再平衡",
+        "AI 代理自動支付微額費用存取付費資料庫與感測器數據",
+        "24 小時全自動套利監控、鏈上異常告警與資產配置"
+      ],
+      "tokens": ["FET", "NEAR", "SOL"],
+      "cryptoFilter": "crypto-ai"
+    },
+    {
+      "id": "proof-of-human",
+      "category": "trust",
+      "categoryLabel": "信任驗證與隱私",
+      "title": "AI 時代真人身份與內容防偽（Proof of Humanity）",
+      "tagline": "在 AI 機器人淹沒網路前建立隱私真人憑證",
+      "summary": "當生成式 AI 能以極低成本製造逼真帳號與深偽影音，傳統驗證碼逐漸失效。區塊鏈結合零知識密碼學，讓使用者能在「不暴露真實個資」前提下向網站證明自己是獨一無二的真人。",
+      "useCases": [
+        "防止 AI 女巫攻擊（Sybil Attack）與假帳號灌票刷評",
+        "新聞媒體與創作者原創影音上鏈存證、對抗 Deepfake",
+        "保護隱私的跨平台單一真人通行憑證"
+      ],
+      "tokens": ["WLD", "ETH"],
+      "cryptoFilter": "crypto-ai"
+    },
+    {
+      "id": "zkml",
+      "category": "trust",
+      "categoryLabel": "信任驗證與隱私",
+      "title": "零知識機器學習與可驗證推論（zkML）",
+      "tagline": "驗證 AI 算得沒錯，同時守住模型與資料隱私",
+      "summary": "當你付費呼叫雲端閉源模型時，無法確定對方是否偷偷降級成便宜小模型。zkML 透過零知識證明（ZK Proof）產出數學憑證，讓智能合約與用戶能低成本驗證推論結果完全合規。",
+      "useCases": [
+        "醫療、金融風控等高敏領域的隱私 AI 審核與合規稽核",
+        "確保鏈上 AI 代理真的依據承諾的模型參數執行交易",
+        "保護模型開發商核心權重不被竊取的去中心化推論市場"
+      ],
+      "tokens": ["ETH", "ARB", "ICP"],
+      "cryptoFilter": "crypto-defi"
+    },
+    {
+      "id": "storage-rwa",
+      "category": "finance",
+      "categoryLabel": "數據確權與 RWA",
+      "title": "AI 訓練集儲存確權 ＆ 預言機與 RWA 結算",
+      "tagline": "讓數據來源可追溯，讓 AI 連結真實世界資產",
+      "summary": "高品質訓練資料面臨版權爭議與單點儲存成本；同時，AI 代理需要可信賴的外部即時數據與合規金融標的。去中心化儲存、預言機與 RWA 代幣化正補齊這塊基礎設施拼圖。",
+      "useCases": [
+        "大型開源資料集與模型權重的去中心化抗審查封存",
+        "預言機將現實世界股價、利率與氣象數據安全餵給鏈上合約",
+        "代幣化美債與現實資產（RWA）實現全天候 T+0 即時結算"
+      ],
+      "tokens": ["FIL", "LINK", "ONDO", "AAVE"],
+      "cryptoFilter": "crypto-defi"
+    }
+  ],
+  "concepts": [
+    {
+      "term": "DePIN",
+      "full": "去中心化實體基礎設施網路",
+      "desc": "Decentralized Physical Infrastructure Networks。透過代幣獎勵動員全球個人或機房共享硬體資源（如 GPU 算力、硬碟空間、無線熱點），打破大型雲端廠商壟斷。"
+    },
+    {
+      "term": "DeFAI / AI Agent",
+      "full": "AI 代理驅動的去中心化金融",
+      "desc": "將大型語言模型與鏈上智能合約結合，讓 AI 代理能看懂人類意圖並自主管理錢包、比較跨鏈手續費與執行交易策略，大幅降低 Web3 操作門檻。"
+    },
+    {
+      "term": "zkML",
+      "full": "零知識機器學習",
+      "desc": "Zero-Knowledge Machine Learning。運用零知識密碼學證明「某筆輸出確實由指定 AI 模型與輸入計算而來」，全程不洩漏敏感輸入資料或模型商業機密。"
+    },
+    {
+      "term": "RWA",
+      "full": "真實世界資產代幣化",
+      "desc": "Real World Assets。將美國國債、黃金、不動產或基金份額轉化為區塊鏈上的合規代幣，兼具傳統金融收益與區塊鏈 24 小時全球即時清算效率。"
+    },
+    {
+      "term": "預言機 (Oracle)",
+      "full": "鏈下真實數據橋樑",
+      "desc": "區塊鏈本身無法直接上網查股價或匯率；預言機透過多節點共識把現實世界的金融報價與事件安全傳送上鏈，是 DeFi 與 AI 合約運作的關鍵神經系統。"
+    },
+    {
+      "term": "Layer 2 (Rollup)",
+      "full": "以太坊二層擴容網路",
+      "desc": "在以太坊主網之外批次處理大量交易，再將壓縮證明寫回主網繼承安全性；可將手續費降至幾美分，是高頻 AI 微支付與鏈上應用的主要舞台。"
+    },
+    {
+      "term": "鏈抽象",
+      "full": "Chain Abstraction",
+      "desc": "隱藏繁瑣的跨鏈橋、Gas 代幣切換與助記詞流程，讓使用者像操作一般 App 一樣無感使用跨鏈 AI 與 Web3 服務，是大規模普及的核心體驗升級。"
+    },
+    {
+      "term": "穩定幣微支付",
+      "full": "Stablecoin Micropayments",
+      "desc": "錨定美元價值的 USDC、USDT 等鏈上美元，手續費極低且可分割至小數點後多位，極度適合 AI 代理按次（每千次 Token）自動即時結算費用。"
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+{{- define "main" -}}
+{{- $glossaryData := site.Data.glossary | default (slice) -}}
+{{- $glPosts := slice -}}
+{{- range first 150 (where site.RegularPages "Section" "posts") -}}
+  {{- $glPosts = $glPosts | append (dict
+    "title" .Title
+    "url" .RelPermalink
+    "date" (.Date.Format "2006-01-02")
+    "tags" (.Params.tags | default (slice))
+  ) -}}
+{{- end -}}
+
+<div class="tp-gl-wrap" id="tp-gl">
+  <header class="tp-gl-hero">
+    <div class="tp-gl-hero-text">
+      <span class="tp-gl-eyebrow">TECH &amp; SEMICONDUCTOR GLOSSARY</span>
+      <h1 class="tp-gl-title">AI 與晶片術語百科</h1>
+      <p class="tp-gl-desc">
+        看科技新聞不再被縮寫卡關。用白話定義與產業關鍵意義，30 秒搞懂 AI 模型、先進製程、算力硬體與區塊鏈核心術語。
+      </p>
+    </div>
+
+    <div class="tp-gl-actions">
+      <span class="tp-gl-count" id="tp-gl-count">收錄詞條載入中…</span>
+      <div class="tp-gl-action-btns">
+        <a class="tp-gl-btn" href="/supply-chain/">供應鏈圖譜</a>
+        <a class="tp-gl-btn" href="/events/">財報行事曆 →</a>
+      </div>
+    </div>
+  </header>
+
+  {{- /* 即時搜尋列＋分類篩選膠囊 */ -}}
+  <div class="tp-gl-controls">
+    <div class="tp-gl-search-box">
+      <svg class="tp-gl-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input
+        type="search"
+        id="tp-gl-search"
+        class="tp-gl-search"
+        placeholder="輸入縮寫或中文篩選詞條（例如：CoWoS、HBM、MCP、液冷）…"
+        autocomplete="off"
+      />
+    </div>
+
+    <div class="tp-gl-filters" role="group" aria-label="篩選術語類別">
+      <button type="button" class="tp-gl-chip is-active" data-cat="all">全部詞條</button>
+      <button type="button" class="tp-gl-chip" data-cat="semi">半導體製程</button>
+      <button type="button" class="tp-gl-chip" data-cat="ai">AI 模型與代理</button>
+      <button type="button" class="tp-gl-chip" data-cat="hw">算力硬體</button>
+      <button type="button" class="tp-gl-chip" data-cat="crypto">加密區塊鏈</button>
+    </div>
+  </div>
+
+  {{- /* 雙欄詞條卡片格線 */ -}}
+  <section class="tp-gl-grid" id="tp-gl-grid" aria-live="polite"></section>
+
+  <p class="tp-gl-disclaimer">
+    本百科隨全球 AI 與半導體技術演進持續擴充；點擊任一詞條右上角「複製連結」即可直接分享該名詞定位頁，點選關聯股標籤可跳轉檢視即時盤勢與上下游關係。
+  </p>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById("tp-gl");
+    if (!root) return;
+
+    var rawGlossary = {{ $glossaryData | jsonify | safeJS }};
+    var TERMS = typeof rawGlossary === "string"
+      ? JSON.parse(rawGlossary)
+      : (Array.isArray(rawGlossary) ? rawGlossary : []);
+
+    var rawPosts = {{ $glPosts | jsonify | safeJS }};
+    var SITE_POSTS = typeof rawPosts === "string"
+      ? JSON.parse(rawPosts)
+      : (Array.isArray(rawPosts) ? rawPosts : []);
+
+    var gridEl = document.getElementById("tp-gl-grid");
+    var countEl = document.getElementById("tp-gl-count");
+    var searchEl = document.getElementById("tp-gl-search");
+    var filterBtns = Array.prototype.slice.call(root.querySelectorAll(".tp-gl-chip"));
+
+    var CAT_META = {
+      semi: { label: "半導體製程", cls: "is-semi" },
+      ai: { label: "AI 模型與代理", cls: "is-ai" },
+      hw: { label: "算力硬體", cls: "is-hw" },
+      crypto: { label: "加密區塊鏈", cls: "is-crypto" }
+    };
+
+    var TICKER_NAMES = {
+      "2330.TW": "台積電",
+      "TSM": "台積電 ADR",
+      "2454.TW": "聯發科",
+      "2317.TW": "鴻海",
+      "2382.TW": "廣達",
+      "3711.TW": "日月光",
+      "2308.TW": "台達電",
+      "NVDA": "NVIDIA",
+      "AMD": "AMD",
+      "AVGO": "博通",
+      "ASML": "ASML",
+      "MU": "美光"
+    };
+
+    var currentCat = "all";
+    var currentQuery = "";
+    var activeHashId = decodeURIComponent((window.location.hash || "").replace("#", "")).toLowerCase();
+
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function matchRelatedPosts(item) {
+      if (!item || !Array.isArray(item.keywords) || !SITE_POSTS.length) return [];
+      var kws = item.keywords.map(function (k) { return String(k).toLowerCase(); });
+      var out = [];
+      for (var i = 0; i < SITE_POSTS.length; i++) {
+        var p = SITE_POSTS[i];
+        var hay = (String(p.title || "") + " " + (Array.isArray(p.tags) ? p.tags.join(" ") : "")).toLowerCase();
+        for (var j = 0; j < kws.length; j++) {
+          if (hay.indexOf(kws[j]) !== -1) {
+            out.push(p);
+            break;
+          }
+        }
+        if (out.length >= 2) break;
+      }
+      return out;
+    }
+
+    function buildTickersHtml(tickers) {
+      if (!Array.isArray(tickers) || !tickers.length) return "";
+      return (
+        '<div class="tp-gl-tickers">' +
+          tickers.map(function (sym) {
+            var name = TICKER_NAMES[sym] || sym;
+            var label = name.toUpperCase() === sym.toUpperCase() ? name : (name + " " + sym);
+            return (
+              '<a class="tp-gl-ticker" href="/supply-chain/#' + encodeURIComponent(sym) + '" title="前往供應鏈圖譜查看 ' + esc(name) + '">' +
+                esc(label) +
+              '</a>'
+            );
+          }).join("") +
+        '</div>'
+      );
+    }
+
+    function render() {
+      var q = currentQuery.trim().toLowerCase();
+      var queryTerms = q ? q.split(/\s+/).filter(Boolean) : [];
+
+      var list = TERMS.filter(function (item) {
+        if (currentCat !== "all" && item.category !== currentCat) return false;
+        if (!queryTerms.length) return true;
+        var hay = [
+          item.term,
+          item.zh,
+          item.summary,
+          item.why,
+          Array.isArray(item.keywords) ? item.keywords.join(" ") : ""
+        ].join(" ").toLowerCase();
+        for (var i = 0; i < queryTerms.length; i++) {
+          if (hay.indexOf(queryTerms[i]) === -1) return false;
+        }
+        return true;
+      });
+
+      if (countEl) {
+        countEl.textContent = list.length === TERMS.length
+          ? "共收錄 " + TERMS.length + " 組核心科技術語"
+          : "顯示 " + list.length + " / " + TERMS.length + " 組術語";
+      }
+
+      if (!list.length) {
+        gridEl.innerHTML =
+          '<div class="tp-gl-empty">找不到符合「<strong>' + esc(currentQuery.trim()) + '</strong>」的術語，試試切換「全部詞條」或改用更簡短的縮寫。</div>';
+        return;
+      }
+
+      gridEl.innerHTML = list.map(function (item) {
+        var cat = CAT_META[item.category] || { label: "科技術語", cls: "is-semi" };
+        var isTarget = activeHashId && String(item.id || "").toLowerCase() === activeHashId;
+        var posts = matchRelatedPosts(item);
+        var postsHtml = posts.length
+          ? '<div class="tp-gl-posts">' +
+              '<span class="tp-gl-posts-lbl">延伸閱讀</span>' +
+              '<div class="tp-gl-posts-list">' +
+                posts.map(function (p) {
+                  return '<a class="tp-gl-post-link" href="' + esc(p.url) + '">' + esc(p.title) + '</a>';
+                }).join("") +
+              '</div>' +
+            '</div>'
+          : "";
+
+        return (
+          '<article class="tp-gl-card' + (isTarget ? ' is-target' : '') + '" id="' + esc(item.id) + '">' +
+            '<div class="tp-gl-card-head">' +
+              '<span class="tp-gl-cat ' + cat.cls + '">' + esc(cat.label) + '</span>' +
+              '<button type="button" class="tp-gl-copy" data-copy-id="' + esc(item.id) + '" title="複製此詞條專屬連結">複製連結</button>' +
+            '</div>' +
+
+            '<div class="tp-gl-title-block">' +
+              '<h2 class="tp-gl-term">' + esc(item.term) + '</h2>' +
+              '<div class="tp-gl-zh">' + esc(item.zh) + '</div>' +
+            '</div>' +
+
+            '<p class="tp-gl-summary">' + esc(item.summary) + '</p>' +
+
+            '<div class="tp-gl-why">' +
+              '<span class="tp-gl-why-lbl">為什麼重要</span>' +
+              '<p>' + esc(item.why) + '</p>' +
+            '</div>' +
+
+            buildTickersHtml(item.tickers) +
+            postsHtml +
+          '</article>'
+        );
+      }).join("");
+    }
+
+    // 分類切換
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        currentCat = btn.getAttribute("data-cat") || "all";
+        filterBtns.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+        render();
+      });
+    });
+
+    // 即時關鍵字過濾
+    if (searchEl) {
+      searchEl.addEventListener("input", function () {
+        currentQuery = searchEl.value || "";
+        render();
+      });
+    }
+
+    // 一鍵複製詞條連結
+    gridEl.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-copy-id]");
+      if (!btn) return;
+      var id = btn.getAttribute("data-copy-id");
+      var url = window.location.origin + window.location.pathname + "#" + encodeURIComponent(id);
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", "#" + id);
+      }
+      activeHashId = id.toLowerCase();
+
+      var done = function () {
+        btn.textContent = "已複製 ✓";
+        btn.classList.add("is-copied");
+        setTimeout(function () {
+          btn.textContent = "複製連結";
+          btn.classList.remove("is-copied");
+        }, 1600);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(done);
+      } else {
+        done();
+      }
+    });
+
+    render();
+
+    // 若網址帶有 #id 錨點，自動平滑捲動至該詞條
+    if (activeHashId) {
+      var targetEl = document.getElementById(activeHashId);
+      if (targetEl) {
+        setTimeout(function () {
+          targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 120);
+      }
+    }
+  })();
+</script>
+{{- end -}}

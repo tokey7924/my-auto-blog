@@ -1,0 +1,184 @@
+<div class="tp-dd-menu" id="tp-stocks-dd" role="menu" hidden aria-hidden="true">
+  <a class="tp-dd-item" role="menuitem" href="/market/#stocks" data-dd-key="stocks">
+    <span class="tp-dd-dot is-blue"></span>
+    <span class="tp-dd-text">
+      <strong>AI 半導體類股</strong>
+      <small>台股大盤與 12 檔台美股即時走勢</small>
+    </span>
+  </a>
+  <a class="tp-dd-item" role="menuitem" href="/supply-chain/" data-dd-key="supply-chain">
+    <span class="tp-dd-dot is-emerald"></span>
+    <span class="tp-dd-text">
+      <strong>供應鏈互動圖譜</strong>
+      <small>五層上下游連動與站內報導</small>
+    </span>
+  </a>
+  <a class="tp-dd-item" role="menuitem" href="/events/" data-dd-key="events">
+    <span class="tp-dd-dot is-violet"></span>
+    <span class="tp-dd-text">
+      <strong>財報與大事件行事曆</strong>
+      <small>台積電法說、財報與科技大會倒數</small>
+    </span>
+  </a>
+</div>
+
+<script>
+  (function () {
+    var trigger = document.querySelector('#menu a[href*="#stocks"]');
+    var menu = document.getElementById("tp-stocks-dd");
+    if (!trigger || !menu) return;
+
+    // 1. 在「半導體股」按鈕右側加上旋轉箭頭圖示
+    if (!trigger.querySelector(".tp-dd-caret")) {
+      var caret = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      caret.setAttribute("class", "tp-dd-caret");
+      caret.setAttribute("viewBox", "0 0 24 24");
+      caret.setAttribute("width", "12");
+      caret.setAttribute("height", "12");
+      caret.setAttribute("fill", "none");
+      caret.setAttribute("stroke", "currentColor");
+      caret.setAttribute("stroke-width", "2.6");
+      caret.setAttribute("stroke-linecap", "round");
+      caret.setAttribute("stroke-linejoin", "round");
+      caret.setAttribute("aria-hidden", "true");
+      var poly = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+      poly.setAttribute("points", "6 9 12 15 18 9");
+      caret.appendChild(poly);
+      trigger.appendChild(caret);
+    }
+
+    trigger.setAttribute("aria-haspopup", "true");
+    trigger.setAttribute("aria-expanded", "false");
+    trigger.setAttribute("aria-controls", "tp-stocks-dd");
+
+    var isOpen = false;
+    var closeTimer = null;
+    var items = Array.prototype.slice.call(menu.querySelectorAll(".tp-dd-item"));
+
+    // 2. 同步目前所在頁面：在類股／供應鏈圖譜／行事曆皆自動反白高亮
+    function syncActiveState() {
+      var path = window.location.pathname || "/";
+      var hash = (window.location.hash || "").toLowerCase();
+      var activeKey = "";
+
+      if (path.indexOf("/supply-chain") === 0) {
+        activeKey = "supply-chain";
+      } else if (path.indexOf("/events") === 0) {
+        activeKey = "events";
+      } else if (path.indexOf("/market") === 0 && hash !== "#crypto") {
+        activeKey = "stocks";
+      }
+
+      var isGroupActive = Boolean(activeKey);
+      trigger.classList.toggle("tp-nav-active", isGroupActive);
+      if (isGroupActive) {
+        trigger.setAttribute("aria-current", "page");
+      } else {
+        trigger.removeAttribute("aria-current");
+      }
+
+      items.forEach(function (item) {
+        item.classList.toggle("is-current", item.getAttribute("data-dd-key") === activeKey);
+      });
+    }
+
+    // 3. 精準計算下拉選單浮動位置（防超出螢幕邊緣）
+    function positionMenu() {
+      var rect = trigger.getBoundingClientRect();
+      var menuWidth = menu.offsetWidth || 248;
+      var left = rect.left;
+      var maxLeft = window.innerWidth - menuWidth - 12;
+      if (left > maxLeft) left = maxLeft;
+      if (left < 12) left = 12;
+
+      menu.style.top = Math.round(rect.bottom + 8) + "px";
+      menu.style.left = Math.round(left) + "px";
+    }
+
+    function clearCloseTimer() {
+      if (closeTimer) {
+        clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+    }
+
+    function openMenu() {
+      clearCloseTimer();
+      if (isOpen) {
+        positionMenu();
+        return;
+      }
+      isOpen = true;
+      menu.hidden = false;
+      menu.setAttribute("aria-hidden", "false");
+      trigger.classList.add("is-dd-open");
+      trigger.setAttribute("aria-expanded", "true");
+      positionMenu();
+    }
+
+    function closeMenu() {
+      clearCloseTimer();
+      if (!isOpen) return;
+      isOpen = false;
+      menu.hidden = true;
+      menu.setAttribute("aria-hidden", "true");
+      trigger.classList.remove("is-dd-open");
+      trigger.setAttribute("aria-expanded", "false");
+    }
+
+    function scheduleClose() {
+      clearCloseTimer();
+      closeTimer = setTimeout(closeMenu, 160);
+    }
+
+    // 桌機滑鼠移入自動展開
+    trigger.addEventListener("mouseenter", function () {
+      if (window.matchMedia("(hover: hover)").matches) openMenu();
+    });
+    trigger.addEventListener("mouseleave", function () {
+      if (window.matchMedia("(hover: hover)").matches) scheduleClose();
+    });
+    menu.addEventListener("mouseenter", clearCloseTimer);
+    menu.addEventListener("mouseleave", function () {
+      if (window.matchMedia("(hover: hover)").matches) scheduleClose();
+    });
+
+    // 點擊切換展開／收合（確保手機與桌機都能順暢操作）
+    trigger.addEventListener("click", function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      if (isOpen) closeMenu();
+      else openMenu();
+    });
+
+    // 點擊選單內項目後立即收合（同頁切換 #stocks 也順暢）
+    items.forEach(function (item) {
+      item.addEventListener("click", function () {
+        closeMenu();
+      });
+    });
+
+    // 點擊外部、按 ESC 或畫面捲動時關閉／更新位置
+    document.addEventListener("click", function (e) {
+      if (!isOpen) return;
+      if (!trigger.contains(e.target) && !menu.contains(e.target)) {
+        closeMenu();
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && isOpen) closeMenu();
+    });
+
+    window.addEventListener("resize", function () {
+      if (isOpen) positionMenu();
+    });
+
+    window.addEventListener("scroll", function () {
+      if (isOpen) closeMenu();
+    }, { passive: true });
+
+    window.addEventListener("hashchange", syncActiveState);
+    syncActiveState();
+  })();
+</script>

@@ -7950,3 +7950,59 @@ article.post-single .post-content img.tp-zoomable:hover {
 :is([data-theme="dark"], .dark) .tp-dd-text small {
   color: #cbd5e1;
 }
+
+/* ===== 導覽列「術語百科」微光底色＋點選實心反色（科技紫羅蘭） ===== */
+#menu a[href*="/glossary"] {
+  color: #6d28d9;
+  font-weight: 700;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.08) 0%, rgba(168, 85, 247, 0.14) 100%);
+  border-color: rgba(139, 92, 246, 0.34);
+}
+
+#menu a[href*="/glossary"]::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  box-shadow: 0 0 6px rgba(139, 92, 246, 0.55);
+  flex: 0 0 auto;
+}
+
+#menu a[href*="/glossary"]:hover {
+  color: #5b21b6;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.14) 0%, rgba(168, 85, 247, 0.22) 100%);
+  border-color: rgba(139, 92, 246, 0.58);
+}
+
+/* 深色模式平時微光底色 */
+:is([data-theme="dark"], .dark) #menu a[href*="/glossary"] {
+  color: #c4b5fd;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.16) 0%, rgba(168, 85, 247, 0.2) 100%);
+  border-color: rgba(167, 139, 250, 0.42);
+}
+
+:is([data-theme="dark"], .dark) #menu a[href*="/glossary"]:hover {
+  color: #ede9fe;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.24) 0%, rgba(168, 85, 247, 0.3) 100%);
+  border-color: rgba(167, 139, 250, 0.68);
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.25);
+}
+
+/* 點選停留中：實心高對比反色狀態（深／淺色模式通用） */
+#menu a[href*="/glossary"]:has(.active),
+#menu a[href*="/glossary"]:has(.active):hover,
+:is([data-theme="dark"], .dark) #menu a[href*="/glossary"]:has(.active),
+:is([data-theme="dark"], .dark) #menu a[href*="/glossary"]:has(.active):hover {
+  color: #ffffff;
+  background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 100%);
+  border-color: #c4b5fd;
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.42);
+}
+
+#menu a[href*="/glossary"]:has(.active)::before,
+:is([data-theme="dark"], .dark) #menu a[href*="/glossary"]:has(.active)::before {
+  background: #ffffff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
+}

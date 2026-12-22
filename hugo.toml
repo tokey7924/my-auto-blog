@@ -63,7 +63,7 @@ timeZone = "Asia/Taipei"
 
 [[menu.main]]
   identifier = "stocks"
-  name = "半導體股"
+  name = "AI 半導體資訊"
   url = "/market/#stocks"
   weight = 24
 

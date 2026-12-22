@@ -188,13 +188,18 @@
     "https://techorange.com/2026/12/21/meta-project-vellum-book-scanning/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
     "https://technews.tw/2026/12/21/honhai-go-to-ces-2027/",
     "https://technews.tw/2026/12/21/openai-claims-to-have-solved-another-prestigious-millennium-prize-problem-in-mathematics/",
-    "https://www.ithome.com.tw/news/181532"
+    "https://www.ithome.com.tw/news/181532",
+    "https://www.cool3c.com/article/254959",
+    "https://www.cool3c.com/article/254985",
+    "https://www.cool3c.com/article/254958",
+    "https://www.ettoday.net/news/20261222/3292350.htm",
+    "https://www.cool3c.com/article/253130",
+    "https://techorange.com/2026/12/22/e-l-f-beauty-ai/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://www.ithome.com.tw/news/181509",
+    "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
+    "https://finance.technews.tw/2026/12/22/u-s-continues-to-emphasize-ai-chip-manufacturing-in-taiwan/"
   ],
   "titles": [
-    "美國擴大半導體技術出口管制台灣未獲豁免，經濟部聲明將爭取更便利措施",
-    "美國擴大半導體與量子技術出口管制 台灣未獲豁免經濟部積極爭取",
-    "伺服器出貨增15.9%、PC手機雙衰退：資策會MIC 2027 科技十大趨勢，AI排擠效應誰買單？",
-    "資策會MIC預測2027科技趨勢：伺服器大增15.9%、PC手機雙衰退，AI排擠效應引關注",
     "Signal’s Meredith Whittaker warns AI could end private messaging within two years",
     "密碼學專家震撼預言：人工智慧恐在兩年內徹底摧毀端對端加密通訊",
     "Google 推出 Gemini Titanium 資安模型！48 小時助研究員找出逾百個零時差漏洞",
@@ -390,7 +395,11 @@
     "OpenAI 釋出 896 頁手稿，宣稱解開「BSD 猜想」關鍵部分",
     "OpenAI 宣稱以 896 頁手稿攻克千禧年大獎難題 BSD 猜想部分內容",
     "冒牌Meta Muse應用程式上架蘋果App Store，若用戶不慎安裝恐導致臉書帳號遭竊",
-    "假冒Meta AI代理Muse應用程式入侵App Store！惡意釣魚手法恐致臉書帳號全面淪陷"
+    "假冒Meta AI代理Muse應用程式入侵App Store！惡意釣魚手法恐致臉書帳號全面淪陷",
+    "Palo Alto Networks併購Clutch Security，擴大身分安全布局，強化AI代理的身分識別及存取權限控管",
+    "資安巨擘Palo Alto Networks宣布併購Clutch Security 強化AI代理身分安全與權限控管",
+    "美持續強調 AI 晶片台灣製造，郭明錤：恐引爆輝達治理與美中貿易雙重變數",
+    "美高層爭論AI晶片台灣製造 郭明錤示警2027迎雙重變數"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -532,6 +541,8 @@
     "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5",
     "https://images.unsplash.com/photo-1716191299980-a6e8827ba10b",
     "https://images.unsplash.com/photo-1760842543713-108c3cadbba1",
-    "https://images.unsplash.com/photo-1601034913836-a1f43e143611"
+    "https://images.unsplash.com/photo-1601034913836-a1f43e143611",
+    "https://images.unsplash.com/photo-1573164713988-8665fc963095",
+    "https://images.unsplash.com/photo-1606857521015-7f9fcf423740"
   ]
 }

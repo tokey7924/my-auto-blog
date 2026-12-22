@@ -1,4 +1,5 @@
 {{- define "main" -}}
+{{- $scData := site.Data.supply_chain | default (dict) -}}
 {{- $scPosts := slice -}}
 {{- range first 150 (where site.RegularPages "Section" "posts") -}}
   {{- $scPosts = $scPosts | append (dict
@@ -12,15 +13,15 @@
 <div class="tp-sc-wrap" id="tp-sc" data-scheme="tw">
   <header class="tp-sc-hero">
     <div class="tp-sc-hero-text">
-      <span class="tp-sc-eyebrow">AI SEMICONDUCTOR SUPPLY CHAIN</span>
+      <span class="tp-sc-eyebrow">AI SEMICONDUCTOR SUPPLY CHAIN · 6 LAYERS</span>
       <h1 class="tp-sc-title">AI 半導體供應鏈互動圖譜</h1>
       <p class="tp-sc-desc">
-        點擊任一企業節點，立即查看上下游連動關係、產業關鍵定位、即時報價走勢，以及本站最新相關深度報導。
+        涵蓋上游 EDA／設備、晶片設計、晶圓代工與 HBM、封測載板、AI 伺服器液冷網通到北美四大雲端巨頭共 40 家台美韓核心企業，點擊任一節點即刻追蹤上下游連動與即時報價。
       </p>
     </div>
 
     <div class="tp-sc-actions">
-      <span class="tp-sc-updated" id="tp-sc-updated">正在同步即時報價…</span>
+      <span class="tp-sc-updated" id="tp-sc-updated">正在同步 40 檔即時報價…</span>
       <div class="tp-sc-action-btns">
         <button type="button" class="tp-sc-btn" id="tp-sc-scheme">紅漲綠跌</button>
         <button type="button" class="tp-sc-btn is-primary" id="tp-sc-refresh">↻ 更新</button>
@@ -28,21 +29,43 @@
     </div>
   </header>
 
-  <div class="tp-sc-legend" aria-label="互動狀態圖例">
-    <span class="tp-sc-legend-item"><i class="tp-sc-dot is-sel"></i>目前選取</span>
-    <span class="tp-sc-legend-item"><i class="tp-sc-dot is-up-link"></i>上游關鍵供應</span>
-    <span class="tp-sc-legend-item"><i class="tp-sc-dot is-down-link"></i>下游合作應用</span>
-    <span class="tp-sc-legend-tip">提示：點任一節點或下方夥伴標籤即可沿著供應鏈跳轉</span>
+  {{- /* 搜尋與市場篩選工具列 */ -}}
+  <div class="tp-sc-toolbar">
+    <div class="tp-sc-search-box">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="search" id="tp-sc-search" placeholder="搜尋企業名稱、代號或關鍵字（例：液冷、HBM、3017、台積電）…" autocomplete="off" />
+    </div>
+
+    <div class="tp-sc-filters" id="tp-sc-filters" role="group" aria-label="篩選掛牌市場">
+      <button type="button" class="tp-sc-filter is-active" data-market="all">全部 <span id="tp-sc-cnt-all">40</span></button>
+      <button type="button" class="tp-sc-filter" data-market="tw">台股 <span id="tp-sc-cnt-tw">19</span></button>
+      <button type="button" class="tp-sc-filter" data-market="us">美股 <span id="tp-sc-cnt-us">19</span></button>
+      <button type="button" class="tp-sc-filter" data-market="kr">韓股 <span id="tp-sc-cnt-kr">2</span></button>
+    </div>
   </div>
 
-  {{- /* 五大供應鏈階層互動地圖 */ -}}
-  <section class="tp-sc-map" id="tp-sc-map" aria-label="AI 半導體五層供應鏈流程圖"></section>
+  <div class="tp-sc-legend" aria-label="互動狀態圖例">
+    <div class="tp-sc-legend-left">
+      <span class="tp-sc-legend-item"><i class="tp-sc-dot is-sel"></i>目前選取</span>
+      <span class="tp-sc-legend-item"><i class="tp-sc-dot is-up-link"></i>上游關鍵供應</span>
+      <span class="tp-sc-legend-item"><i class="tp-sc-dot is-down-link"></i>下游合作應用</span>
+    </div>
+    <button type="button" class="tp-sc-jump-detail" id="tp-sc-jump-detail">
+      目前檢視：<strong id="tp-sc-active-label">台積電</strong> · 查看詳情與報導 ↓
+    </button>
+  </div>
+
+  {{- /* 六大供應鏈階層橫向泳道互動地圖 */ -}}
+  <section class="tp-sc-map" id="tp-sc-map" aria-label="AI 半導體六層供應鏈流程圖"></section>
 
   {{- /* 下方深度詳情＋即時走勢＋站內相關報導面板 */ -}}
   <section class="tp-sc-detail" id="tp-sc-detail" aria-live="polite"></section>
 
   <p class="tp-sc-disclaimer">
-    本圖譜聚焦公開掛牌之台美 AI 算力核心供應鏈指標企業，報價來源同本站即時行情 API（90 秒快取），上下游連動標示係依公開產業鏈角色整理，僅供科技趨勢研究參考。
+    本圖譜涵蓋台、美、韓公開掛牌之 AI 半導體與雲端算力 40 家指標企業，透過雙分流邊緣端點每 90 秒快取更新報價。上下游連動標示係依公開產業鏈角色整理，僅供科技趨勢研究參考，不構成任何投資建議。
   </p>
 </div>
 
@@ -51,150 +74,41 @@
     var root = document.getElementById("tp-sc");
     if (!root) return;
 
+    var rawSc = {{ $scData | jsonify | safeJS }};
+    var SC_DATA = typeof rawSc === "string" ? JSON.parse(rawSc) : (rawSc || {});
+    var STAGES = Array.isArray(SC_DATA.stages) ? SC_DATA.stages : [];
+    var NODES = SC_DATA.nodes || {};
+
     var rawPosts = {{ $scPosts | jsonify | safeJS }};
     var SITE_POSTS = typeof rawPosts === "string"
       ? JSON.parse(rawPosts)
       : (Array.isArray(rawPosts) ? rawPosts : []);
+
+    var GLOSSARY_NAMES = {
+      "cowos": "CoWoS 先進封裝",
+      "hbm": "HBM 高頻寬記憶體",
+      "high-na-euv": "High-NA EUV",
+      "gaa-2nm": "GAA / 2nm",
+      "cpo": "CPO 矽光子",
+      "asic": "AI ASIC",
+      "liquid-cooling": "液冷散熱",
+      "test-time-compute": "推論算力"
+    };
 
     var mapEl = document.getElementById("tp-sc-map");
     var detailEl = document.getElementById("tp-sc-detail");
     var updatedEl = document.getElementById("tp-sc-updated");
     var schemeBtn = document.getElementById("tp-sc-scheme");
     var refreshBtn = document.getElementById("tp-sc-refresh");
-
-    var STAGES = [
-      { id: "equip", step: "01", title: "曝光設備", sub: "微影機台源頭", symbols: ["ASML"] },
-      { id: "design", step: "02", title: "AI 晶片設計", sub: "GPU・ASIC・邊緣", symbols: ["NVDA", "AMD", "AVGO", "2454.TW"] },
-      { id: "foundry", step: "03", title: "先進晶圓代工", sub: "2nm・3nm・CoWoS", symbols: ["2330.TW", "TSM"] },
-      { id: "pkgmem", step: "04", title: "封裝與 HBM", sub: "先進封測・高頻寬記憶體", symbols: ["3711.TW", "MU"] },
-      { id: "server", step: "05", title: "AI 伺服器與電源", sub: "整機機櫃・液冷供電", symbols: ["2317.TW", "2382.TW", "2308.TW"] }
-    ];
-
-    var NODES = {
-      "ASML": {
-        symbol: "ASML", label: "ASML", market: "美股", group: "us", currency: "USD",
-        stage: "01 曝光設備", role: "EUV 極紫外光曝光機全球獨家霸主",
-        summary: "掌握全球唯一能微影製造 7 奈米以下與次世代 2 奈米晶片的核心光刻設備，是台積電與美光擴充先進產能的源頭瓶頸。",
-        moat: ["EUV 獨家供應", "High-NA EUV", "先進製程源頭"],
-        upstream: [],
-        downstream: ["2330.TW", "TSM", "MU"],
-        keywords: ["asml", "艾司摩爾", "艾斯摩爾", "euv", "曝光機", "光刻"],
-        url: "https://finance.yahoo.com/quote/ASML/"
-      },
-      "NVDA": {
-        symbol: "NVDA", label: "NVIDIA", market: "美股", group: "us", currency: "USD",
-        stage: "02 AI 晶片設計", role: "AI 訓練與推論 GPU 絕對龍頭",
-        summary: "憑藉 Blackwell / Rubin 世代架構、NVLink 高速互連與 CUDA 軟體生態系，主導全球雲端資料中心 AI 算力標準。",
-        moat: ["AI GPU 市佔霸主", "CUDA 護城河", "NVLink 整櫃架構"],
-        upstream: ["2330.TW", "TSM", "3711.TW", "MU"],
-        downstream: ["2317.TW", "2382.TW", "2308.TW"],
-        keywords: ["nvidia", "nvda", "輝達", "黃仁勳", "blackwell", "rubin", "cuda", "gpu"],
-        url: "https://finance.yahoo.com/quote/NVDA/"
-      },
-      "AMD": {
-        symbol: "AMD", label: "AMD", market: "美股", group: "us", currency: "USD",
-        stage: "02 AI 晶片設計", role: "AI 加速器與伺服器 CPU 關鍵挑戰者",
-        summary: "以 Instinct 系列 AI 加速器與 EPYC 伺服器處理器搶攻雲端巨頭第二供應鏈版圖，並透過開放式 ROCm 生態對抗封閉鎖定。",
-        moat: ["Instinct 加速器", "EPYC 伺服器 CPU", "ROCm 開放生態"],
-        upstream: ["2330.TW", "TSM", "3711.TW", "MU"],
-        downstream: ["2317.TW", "2382.TW", "2308.TW"],
-        keywords: ["amd", "超微", "蘇姿丰", "instinct", "rocm", "epyc", "mi300", "mi350"],
-        url: "https://finance.yahoo.com/quote/AMD/"
-      },
-      "AVGO": {
-        symbol: "AVGO", label: "博通", market: "美股", group: "us", currency: "USD",
-        stage: "02 AI 晶片設計", role: "雲端巨頭客製化 ASIC 與高速網通晶片核心",
-        summary: "協助 Google TPU、Meta 等超大雲端業者打造專屬 AI 推論 ASIC，同時掌控資料中心高速乙太網路交換晶片命脈。",
-        moat: ["客製化 AI ASIC", "高速網通交換晶片", "雲端巨頭合作"],
-        upstream: ["2330.TW", "TSM", "3711.TW"],
-        downstream: ["2317.TW", "2382.TW", "2308.TW"],
-        keywords: ["broadcom", "avgo", "博通", "asic", "客製化晶片", "tpu"],
-        url: "https://finance.yahoo.com/quote/AVGO/"
-      },
-      "2454.TW": {
-        symbol: "2454.TW", label: "聯發科", market: "台股", group: "tw", currency: "TWD",
-        stage: "02 AI 晶片設計", role: "邊緣 AI 旗艦晶片與雲端 ASIC 新勢力",
-        summary: "在智慧手機天璣旗艦 SoC 與 AI PC / 車用座艙晶片持續擴張，並切入雲端資料中心客製化 ASIC 與高速 SerDes 賽道。",
-        moat: ["邊緣 AI SoC", "天璣旗艦晶片", "雲端 ASIC 布局"],
-        upstream: ["2330.TW", "3711.TW"],
-        downstream: ["2317.TW"],
-        keywords: ["聯發科", "mediatek", "天璣", "dimensity", "2454"],
-        url: "https://finance.yahoo.com/quote/2454.TW/"
-      },
-      "2330.TW": {
-        symbol: "2330.TW", label: "台積電", market: "台股", group: "tw", currency: "TWD",
-        stage: "03 先進晶圓代工", role: "全球 AI 晶片先進製程與 CoWoS 心臟",
-        summary: "囊括幾乎所有頂尖 AI 訓練晶片與高階 ASIC 的 3 奈米、2 奈米代工訂單，並以 CoWoS 先進封裝產能左右全球 AI 伺服器出貨節奏。",
-        moat: ["3nm / 2nm 領先", "CoWoS 先進封裝", "全球晶圓代工龍頭"],
-        upstream: ["ASML"],
-        downstream: ["NVDA", "AMD", "AVGO", "2454.TW", "3711.TW"],
-        keywords: ["台積電", "tsmc", "2330", "cowos", "2奈米", "2nm", "a16", "晶圓代工"],
-        url: "https://finance.yahoo.com/quote/2330.TW/"
-      },
-      "TSM": {
-        symbol: "TSM", label: "台積電 ADR", market: "美股", group: "us", currency: "USD",
-        stage: "03 先進晶圓代工", role: "台積電美股存託憑證・國際資金風向球",
-        summary: "於紐約證交所掛牌（1 單位 ADR 等於 5 股台股普通股），因與美股科技巨頭同步交易，常成為隔日台股開盤與半導體情緒的前導指標。",
-        moat: ["美股交易風向球", "1:5 對應台股", "外資配置核心"],
-        upstream: ["ASML", "2330.TW"],
-        downstream: ["NVDA", "AMD", "AVGO"],
-        keywords: ["台積電", "tsmc", "tsm", "adr", "晶圓代工"],
-        url: "https://finance.yahoo.com/quote/TSM/"
-      },
-      "3711.TW": {
-        symbol: "3711.TW", label: "日月光投控", market: "台股", group: "tw", currency: "TWD",
-        stage: "04 封裝與 HBM", role: "全球第一大專業封測與 CoWoS 外溢核心受惠者",
-        summary: "在台積電 CoWoS 後段封裝產能滿載下，承接大量高階先進封裝（FOCoS）與 AI 晶片測試訂單，是晶片落地前的關鍵關卡。",
-        moat: ["全球封測龍頭", "FOCoS 先進封裝", "高階 AI 測試"],
-        upstream: ["2330.TW", "NVDA", "AMD", "AVGO", "2454.TW"],
-        downstream: ["2317.TW", "2382.TW"],
-        keywords: ["日月光", "ase", "3711", "先進封裝", "封測", "cowos"],
-        url: "https://finance.yahoo.com/quote/3711.TW/"
-      },
-      "MU": {
-        symbol: "MU", label: "美光", market: "美股", group: "us", currency: "USD",
-        stage: "04 封裝與 HBM", role: "美系 HBM 高頻寬記憶體關鍵供應商",
-        summary: "AI 大模型推論與訓練極度仰賴記憶體頻寬，美光憑藉高能效 HBM3E 與次世代 HBM4 成功打入主流 AI GPU 供應鏈。",
-        moat: ["HBM3E / HBM4", "高能效優勢", "美系記憶體龍頭"],
-        upstream: ["ASML"],
-        downstream: ["NVDA", "AMD", "2317.TW", "2382.TW"],
-        keywords: ["美光", "micron", "hbm", "dram", "記憶體"],
-        url: "https://finance.yahoo.com/quote/MU/"
-      },
-      "2317.TW": {
-        symbol: "2317.TW", label: "鴻海", market: "台股", group: "tw", currency: "TWD",
-        stage: "05 AI 伺服器與電源", role: "AI 伺服器整機機櫃製造龍頭",
-        summary: "具備從 GPU 模組、交換器、液冷系統到整座機櫃垂直整合與全球快速量產能力，穩居旗艦級 AI 伺服器最大組裝夥伴。",
-        moat: ["垂直整合製造", "旗艦機櫃主力", "全球產能調度"],
-        upstream: ["NVDA", "AMD", "AVGO", "3711.TW", "MU", "2308.TW"],
-        downstream: [],
-        keywords: ["鴻海", "foxconn", "2317", "gb200", "gb300", "ai 伺服器", "ai伺服器"],
-        url: "https://finance.yahoo.com/quote/2317.TW/"
-      },
-      "2382.TW": {
-        symbol: "2382.TW", label: "廣達", market: "台股", group: "tw", currency: "TWD",
-        stage: "05 AI 伺服器與電源", role: "北美雲端巨頭 AI 伺服器主力代工廠",
-        summary: "深耕微軟、Meta、Google 等超大型資料中心客戶多年，具備高度客製化伺服器板卡與機櫃設計能力，AI 營收佔比高。",
-        moat: ["北美 CSP 核心夥伴", "高客製化設計", "雲端伺服器先驅"],
-        upstream: ["NVDA", "AMD", "AVGO", "3711.TW", "MU", "2308.TW"],
-        downstream: [],
-        keywords: ["廣達", "quanta", "2382", "ai 伺服器", "ai伺服器", "雲端伺服器"],
-        url: "https://finance.yahoo.com/quote/2382.TW/"
-      },
-      "2308.TW": {
-        symbol: "2308.TW", label: "台達電", market: "台股", group: "tw", currency: "TWD",
-        stage: "05 AI 伺服器與電源", role: "AI 資料中心高瓦數電源與液冷散熱關鍵霸主",
-        summary: "隨著單櫃 AI 伺服器功耗突破百千瓦，台達電的高轉換效率電源供應器、備援電池與液冷散熱方案成為算力穩定運轉的基石。",
-        moat: ["高瓦數伺服器電源", "液冷散熱系統", "資料中心基礎設施"],
-        upstream: ["NVDA", "AMD", "AVGO"],
-        downstream: ["2317.TW", "2382.TW"],
-        keywords: ["台達電", "delta", "2308", "液冷", "散熱", "電源", "資料中心"],
-        url: "https://finance.yahoo.com/quote/2308.TW/"
-      }
-    };
+    var searchInput = document.getElementById("tp-sc-search");
+    var filterBtns = Array.prototype.slice.call(root.querySelectorAll("#tp-sc-filters .tp-sc-filter"));
+    var jumpDetailBtn = document.getElementById("tp-sc-jump-detail");
+    var activeLabelEl = document.getElementById("tp-sc-active-label");
 
     var selectedSymbol = "2330.TW";
     var quoteMap = {};
+    var currentMarket = "all";
+    var searchQuery = "";
 
     function esc(str) {
       return String(str == null ? "" : str)
@@ -203,6 +117,26 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
+
+    // 統計市場家數
+    (function updateCounts() {
+      var all = 0, tw = 0, us = 0, kr = 0;
+      Object.keys(NODES).forEach(function (k) {
+        all++;
+        var g = NODES[k].group;
+        if (g === "tw") tw++;
+        else if (g === "us") us++;
+        else if (g === "kr") kr++;
+      });
+      var cAll = document.getElementById("tp-sc-cnt-all");
+      var cTw = document.getElementById("tp-sc-cnt-tw");
+      var cUs = document.getElementById("tp-sc-cnt-us");
+      var cKr = document.getElementById("tp-sc-cnt-kr");
+      if (cAll) cAll.textContent = String(all);
+      if (cTw) cTw.textContent = String(tw);
+      if (cUs) cUs.textContent = String(us);
+      if (cKr) cKr.textContent = String(kr);
+    })();
 
     // 1. 漲跌配色同步（共用全站 tp_mkt_scheme）
     var scheme = "tw";
@@ -226,7 +160,7 @@
       });
     }
 
-    // 2. 格式化工具
+    // 2. 格式化工具（支援 TWD / USD / KRW）
     function dirClass(pct) {
       if (typeof pct !== "number" || !isFinite(pct)) return "is-flat";
       if (pct > 0.005) return "is-up";
@@ -239,6 +173,9 @@
       if (currency === "TWD") {
         var dec = val >= 100 ? 1 : 2;
         return "NT$" + val.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: dec });
+      }
+      if (currency === "KRW") {
+        return "₩" + Math.round(val).toLocaleString("en-US");
       }
       return "$" + val.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
@@ -253,6 +190,7 @@
     function fmtDelta(val, currency) {
       if (typeof val !== "number" || !isFinite(val)) return "";
       var sign = val > 0 ? "+" : "";
+      if (currency === "KRW") return sign + Math.round(val).toLocaleString("en-US");
       var dec = currency === "TWD" && Math.abs(val) >= 10 ? 1 : 2;
       return sign + val.toFixed(dec);
     }
@@ -322,16 +260,49 @@
       return matched;
     }
 
-    // 3. 渲染五層供應鏈地圖
+    function nodeMatchesFilter(node) {
+      if (!node) return false;
+      if (currentMarket !== "all" && node.group !== currentMarket) return false;
+      if (searchQuery) {
+        var q = searchQuery.toLowerCase();
+        var hay = (
+          String(node.symbol || "") + " " +
+          String(node.label || "") + " " +
+          String(node.role || "") + " " +
+          String(node.summary || "") + " " +
+          (Array.isArray(node.moat) ? node.moat.join(" ") : "") + " " +
+          (Array.isArray(node.keywords) ? node.keywords.join(" ") : "")
+        ).toLowerCase();
+        return hay.indexOf(q) !== -1;
+      }
+      return true;
+    }
+
+    // 3. 渲染六層橫向泳道供應鏈地圖
     function renderMap() {
       var active = NODES[selectedSymbol] || NODES["2330.TW"];
+      if (!active) return;
+
+      if (activeLabelEl) {
+        activeLabelEl.textContent = active.label + "（" + active.symbol + "）";
+      }
+
       var upSet = {};
       var downSet = {};
       (active.upstream || []).forEach(function (s) { upSet[s] = true; });
       (active.downstream || []).forEach(function (s) { downSet[s] = true; });
 
-      mapEl.innerHTML = STAGES.map(function (stage) {
-        var nodesHtml = stage.symbols.map(function (sym) {
+      var htmlParts = [];
+      var totalVisible = 0;
+
+      STAGES.forEach(function (stage) {
+        var visibleSymbols = (stage.symbols || []).filter(function (sym) {
+          return nodeMatchesFilter(NODES[sym]);
+        });
+        if (!visibleSymbols.length) return;
+        totalVisible += visibleSymbols.length;
+
+        var nodesHtml = visibleSymbols.map(function (sym) {
           var node = NODES[sym];
           var q = quoteMap[sym] || null;
           var cls = q ? dirClass(q.changePct) : "is-flat";
@@ -364,24 +335,34 @@
           );
         }).join("");
 
-        return (
-          '<div class="tp-sc-stage">' +
+        htmlParts.push(
+          '<div class="tp-sc-stage tp-sc-lane is-' + esc(stage.id) + '">' +
             '<div class="tp-sc-stage-head">' +
               '<span class="tp-sc-step">' + esc(stage.step) + '</span>' +
-              '<div>' +
+              '<div class="tp-sc-stage-meta">' +
                 '<h2 class="tp-sc-stage-title">' + esc(stage.title) + '</h2>' +
                 '<div class="tp-sc-stage-sub">' + esc(stage.sub) + '</div>' +
               '</div>' +
+              '<span class="tp-sc-stage-count">' + visibleSymbols.length + ' 家</span>' +
             '</div>' +
             '<div class="tp-sc-stage-list">' + nodesHtml + '</div>' +
           '</div>'
         );
-      }).join("");
+      });
+
+      if (!totalVisible) {
+        mapEl.innerHTML =
+          '<div class="tp-sc-empty-filter">找不到符合「' + esc(searchQuery) + '」的供應鏈企業，請清除關鍵字或切換市場篩選。</div>';
+        return;
+      }
+
+      mapEl.innerHTML = htmlParts.join("");
     }
 
     // 4. 渲染下方深度詳情＋站內相關報導面板
     function renderDetail() {
       var node = NODES[selectedSymbol] || NODES["2330.TW"];
+      if (!node) return;
       var q = quoteMap[selectedSymbol] || null;
       var cls = q ? dirClass(q.changePct) : "is-flat";
 
@@ -418,6 +399,20 @@
         ? fmtPrice(q.low52, node.currency) + " – " + fmtPrice(q.high52, node.currency)
         : "--";
 
+      var crossLinksHtml = "";
+      var glLinks = (node.glossary || []).map(function (gid) {
+        var label = GLOSSARY_NAMES[gid] || gid;
+        return '<a class="tp-sc-cross-pill is-gl" href="/glossary/#' + encodeURIComponent(gid) + '">' + esc(label) + ' ↗</a>';
+      }).join("");
+
+      var extraBtn = (node.extraLink && node.extraLink.url)
+        ? '<a class="tp-sc-cross-pill is-feat" href="' + esc(node.extraLink.url) + '">' + esc(node.extraLink.label) + '</a>'
+        : "";
+
+      if (glLinks || extraBtn) {
+        crossLinksHtml = '<div class="tp-sc-cross-row">' + extraBtn + glLinks + '</div>';
+      }
+
       var posts = matchRelatedPosts(node);
       var postsHtml = posts.length
         ? '<div class="tp-sc-post-grid">' + posts.map(function (p) {
@@ -441,16 +436,17 @@
             '<h2 class="tp-sc-detail-name">' + esc(node.label) + ' <span class="tp-sc-detail-role">' + esc(node.role) + '</span></h2>' +
             '<p class="tp-sc-detail-summary">' + esc(node.summary) + '</p>' +
             '<div class="tp-sc-moats">' +
-              node.moat.map(function (m) { return '<span class="tp-sc-moat-tag">' + esc(m) + '</span>'; }).join("") +
+              (node.moat || []).map(function (m) { return '<span class="tp-sc-moat-tag">' + esc(m) + '</span>'; }).join("") +
             '</div>' +
+            crossLinksHtml +
             '<div class="tp-sc-relations">' +
               '<div class="tp-sc-rel-row">' +
                 '<span class="tp-sc-rel-label">上游關鍵供應</span>' +
-                '<div class="tp-sc-rel-pills">' + buildPartnerPills(node.upstream, "is-up-link", "最上游核心設備源頭") + '</div>' +
+                '<div class="tp-sc-rel-pills">' + buildPartnerPills(node.upstream, "is-up-link", "最上游核心軟體／設備源頭") + '</div>' +
               '</div>' +
               '<div class="tp-sc-rel-row">' +
                 '<span class="tp-sc-rel-label">下游合作夥伴</span>' +
-                '<div class="tp-sc-rel-pills">' + buildPartnerPills(node.downstream, "is-down-link", "直供全球雲端資料中心與 CSP 客戶") + '</div>' +
+                '<div class="tp-sc-rel-pills">' + buildPartnerPills(node.downstream, "is-down-link", "最終 AI 雲端基礎設施與算力應用端") + '</div>' +
               '</div>' +
             '</div>' +
           '</div>' +
@@ -481,7 +477,7 @@
         '<div class="tp-sc-posts">' +
           '<div class="tp-sc-posts-head">' +
             '<h3>站內「' + esc(node.label) + '」最新相關報導</h3>' +
-            '<a href="/tags/">瀏覽全站分類 →</a>' +
+            '<a href="/archives/">瀏覽全部歸檔 →</a>' +
           '</div>' +
           postsHtml +
         '</div>';
@@ -489,6 +485,15 @@
 
     function selectNode(sym, scrollToDetail) {
       if (!NODES[sym]) return;
+      // 若從夥伴標籤跳轉到被目前篩選藏起來的節點，自動重設篩選讓目標可見
+      if (!nodeMatchesFilter(NODES[sym])) {
+        currentMarket = "all";
+        searchQuery = "";
+        if (searchInput) searchInput.value = "";
+        filterBtns.forEach(function (b) {
+          b.classList.toggle("is-active", b.getAttribute("data-market") === "all");
+        });
+      }
       selectedSymbol = sym;
       renderAll();
       if (window.history && window.history.replaceState) {
@@ -504,7 +509,7 @@
       renderDetail();
     }
 
-    // 事件委派：點圖譜節點或詳情區夥伴標籤跳轉
+    // 互動事件綁定
     mapEl.addEventListener("click", function (e) {
       var btn = e.target.closest(".tp-sc-node");
       if (!btn) return;
@@ -517,48 +522,104 @@
       selectNode(btn.getAttribute("data-jump"), false);
     });
 
-    // 支援網址直接帶指定公司（例如 /supply-chain/#NVDA）
+    if (jumpDetailBtn && detailEl) {
+      jumpDetailBtn.addEventListener("click", function () {
+        detailEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener("input", function () {
+        searchQuery = searchInput.value.trim();
+        renderMap();
+      });
+    }
+
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        currentMarket = btn.getAttribute("data-market") || "all";
+        filterBtns.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+        renderMap();
+      });
+    });
+
+    // 支援網址直接指定公司（例如 /supply-chain/#3017.TW 或 #MSFT）
     var initHash = decodeURIComponent((window.location.hash || "").replace("#", ""));
     if (initHash && NODES[initHash]) {
       selectedSymbol = initHash;
     }
 
-    function ingestPayload(data) {
-      if (!data || !Array.isArray(data.stocks)) return;
-      var next = {};
-      data.stocks.forEach(function (item) {
-        if (item && item.symbol) next[item.symbol] = item;
-      });
+    // 5. 雙軌報價整合（/api/market 既有 12 檔 ＋ /api/sc-quotes 擴充 28 檔）
+    function mergeQuotes(marketData, extraData) {
+      var next = Object.assign({}, quoteMap);
+      var ts = "";
+
+      if (marketData && Array.isArray(marketData.stocks)) {
+        marketData.stocks.forEach(function (item) {
+          if (item && item.symbol) next[item.symbol] = item;
+        });
+        if (marketData.updatedAt) ts = marketData.updatedAt;
+      }
+
+      if (extraData && extraData.quotes && typeof extraData.quotes === "object") {
+        Object.keys(extraData.quotes).forEach(function (sym) {
+          if (extraData.quotes[sym]) next[sym] = extraData.quotes[sym];
+        });
+        if (extraData.updatedAt) ts = extraData.updatedAt;
+      }
+
       quoteMap = next;
-      if (updatedEl && data.updatedAt) {
-        updatedEl.textContent = "台北時間 " + data.updatedAt + " 同步";
+      var loadedCount = Object.keys(quoteMap).filter(function (k) {
+        return NODES[k] && typeof quoteMap[k].price === "number";
+      }).length;
+
+      if (updatedEl && ts) {
+        updatedEl.textContent = "台北時間 " + ts + " 同步（" + loadedCount + " / " + Object.keys(NODES).length + " 檔即時報價）";
       }
       renderAll();
     }
 
-    // 先讀取與 /market/ 共用的本地快取（秒開零閃白）
+    // 讀取本地合併快取秒開渲染
     try {
-      var cached = localStorage.getItem("tp_mp_last_data_v3");
-      if (cached) ingestPayload(JSON.parse(cached));
-      else renderAll();
-    } catch (e) {
-      renderAll();
-    }
+      var cachedSc = localStorage.getItem("tp_sc_quotes_v2");
+      if (cachedSc) {
+        var parsed = JSON.parse(cachedSc);
+        if (parsed && parsed.quotes) {
+          quoteMap = parsed.quotes;
+          if (updatedEl && parsed.updatedAt) {
+            updatedEl.textContent = "台北時間 " + parsed.updatedAt + " 同步";
+          }
+        }
+      } else {
+        var cachedLegacy = localStorage.getItem("tp_mp_last_data_v3");
+        if (cachedLegacy) mergeQuotes(JSON.parse(cachedLegacy), null);
+      }
+    } catch (e) {}
+    renderAll();
 
     var loading = false;
-    function fetchMarket() {
+    function fetchAllQuotes() {
       if (loading) return;
       loading = true;
       if (refreshBtn) refreshBtn.disabled = true;
 
-      fetch("/api/market")
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (data) {
-          if (data && data.ok) {
-            ingestPayload(data);
-            try { localStorage.setItem("tp_mp_last_data_v3", JSON.stringify(data)); } catch (e) {}
+      Promise.allSettled([
+        fetch("/api/market").then(function (r) { return r.ok ? r.json() : null; }),
+        fetch("/api/sc-quotes").then(function (r) { return r.ok ? r.json() : null; })
+      ])
+        .then(function (results) {
+          var mData = results[0].status === "fulfilled" ? results[0].value : null;
+          var eData = results[1].status === "fulfilled" ? results[1].value : null;
+
+          if ((mData && mData.ok) || (eData && eData.ok)) {
+            mergeQuotes(mData, eData);
+            try {
+              var ts = (eData && eData.updatedAt) || (mData && mData.updatedAt) || "";
+              localStorage.setItem("tp_sc_quotes_v2", JSON.stringify({ updatedAt: ts, quotes: quoteMap }));
+              if (mData && mData.ok) localStorage.setItem("tp_mp_last_data_v3", JSON.stringify(mData));
+            } catch (e) {}
           } else if (updatedEl) {
-            updatedEl.textContent = "報價暫時無法同步";
+            updatedEl.textContent = "報價暫時無法同步，請稍後重試";
           }
         })
         .catch(function () {
@@ -570,11 +631,11 @@
         });
     }
 
-    if (refreshBtn) refreshBtn.addEventListener("click", fetchMarket);
-    fetchMarket();
+    if (refreshBtn) refreshBtn.addEventListener("click", fetchAllQuotes);
+    fetchAllQuotes();
 
     setInterval(function () {
-      if (document.visibilityState === "visible") fetchMarket();
+      if (document.visibilityState === "visible") fetchAllQuotes();
     }, 90000);
   })();
 </script>

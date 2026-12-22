@@ -10559,3 +10559,254 @@ header.header .header-nav #menu a {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== 供應鏈圖譜 6 層 40 家橫向泳道升級樣式 ===== */
+.tp-sc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.tp-sc-search-box {
+  flex: 1 1 280px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: #64748b;
+  transition: border-color 0.15s ease;
+}
+
+.tp-sc-search-box:focus-within {
+  border-color: #0284c7;
+  color: #0284c7;
+}
+
+.tp-sc-search-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13.5px;
+  color: var(--primary);
+}
+
+.tp-sc-search-box input::placeholder {
+  color: #94a3b8;
+}
+
+.tp-sc-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tp-sc-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #475569;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tp-sc-filter span {
+  font-size: 11px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18);
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-sc-filter.is-active {
+  color: #0369a1;
+  background: rgba(2, 132, 199, 0.12);
+  border-color: rgba(2, 132, 199, 0.42);
+}
+
+.tp-sc-filter.is-active span {
+  color: #ffffff;
+  background: #0284c7;
+}
+
+/* 圖例列升級：右側附快速跳至詳情按鈕 */
+.tp-sc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+
+.tp-sc-legend-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.tp-sc-jump-detail {
+  padding: 4px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #0369a1;
+  background: rgba(2, 132, 199, 0.1);
+  border: 1px solid rgba(2, 132, 199, 0.28);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.tp-sc-jump-detail:hover {
+  background: rgba(2, 132, 199, 0.18);
+}
+
+/* 6 層橫向泳道容器（覆寫原 5 欄直式） */
+.tp-sc-map {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+
+.tp-sc-stage.tp-sc-lane {
+  padding: 13px 15px 15px 15px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-left: 3px solid #0284c7;
+  border-radius: 12px;
+}
+
+.tp-sc-stage.tp-sc-lane.is-equip   { border-left-color: #6366f1; }
+.tp-sc-stage.tp-sc-lane.is-design  { border-left-color: #0284c7; }
+.tp-sc-stage.tp-sc-lane.is-foundry { border-left-color: #10b981; }
+.tp-sc-stage.tp-sc-lane.is-pkgtest { border-left-color: #f59e0b; }
+.tp-sc-stage.tp-sc-lane.is-server  { border-left-color: #ec4899; }
+.tp-sc-stage.tp-sc-lane.is-cloud   { border-left-color: #8b5cf6; }
+
+.tp-sc-stage.tp-sc-lane .tp-sc-stage-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.tp-sc-stage-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.tp-sc-stage-count {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #64748b;
+  background: rgba(148, 163, 184, 0.16);
+  border-radius: 999px;
+}
+
+/* 每層內企業節點採響應式多欄緊湊網格 */
+.tp-sc-stage.tp-sc-lane .tp-sc-stage-list {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(172px, 1fr)) !important;
+  gap: 8px !important;
+}
+
+.tp-sc-stage.tp-sc-lane .tp-sc-node {
+  width: 100%;
+  padding: 9px 11px;
+  text-align: left;
+}
+
+.tp-sc-empty-filter {
+  padding: 28px 16px;
+  text-align: center;
+  font-size: 14px;
+  color: #64748b;
+  background: var(--entry);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+}
+
+/* 詳情區跨專區串聯標籤（CapEx / 晶片 PK / 術語百科） */
+.tp-sc-cross-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.tp-sc-cross-pill {
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: none !important;
+  transition: filter 0.14s ease;
+}
+
+.tp-sc-cross-pill.is-feat {
+  color: #047857;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.34);
+}
+
+.tp-sc-cross-pill.is-gl {
+  color: #6d28d9;
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(139, 92, 246, 0.28);
+}
+
+.tp-sc-cross-pill:hover {
+  filter: brightness(1.08);
+}
+
+/* 深色模式高對比調校 */
+:is([data-theme="dark"], .dark) .tp-sc-search-box:focus-within {
+  border-color: #38bdf8;
+  color: #38bdf8;
+}
+
+:is([data-theme="dark"], .dark) .tp-sc-filter,
+:is([data-theme="dark"], .dark) .tp-sc-stage-count,
+:is([data-theme="dark"], .dark) .tp-sc-empty-filter {
+  color: #cbd5e1;
+}
+
+:is([data-theme="dark"], .dark) .tp-sc-filter.is-active,
+:is([data-theme="dark"], .dark) .tp-sc-jump-detail {
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.42);
+}
+
+:is([data-theme="dark"], .dark) .tp-sc-cross-pill.is-feat {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.18);
+}
+
+:is([data-theme="dark"], .dark) .tp-sc-cross-pill.is-gl {
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.2);
+}
+
+@media (max-width: 600px) {
+  .tp-sc-stage.tp-sc-lane .tp-sc-stage-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}

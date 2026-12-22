@@ -1,0 +1,394 @@
+{{- define "main" -}}
+{{- $eventsData := site.Data.events | default (slice) -}}
+{{- $evPosts := slice -}}
+{{- range first 150 (where site.RegularPages "Section" "posts") -}}
+  {{- $evPosts = $evPosts | append (dict
+    "title" .Title
+    "url" .RelPermalink
+    "date" (.Date.Format "2006-01-02")
+    "tags" (.Params.tags | default (slice))
+  ) -}}
+{{- end -}}
+
+<div class="tp-ev-wrap" id="tp-ev">
+  <header class="tp-ev-hero">
+    <div class="tp-ev-hero-text">
+      <span class="tp-ev-eyebrow">TECH &amp; EARNINGS CALENDAR</span>
+      <h1 class="tp-ev-title">科技大事件與財報倒數行事曆</h1>
+      <p class="tp-ev-desc">
+        一站追蹤台美半導體法說財報、全球 AI 開發者大會與總經利率關鍵時程，點擊關聯股標籤即可直達供應鏈即時走勢。
+      </p>
+    </div>
+
+    <div class="tp-ev-actions">
+      <span class="tp-ev-today" id="tp-ev-today">台北時間載入中…</span>
+      <div class="tp-ev-action-btns">
+        <a class="tp-ev-btn" href="/market/#stocks">即時行情</a>
+        <a class="tp-ev-btn" href="/supply-chain/">供應鏈圖譜 →</a>
+      </div>
+    </div>
+  </header>
+
+  {{- /* 焦點倒數卡：自動鎖定最近一場即將登場的重頭戲 */ -}}
+  <section class="tp-ev-spotlight" id="tp-ev-spotlight" aria-label="下一場焦點大事件倒數"></section>
+
+  {{- /* 分類篩選列＋已結束事件切換 */ -}}
+  <div class="tp-ev-toolbar">
+    <div class="tp-ev-filters" role="group" aria-label="篩選事件類別">
+      <button type="button" class="tp-ev-chip is-active" data-cat="all">全部時程</button>
+      <button type="button" class="tp-ev-chip" data-cat="earnings">財報與法說</button>
+      <button type="button" class="tp-ev-chip" data-cat="conference">科技大會</button>
+      <button type="button" class="tp-ev-chip" data-cat="ai">AI 與新品</button>
+      <button type="button" class="tp-ev-chip" data-cat="macro">總經利率</button>
+    </div>
+
+    <button type="button" class="tp-ev-past-toggle" id="tp-ev-past-toggle" hidden>
+      顯示已結束事件
+    </button>
+  </div>
+
+  {{- /* 月份分組時間軸 */ -}}
+  <section class="tp-ev-timeline" id="tp-ev-timeline" aria-live="polite"></section>
+
+  <p class="tp-ev-disclaimer">
+    標註「預估時程」之事件係依往年發表週期與財報慣例暫定，實際日期以各企業或主辦單位正式公告為準。
+  </p>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById("tp-ev");
+    if (!root) return;
+
+    var rawEvents = {{ $eventsData | jsonify | safeJS }};
+    var EVENTS = typeof rawEvents === "string"
+      ? JSON.parse(rawEvents)
+      : (Array.isArray(rawEvents) ? rawEvents : []);
+
+    var rawPosts = {{ $evPosts | jsonify | safeJS }};
+    var SITE_POSTS = typeof rawPosts === "string"
+      ? JSON.parse(rawPosts)
+      : (Array.isArray(rawPosts) ? rawPosts : []);
+
+    var todayEl = document.getElementById("tp-ev-today");
+    var spotlightEl = document.getElementById("tp-ev-spotlight");
+    var timelineEl = document.getElementById("tp-ev-timeline");
+    var pastBtn = document.getElementById("tp-ev-past-toggle");
+    var filterBtns = Array.prototype.slice.call(root.querySelectorAll(".tp-ev-chip"));
+
+    var CAT_META = {
+      earnings: { label: "財報・法說", cls: "is-earnings" },
+      conference: { label: "科技大會", cls: "is-conference" },
+      ai: { label: "AI・新品", cls: "is-ai" },
+      macro: { label: "總經・利率", cls: "is-macro" }
+    };
+
+    var TICKER_NAMES = {
+      "2330.TW": "台積電",
+      "TSM": "台積電 ADR",
+      "2454.TW": "聯發科",
+      "2317.TW": "鴻海",
+      "2382.TW": "廣達",
+      "3711.TW": "日月光",
+      "2308.TW": "台達電",
+      "NVDA": "NVIDIA",
+      "AMD": "AMD",
+      "AVGO": "博通",
+      "ASML": "ASML",
+      "MU": "美光"
+    };
+
+    var WEEKDAYS = ["日", "一", "二", "三", "四", "五", "六"];
+
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function parseYmd(str) {
+      var parts = String(str || "").split("-").map(Number);
+      if (parts.length !== 3 || !parts[0] || !parts[1] || !parts[2]) return null;
+      return Date.UTC(parts[0], parts[1] - 1, parts[2]);
+    }
+
+    function getTaipeiTodayMs() {
+      var tw = new Date(Date.now() + 8 * 3600 * 1000);
+      return Date.UTC(tw.getUTCFullYear(), tw.getUTCMonth(), tw.getUTCDate());
+    }
+
+    function fmtTaipeiToday(ms) {
+      var d = new Date(ms);
+      var y = d.getUTCFullYear();
+      var m = String(d.getUTCMonth() + 1).padStart(2, "0");
+      var day = String(d.getUTCDate()).padStart(2, "0");
+      var wd = WEEKDAYS[d.getUTCDay()];
+      return "台北日期 " + y + "/" + m + "/" + day + "（週" + wd + "）";
+    }
+
+    function addDaysYmdCompact(ymdStr, addDays) {
+      var ms = parseYmd(ymdStr);
+      if (ms === null) return "";
+      var d = new Date(ms + addDays * 86400000);
+      return (
+        String(d.getUTCFullYear()) +
+        String(d.getUTCMonth() + 1).padStart(2, "0") +
+        String(d.getUTCDate()).padStart(2, "0")
+      );
+    }
+
+    function buildGcalUrl(ev) {
+      var startStr = addDaysYmdCompact(ev.start, 0);
+      var endStr = addDaysYmdCompact(ev.end || ev.start, 1);
+      var details = (ev.summary || "") + "\n\n來源：科技脈動 TechPulse https://techpulsetw.com/events/";
+      return (
+        "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+        "&text=" + encodeURIComponent(ev.title || "") +
+        "&dates=" + encodeURIComponent(startStr + "/" + endStr) +
+        "&details=" + encodeURIComponent(details)
+      );
+    }
+
+    function matchRelatedPosts(ev) {
+      if (!ev || !Array.isArray(ev.keywords) || !SITE_POSTS.length) return [];
+      var kws = ev.keywords.map(function (k) { return String(k).toLowerCase(); });
+      var out = [];
+      for (var i = 0; i < SITE_POSTS.length; i++) {
+        var p = SITE_POSTS[i];
+        var hay = (String(p.title || "") + " " + (Array.isArray(p.tags) ? p.tags.join(" ") : "")).toLowerCase();
+        for (var j = 0; j < kws.length; j++) {
+          if (hay.indexOf(kws[j]) !== -1) {
+            out.push(p);
+            break;
+          }
+        }
+        if (out.length >= 2) break;
+      }
+      return out;
+    }
+
+    function buildTickersHtml(tickers) {
+      if (!Array.isArray(tickers) || !tickers.length) return "";
+      return tickers.map(function (sym) {
+        var name = TICKER_NAMES[sym] || sym;
+        var label = name.toUpperCase() === sym.toUpperCase() ? name : (name + " " + sym);
+        return (
+          '<a class="tp-ev-ticker" href="/supply-chain/#' + encodeURIComponent(sym) + '" title="前往供應鏈圖譜查看 ' + esc(name) + ' 即時報價">' +
+            esc(label) +
+          '</a>'
+        );
+      }).join("");
+    }
+
+    function formatDateRange(startStr, endStr) {
+      var sMs = parseYmd(startStr);
+      if (sMs === null) return startStr || "";
+      var sd = new Date(sMs);
+      var sText = (sd.getUTCMonth() + 1) + "/" + sd.getUTCDate() + "（週" + WEEKDAYS[sd.getUTCDay()] + "）";
+      if (!endStr || endStr === startStr) return sd.getUTCFullYear() + "/" + sText;
+      var eMs = parseYmd(endStr);
+      if (eMs === null) return sd.getUTCFullYear() + "/" + sText;
+      var ed = new Date(eMs);
+      return sd.getUTCFullYear() + "/" + (sd.getUTCMonth() + 1) + "/" + sd.getUTCDate() + " – " + (ed.getUTCMonth() + 1) + "/" + ed.getUTCDate();
+    }
+
+    var todayMs = getTaipeiTodayMs();
+    if (todayEl) todayEl.textContent = fmtTaipeiToday(todayMs);
+
+    // 整理事件狀態與排序
+    var normalized = EVENTS.map(function (ev) {
+      var startMs = parseYmd(ev.start);
+      var endMs = parseYmd(ev.end || ev.start);
+      var diffDays = startMs !== null ? Math.round((startMs - todayMs) / 86400000) : 9999;
+      var endDiff = endMs !== null ? Math.round((endMs - todayMs) / 86400000) : diffDays;
+
+      var status = "upcoming";
+      if (endDiff < 0) status = "past";
+      else if (diffDays <= 0 && endDiff >= 0) status = "ongoing";
+
+      var sd = startMs !== null ? new Date(startMs) : null;
+      return {
+        id: ev.id || "",
+        title: ev.title || "",
+        start: ev.start || "",
+        end: ev.end || ev.start || "",
+        startMs: startMs || 0,
+        diffDays: diffDays,
+        status: status,
+        tentative: Boolean(ev.tentative),
+        category: ev.category || "conference",
+        importance: ev.importance || "normal",
+        summary: ev.summary || "",
+        tickers: Array.isArray(ev.tickers) ? ev.tickers : [],
+        keywords: Array.isArray(ev.keywords) ? ev.keywords : [],
+        monthKey: sd ? (sd.getUTCFullYear() + "-" + String(sd.getUTCMonth() + 1).padStart(2, "0")) : "0000-00",
+        monthLabel: sd ? (sd.getUTCFullYear() + " 年 " + (sd.getUTCMonth() + 1) + " 月") : "待定",
+        monthNum: sd ? (sd.getUTCMonth() + 1) : 0,
+        dayNum: sd ? sd.getUTCDate() : 0,
+        weekday: sd ? WEEKDAYS[sd.getUTCDay()] : ""
+      };
+    }).sort(function (a, b) { return a.startMs - b.startMs; });
+
+    var currentCat = "all";
+    var showPast = false;
+
+    var pastCount = normalized.filter(function (e) { return e.status === "past"; }).length;
+    if (pastBtn && pastCount > 0) {
+      pastBtn.hidden = false;
+      pastBtn.textContent = "顯示已結束事件（" + pastCount + "）";
+      pastBtn.addEventListener("click", function () {
+        showPast = !showPast;
+        pastBtn.classList.toggle("is-active", showPast);
+        pastBtn.textContent = showPast
+          ? "隱藏已結束事件（" + pastCount + "）"
+          : "顯示已結束事件（" + pastCount + "）";
+        renderTimeline();
+      });
+    }
+
+    // 1. 渲染下一場重頭戲焦點倒數卡
+    function renderSpotlight() {
+      var activeList = normalized.filter(function (e) { return e.status !== "past"; });
+      var next = activeList.find(function (e) { return e.importance === "high"; }) || activeList[0];
+
+      if (!next) {
+        spotlightEl.innerHTML =
+          '<div class="tp-ev-spot-empty">目前行事曆內的近期活動皆已結束，請更新 <code>data/events.json</code> 排入下一季重磅時程。</div>';
+        return;
+      }
+
+      var cat = CAT_META[next.category] || { label: "科技事件", cls: "is-conference" };
+      var countMain = next.status === "ongoing"
+        ? "進行中"
+        : (next.diffDays === 0 ? "就是今天" : String(next.diffDays));
+      var countSub = next.status === "ongoing"
+        ? "LIVE EVENT"
+        : (next.diffDays === 0 ? "TODAY" : "天後登場");
+
+      spotlightEl.innerHTML =
+        '<div class="tp-ev-spot-inner">' +
+          '<div class="tp-ev-spot-count">' +
+            '<span class="tp-ev-spot-kicker">NEXT KEY EVENT</span>' +
+            '<strong class="tp-ev-spot-num">' + esc(countMain) + '</strong>' +
+            '<span class="tp-ev-spot-unit">' + esc(countSub) + '</span>' +
+          '</div>' +
+          '<div class="tp-ev-spot-body">' +
+            '<div class="tp-ev-badges">' +
+              '<span class="tp-ev-cat ' + cat.cls + '">' + esc(cat.label) + '</span>' +
+              '<span class="tp-ev-date-pill">' + esc(formatDateRange(next.start, next.end)) + '</span>' +
+              (next.tentative ? '<span class="tp-ev-tentative">預估時程</span>' : '') +
+            '</div>' +
+            '<h2 class="tp-ev-spot-title">' + esc(next.title) + '</h2>' +
+            '<p class="tp-ev-spot-desc">' + esc(next.summary) + '</p>' +
+            '<div class="tp-ev-spot-foot">' +
+              '<div class="tp-ev-tickers">' + buildTickersHtml(next.tickers) + '</div>' +
+              '<a class="tp-ev-gcal" href="' + esc(buildGcalUrl(next)) + '" target="_blank" rel="noopener noreferrer">+ 加入 Google 日曆</a>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    // 2. 渲染月份分組時間軸
+    function renderTimeline() {
+      var list = normalized.filter(function (ev) {
+        if (!showPast && ev.status === "past") return false;
+        if (currentCat !== "all" && ev.category !== currentCat) return false;
+        return true;
+      });
+
+      if (!list.length) {
+        timelineEl.innerHTML = '<div class="tp-ev-empty">此分類目前尚無待登場事件，可切換「全部時程」或展開已結束事件查看。</div>';
+        return;
+      }
+
+      var groups = [];
+      var byMonth = {};
+      list.forEach(function (ev) {
+        if (!byMonth[ev.monthKey]) {
+          byMonth[ev.monthKey] = { key: ev.monthKey, label: ev.monthLabel, items: [] };
+          groups.push(byMonth[ev.monthKey]);
+        }
+        byMonth[ev.monthKey].items.push(ev);
+      });
+
+      timelineEl.innerHTML = groups.map(function (g) {
+        var cardsHtml = g.items.map(function (ev) {
+          var cat = CAT_META[ev.category] || { label: "科技事件", cls: "is-conference" };
+          var statusPill = "";
+          if (ev.status === "ongoing") {
+            statusPill = '<span class="tp-ev-status is-live">進行中</span>';
+          } else if (ev.status === "past") {
+            statusPill = '<span class="tp-ev-status is-past">已結束</span>';
+          } else if (ev.diffDays <= 14) {
+            statusPill = '<span class="tp-ev-status is-soon">倒數 ' + ev.diffDays + ' 天</span>';
+          } else {
+            statusPill = '<span class="tp-ev-status is-up">還有 ' + ev.diffDays + ' 天</span>';
+          }
+
+          var posts = matchRelatedPosts(ev);
+          var postsHtml = posts.length
+            ? '<div class="tp-ev-rel-posts">' +
+                '<span class="tp-ev-rel-lbl">站內相關</span>' +
+                posts.map(function (p) {
+                  return '<a class="tp-ev-rel-link" href="' + esc(p.url) + '">' + esc(p.title) + '</a>';
+                }).join("") +
+              '</div>'
+            : "";
+
+          return (
+            '<article class="tp-ev-card' + (ev.status === "past" ? ' is-past' : '') + (ev.importance === "high" ? ' is-high' : '') + '">' +
+              '<div class="tp-ev-date-box">' +
+                '<span class="tp-ev-dm">' + ev.monthNum + ' 月</span>' +
+                '<strong class="tp-ev-dd">' + String(ev.dayNum).padStart(2, "0") + '</strong>' +
+                '<span class="tp-ev-dw">週' + esc(ev.weekday) + '</span>' +
+              '</div>' +
+
+              '<div class="tp-ev-card-body">' +
+                '<div class="tp-ev-card-top">' +
+                  '<div class="tp-ev-badges">' +
+                    '<span class="tp-ev-cat ' + cat.cls + '">' + esc(cat.label) + '</span>' +
+                    (ev.importance === "high" ? '<span class="tp-ev-imp">重磅焦點</span>' : '') +
+                    (ev.tentative ? '<span class="tp-ev-tentative">預估時程</span>' : '') +
+                    statusPill +
+                  '</div>' +
+                  '<a class="tp-ev-gcal-sm" href="' + esc(buildGcalUrl(ev)) + '" target="_blank" rel="noopener noreferrer" title="將此事件加入 Google 日曆">+ 日曆</a>' +
+                '</div>' +
+
+                '<h3 class="tp-ev-card-title">' + esc(ev.title) + '</h3>' +
+                '<div class="tp-ev-card-date">' + esc(formatDateRange(ev.start, ev.end)) + '</div>' +
+                '<p class="tp-ev-card-desc">' + esc(ev.summary) + '</p>' +
+
+                (ev.tickers.length ? '<div class="tp-ev-tickers">' + buildTickersHtml(ev.tickers) + '</div>' : '') +
+                postsHtml +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+
+        return (
+          '<div class="tp-ev-month">' +
+            '<div class="tp-ev-month-head">' +
+              '<h2>' + esc(g.label) + '</h2>' +
+              '<span>' + g.items.length + ' 場事件</span>' +
+            '</div>' +
+            '<div class="tp-ev-month-list">' + cardsHtml + '</div>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        currentCat = btn.getAttribute("data-cat") || "all";
+        filterBtns.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+        renderTimeline();
+      });
+    });
+
+    renderSpotlight();
+    renderTimeline();
+  })();
+</script>
+{{- end -}}

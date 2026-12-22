@@ -50,9 +50,9 @@ timeZone = "Asia/Taipei"
   weight = 10
 
 [[menu.main]]
-  identifier = "tags"
-  name = "分類標籤"
-  url = "/tags/"
+  identifier = "glossary"
+  name = "術語百科"
+  url = "/glossary/"
   weight = 30
 
 [[menu.main]]

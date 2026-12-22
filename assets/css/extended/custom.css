@@ -9813,3 +9813,749 @@ header.header .header-nav #menu a {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== 雲端巨頭 AI 資本支出與供應鏈景氣儀表（/capex/） ===== */
+.tp-dd-dot.is-rose {
+  background: #f43f5e;
+  box-shadow: 0 0 6px rgba(244, 63, 94, 0.45);
+}
+
+.tp-cx-wrap {
+  margin: 8px 0 36px 0;
+}
+
+.tp-cx-hero {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px;
+  margin-bottom: 16px;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(2, 132, 199, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
+    var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.tp-cx-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #0284c7 0%, #38bdf8 50%, #10b981 100%);
+}
+
+.tp-cx-eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 2px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #0369a1;
+  background: rgba(2, 132, 199, 0.1);
+  border: 1px solid rgba(2, 132, 199, 0.25);
+  border-radius: 999px;
+}
+
+.tp-cx-title {
+  margin: 0 0 6px 0;
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--primary);
+}
+
+.tp-cx-desc {
+  margin: 0;
+  max-width: 64ch;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #475569;
+}
+
+.tp-cx-meta {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #475569;
+}
+
+/* KPI 四格摘要 */
+.tp-cx-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.tp-cx-kpi {
+  padding: 14px 16px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tp-cx-kpi.is-accent {
+  border-color: rgba(2, 132, 199, 0.38);
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.06) 0%, rgba(16, 185, 129, 0.05) 100%), var(--entry);
+}
+
+.tp-cx-kpi-lbl {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.tp-cx-kpi-val {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-cx-kpi-sub {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+.tp-cx-kpi-sub.is-up {
+  color: #047857;
+  font-weight: 800;
+}
+
+/* 主圖表區塊 */
+.tp-cx-card {
+  padding: 18px 20px;
+  margin-bottom: 24px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.tp-cx-section {
+  margin-bottom: 24px;
+}
+
+.tp-cx-sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.tp-cx-sec-title {
+  margin: 0 0 3px 0;
+  font-size: 18.5px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.tp-cx-sec-sub {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.tp-cx-mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tp-cx-chip {
+  padding: 5px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #475569;
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tp-cx-chip.is-active {
+  color: #0369a1;
+  background: rgba(2, 132, 199, 0.12);
+  border-color: rgba(2, 132, 199, 0.42);
+  font-weight: 700;
+}
+
+/* 焦點季度拆解面板 */
+.tp-cx-inspector {
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-left: 3px solid #0284c7;
+  border-radius: 0 10px 10px 0;
+}
+
+.tp-cx-ins-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 8px;
+}
+
+.tp-cx-ins-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.tp-cx-ins-q {
+  font-size: 13px;
+  font-weight: 800;
+  color: #0369a1;
+}
+
+.tp-cx-ins-num {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-cx-ins-yoy {
+  padding: 2px 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #047857;
+  background: rgba(16, 185, 129, 0.14);
+  border-radius: 999px;
+}
+
+.tp-cx-ins-note {
+  margin: 0;
+  font-size: 12.5px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.tp-cx-ins-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.tp-cx-ins-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #475569;
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-cx-ins-pill i {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.tp-cx-ins-pill strong {
+  color: var(--primary);
+}
+
+/* SVG 圖表樣式 */
+.tp-cx-svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tp-cx-svg {
+  display: block;
+  width: 100%;
+  min-width: 540px;
+  height: auto;
+}
+
+.tp-cx-gridline {
+  stroke: var(--border);
+  stroke-dasharray: 3 4;
+  stroke-width: 1;
+}
+
+.tp-cx-axis-txt {
+  fill: #64748b;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.tp-cx-col {
+  cursor: pointer;
+  outline: none;
+}
+
+.tp-cx-hit {
+  fill: transparent;
+  transition: fill 0.14s ease;
+}
+
+.tp-cx-col:hover .tp-cx-hit,
+.tp-cx-col.is-active .tp-cx-hit {
+  fill: rgba(2, 132, 199, 0.08);
+}
+
+.tp-cx-seg {
+  transition: opacity 0.15s ease;
+}
+
+.tp-cx-col:not(.is-active) .tp-cx-seg {
+  opacity: 0.84;
+}
+
+.tp-cx-col.is-active .tp-cx-seg,
+.tp-cx-col:hover .tp-cx-seg {
+  opacity: 1;
+}
+
+.tp-cx-val-txt {
+  fill: var(--primary);
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.tp-cx-q-txt {
+  fill: #64748b;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.tp-cx-col.is-active .tp-cx-q-txt {
+  fill: #0369a1;
+  font-weight: 800;
+}
+
+/* 圖例列 */
+.tp-cx-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 14px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
+.tp-cx-leg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: opacity 0.15s ease, border-color 0.15s ease;
+}
+
+.tp-cx-leg-btn:hover {
+  border-color: var(--border);
+}
+
+.tp-cx-leg-btn.is-muted {
+  opacity: 0.42;
+}
+
+.tp-cx-leg-btn i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+/* 四巨頭重點卡片 */
+.tp-cx-comp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tp-cx-comp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: border-color 0.15s ease;
+}
+
+.tp-cx-comp-card.is-selected,
+.tp-cx-comp-card:hover {
+  border-color: #0369a1;
+}
+
+.tp-cx-comp-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tp-cx-comp-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tp-cx-comp-title i {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.tp-cx-comp-title h3 {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.tp-cx-comp-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-cx-comp-num strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.tp-cx-comp-num span {
+  font-size: 11px;
+  font-weight: 700;
+  color: #047857;
+}
+
+.tp-cx-comp-focus,
+.tp-cx-comp-guide {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #475569;
+}
+
+.tp-cx-comp-focus strong {
+  color: var(--primary);
+}
+
+.tp-cx-comp-foot {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
+.tp-cx-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tp-cx-link {
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: none !important;
+}
+
+.tp-cx-link.is-stock {
+  color: #0369a1;
+  background: rgba(2, 132, 199, 0.09);
+  border: 1px solid rgba(2, 132, 199, 0.28);
+}
+
+.tp-cx-link.is-gl {
+  color: #6d28d9;
+  background: rgba(139, 92, 246, 0.09);
+  border: 1px solid rgba(139, 92, 246, 0.28);
+}
+
+.tp-cx-focus-btn {
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #0369a1;
+  background: rgba(2, 132, 199, 0.1);
+  border: 1px solid rgba(2, 132, 199, 0.28);
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+/* 台廠 AI 供應鏈景氣連動卡 */
+.tp-cx-tw-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.tp-cx-tw-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 15px 16px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.tp-cx-tw-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tp-cx-tw-head h3 {
+  margin: 0 0 2px 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.tp-cx-tw-head small {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.tp-cx-tw-role {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #0369a1;
+}
+
+.tp-cx-tw-status {
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 800;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.tp-cx-tw-status.is-strong { color: #047857; background: rgba(16, 185, 129, 0.14); }
+.tp-cx-tw-status.is-steady { color: #0369a1; background: rgba(2, 132, 199, 0.14); }
+
+.tp-cx-tw-driver {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #475569;
+}
+
+.tp-cx-tw-foot {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+
+/* 站內相關報導 */
+.tp-cx-posts-card {
+  padding: 16px 18px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.tp-cx-posts-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.tp-cx-posts-head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.tp-cx-posts-head a {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0369a1;
+  text-decoration: none;
+  box-shadow: none !important;
+}
+
+.tp-cx-posts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tp-cx-post-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 13px;
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  text-decoration: none;
+  box-shadow: none !important;
+  transition: border-color 0.14s ease;
+}
+
+.tp-cx-post-item:hover {
+  border-color: #0369a1;
+}
+
+.tp-cx-post-date {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-cx-post-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--primary);
+  text-wrap: pretty;
+}
+
+.tp-cx-disclaimer {
+  margin: 18px 0 0 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #64748b;
+}
+
+/* 淺色模式微層次 */
+:root:not([data-theme="dark"]):not(.dark) .tp-cx-inspector,
+:root:not([data-theme="dark"]):not(.dark) .tp-cx-post-item {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+:root:not([data-theme="dark"]):not(.dark) .tp-cx-inspector {
+  border-left-color: #0284c7;
+}
+
+/* 深色模式高對比調校 */
+:is([data-theme="dark"], .dark) .tp-cx-hero {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.14) 0%, transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(16, 185, 129, 0.1) 0%, transparent 45%),
+    var(--entry);
+}
+
+:is([data-theme="dark"], .dark) .tp-cx-eyebrow,
+:is([data-theme="dark"], .dark) .tp-cx-ins-q,
+:is([data-theme="dark"], .dark) .tp-cx-link.is-stock,
+:is([data-theme="dark"], .dark) .tp-cx-focus-btn,
+:is([data-theme="dark"], .dark) .tp-cx-tw-role,
+:is([data-theme="dark"], .dark) .tp-cx-tw-status.is-steady,
+:is([data-theme="dark"], .dark) .tp-cx-posts-head a {
+  color: #7dd3fc;
+}
+
+:is([data-theme="dark"], .dark) .tp-cx-col.is-active .tp-cx-q-txt {
+  fill: #7dd3fc;
+}
+
+:is([data-theme="dark"], .dark) .tp-cx-kpi-sub.is-up,
+:is([data-theme="dark"], .dark) .tp-cx-ins-yoy,
+:is([data-theme="dark"], .dark) .tp-cx-comp-num span,
+:is([data-theme="dark"], .dark) .tp-cx-tw-status.is-strong {
+  color: #6ee7b7;
+}
+
+:is([data-theme="dark"], .dark) .tp-cx-link.is-gl {
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.2);
+}
+
+:is([data-theme="dark"], .dark) .tp-cx-desc,
+:is([data-theme="dark"], .dark) .tp-cx-meta,
+:is([data-theme="dark"], .dark) .tp-cx-kpi-lbl,
+:is([data-theme="dark"], .dark) .tp-cx-kpi-sub,
+:is([data-theme="dark"], .dark) .tp-cx-sec-sub,
+:is([data-theme="dark"], .dark) .tp-cx-chip,
+:is([data-theme="dark"], .dark) .tp-cx-ins-note,
+:is([data-theme="dark"], .dark) .tp-cx-ins-pill,
+:is([data-theme="dark"], .dark) .tp-cx-comp-focus,
+:is([data-theme="dark"], .dark) .tp-cx-comp-guide,
+:is([data-theme="dark"], .dark) .tp-cx-tw-head small,
+:is([data-theme="dark"], .dark) .tp-cx-tw-driver,
+:is([data-theme="dark"], .dark) .tp-cx-post-date,
+:is([data-theme="dark"], .dark) .tp-cx-disclaimer {
+  color: #cbd5e1;
+}
+
+:is([data-theme="dark"], .dark) .tp-cx-axis-txt,
+:is([data-theme="dark"], .dark) .tp-cx-q-txt {
+  fill: #cbd5e1;
+}
+
+:is([data-theme="dark"], .dark) .tp-cx-chip.is-active {
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+:is([data-theme="dark"], .dark) .tp-cx-inspector {
+  border-left-color: #38bdf8;
+}
+
+:is([data-theme="dark"], .dark) .tp-cx-comp-card.is-selected,
+:is([data-theme="dark"], .dark) .tp-cx-comp-card:hover,
+:is([data-theme="dark"], .dark) .tp-cx-post-item:hover {
+  border-color: #38bdf8;
+}
+
+@media (max-width: 900px) {
+  .tp-cx-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tp-cx-comp-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .tp-cx-posts-grid {
+    grid-template-columns: 1fr;
+  }
+}

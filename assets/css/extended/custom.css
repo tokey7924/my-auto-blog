@@ -5600,3 +5600,20 @@ article.post-single .post-content img.tp-zoomable:hover {
   background: #ffffff;
   box-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
 }
+
+/* ===== 「AI 工具導覽」點選停留中：實心藍綠反色膠囊 ===== */
+#menu a[href*="/ai-tools"]:has(.active),
+#menu a[href*="/ai-tools"]:has(.active):hover,
+:is([data-theme="dark"], .dark) #menu a[href*="/ai-tools"]:has(.active),
+:is([data-theme="dark"], .dark) #menu a[href*="/ai-tools"]:has(.active):hover {
+  color: #ffffff;
+  background: linear-gradient(135deg, #0284c7 0%, #059669 100%);
+  border-color: #34d399;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.38);
+}
+
+#menu a[href*="/ai-tools"]:has(.active)::before,
+:is([data-theme="dark"], .dark) #menu a[href*="/ai-tools"]:has(.active)::before {
+  background: #ffffff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
+}

@@ -1,0 +1,449 @@
+<section class="tp-as-wrap" id="tp-as" data-scheme="tw" aria-label="費城半導體指數與台積電 ADR 溢折價看板">
+  {{- /* 左欄：費城半導體指數 (^SOX) */ -}}
+  <article class="tp-as-card tp-as-sox-card">
+    <div class="tp-as-head">
+      <div>
+        <span class="tp-as-eyebrow">US SEMICONDUCTOR BENCHMARK</span>
+        <h2 class="tp-as-title">費城半導體指數 <small>^SOX</small></h2>
+      </div>
+      <div class="tp-as-head-right">
+        <span class="tp-as-pill" id="tp-as-sox-state">同步中</span>
+        <a class="tp-as-ext" href="https://finance.yahoo.com/quote/%5ESOX/" target="_blank" rel="noopener noreferrer">線圖 ↗</a>
+      </div>
+    </div>
+
+    <div class="tp-as-sox-price-row">
+      <strong class="tp-as-sox-price" id="tp-as-sox-price">--</strong>
+      <span class="tp-as-chg is-flat" id="tp-as-sox-chg">--</span>
+    </div>
+
+    <div class="tp-as-spark-box" id="tp-as-sox-spark">
+      <div class="tp-as-spark-empty">日內走勢載入中…</div>
+    </div>
+
+    <div class="tp-as-range" id="tp-as-sox-range" hidden>
+      <div class="tp-as-range-top">
+        <span id="tp-as-sox-low">今日低 --</span>
+        <span id="tp-as-sox-high">高 --</span>
+      </div>
+      <div class="tp-as-range-track">
+        <span class="tp-as-range-dot" id="tp-as-sox-dot" style="left:50%"></span>
+      </div>
+    </div>
+
+    <div class="tp-as-sox-foot">
+      <div>
+        <span>52 週區間</span>
+        <strong id="tp-as-sox-52w">--</strong>
+      </div>
+      <div>
+        <span>市場風向定位</span>
+        <strong>台股電子權值開盤前導指標</strong>
+      </div>
+    </div>
+  </article>
+
+  {{- /* 右欄：台積電 ADR 溢折價即時看板 ＋ 隔日開盤模擬器 */ -}}
+  <article class="tp-as-card tp-as-adr-card">
+    <div class="tp-as-head">
+      <div>
+        <span class="tp-as-eyebrow is-emerald">TSMC ADR PREMIUM / DISCOUNT</span>
+        <h2 class="tp-as-title">台積電 ADR 溢折價即時換算</h2>
+      </div>
+      <div class="tp-as-head-right">
+        <span class="tp-as-pill" id="tp-as-fx-badge">匯率載入中</span>
+        <a class="tp-as-ext" href="/supply-chain/#2330.TW">供應鏈 ↗</a>
+      </div>
+    </div>
+
+    <div class="tp-as-adr-hero">
+      <div class="tp-as-prem-main">
+        <span class="tp-as-prem-lbl">即時溢折價率</span>
+        <div class="tp-as-prem-val-row">
+          <strong class="tp-as-prem-val is-flat" id="tp-as-prem-val">--</strong>
+          <span class="tp-as-prem-tag" id="tp-as-prem-tag">計算中</span>
+        </div>
+        <div class="tp-as-prem-sub" id="tp-as-prem-sub">ADR 折合台股價 = (TSM × USD/TWD) ÷ 5</div>
+      </div>
+
+      <div class="tp-as-adr-stats">
+        <div class="tp-as-stat">
+          <span>TSM (ADR)</span>
+          <strong id="tp-as-tsm-price">--</strong>
+          <small id="tp-as-tsm-chg">--</small>
+        </div>
+        <div class="tp-as-stat">
+          <span>台積電 (2330)</span>
+          <strong id="tp-as-tw-price">--</strong>
+          <small id="tp-as-tw-chg">--</small>
+        </div>
+        <div class="tp-as-stat is-hl">
+          <span>ADR 折合台股</span>
+          <strong id="tp-as-adr-twd">--</strong>
+          <small id="tp-as-spread">價差 --</small>
+        </div>
+      </div>
+    </div>
+
+    {{- /* 隔日開盤互動模擬器 */ -}}
+    <div class="tp-as-sim">
+      <div class="tp-as-sim-head">
+        <span class="tp-as-sim-title">隔日開盤與匯率互動模擬器</span>
+        <button type="button" class="tp-as-reset" id="tp-as-reset" hidden>↻ 重設為即時值</button>
+      </div>
+
+      <div class="tp-as-sliders">
+        <label class="tp-as-slider-row">
+          <div class="tp-as-slider-top">
+            <span>假設今晚 TSM ADR 漲跌幅</span>
+            <strong id="tp-as-sim-delta-lbl">0.0%</strong>
+          </div>
+          <input type="range" id="tp-as-sim-delta" min="-10" max="10" step="0.5" value="0" />
+        </label>
+
+        <label class="tp-as-slider-row">
+          <div class="tp-as-slider-top">
+            <span>美元／新台幣匯率（USD/TWD）</span>
+            <strong id="tp-as-sim-fx-lbl">32.50</strong>
+          </div>
+          <input type="range" id="tp-as-sim-fx" min="28" max="36" step="0.05" value="32.50" />
+        </label>
+      </div>
+
+      <div class="tp-as-sim-results">
+        <div class="tp-as-sim-box">
+          <span>模擬 TSM 股價</span>
+          <strong id="tp-as-out-tsm">--</strong>
+        </div>
+        <div class="tp-as-sim-box">
+          <span>模擬折合台股價</span>
+          <strong id="tp-as-out-adr-twd">--</strong>
+          <small id="tp-as-out-prem">溢折價 --</small>
+        </div>
+        <div class="tp-as-sim-box is-focus">
+          <span>維持現有溢價率・2330 參考價</span>
+          <strong id="tp-as-out-ref2330">--</strong>
+          <small id="tp-as-out-refdiff">等比例連動試算</small>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<script>
+  (function () {
+    var root = document.getElementById("tp-as");
+    if (!root) return;
+
+    var el = {
+      soxState: document.getElementById("tp-as-sox-state"),
+      soxPrice: document.getElementById("tp-as-sox-price"),
+      soxChg: document.getElementById("tp-as-sox-chg"),
+      soxSpark: document.getElementById("tp-as-sox-spark"),
+      soxRange: document.getElementById("tp-as-sox-range"),
+      soxLow: document.getElementById("tp-as-sox-low"),
+      soxHigh: document.getElementById("tp-as-sox-high"),
+      soxDot: document.getElementById("tp-as-sox-dot"),
+      sox52w: document.getElementById("tp-as-sox-52w"),
+
+      fxBadge: document.getElementById("tp-as-fx-badge"),
+      premVal: document.getElementById("tp-as-prem-val"),
+      premTag: document.getElementById("tp-as-prem-tag"),
+      premSub: document.getElementById("tp-as-prem-sub"),
+      tsmPrice: document.getElementById("tp-as-tsm-price"),
+      tsmChg: document.getElementById("tp-as-tsm-chg"),
+      twPrice: document.getElementById("tp-as-tw-price"),
+      twChg: document.getElementById("tp-as-tw-chg"),
+      adrTwd: document.getElementById("tp-as-adr-twd"),
+      spread: document.getElementById("tp-as-spread"),
+
+      simDelta: document.getElementById("tp-as-sim-delta"),
+      simDeltaLbl: document.getElementById("tp-as-sim-delta-lbl"),
+      simFx: document.getElementById("tp-as-sim-fx"),
+      simFxLbl: document.getElementById("tp-as-sim-fx-lbl"),
+      resetBtn: document.getElementById("tp-as-reset"),
+
+      outTsm: document.getElementById("tp-as-out-tsm"),
+      outAdrTwd: document.getElementById("tp-as-out-adr-twd"),
+      outPrem: document.getElementById("tp-as-out-prem"),
+      outRef2330: document.getElementById("tp-as-out-ref2330"),
+      outRefDiff: document.getElementById("tp-as-out-refdiff")
+    };
+
+    var liveState = {
+      sox: null,
+      tsm: null,
+      tw2330: null,
+      fx: 32.5,
+      fxLive: false,
+      userTouchedFx: false
+    };
+
+    function dirClass(pct) {
+      if (typeof pct !== "number" || !isFinite(pct)) return "is-flat";
+      if (pct > 0.005) return "is-up";
+      if (pct < -0.005) return "is-down";
+      return "is-flat";
+    }
+
+    function fmtNum(val, dec) {
+      if (typeof val !== "number" || !isFinite(val)) return "--";
+      return val.toLocaleString("en-US", {
+        minimumFractionDigits: dec,
+        maximumFractionDigits: dec
+      });
+    }
+
+    function fmtSigned(val, dec) {
+      if (typeof val !== "number" || !isFinite(val)) return "--";
+      return (val > 0 ? "+" : "") + fmtNum(val, dec);
+    }
+
+    function fmtPct(pct, withArrow) {
+      if (typeof pct !== "number" || !isFinite(pct)) return "--";
+      var sign = pct > 0.005 ? "+" : "";
+      var arrow = withArrow ? (pct > 0.005 ? "▲ " : (pct < -0.005 ? "▼ " : "")) : "";
+      return arrow + sign + pct.toFixed(2) + "%";
+    }
+
+    function buildSparklineSvg(points, cls) {
+      var pts = Array.isArray(points) ? points.filter(function (n) { return typeof n === "number" && isFinite(n); }) : [];
+      if (pts.length < 2) {
+        return '<div class="tp-as-spark-empty">暫無日內走勢資料</div>';
+      }
+      var w = 260, h = 54, pad = 4;
+      var min = Math.min.apply(null, pts);
+      var max = Math.max.apply(null, pts);
+      var span = max - min || 1;
+      var coords = pts.map(function (v, i) {
+        var x = (i / (pts.length - 1)) * w;
+        var y = pad + (1 - (v - min) / span) * (h - pad * 2);
+        return x.toFixed(1) + "," + y.toFixed(1);
+      });
+      var poly = coords.join(" ");
+      var area = "0," + h + " " + poly + " " + w + "," + h;
+      return (
+        '<svg class="tp-as-spark ' + cls + '" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" aria-hidden="true">' +
+          '<defs>' +
+            '<linearGradient id="tp-as-sox-grad" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="currentColor" stop-opacity="0.28"/>' +
+              '<stop offset="100%" stop-color="currentColor" stop-opacity="0"/>' +
+            '</linearGradient>' +
+          '</defs>' +
+          '<polygon points="' + area + '" fill="url(#tp-as-sox-grad)"/>' +
+          '<polyline points="' + poly + '" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '</svg>'
+      );
+    }
+
+    // 1. 同步全站紅漲綠跌配色
+    function syncScheme() {
+      var scheme = "tw";
+      var host = document.querySelector("[data-scheme]");
+      if (host && host !== root) {
+        var attr = host.getAttribute("data-scheme");
+        if (attr === "intl" || attr === "tw") scheme = attr;
+      } else {
+        try {
+          var saved = localStorage.getItem("tp_mkt_scheme");
+          if (saved === "intl" || saved === "tw") scheme = saved;
+        } catch (e) {}
+      }
+      root.setAttribute("data-scheme", scheme);
+    }
+
+    syncScheme();
+    var schemeBtn = document.getElementById("tp-mp-scheme");
+    if (schemeBtn) {
+      schemeBtn.addEventListener("click", function () {
+        setTimeout(syncScheme, 20);
+      });
+    }
+
+    // 2. 渲染費城半導體指數卡
+    function renderSox() {
+      var q = liveState.sox;
+      if (!q || typeof q.price !== "number") {
+        el.soxState.textContent = "等待 API 更新";
+        return;
+      }
+      var cls = dirClass(q.changePct);
+      el.soxState.textContent = q.state || "已同步";
+      el.soxPrice.textContent = fmtNum(q.price, 2);
+      el.soxChg.className = "tp-as-chg " + cls;
+      el.soxChg.textContent = fmtPct(q.changePct, true) + (typeof q.change === "number" ? " (" + fmtSigned(q.change, 2) + ")" : "");
+      el.soxSpark.innerHTML = buildSparklineSvg(q.sparkline, cls);
+
+      if (typeof q.dayLow === "number" && typeof q.dayHigh === "number" && q.dayHigh > q.dayLow) {
+        var pos = Math.max(0, Math.min(100, ((q.price - q.dayLow) / (q.dayHigh - q.dayLow)) * 100));
+        el.soxRange.hidden = false;
+        el.soxLow.textContent = "今日低 " + fmtNum(q.dayLow, 2);
+        el.soxHigh.textContent = "高 " + fmtNum(q.dayHigh, 2);
+        el.soxDot.style.left = pos.toFixed(1) + "%";
+      } else {
+        el.soxRange.hidden = true;
+      }
+
+      if (typeof q.low52 === "number" && typeof q.high52 === "number") {
+        el.sox52w.textContent = fmtNum(q.low52, 0) + " – " + fmtNum(q.high52, 0);
+      }
+    }
+
+    // 3. 渲染台積電 ADR 溢折價即時數據
+    function renderAdrLive() {
+      var tsm = liveState.tsm;
+      var tw = liveState.tw2330;
+      var fx = liveState.fx;
+
+      el.fxBadge.textContent = (liveState.fxLive ? "即時匯率 " : "參考匯率 ") + fx.toFixed(2);
+      el.fxBadge.classList.toggle("is-live", liveState.fxLive);
+
+      if (tsm && typeof tsm.price === "number") {
+        var tsmCls = dirClass(tsm.changePct);
+        el.tsmPrice.textContent = "$" + fmtNum(tsm.price, 2);
+        el.tsmChg.className = "tp-as-mini-chg " + tsmCls;
+        el.tsmChg.textContent = fmtPct(tsm.changePct, true);
+      }
+
+      if (tw && typeof tw.price === "number") {
+        var twCls = dirClass(tw.changePct);
+        el.twPrice.textContent = "NT$" + fmtNum(tw.price, 1);
+        el.twChg.className = "tp-as-mini-chg " + twCls;
+        el.twChg.textContent = fmtPct(tw.changePct, true);
+      }
+
+      if (tsm && tw && typeof tsm.price === "number" && typeof tw.price === "number" && tw.price > 0) {
+        var adrInTwd = (tsm.price * fx) / 5;
+        var spread = adrInTwd - tw.price;
+        var premPct = (spread / tw.price) * 100;
+        var pCls = dirClass(premPct);
+
+        el.adrTwd.textContent = "NT$" + fmtNum(adrInTwd, 1);
+        el.spread.textContent = "價差 " + (spread >= 0 ? "+" : "") + "NT$" + fmtNum(spread, 1);
+        el.spread.className = "tp-as-mini-chg " + pCls;
+
+        el.premVal.className = "tp-as-prem-val " + pCls;
+        el.premVal.textContent = (premPct >= 0 ? "溢價 +" : "折價 ") + premPct.toFixed(2) + "%";
+
+        var badgeText = "常態溢價";
+        var badgeCls = "is-norm";
+        if (premPct < 0) {
+          badgeText = "罕見折價";
+          badgeCls = "is-disc";
+        } else if (premPct < 10) {
+          badgeText = "溫和收斂";
+          badgeCls = "is-low";
+        } else if (premPct > 20) {
+          badgeText = "顯著高溢價";
+          badgeCls = "is-high";
+        }
+        el.premTag.textContent = badgeText;
+        el.premTag.className = "tp-as-prem-tag " + badgeCls;
+        el.premSub.textContent = "公式：($" + tsm.price.toFixed(2) + " × " + fx.toFixed(2) + ") ÷ 5 = NT$" + adrInTwd.toFixed(1);
+      }
+
+      if (!liveState.userTouchedFx) {
+        var clampedFx = Math.max(28, Math.min(36, Math.round(fx * 20) / 20));
+        el.simFx.value = clampedFx.toFixed(2);
+      }
+      renderSimulation();
+    }
+
+    // 4. 隔日開盤互動模擬計算
+    function renderSimulation() {
+      var deltaPct = parseFloat(el.simDelta.value) || 0;
+      var simFx = parseFloat(el.simFx.value) || liveState.fx;
+
+      el.simDeltaLbl.textContent = (deltaPct > 0 ? "+" : "") + deltaPct.toFixed(1) + "%";
+      el.simDeltaLbl.className = dirClass(deltaPct);
+      el.simFxLbl.textContent = simFx.toFixed(2);
+
+      var isModified = Math.abs(deltaPct) > 0.01 || Math.abs(simFx - liveState.fx) > 0.06;
+      el.resetBtn.hidden = !isModified;
+
+      var tsm = liveState.tsm;
+      var tw = liveState.tw2330;
+      if (!tsm || !tw || typeof tsm.price !== "number" || typeof tw.price !== "number" || tw.price <= 0) {
+        return;
+      }
+
+      var simTsm = tsm.price * (1 + deltaPct / 100);
+      var simAdrTwd = (simTsm * simFx) / 5;
+      var simPrem = ((simAdrTwd - tw.price) / tw.price) * 100;
+
+      var fxRatio = liveState.fx > 0 ? (simFx / liveState.fx) : 1;
+      var ref2330 = tw.price * (1 + deltaPct / 100) * fxRatio;
+      var refDiff = ref2330 - tw.price;
+      var refDiffPct = (refDiff / tw.price) * 100;
+
+      el.outTsm.textContent = "$" + fmtNum(simTsm, 2);
+      el.outAdrTwd.textContent = "NT$" + fmtNum(simAdrTwd, 1);
+      el.outPrem.textContent = (simPrem >= 0 ? "溢價 +" : "折價 ") + simPrem.toFixed(2) + "%";
+      el.outPrem.className = dirClass(simPrem);
+
+      el.outRef2330.textContent = "NT$" + fmtNum(ref2330, 1);
+      el.outRefDiff.textContent = (refDiff >= 0 ? "+" : "") + fmtNum(refDiff, 1) + " 元 (" + fmtPct(refDiffPct, false) + ")";
+      el.outRefDiff.className = dirClass(refDiffPct);
+    }
+
+    el.simDelta.addEventListener("input", renderSimulation);
+    el.simFx.addEventListener("input", function () {
+      liveState.userTouchedFx = true;
+      renderSimulation();
+    });
+
+    el.resetBtn.addEventListener("click", function () {
+      liveState.userTouchedFx = false;
+      el.simDelta.value = "0";
+      var clampedFx = Math.max(28, Math.min(36, Math.round(liveState.fx * 20) / 20));
+      el.simFx.value = clampedFx.toFixed(2);
+      renderSimulation();
+    });
+
+    // 5. 讀取與同步 /api/market 資料
+    function ingest(data) {
+      if (!data) return;
+      if (data.sox) liveState.sox = data.sox;
+      if (data.usdtwd && typeof data.usdtwd.price === "number" && data.usdtwd.price > 20) {
+        liveState.fx = data.usdtwd.price;
+        liveState.fxLive = true;
+      }
+      if (Array.isArray(data.stocks)) {
+        data.stocks.forEach(function (item) {
+          if (!item) return;
+          if (item.symbol === "TSM") liveState.tsm = item;
+          if (item.symbol === "2330.TW") liveState.tw2330 = item;
+        });
+      }
+      renderSox();
+      renderAdrLive();
+    }
+
+    try {
+      var cached = localStorage.getItem("tp_mp_last_data_v3");
+      if (cached) ingest(JSON.parse(cached));
+    } catch (e) {}
+
+    function fetchData() {
+      fetch("/api/market")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (data && data.ok) ingest(data);
+        })
+        .catch(function () {});
+    }
+
+    fetchData();
+
+    var refreshBtn = document.getElementById("tp-mp-refresh");
+    if (refreshBtn) {
+      refreshBtn.addEventListener("click", function () {
+        setTimeout(fetchData, 300);
+      });
+    }
+
+    setInterval(function () {
+      if (document.visibilityState === "visible") fetchData();
+    }, 90000);
+  })();
+</script>

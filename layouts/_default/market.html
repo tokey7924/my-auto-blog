@@ -2,10 +2,10 @@
 <div class="tp-mp-wrap" id="tp-mp" data-scheme="tw">
   <header class="tp-mp-hero">
     <div class="tp-mp-hero-text">
-      <span class="tp-mp-eyebrow">LIVE MARKET MONITOR</span>
-      <h1 class="tp-mp-title">AI 半導體與加密貨幣即時行情</h1>
-      <p class="tp-mp-desc">
-        一站追蹤台美 AI 半導體供應鏈 12 檔指標股與 10 大加密貨幣報價、迷你走勢圖、價格區間、成交量與市值動態。
+      <span class="tp-mp-eyebrow" id="tp-mp-eyebrow">AI SEMICONDUCTOR &amp; TAIEX</span>
+      <h1 class="tp-mp-title" id="tp-mp-title">AI 半導體類股與台股大盤</h1>
+      <p class="tp-mp-desc" id="tp-mp-desc">
+        即時追蹤台灣加權股價指數與台美 AI 半導體供應鏈 12 檔指標股，整合日內走勢、價格區間與成交量動態。
       </p>
     </div>
 
@@ -18,24 +18,17 @@
     </div>
   </header>
 
-  <div class="tp-mp-tabs" role="tablist" aria-label="切換行情專區">
-    <button type="button" class="tp-mp-tab is-active" id="tp-mp-tab-stocks" role="tab" aria-selected="true" aria-controls="tp-mp-panel-stocks" data-tab="stocks">
-      <span>AI 半導體類股</span>
-      <span class="tp-mp-count">12 檔</span>
-    </button>
-    <button type="button" class="tp-mp-tab" id="tp-mp-tab-crypto" role="tab" aria-selected="false" aria-controls="tp-mp-panel-crypto" data-tab="crypto">
-      <span>加密貨幣即時</span>
-      <span class="tp-mp-count">10 幣種</span>
-    </button>
-  </div>
+  {{- /* 專區 1：台股大盤與 AI 半導體類股（/market/#stocks） */ -}}
+  <section id="tp-mp-panel-stocks" class="tp-mp-panel" aria-label="AI 半導體類股與台股加權指數">
+    <div id="tp-mp-taiex-card" class="tp-mp-featured">
+      <div class="tp-mp-skeleton">正在載入台灣加權股價指數…</div>
+    </div>
 
-  {{- /* 分頁 1：AI 半導體類股 */ -}}
-  <section id="tp-mp-panel-stocks" class="tp-mp-panel" role="tabpanel" aria-labelledby="tp-mp-tab-stocks">
     <div class="tp-mp-kpis" id="tp-mp-stock-kpis">
-      <div class="tp-mp-kpi"><span class="tp-mp-kpi-label">漲跌家數</span><strong class="tp-mp-kpi-val">--</strong></div>
-      <div class="tp-mp-kpi"><span class="tp-mp-kpi-label">台股供應鏈均幅</span><strong class="tp-mp-kpi-val">--</strong></div>
+      <div class="tp-mp-kpi"><span class="tp-mp-kpi-label">上漲 / 下跌家數</span><strong class="tp-mp-kpi-val">--</strong></div>
+      <div class="tp-mp-kpi"><span class="tp-mp-kpi-label">台股 AI 供應鏈均幅</span><strong class="tp-mp-kpi-val">--</strong></div>
       <div class="tp-mp-kpi"><span class="tp-mp-kpi-label">美股 AI 核心均幅</span><strong class="tp-mp-kpi-val">--</strong></div>
-      <div class="tp-mp-kpi"><span class="tp-mp-kpi-label">今日最強勢</span><strong class="tp-mp-kpi-val">--</strong></div>
+      <div class="tp-mp-kpi"><span class="tp-mp-kpi-label">今日最強勢指標</span><strong class="tp-mp-kpi-val">--</strong></div>
     </div>
 
     <div class="tp-mp-subfilters" role="group" aria-label="篩選市場">
@@ -49,13 +42,17 @@
     </div>
   </section>
 
-  {{- /* 分頁 2：加密貨幣即時 */ -}}
-  <section id="tp-mp-panel-crypto" class="tp-mp-panel" role="tabpanel" aria-labelledby="tp-mp-tab-crypto" hidden>
+  {{- /* 專區 2：恐懼貪婪指數與加密貨幣即時（/market/#crypto） */ -}}
+  <section id="tp-mp-panel-crypto" class="tp-mp-panel" aria-label="加密貨幣即時行情與恐懼貪婪指數" hidden>
+    <div id="tp-mp-fng-card" class="tp-mp-featured">
+      <div class="tp-mp-skeleton">正在載入加密貨幣恐懼與貪婪指數…</div>
+    </div>
+
     <div class="tp-mp-kpis" id="tp-mp-crypto-kpis">
       <div class="tp-mp-kpi"><span class="tp-mp-kpi-label">24H 漲跌家數</span><strong class="tp-mp-kpi-val">--</strong></div>
-      <div class="tp-mp-kpi"><span class="tp-mp-kpi-label">追蹤總市值</span><strong class="tp-mp-kpi-val">--</strong></div>
+      <div class="tp-mp-kpi"><span class="tp-mp-kpi-label">追蹤 10 幣總市值</span><strong class="tp-mp-kpi-val">--</strong></div>
       <div class="tp-mp-kpi"><span class="tp-mp-kpi-label">24H 總成交量</span><strong class="tp-mp-kpi-val">--</strong></div>
-      <div class="tp-mp-kpi"><span class="tp-mp-kpi-label">24H 最強勢</span><strong class="tp-mp-kpi-val">--</strong></div>
+      <div class="tp-mp-kpi"><span class="tp-mp-kpi-label">24H 最強勢幣種</span><strong class="tp-mp-kpi-val">--</strong></div>
     </div>
 
     <div class="tp-mp-grid" id="tp-mp-crypto-grid">
@@ -64,7 +61,7 @@
   </section>
 
   <p class="tp-mp-disclaimer">
-    資料來源：Yahoo Finance 與 CoinGecko 公開行情介面，透過邊緣節點每 90 秒快取刷新一次；頁面停留於前景時將自動同步。所有報價僅供科技產業趨勢觀察參考，不構成任何投資建議。
+    資料來源：Yahoo Finance、CoinGecko 與 Alternative.me 公開介面，透過邊緣節點每 90 秒快取刷新一次；頁面停留於前景時將自動同步。所有報價與情緒指標僅供科技產業趨勢觀察參考，不構成任何投資建議。
   </p>
 </div>
 
@@ -73,11 +70,15 @@
     var root = document.getElementById("tp-mp");
     if (!root) return;
 
-    var tabBtns = Array.prototype.slice.call(root.querySelectorAll(".tp-mp-tab"));
+    var eyebrowEl = document.getElementById("tp-mp-eyebrow");
+    var titleEl = document.getElementById("tp-mp-title");
+    var descEl = document.getElementById("tp-mp-desc");
     var panels = {
       stocks: document.getElementById("tp-mp-panel-stocks"),
       crypto: document.getElementById("tp-mp-panel-crypto")
     };
+    var taiexCard = document.getElementById("tp-mp-taiex-card");
+    var fngCard = document.getElementById("tp-mp-fng-card");
     var stockGrid = document.getElementById("tp-mp-stock-grid");
     var cryptoGrid = document.getElementById("tp-mp-crypto-grid");
     var stockKpis = document.getElementById("tp-mp-stock-kpis");
@@ -86,6 +87,19 @@
     var schemeBtn = document.getElementById("tp-mp-scheme");
     var refreshBtn = document.getElementById("tp-mp-refresh");
     var filterChips = Array.prototype.slice.call(root.querySelectorAll(".tp-mp-chip"));
+
+    var HERO_COPY = {
+      stocks: {
+        eyebrow: "AI SEMICONDUCTOR & TAIEX",
+        title: "AI 半導體類股與台股大盤",
+        desc: "即時追蹤台灣加權股價指數與台美 AI 半導體供應鏈 12 檔指標股，整合日內走勢、價格區間與成交量動態。"
+      },
+      crypto: {
+        eyebrow: "CRYPTO MARKET & SENTIMENT",
+        title: "加密貨幣即時行情與市場情緒",
+        desc: "即時掌握加密貨幣恐懼與貪婪指數與 10 大主流幣種報價、7 日走勢、24H 價格區間與總市值變化。"
+      }
+    };
 
     var currentGroup = "all";
     var lastData = null;
@@ -120,45 +134,21 @@
       });
     }
 
-    // 2. 分頁切換（支援網址 #stocks / #crypto）
-    function switchTab(key, updateHash) {
-      if (!panels[key]) key = "stocks";
-      tabBtns.forEach(function (btn) {
-        var active = btn.getAttribute("data-tab") === key;
-        btn.classList.toggle("is-active", active);
-        btn.setAttribute("aria-selected", active ? "true" : "false");
-      });
+    // 2. 依頂部導覽列網址 Hash（#stocks / #crypto）自動切換對應專區與標題
+    function applyViewFromHash() {
+      var h = (window.location.hash || "").replace("#", "").toLowerCase();
+      var key = h === "crypto" ? "crypto" : "stocks";
       Object.keys(panels).forEach(function (k) {
         if (panels[k]) panels[k].hidden = k !== key;
       });
-      if (updateHash && window.history && window.history.replaceState) {
-        window.history.replaceState(null, "", "#" + key);
-      }
-      try { localStorage.setItem("tp_mp_tab", key); } catch (e) {}
+      var copy = HERO_COPY[key];
+      if (eyebrowEl) eyebrowEl.textContent = copy.eyebrow;
+      if (titleEl) titleEl.textContent = copy.title;
+      if (descEl) descEl.textContent = copy.desc;
     }
 
-    function syncTabFromHash() {
-      var h = (window.location.hash || "").replace("#", "").toLowerCase();
-      if (h === "crypto" || h === "stocks") {
-        switchTab(h, false);
-        return true;
-      }
-      return false;
-    }
-
-    if (!syncTabFromHash()) {
-      try {
-        var savedTab = localStorage.getItem("tp_mp_tab");
-        if (savedTab === "crypto") switchTab("crypto", false);
-      } catch (e) {}
-    }
-
-    window.addEventListener("hashchange", syncTabFromHash);
-    tabBtns.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        switchTab(btn.getAttribute("data-tab"), true);
-      });
-    });
+    applyViewFromHash();
+    window.addEventListener("hashchange", applyViewFromHash);
 
     // 3. 台股／美股子篩選
     filterChips.forEach(function (chip) {
@@ -174,6 +164,9 @@
     // 4. 格式化工具
     function fmtPrice(val, currency, isCrypto) {
       if (typeof val !== "number" || !isFinite(val)) return "--";
+      if (currency === "PTS") {
+        return val.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
       if (currency === "TWD") {
         var dec = val >= 100 ? 1 : 2;
         return "NT$" + val.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: dec });
@@ -227,7 +220,7 @@
       if (typeof val !== "number" || !isFinite(val)) return "";
       var sign = val > 0 ? "+" : "";
       var dec = currency === "TWD" && Math.abs(val) >= 10 ? 1 : 2;
-      return sign + val.toFixed(dec);
+      return sign + val.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
     }
 
     function buildSparklineSvg(points, cls, uid) {
@@ -280,7 +273,96 @@
       );
     }
 
-    // 5. 渲染 AI 半導體類股
+    // 5. 渲染台股加權指數大盤重點卡
+    function renderTaiex(taiex) {
+      if (!taiexCard) return;
+      if (!taiex || typeof taiex.price !== "number") {
+        taiexCard.innerHTML = '<div class="tp-mp-skeleton">暫時無法取得台灣加權股價指數報價</div>';
+        return;
+      }
+      var cls = dirClass(taiex.changePct);
+      var range52 = (taiex.low52 && taiex.high52)
+        ? fmtPrice(taiex.low52, "PTS", false) + " – " + fmtPrice(taiex.high52, "PTS", false)
+        : "--";
+
+      taiexCard.innerHTML =
+        '<div class="tp-mp-feat-grid">' +
+          '<div class="tp-mp-feat-left">' +
+            '<div class="tp-mp-name-row">' +
+              '<h2 class="tp-mp-feat-title">' + esc(taiex.label || "台灣加權股價指數") + '</h2>' +
+              '<span class="tp-mp-badge">台股大盤</span>' +
+              (taiex.state ? '<span class="tp-mp-tag">' + esc(taiex.state) + '</span>' : '') +
+            '</div>' +
+            '<div class="tp-mp-sym">TAIEX · ^TWII · 台灣證券交易所</div>' +
+            '<div class="tp-mp-feat-price-row">' +
+              '<span class="tp-mp-feat-price">' + fmtPrice(taiex.price, "PTS", false) + '</span>' +
+              '<span class="tp-mp-chg-pill ' + cls + '">' +
+                fmtPct(taiex.changePct, true) +
+                (taiex.change !== null ? ' (' + fmtDelta(taiex.change, "PTS") + ' 點)' : '') +
+              '</span>' +
+            '</div>' +
+            '<div class="tp-mp-feat-sub">' +
+              '<span>昨收 <strong>' + fmtPrice(taiex.prevClose, "PTS", false) + '</strong></span>' +
+              '<span>52 週區間 <strong>' + range52 + '</strong></span>' +
+              '<a class="tp-mp-ext" href="' + esc(taiex.url) + '" target="_blank" rel="noopener noreferrer">Yahoo 走勢 ↗</a>' +
+            '</div>' +
+          '</div>' +
+          '<div class="tp-mp-feat-right">' +
+            '<div class="tp-mp-spark-box">' +
+              '<span class="tp-mp-spark-lbl">大盤日內走勢</span>' +
+              buildSparklineSvg(taiex.sparkline, cls, "taiex-main") +
+            '</div>' +
+            buildRangeBar("今日", taiex.dayLow, taiex.dayHigh, taiex.price, "PTS", false) +
+          '</div>' +
+        '</div>';
+    }
+
+    // 6. 渲染加密貨幣恐懼與貪婪指數儀表卡
+    function renderFearGreed(fng) {
+      if (!fngCard) return;
+      if (!fng || typeof fng.value !== "number") {
+        fngCard.innerHTML = '<div class="tp-mp-skeleton">暫時無法取得加密貨幣恐懼與貪婪指數</div>';
+        return;
+      }
+
+      var deltaText = "";
+      if (typeof fng.delta === "number") {
+        if (fng.delta > 0) deltaText = "較昨日 +" + fng.delta;
+        else if (fng.delta < 0) deltaText = "較昨日 " + fng.delta;
+        else deltaText = "與昨日持平";
+      }
+
+      fngCard.innerHTML =
+        '<div class="tp-mp-feat-grid">' +
+          '<div class="tp-mp-feat-left">' +
+            '<div class="tp-mp-name-row">' +
+              '<h2 class="tp-mp-feat-title">加密貨幣恐懼與貪婪指數</h2>' +
+              '<span class="tp-mp-badge">市場情緒</span>' +
+              '<span class="tp-mp-fng-pill is-' + esc(fng.level) + '">' + esc(fng.labelZh) + '</span>' +
+            '</div>' +
+            '<div class="tp-mp-sym">Crypto Fear &amp; Greed Index · 每日更新</div>' +
+            '<div class="tp-mp-feat-price-row">' +
+              '<span class="tp-mp-feat-price tp-mp-fng-score is-' + esc(fng.level) + '">' + fng.value + '<small> / 100</small></span>' +
+              (deltaText ? '<span class="tp-mp-fng-delta">' + esc(deltaText) + '（昨日 ' + fng.prevValue + '）</span>' : '') +
+            '</div>' +
+            '<div class="tp-mp-feat-sub">' +
+              '<span>0–24 極度恐懼 · 25–46 恐懼 · 47–54 中性 · 55–74 貪婪 · 75–100 極度貪婪</span>' +
+              '<a class="tp-mp-ext" href="' + esc(fng.url) + '" target="_blank" rel="noopener noreferrer">歷史曲線 ↗</a>' +
+            '</div>' +
+          '</div>' +
+          '<div class="tp-mp-feat-right tp-mp-fng-gauge-col">' +
+            '<div class="tp-mp-fng-scale-top">' +
+              '<span>0 極度恐懼</span><span>50 中性</span><span>極度貪婪 100</span>' +
+            '</div>' +
+            '<div class="tp-mp-fng-bar">' +
+              '<span class="tp-mp-fng-marker" style="left:' + fng.value + '%" title="目前指數 ' + fng.value + '"></span>' +
+            '</div>' +
+            '<div class="tp-mp-fng-hint">情緒過冷常對應超賣恐慌，過熱則須留意短線回檔風險。</div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    // 7. 渲染 AI 半導體類股
     function renderStocks(list) {
       var valid = list.filter(function (x) { return typeof x.price === "number"; });
       var up = valid.filter(function (x) { return x.changePct > 0.005; }).length;
@@ -290,7 +372,6 @@
       var usItems = valid.filter(function (x) { return x.group === "us"; });
       var twAvg = twItems.length ? twItems.reduce(function (s, x) { return s + (x.changePct || 0); }, 0) / twItems.length : null;
       var usAvg = usItems.length ? usItems.reduce(function (s, x) { return s + (x.changePct || 0); }, 0) / usItems.length : null;
-
       var top = valid.slice().sort(function (a, b) { return (b.changePct || -999) - (a.changePct || -999); })[0];
 
       if (stockKpis) {
@@ -367,7 +448,7 @@
       }).join("");
     }
 
-    // 6. 渲染加密貨幣即時
+    // 8. 渲染加密貨幣即時
     function renderCrypto(list) {
       var valid = list.filter(function (x) { return typeof x.price === "number"; });
       var up = valid.filter(function (x) { return x.changePct > 0.005; }).length;
@@ -447,16 +528,17 @@
     function renderAll(data) {
       if (!data) return;
       lastData = data;
+      renderTaiex(data.taiex);
       renderStocks(data.stocks || []);
+      renderFearGreed(data.fearGreed);
       renderCrypto(data.crypto || []);
       if (updatedEl && data.updatedAt) {
         updatedEl.textContent = "台北時間 " + data.updatedAt + " 更新（90 秒快取）";
       }
     }
 
-    // 先讀取本地端快取避免重整閃白
     try {
-      var cached = localStorage.getItem("tp_mp_last_data_v2");
+      var cached = localStorage.getItem("tp_mp_last_data_v3");
       if (cached) renderAll(JSON.parse(cached));
     } catch (e) {}
 
@@ -471,7 +553,7 @@
         .then(function (data) {
           if (data && data.ok) {
             renderAll(data);
-            try { localStorage.setItem("tp_mp_last_data_v2", JSON.stringify(data)); } catch (e) {}
+            try { localStorage.setItem("tp_mp_last_data_v3", JSON.stringify(data)); } catch (e) {}
           } else if (updatedEl) {
             updatedEl.textContent = "報價暫時無法取得，請稍後重試";
           }

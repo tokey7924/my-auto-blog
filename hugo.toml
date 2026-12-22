@@ -62,6 +62,18 @@ timeZone = "Asia/Taipei"
   weight = 20
 
 [[menu.main]]
+  identifier = "stocks"
+  name = "半導體股"
+  url = "/market/#stocks"
+  weight = 24
+
+[[menu.main]]
+  identifier = "crypto"
+  name = "加密貨幣"
+  url = "/market/#crypto"
+  weight = 26
+
+[[menu.main]]
   identifier = "archives"
   name = "文章歸檔"
   url = "/archives/"

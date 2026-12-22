@@ -6461,3 +6461,12 @@ article.post-single .post-content img.tp-zoomable:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* 供應鏈圖譜微調：提升深色模式下非關聯節點可讀性 & 改善標題孤字換行 */
+.tp-sc-node.is-dimmed {
+  opacity: 0.68;
+}
+
+.tp-sc-post-title {
+  text-wrap: pretty;
+}

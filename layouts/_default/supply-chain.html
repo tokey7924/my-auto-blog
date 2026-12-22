@@ -393,9 +393,10 @@
         return list.map(function (sym) {
           var target = NODES[sym];
           if (!target) return "";
+          var showCode = target.label.toUpperCase() !== sym.toUpperCase();
           return (
             '<button type="button" class="tp-sc-partner-pill ' + typeClass + '" data-jump="' + esc(sym) + '">' +
-              esc(target.label) + ' <small>' + esc(sym) + '</small>' +
+              esc(target.label) + (showCode ? ' <small>' + esc(sym) + '</small>' : '') +
             '</button>'
           );
         }).join("");

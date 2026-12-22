@@ -203,13 +203,16 @@
     "https://www.cool3c.com/article/255046",
     "https://www.cool3c.com/article/254942",
     "https://techorange.com/2026/12/22/openai-voyager-project-explained/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
-    "https://www.ithome.com.tw/news/181555"
+    "https://www.ithome.com.tw/news/181555",
+    "https://techorange.com/2026/12/22/nvidia-edge-ai-hackathon-manufacturing/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://www.cool3c.com/article/255064",
+    "https://ccc.technews.tw/2026/12/22/us-judge-dismisses-ps5-price-hike-class-action-refund/",
+    "https://www.ettoday.net/news/20261222/3292895.htm",
+    "https://www.cool3c.com/article/255060",
+    "https://www.inside.com.tw/article/43235-us-congress-331-0-chip-export-control-package-blackwell-match-act-chip-security-act-trump-signature",
+    "https://techorange.com/2026/12/22/claude-opus-sonnet-5-6-launch/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss"
   ],
   "titles": [
-    "Congress found a guy they’re madder at than Jensen Huang",
-    "美國商務部長霍華德·盧特尼克出席參議院聽證會：輝達晶片走私案成箭靶",
-    "回顧2026年網路安全態勢，Cloudflare觀察漏洞利用相關流量占比倍增、HTTPS後量子加密採用率逾7成",
-    "2026資安重大警訊：Cloudflare揭露漏洞數量創新高、AI加速攻擊與後量子加密採用率破7成",
     "傳 Google Gemini 加入「找人功能」　一句指令變身定位 App",
     "Google Gemini 傳將內建找人功能！一句語音指令秒變即時定位 App",
     "美國晶圓製造再擴張！繼台積電、三星之後，格羅方德獲 210 億美元融資進行擴產",
@@ -405,7 +408,11 @@
     "OpenAI Voyager 計畫是什麼？首個模型 GPT-Ada 七大能力解析，AMD、Shopify、Epic Games 搶先試用",
     "OpenAI 推出 Voyager 合作計畫與 GPT-Ada 模型！橫跨晶片設計與遊戲開發七大領域",
     "OpenAI推出GPT-6.2 Cyber，強化自主漏洞探索及修補能力",
-    "OpenAI 發表 GPT-6.2 Cyber 資安模型，以 82.7% 漏洞探索成功率全面超越同業"
+    "OpenAI 發表 GPT-6.2 Cyber 資安模型，以 82.7% 漏洞探索成功率全面超越同業",
+    "美國國會 331 比 0 通過晶片出口管制法案包，Blackwell 禁售中國、設備與走私一併收緊，等川普簽署",
+    "美國會 331 比 0 強勢通過晶片管制法案：Blackwell 晶片輸中之路徹底斷絕",
+    "Claude Opus 5.6、Sonnet 5.6 登場！新功能「3D Builds」描述需求就能建模，還能 3D 列印",
+    "Anthropic 發表 Claude Opus 5.6 與 Sonnet 5.6：導入 3D 建模與嚴密安全防線"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -551,6 +558,8 @@
     "https://images.unsplash.com/photo-1573164713988-8665fc963095",
     "https://images.unsplash.com/photo-1606857521015-7f9fcf423740",
     "https://images.unsplash.com/photo-1765256931521-0f843b7b3100",
-    "https://images.unsplash.com/photo-1608742213509-815b97c30b36"
+    "https://images.unsplash.com/photo-1608742213509-815b97c30b36",
+    "https://images.unsplash.com/photo-1695668548342-c0c1ad479aee",
+    "https://images.unsplash.com/photo-1588357767511-c6b3010409a3"
   ]
 }

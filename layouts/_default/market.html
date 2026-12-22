@@ -134,7 +134,29 @@
       });
     }
 
-    // 2. 依頂部導覽列網址 Hash（#stocks / #crypto）自動切換對應專區與標題
+    // 2. 依頂部導覽列網址 Hash（#stocks / #crypto）自動切換對應專區、標題與右上角反色
+    function syncNavActive(key) {
+      var navLinks = document.querySelectorAll('#menu a[href*="/market"]');
+      navLinks.forEach(function (a) {
+        var href = (a.getAttribute("href") || "").toLowerCase();
+        var isCryptoLink = href.indexOf("#crypto") !== -1;
+        var isStocksLink = href.indexOf("#stocks") !== -1 || !isCryptoLink;
+        var matched = (key === "crypto" && isCryptoLink) || (key === "stocks" && isStocksLink);
+
+        a.classList.toggle("tp-nav-active", matched);
+        if (matched) {
+          a.setAttribute("aria-current", "page");
+        } else {
+          a.removeAttribute("aria-current");
+        }
+
+        var span = a.querySelector("span");
+        if (span) {
+          span.classList.toggle("active", matched);
+        }
+      });
+    }
+
     function applyViewFromHash() {
       var h = (window.location.hash || "").replace("#", "").toLowerCase();
       var key = h === "crypto" ? "crypto" : "stocks";
@@ -145,6 +167,7 @@
       if (eyebrowEl) eyebrowEl.textContent = copy.eyebrow;
       if (titleEl) titleEl.textContent = copy.title;
       if (descEl) descEl.textContent = copy.desc;
+      syncNavActive(key);
     }
 
     applyViewFromHash();

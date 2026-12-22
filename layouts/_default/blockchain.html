@@ -275,18 +275,18 @@
     renderConcepts();
     renderRelatedPosts();
 
-    // 先吃本機快取秒開，再同步最新報價
+    // 先吃本機快取秒開，再同步獨立 24 幣端點
     try {
-      var cached = localStorage.getItem("tp_mp_last_data_v3");
+      var cached = localStorage.getItem("tp_mp_crypto_v1") || localStorage.getItem("tp_mp_last_data_v4");
       if (cached) ingestMarket(JSON.parse(cached));
     } catch (e) {}
 
-    fetch("/api/market")
+    fetch("/api/crypto")
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (data && data.ok) {
           ingestMarket(data);
-          try { localStorage.setItem("tp_mp_last_data_v3", JSON.stringify(data)); } catch (e) {}
+          try { localStorage.setItem("tp_mp_crypto_v1", JSON.stringify(data)); } catch (e) {}
         }
       })
       .catch(function () {});

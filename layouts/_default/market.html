@@ -24,6 +24,9 @@
       <div class="tp-mp-skeleton">正在載入台灣加權股價指數…</div>
     </div>
 
+    {{- /* 費城半導體指數 (^SOX) ＋ 台積電 ADR 溢折價即時看板與模擬器 */ -}}
+    {{- partial "market_adr_sox.html" . -}}
+
     <div class="tp-mp-kpis" id="tp-mp-stock-kpis">
       <div class="tp-mp-kpi"><span class="tp-mp-kpi-label">上漲 / 下跌家數</span><strong class="tp-mp-kpi-val">--</strong></div>
       <div class="tp-mp-kpi"><span class="tp-mp-kpi-label">台股 AI 供應鏈均幅</span><strong class="tp-mp-kpi-val">--</strong></div>

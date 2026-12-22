@@ -1,0 +1,388 @@
+{{- define "main" -}}
+{{- $chipsData := site.Data.chips | default (dict) -}}
+{{- $chPosts := slice -}}
+{{- range first 150 (where site.RegularPages "Section" "posts") -}}
+  {{- $chPosts = $chPosts | append (dict
+    "title" .Title
+    "url" .RelPermalink
+    "date" (.Date.Format "2006-01-02")
+    "tags" (.Params.tags | default (slice))
+  ) -}}
+{{- end -}}
+
+<div class="tp-ch-wrap" id="tp-ch">
+  <header class="tp-ch-hero">
+    <div class="tp-ch-hero-text">
+      <span class="tp-ch-eyebrow">AI CHIPS &amp; FOUNDRY ROADMAP</span>
+      <h1 class="tp-ch-title">AI 晶片規格 PK 與先進製程路線圖</h1>
+      <p class="tp-ch-desc">
+        三強並排直球對決主流 AI GPU 與雲端自研 ASIC 的 HBM 頻寬、算力與功耗，並一站追蹤台積電、Intel 與三星 2 奈米世代製程進度。
+      </p>
+    </div>
+
+    <div class="tp-ch-actions">
+      <span class="tp-ch-meta" id="tp-ch-meta">資料庫載入中…</span>
+    </div>
+  </header>
+
+  {{- /* 專區一：AI 晶片三強互動 PK 比較器 */ -}}
+  <section class="tp-ch-section" aria-label="AI 晶片規格互動 PK 比較器">
+    <div class="tp-ch-sec-head">
+      <div>
+        <h2 class="tp-ch-sec-title">AI 算力晶片規格 PK 器</h2>
+        <p class="tp-ch-sec-sub">自由切換任意三款晶片，條狀圖會自動標示該組別的 HBM 容量與頻寬領先者。</p>
+      </div>
+
+      <div class="tp-ch-presets" role="group" aria-label="熱門對決組合">
+        <button type="button" class="tp-ch-preset is-active" data-preset="nvda-b300,amd-mi355x,google-tpu-v7">旗艦三強對決</button>
+        <button type="button" class="tp-ch-preset" data-preset="nvda-h200,nvda-b200,nvda-rubin">NVIDIA 三代演進</button>
+        <button type="button" class="tp-ch-preset" data-preset="nvda-b300,google-tpu-v7,aws-trainium3">GPU vs 雲端 ASIC</button>
+      </div>
+    </div>
+
+    <div class="tp-ch-selectors" id="tp-ch-selectors">
+      <label class="tp-ch-sel-box">
+        <span>比較選手 A</span>
+        <select id="tp-ch-sel-0" class="tp-ch-select" aria-label="選擇比較選手 A"></select>
+      </label>
+      <label class="tp-ch-sel-box">
+        <span>比較選手 B</span>
+        <select id="tp-ch-sel-1" class="tp-ch-select" aria-label="選擇比較選手 B"></select>
+      </label>
+      <label class="tp-ch-sel-box">
+        <span>比較選手 C</span>
+        <select id="tp-ch-sel-2" class="tp-ch-select" aria-label="選擇比較選手 C"></select>
+      </label>
+    </div>
+
+    <div class="tp-ch-pk-grid" id="tp-ch-pk-grid" aria-live="polite"></div>
+  </section>
+
+  {{- /* 專區二：晶圓代工先進製程演進路線圖 */ -}}
+  <section class="tp-ch-section" aria-label="全球晶圓代工先進製程路線圖">
+    <div class="tp-ch-sec-head">
+      <div>
+        <h2 class="tp-ch-sec-title">晶圓代工先進製程路線圖（3nm → 1.4nm）</h2>
+        <p class="tp-ch-sec-sub">對照台積電、Intel 與三星在 GAA 奈米片、背面供電與 High-NA EUV 的量產節奏。</p>
+      </div>
+
+      <div class="tp-ch-filters" role="group" aria-label="篩選晶圓廠">
+        <button type="button" class="tp-ch-chip is-active" data-foundry="all">全部晶圓廠</button>
+        <button type="button" class="tp-ch-chip" data-foundry="tsmc">台積電 TSMC</button>
+        <button type="button" class="tp-ch-chip" data-foundry="intel">Intel Foundry</button>
+        <button type="button" class="tp-ch-chip" data-foundry="samsung">Samsung</button>
+      </div>
+    </div>
+
+    <div class="tp-ch-roadmap" id="tp-ch-roadmap"></div>
+
+    <div class="tp-ch-gl-bar">
+      <span class="tp-ch-gl-lbl">製程關鍵術語速查</span>
+      <a class="tp-ch-gl-link" href="/glossary/#gaa-2nm">GAA / 2nm ↗</a>
+      <a class="tp-ch-gl-link" href="/glossary/#high-na-euv">High-NA EUV ↗</a>
+      <a class="tp-ch-gl-link" href="/glossary/#cowos">CoWoS 先進封裝 ↗</a>
+      <a class="tp-ch-gl-link" href="/glossary/#hbm">HBM4 高頻寬記憶體 ↗</a>
+      <a class="tp-ch-gl-link" href="/glossary/#cpo">CPO 矽光子 ↗</a>
+    </div>
+  </section>
+
+  {{- /* 專區三：站內最新晶片與製程相關報導 */ -}}
+  <section class="tp-ch-posts-card" id="tp-ch-posts-card" hidden>
+    <div class="tp-ch-posts-head">
+      <h2>站內最新晶片與製程相關報導</h2>
+      <a href="/archives/">瀏覽全部歸檔 →</a>
+    </div>
+    <div class="tp-ch-posts-grid" id="tp-ch-posts-grid"></div>
+  </section>
+
+  <p class="tp-ch-disclaimer">
+    規格數據係依各廠商公開技術簡報與發表資料彙整；標註「次世代藍圖」之產品參數與量產時程仍可能隨實際量產調整，僅供科技產業趨勢研究參考。
+  </p>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById("tp-ch");
+    if (!root) return;
+
+    var rawData = {{ $chipsData | jsonify | safeJS }};
+    var DATA = typeof rawData === "string" ? JSON.parse(rawData) : (rawData || {});
+    var CHIPS = Array.isArray(DATA.chips) ? DATA.chips : [];
+    var FOUNDRIES = Array.isArray(DATA.foundries) ? DATA.foundries : [];
+
+    var rawPosts = {{ $chPosts | jsonify | safeJS }};
+    var SITE_POSTS = typeof rawPosts === "string"
+      ? JSON.parse(rawPosts)
+      : (Array.isArray(rawPosts) ? rawPosts : []);
+
+    var metaEl = document.getElementById("tp-ch-meta");
+    var pkGridEl = document.getElementById("tp-ch-pk-grid");
+    var roadmapEl = document.getElementById("tp-ch-roadmap");
+    var postsCardEl = document.getElementById("tp-ch-posts-card");
+    var postsGridEl = document.getElementById("tp-ch-posts-grid");
+
+    var selects = [
+      document.getElementById("tp-ch-sel-0"),
+      document.getElementById("tp-ch-sel-1"),
+      document.getElementById("tp-ch-sel-2")
+    ];
+    var presetBtns = Array.prototype.slice.call(root.querySelectorAll(".tp-ch-preset"));
+    var foundryBtns = Array.prototype.slice.call(root.querySelectorAll(".tp-ch-chip"));
+
+    var TICKER_NAMES = {
+      "2330.TW": "台積電",
+      "TSM": "台積電 ADR",
+      "2454.TW": "聯發科",
+      "2317.TW": "鴻海",
+      "2382.TW": "廣達",
+      "3711.TW": "日月光",
+      "2308.TW": "台達電",
+      "NVDA": "NVIDIA",
+      "AMD": "AMD",
+      "AVGO": "博通",
+      "ASML": "ASML",
+      "MU": "美光"
+    };
+
+    var GLOSSARY_NAMES = {
+      "cowos": "CoWoS",
+      "hbm": "HBM",
+      "high-na-euv": "High-NA EUV",
+      "gaa-2nm": "2nm GAA",
+      "cpo": "CPO 矽光子",
+      "asic": "AI ASIC",
+      "liquid-cooling": "液冷散熱",
+      "quantization": "模型量化",
+      "moe": "MoE 架構",
+      "test-time-compute": "推論算力"
+    };
+
+    var chipMap = {};
+    CHIPS.forEach(function (c) { chipMap[c.id] = c; });
+
+    var selectedIds = ["nvda-b300", "amd-mi355x", "google-tpu-v7"];
+    var currentFoundry = "all";
+
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    if (metaEl) {
+      metaEl.textContent = "收錄 " + CHIPS.length + " 款旗艦 AI 晶片・" + FOUNDRIES.length + " 大晶圓廠製程";
+    }
+
+    // 1. 初始化三個下拉選單
+    function initSelectors() {
+      var optsHtml = CHIPS.map(function (c) {
+        return '<option value="' + esc(c.id) + '">' + esc(c.name) + '（' + esc(c.status) + '）</option>';
+      }).join("");
+
+      selects.forEach(function (sel, idx) {
+        if (!sel) return;
+        sel.innerHTML = optsHtml;
+        if (chipMap[selectedIds[idx]]) {
+          sel.value = selectedIds[idx];
+        } else if (CHIPS[idx]) {
+          selectedIds[idx] = CHIPS[idx].id;
+          sel.value = CHIPS[idx].id;
+        }
+
+        sel.addEventListener("change", function () {
+          selectedIds[idx] = sel.value;
+          presetBtns.forEach(function (b) { b.classList.remove("is-active"); });
+          renderPk();
+        });
+      });
+    }
+
+    // 2. 渲染三欄 AI 晶片 PK 卡
+    function renderPk() {
+      var chosen = selectedIds.map(function (id) { return chipMap[id]; }).filter(Boolean);
+      if (!chosen.length) return;
+
+      var maxHbm = Math.max.apply(null, chosen.map(function (c) { return Number(c.hbm_gb) || 0; })) || 1;
+      var maxBw = Math.max.apply(null, chosen.map(function (c) { return Number(c.bw_tbs) || 0; })) || 1;
+      var maxTdp = Math.max.apply(null, chosen.map(function (c) { return Number(c.tdp_w) || 0; })) || 1;
+
+      pkGridEl.innerHTML = chosen.map(function (c) {
+        var hbmPct = Math.round(((Number(c.hbm_gb) || 0) / maxHbm) * 100);
+        var bwPct = Math.round(((Number(c.bw_tbs) || 0) / maxBw) * 100);
+        var tdpPct = Math.round(((Number(c.tdp_w) || 0) / maxTdp) * 100);
+
+        var isHbmWin = Number(c.hbm_gb) === maxHbm;
+        var isBwWin = Number(c.bw_tbs) === maxBw;
+
+        var statusCls = c.status === "次世代藍圖"
+          ? "is-next"
+          : (c.status === "最新旗艦" ? "is-flagship" : "is-active");
+
+        var tickersHtml = (c.tickers || []).map(function (sym) {
+          var label = TICKER_NAMES[sym] || sym;
+          return '<a class="tp-ch-tag-link is-stock" href="/supply-chain/#' + encodeURIComponent(sym) + '">' + esc(label) + '</a>';
+        }).join("");
+
+        var glHtml = (c.glossary || []).map(function (gid) {
+          var label = GLOSSARY_NAMES[gid] || gid;
+          return '<a class="tp-ch-tag-link is-gl" href="/glossary/#' + encodeURIComponent(gid) + '">' + esc(label) + '</a>';
+        }).join("");
+
+        return (
+          '<article class="tp-ch-pk-card">' +
+            '<div class="tp-ch-pk-head">' +
+              '<div class="tp-ch-pk-badges">' +
+                '<span class="tp-ch-vendor">' + esc(c.vendor) + '</span>' +
+                '<span class="tp-ch-cat">' + esc(c.category) + '</span>' +
+                '<span class="tp-ch-status ' + statusCls + '">' + esc(c.status) + '</span>' +
+              '</div>' +
+              '<h3 class="tp-ch-pk-name">' + esc(c.name) + '</h3>' +
+              '<div class="tp-ch-pk-year">' + esc(c.year) + ' · ' + esc(c.process) + '</div>' +
+            '</div>' +
+
+            '<div class="tp-ch-bars">' +
+              '<div class="tp-ch-bar-row' + (isHbmWin ? ' is-win' : '') + '">' +
+                '<div class="tp-ch-bar-top">' +
+                  '<span>記憶體容量' + (isHbmWin ? ' <em>領先</em>' : '') + '</span>' +
+                  '<strong>' + esc(c.hbm_text) + '</strong>' +
+                '</div>' +
+                '<div class="tp-ch-track"><span class="tp-ch-fill is-blue" style="width:' + hbmPct + '%"></span></div>' +
+              '</div>' +
+
+              '<div class="tp-ch-bar-row' + (isBwWin ? ' is-win' : '') + '">' +
+                '<div class="tp-ch-bar-top">' +
+                  '<span>記憶體頻寬' + (isBwWin ? ' <em>領先</em>' : '') + '</span>' +
+                  '<strong>' + esc(c.bw_text) + '</strong>' +
+                '</div>' +
+                '<div class="tp-ch-track"><span class="tp-ch-fill is-emerald" style="width:' + bwPct + '%"></span></div>' +
+              '</div>' +
+
+              '<div class="tp-ch-bar-row">' +
+                '<div class="tp-ch-bar-top">' +
+                  '<span>設計功耗 TDP</span>' +
+                  '<strong>' + esc(c.tdp_text) + '</strong>' +
+                '</div>' +
+                '<div class="tp-ch-track"><span class="tp-ch-fill is-amber" style="width:' + tdpPct + '%"></span></div>' +
+              '</div>' +
+            '</div>' +
+
+            '<dl class="tp-ch-specs">' +
+              '<div><dt>峰值 AI 算力</dt><dd>' + esc(c.compute) + '</dd></div>' +
+              '<div><dt>高速互連介面</dt><dd>' + esc(c.interconnect) + '</dd></div>' +
+              '<div><dt>散熱與機櫃</dt><dd>' + esc(c.cooling) + '</dd></div>' +
+            '</dl>' +
+
+            '<p class="tp-ch-highlight">' + esc(c.highlight) + '</p>' +
+
+            '<div class="tp-ch-links-row">' + tickersHtml + glHtml + '</div>' +
+          '</article>'
+        );
+      }).join("");
+    }
+
+    // 3. 渲染晶圓代工製程路線圖
+    function renderRoadmap() {
+      var list = currentFoundry === "all"
+        ? FOUNDRIES
+        : FOUNDRIES.filter(function (f) { return f.id === currentFoundry; });
+
+      roadmapEl.innerHTML = list.map(function (f) {
+        var nodesHtml = (f.nodes || []).map(function (n) {
+          return (
+            '<div class="tp-ch-node is-' + esc(n.status || "roadmap") + '">' +
+              '<div class="tp-ch-node-top">' +
+                '<strong class="tp-ch-node-name">' + esc(n.name) + '</strong>' +
+                '<span class="tp-ch-node-pill is-' + esc(n.status || "roadmap") + '">' + esc(n.statusLabel) + '</span>' +
+              '</div>' +
+              '<div class="tp-ch-node-time">' + esc(n.timeline) + '</div>' +
+              '<ul class="tp-ch-node-list">' +
+                '<li><span>架構</span><strong>' + esc(n.arch) + '</strong></li>' +
+                '<li><span>供電</span><strong>' + esc(n.bspdn) + '</strong></li>' +
+                '<li><span>微影</span><strong>' + esc(n.euv) + '</strong></li>' +
+              '</ul>' +
+              '<p class="tp-ch-node-note">' + esc(n.note) + '</p>' +
+            '</div>'
+          );
+        }).join("");
+
+        return (
+          '<article class="tp-ch-foundry">' +
+            '<div class="tp-ch-foundry-head">' +
+              '<div>' +
+                '<div class="tp-ch-foundry-title-row">' +
+                  '<h3>' + esc(f.name) + '</h3>' +
+                  '<span class="tp-ch-foundry-badge">' + esc(f.badge) + '</span>' +
+                '</div>' +
+                '<p>' + esc(f.summary) + '</p>' +
+              '</div>' +
+              (f.ticker
+                ? '<a class="tp-ch-foundry-link" href="/supply-chain/#' + encodeURIComponent(f.ticker) + '">查看供應鏈即時走勢 ↗</a>'
+                : '') +
+            '</div>' +
+            '<div class="tp-ch-node-grid">' + nodesHtml + '</div>' +
+          '</article>'
+        );
+      }).join("");
+    }
+
+    // 4. 自動掛載站內晶片與製程最新相關報導
+    function renderRelatedPosts() {
+      var kws = ["台積電", "2奈米", "2nm", "3奈米", "blackwell", "rubin", "hbm", "cowos", "晶片", "nvidia", "amd", "tpu", "intel", "18a", "euv", "asic"];
+      var matched = [];
+      for (var i = 0; i < SITE_POSTS.length; i++) {
+        var p = SITE_POSTS[i];
+        var hay = (String(p.title || "") + " " + (Array.isArray(p.tags) ? p.tags.join(" ") : "")).toLowerCase();
+        for (var j = 0; j < kws.length; j++) {
+          if (hay.indexOf(kws[j]) !== -1) {
+            matched.push(p);
+            break;
+          }
+        }
+        if (matched.length >= 4) break;
+      }
+
+      if (!matched.length || !postsCardEl || !postsGridEl) return;
+      postsCardEl.hidden = false;
+      postsGridEl.innerHTML = matched.map(function (p) {
+        return (
+          '<a class="tp-ch-post-item" href="' + esc(p.url) + '">' +
+            '<span class="tp-ch-post-date">' + esc(p.date) + '</span>' +
+            '<strong class="tp-ch-post-title">' + esc(p.title) + '</strong>' +
+          '</a>'
+        );
+      }).join("");
+    }
+
+    // 熱門組合一鍵切換
+    presetBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var ids = (btn.getAttribute("data-preset") || "").split(",").filter(Boolean);
+        if (ids.length === 3) {
+          selectedIds = ids;
+          selects.forEach(function (sel, i) {
+            if (sel && chipMap[ids[i]]) sel.value = ids[i];
+          });
+          presetBtns.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+          renderPk();
+        }
+      });
+    });
+
+    // 晶圓廠篩選切換
+    foundryBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        currentFoundry = btn.getAttribute("data-foundry") || "all";
+        foundryBtns.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+        renderRoadmap();
+      });
+    });
+
+    initSelectors();
+    renderPk();
+    renderRoadmap();
+    renderRelatedPosts();
+  })();
+</script>
+{{- end -}}

@@ -1,0 +1,503 @@
+{
+  "stages": [
+    {
+      "id": "equip",
+      "step": "01",
+      "title": "上游 EDA、IP 與設備耗材",
+      "sub": "微影曝光・矽智財・CoWoS 設備與光罩載具",
+      "symbols": ["ASML", "ARM", "SNPS", "AMAT", "LRCX", "KLAC", "3131.TWO", "3680.TWO"]
+    },
+    {
+      "id": "design",
+      "step": "02",
+      "title": "IC 設計、AI GPU 與 ASIC",
+      "sub": "算力晶片・雲端客製化 ASIC・伺服器 BMC",
+      "symbols": ["NVDA", "AMD", "AVGO", "MRVL", "2454.TW", "3661.TW", "3443.TW", "5274.TWO"]
+    },
+    {
+      "id": "foundry",
+      "step": "03",
+      "title": "先進晶圓代工與 HBM 記憶體",
+      "sub": "3nm / 2nm 代工・CoWoS 產能・HBM3E / HBM4",
+      "symbols": ["2330.TW", "TSM", "INTC", "MU", "000660.KS", "005930.KS"]
+    },
+    {
+      "id": "pkgtest",
+      "step": "04",
+      "title": "先進封裝、測試與 ABF 載板",
+      "sub": "後段封測・AI 晶片測試・高層數載板與測試座",
+      "symbols": ["3711.TW", "2449.TW", "3037.TW", "6515.TW"]
+    },
+    {
+      "id": "server",
+      "step": "05",
+      "title": "AI 伺服器、液冷、電力與網通",
+      "sub": "整機機櫃・GPU 基板・水冷散熱・800G 交換器",
+      "symbols": ["2317.TW", "2382.TW", "3231.TW", "6669.TW", "2308.TW", "3017.TW", "3324.TWO", "2345.TW", "ANET", "VRT"]
+    },
+    {
+      "id": "cloud",
+      "step": "06",
+      "title": "雲端巨頭算力需求端（Hyperscalers）",
+      "sub": "北美四大 CSP 資本支出・AI 基礎設施最終買家",
+      "symbols": ["MSFT", "AMZN", "GOOGL", "META"]
+    }
+  ],
+  "nodes": {
+    "ASML": {
+      "symbol": "ASML", "label": "ASML", "market": "美股", "group": "us", "currency": "USD",
+      "stage": "01 上游 EDA、IP 與設備耗材", "role": "EUV 極紫外光曝光機全球獨家霸主",
+      "summary": "掌握全球唯一能微影製造 7 奈米以下與次世代 2 奈米晶片的核心光刻設備，High-NA EUV 更是決定晶圓廠次世代微縮進度的關鍵源頭。",
+      "moat": ["EUV 獨家供應", "High-NA EUV", "先進製程源頭"],
+      "upstream": ["3680.TWO"],
+      "downstream": ["2330.TW", "TSM", "INTC", "005930.KS", "000660.KS", "MU"],
+      "glossary": ["high-na-euv", "gaa-2nm"],
+      "keywords": ["asml", "艾司摩爾", "艾斯摩爾", "euv", "曝光機", "光刻"],
+      "url": "https://finance.yahoo.com/quote/ASML/"
+    },
+    "ARM": {
+      "symbol": "ARM", "label": "ARM", "market": "美股", "group": "us", "currency": "USD",
+      "stage": "01 上游 EDA、IP 與設備耗材", "role": "全球行動與 AI 伺服器處理器架構 IP 核心",
+      "summary": "提供低功耗高效能指令集與運算子系統（CSS），除了稱霸智慧手機外，NVIDIA Grace/Vera、AWS Graviton 與 Google Axion 均基於 ARM 架構打造。",
+      "moat": ["ARMv9 架構授權", "AI 伺服器 CPU IP", "權利金複利模式"],
+      "upstream": [],
+      "downstream": ["NVDA", "2454.TW", "AMZN", "GOOGL", "MSFT"],
+      "glossary": ["asic"],
+      "keywords": ["arm", "安謀", "grace", "vera", "矽智財"],
+      "url": "https://finance.yahoo.com/quote/ARM/"
+    },
+    "SNPS": {
+      "symbol": "SNPS", "label": "新思科技", "market": "美股", "group": "us", "currency": "USD",
+      "stage": "01 上游 EDA、IP 與設備耗材", "role": "全球第一大 EDA 晶片設計軟體與高速介面 IP 霸主",
+      "summary": "所有先進 3 奈米、2 奈米 AI GPU 與客製化 ASIC 投片前皆須依賴其電子設計自動化工具、AI 輔助佈局與高速 SerDes 矽智財。",
+      "moat": ["EDA 軟體龍頭", "高速介面 IP", "AI 輔助設計"],
+      "upstream": [],
+      "downstream": ["NVDA", "AMD", "AVGO", "2454.TW", "3661.TW", "2330.TW", "INTC"],
+      "glossary": ["asic", "gaa-2nm"],
+      "keywords": ["synopsys", "snps", "新思", "eda"],
+      "url": "https://finance.yahoo.com/quote/SNPS/"
+    },
+    "AMAT": {
+      "symbol": "AMAT", "label": "應用材料", "market": "美股", "group": "us", "currency": "USD",
+      "stage": "01 上游 EDA、IP 與設備耗材", "role": "全球半導體沉積、蝕刻與先進封裝設備龍頭",
+      "summary": "橫跨薄膜沉積、CMP 平坦化與 GAA 奈米片材料工程，並受惠 HBM 堆疊與背面供電（BSPDN）帶動單片晶圓設備支出攀升。",
+      "moat": ["GAA 材料工程", "先進封裝設備", "產品線最齊全"],
+      "upstream": [],
+      "downstream": ["2330.TW", "INTC", "005930.KS", "000660.KS", "MU"],
+      "glossary": ["gaa-2nm", "hbm"],
+      "keywords": ["applied materials", "amat", "應用材料", "應材", "半導體設備"],
+      "url": "https://finance.yahoo.com/quote/AMAT/"
+    },
+    "LRCX": {
+      "symbol": "LRCX", "label": "科林研發", "market": "美股", "group": "us", "currency": "USD",
+      "stage": "01 上游 EDA、IP 與設備耗材", "role": "高深寬比蝕刻與 HBM 矽穿孔（TSV）核心設備商",
+      "summary": "在記憶體與先進邏輯蝕刻製程具深厚優勢，HBM 堆疊層數由 8 層推向 12 層、16 層以及 3D NAND 高堆疊均直接推升其設備需求。",
+      "moat": ["蝕刻設備龍頭", "HBM TSV 關鍵設備", "高裝機維運收入"],
+      "upstream": [],
+      "downstream": ["2330.TW", "000660.KS", "MU", "005930.KS", "INTC"],
+      "glossary": ["hbm", "gaa-2nm"],
+      "keywords": ["lam research", "lrcx", "科林", "蝕刻", "tsv"],
+      "url": "https://finance.yahoo.com/quote/LRCX/"
+    },
+    "KLAC": {
+      "symbol": "KLAC", "label": "科磊", "market": "美股", "group": "us", "currency": "USD",
+      "stage": "01 上游 EDA、IP 與設備耗材", "role": "半導體製程缺陷檢測與量測設備絕對龍頭",
+      "summary": "製程進入 2 奈米 GAA 與超大尺寸 CoWoS 封裝後，單顆晶片成本極高，晶圓廠必須大幅提高檢測頻率以確保良率，科磊成為核心受惠者。",
+      "moat": ["製程檢測市占霸主", "高毛利壁壘", "先進封裝檢測"],
+      "upstream": [],
+      "downstream": ["2330.TW", "INTC", "005930.KS", "000660.KS", "MU"],
+      "glossary": ["gaa-2nm", "cowos"],
+      "keywords": ["kla", "klac", "科磊", "檢測設備"],
+      "url": "https://finance.yahoo.com/quote/KLAC/"
+    },
+    "3131.TWO": {
+      "symbol": "3131.TWO", "label": "弘塑", "market": "台股", "group": "tw", "currency": "TWD",
+      "stage": "01 上游 EDA、IP 與設備耗材", "role": "台積電 CoWoS 先進封裝濕製程核心設備商",
+      "summary": "台灣先進封裝設備代表廠，主力供應 CoWoS 與 SoIC 所需的去光阻、清洗與蝕刻濕製程機台，訂單能見度高度綁定台積電擴產節奏。",
+      "moat": ["CoWoS 濕製程主力", "在地即時服務", "化學品耗材雙軌"],
+      "upstream": [],
+      "downstream": ["2330.TW", "3711.TW"],
+      "glossary": ["cowos"],
+      "keywords": ["弘塑", "3131", "cowos", "濕製程", "先進封裝設備"],
+      "url": "https://finance.yahoo.com/quote/3131.TWO/"
+    },
+    "3680.TWO": {
+      "symbol": "3680.TWO", "label": "家登", "market": "台股", "group": "tw", "currency": "TWD",
+      "stage": "01 上游 EDA、IP 與設備耗材", "role": "全球 EUV 極紫外光光罩盒（EUV Pod）市占龍頭",
+      "summary": "隨 3 奈米與 2 奈米光罩層數倍增，家登掌握高潔淨度 EUV 光罩傳送盒與先進封裝晶圓載具關鍵供應鏈，並切入 High-NA EUV 新一代載具認證。",
+      "moat": ["EUV Pod 全球龍頭", "先進封裝載具", "深度綁定一線晶圓廠"],
+      "upstream": [],
+      "downstream": ["ASML", "2330.TW", "INTC", "005930.KS"],
+      "glossary": ["high-na-euv", "gaa-2nm"],
+      "keywords": ["家登", "3680", "光罩盒", "euv pod"],
+      "url": "https://finance.yahoo.com/quote/3680.TWO/"
+    },
+
+    "NVDA": {
+      "symbol": "NVDA", "label": "NVIDIA", "market": "美股", "group": "us", "currency": "USD",
+      "stage": "02 IC 設計、AI GPU 與 ASIC", "role": "AI 訓練與推論 GPU 絕對龍頭",
+      "summary": "憑藉 Blackwell / Rubin 世代架構、NVLink 高速互連與 CUDA 軟體生態系，主導全球雲端資料中心 AI 算力與整櫃系統標準。",
+      "moat": ["AI GPU 市占霸主", "CUDA 護城河", "NVLink 整櫃架構"],
+      "upstream": ["ARM", "SNPS", "2330.TW", "TSM", "000660.KS", "MU", "3711.TW", "2449.TW", "3037.TW", "6515.TW"],
+      "downstream": ["2317.TW", "2382.TW", "3231.TW", "6669.TW", "2308.TW", "3017.TW", "3324.TWO", "VRT", "MSFT", "AMZN", "GOOGL", "META"],
+      "glossary": ["cowos", "hbm", "liquid-cooling"],
+      "extraLink": { "label": "查看 AI 晶片規格 PK ↗", "url": "/chips/" },
+      "keywords": ["nvidia", "nvda", "輝達", "黃仁勳", "blackwell", "rubin", "cuda", "gpu"],
+      "url": "https://finance.yahoo.com/quote/NVDA/"
+    },
+    "AMD": {
+      "symbol": "AMD", "label": "AMD", "market": "美股", "group": "us", "currency": "USD",
+      "stage": "02 IC 設計、AI GPU 與 ASIC", "role": "AI 加速器與資料中心 CPU 核心挑戰者",
+      "summary": "以 Instinct MI355X 系列 AI 加速器與 EPYC 伺服器處理器搶攻雲端巨頭第二供應鏈版圖，透過開放式 ROCm 生態與高容量 HBM 切入推論市場。",
+      "moat": ["Instinct 加速器", "EPYC 伺服器 CPU", "ROCm 開放生態"],
+      "upstream": ["SNPS", "2330.TW", "TSM", "000660.KS", "MU", "3711.TW", "2449.TW", "3037.TW", "6515.TW"],
+      "downstream": ["2317.TW", "2382.TW", "3231.TW", "2308.TW", "MSFT", "META"],
+      "glossary": ["cowos", "hbm"],
+      "extraLink": { "label": "查看 AI 晶片規格 PK ↗", "url": "/chips/" },
+      "keywords": ["amd", "超微", "蘇姿丰", "instinct", "rocm", "epyc", "mi300", "mi350", "mi355"],
+      "url": "https://finance.yahoo.com/quote/AMD/"
+    },
+    "AVGO": {
+      "symbol": "AVGO", "label": "博通", "market": "美股", "group": "us", "currency": "USD",
+      "stage": "02 IC 設計、AI GPU 與 ASIC", "role": "雲端巨頭客製化 ASIC 與高速網通晶片龍頭",
+      "summary": "協助 Google TPU、Meta MTIA 等超大型雲端業者打造專屬 AI 推論晶片，同時掌控 Tomahawk 高速乙太網路交換晶片與矽光子（CPO）命脈。",
+      "moat": ["客製化 AI ASIC 龍頭", "高速乙太網交換晶片", "CPO 矽光子布局"],
+      "upstream": ["SNPS", "2330.TW", "TSM", "3711.TW", "3037.TW"],
+      "downstream": ["2317.TW", "2382.TW", "2345.TW", "ANET", "GOOGL", "META"],
+      "glossary": ["asic", "cpo", "cowos"],
+      "keywords": ["broadcom", "avgo", "博通", "asic", "客製化晶片", "tpu", "cpo"],
+      "url": "https://finance.yahoo.com/quote/AVGO/"
+    },
+    "MRVL": {
+      "symbol": "MRVL", "label": "邁威爾", "market": "美股", "group": "us", "currency": "USD",
+      "stage": "02 IC 設計、AI GPU 與 ASIC", "role": "雲端客製化 ASIC 與 800G/1.6T 光通訊 DSP 關鍵商",
+      "summary": "深度參與 AWS Trainium 等雲端大廠客製化 AI 晶片專案，更在資料中心高速光學收發模組 DSP 晶片領域市占領先，受惠 AI 叢集互連升級。",
+      "moat": ["高速光通訊 DSP", "雲端 AI ASIC 專案", "資料中心互連晶片"],
+      "upstream": ["2330.TW", "3711.TW", "3037.TW"],
+      "downstream": ["2345.TW", "ANET", "AMZN", "MSFT"],
+      "glossary": ["asic", "cpo"],
+      "keywords": ["marvell", "mrvl", "邁威爾", "dsp", "光通訊", "asic"],
+      "url": "https://finance.yahoo.com/quote/MRVL/"
+    },
+    "2454.TW": {
+      "symbol": "2454.TW", "label": "聯發科", "market": "台股", "group": "tw", "currency": "TWD",
+      "stage": "02 IC 設計、AI GPU 與 ASIC", "role": "邊緣 AI 旗艦晶片霸主與雲端 ASIC 新勢力",
+      "summary": "在智慧手機天璣旗艦 SoC 與 AI PC / 車用座艙晶片持續擴張，並憑藉先進 3nm/2nm 與高速 SerDes 實力切入美系雲端大廠客製化 AI ASIC 賽道。",
+      "moat": ["邊緣 AI SoC", "天璣旗艦晶片", "雲端 ASIC 新動能"],
+      "upstream": ["ARM", "SNPS", "2330.TW", "3711.TW", "2449.TW"],
+      "downstream": ["2317.TW", "GOOGL"],
+      "glossary": ["asic", "gaa-2nm"],
+      "keywords": ["聯發科", "mediatek", "天璣", "dimensity", "2454"],
+      "url": "https://finance.yahoo.com/quote/2454.TW/"
+    },
+    "3661.TW": {
+      "symbol": "3661.TW", "label": "世芯-KY", "market": "台股", "group": "tw", "currency": "TWD",
+      "stage": "02 IC 設計、AI GPU 與 ASIC", "role": "北美雲端大廠高階 AI ASIC 設計服務龍頭",
+      "summary": "專注 3 奈米與 2 奈米超大型 HPC / AI 加速器後段設計與量產服務，長期承接 AWS 等雲端巨頭自研 AI 晶片案，是台灣最具代表性的純 AI ASIC 指標股。",
+      "moat": ["先進製程 ASIC 經驗", "北美 CSP 長期專案", "高階 CoWoS 整合設計"],
+      "upstream": ["SNPS", "2330.TW", "3711.TW"],
+      "downstream": ["AMZN", "META", "MSFT"],
+      "glossary": ["asic", "cowos"],
+      "keywords": ["世芯", "alchip", "3661", "asic", "trainium"],
+      "url": "https://finance.yahoo.com/quote/3661.TW/"
+    },
+    "3443.TW": {
+      "symbol": "3443.TW", "label": "創意", "market": "台股", "group": "tw", "currency": "TWD",
+      "stage": "02 IC 設計、AI GPU 與 ASIC", "role": "台積電轉投資先進封裝與 HBM 介面 ASIC 設計大廠",
+      "summary": "背靠台積電先進製程與 CoWoS 生態，掌握 HBM3E / HBM4 控制器與高速晶片間互連 IP，協助微軟等雲端巨頭推進自研 AI 晶片量產。",
+      "moat": ["台積電聯盟優勢", "HBM 介面矽智財", "先進封裝整合設計"],
+      "upstream": ["2330.TW", "3711.TW"],
+      "downstream": ["MSFT", "GOOGL", "AMZN"],
+      "glossary": ["asic", "hbm", "cowos"],
+      "keywords": ["創意", "guc", "3443", "asic"],
+      "url": "https://finance.yahoo.com/quote/3443.TW/"
+    },
+    "5274.TWO": {
+      "symbol": "5274.TWO", "label": "信驊", "market": "台股", "group": "tw", "currency": "TWD",
+      "stage": "02 IC 設計、AI GPU 與 ASIC", "role": "全球伺服器遠端管理晶片（BMC）絕對霸主",
+      "summary": "市占逾七成的伺服器管理晶片龍頭，隨高密度 AI 伺服器單台與機櫃架構更複雜，每座機櫃搭載的 BMC 晶片顆數顯著翻倍，堪稱伺服器出貨晴雨表。",
+      "moat": ["BMC 市占逾 70%", "高毛利寡占格局", "AI 機櫃用量倍增"],
+      "upstream": ["2330.TW", "3711.TW"],
+      "downstream": ["2317.TW", "2382.TW", "3231.TW", "6669.TW", "MSFT", "AMZN", "GOOGL", "META"],
+      "glossary": [],
+      "keywords": ["信驊", "aspeed", "5274", "bmc", "股王"],
+      "url": "https://finance.yahoo.com/quote/5274.TWO/"
+    },
+
+    "2330.TW": {
+      "symbol": "2330.TW", "label": "台積電", "market": "台股", "group": "tw", "currency": "TWD",
+      "stage": "03 先進晶圓代工與 HBM 記憶體", "role": "全球 AI 晶片先進製程與 CoWoS 心臟",
+      "summary": "囊括幾乎所有頂尖 AI GPU 與高階雲端 ASIC 的 3 奈米、2 奈米與 A16 代工訂單，並以 CoWoS 先進封裝產能左右全球 AI 伺服器出貨節奏。",
+      "moat": ["3nm / 2nm / A16 領先", "CoWoS 先進封裝", "全球晶圓代工龍頭"],
+      "upstream": ["ASML", "SNPS", "AMAT", "LRCX", "KLAC", "3131.TWO", "3680.TWO"],
+      "downstream": ["NVDA", "AMD", "AVGO", "MRVL", "2454.TW", "3661.TW", "3443.TW", "5274.TWO", "3711.TW", "2449.TW", "TSM"],
+      "glossary": ["gaa-2nm", "cowos", "high-na-euv"],
+      "extraLink": { "label": "查看 2nm / A16 製程路線圖 ↗", "url": "/chips/" },
+      "keywords": ["台積電", "tsmc", "2330", "cowos", "2奈米", "2nm", "a16", "晶圓代工"],
+      "url": "https://finance.yahoo.com/quote/2330.TW/"
+    },
+    "TSM": {
+      "symbol": "TSM", "label": "台積電 ADR", "market": "美股", "group": "us", "currency": "USD",
+      "stage": "03 先進晶圓代工與 HBM 記憶體", "role": "台積電美股存託憑證・國際資金風向球",
+      "summary": "於紐約證交所掛牌（1 單位 ADR 等於 5 股台股普通股），因與美股科技巨頭同步交易，其溢折價與漲跌常成為隔日台股開盤的前導指標。",
+      "moat": ["美股交易風向球", "1:5 對應台股", "外資配置核心"],
+      "upstream": ["ASML", "2330.TW"],
+      "downstream": ["NVDA", "AMD", "AVGO"],
+      "glossary": ["gaa-2nm", "cowos"],
+      "extraLink": { "label": "前往 ADR 溢折價即時換算 ↗", "url": "/market/#stocks" },
+      "keywords": ["台積電", "tsmc", "tsm", "adr", "晶圓代工"],
+      "url": "https://finance.yahoo.com/quote/TSM/"
+    },
+    "INTC": {
+      "symbol": "INTC", "label": "Intel", "market": "美股", "group": "us", "currency": "USD",
+      "stage": "03 先進晶圓代工與 HBM 記憶體", "role": "美系晶圓代工 18A 轉型關鍵廠與伺服器 CPU 供應商",
+      "summary": "押注 Intel 18A（RibbonFET GAA + PowerVia 背面供電）與搶先導入 High-NA EUV 的 14A 力拚重返先進製程競局，同時供應 Xeon 伺服器主控 CPU。",
+      "moat": ["PowerVia 背面供電", "首批 High-NA EUV", "美國本土製造戰略"],
+      "upstream": ["ASML", "SNPS", "AMAT", "LRCX", "KLAC", "3680.TWO"],
+      "downstream": ["2317.TW", "2382.TW", "3037.TW", "MSFT", "AMZN"],
+      "glossary": ["gaa-2nm", "high-na-euv"],
+      "extraLink": { "label": "查看 18A / 14A 製程路線圖 ↗", "url": "/chips/" },
+      "keywords": ["intel", "intc", "英特爾", "18a", "14a", "xeon"],
+      "url": "https://finance.yahoo.com/quote/INTC/"
+    },
+    "MU": {
+      "symbol": "MU", "label": "美光", "market": "美股", "group": "us", "currency": "USD",
+      "stage": "03 先進晶圓代工與 HBM 記憶體", "role": "美系 HBM 高頻寬記憶體關鍵供應商",
+      "summary": "憑藉低功耗優勢的 HBM3E 與次世代 HBM4 成功打入 NVIDIA Blackwell / Rubin 與 AMD 供應鏈，並受惠 AI 伺服器高容量企業級 SSD 與 DDR5 需求。",
+      "moat": ["HBM3E / HBM4", "高能效優勢", "美系記憶體龍頭"],
+      "upstream": ["ASML", "AMAT", "LRCX", "KLAC"],
+      "downstream": ["NVDA", "AMD", "2317.TW", "2382.TW"],
+      "glossary": ["hbm"],
+      "keywords": ["美光", "micron", "hbm", "dram", "記憶體"],
+      "url": "https://finance.yahoo.com/quote/MU/"
+    },
+    "000660.KS": {
+      "symbol": "000660.KS", "label": "SK 海力士", "market": "韓股", "group": "kr", "currency": "KRW",
+      "stage": "03 先進晶圓代工與 HBM 記憶體", "role": "全球 HBM 高頻寬記憶體市占絕對龍頭",
+      "summary": "憑藉獨家 MR-MUF 封裝散熱技術掌握全球逾半 HBM 市占，為 NVIDIA 旗艦 GPU 首選主力記憶體夥伴，並與台積電深度結盟開發客製化 HBM4 基礎裸晶。",
+      "moat": ["全球 HBM 市占第一", "MR-MUF 良率壁壘", "台積電 HBM4 聯盟"],
+      "upstream": ["ASML", "AMAT", "LRCX", "KLAC"],
+      "downstream": ["NVDA", "AMD", "2330.TW"],
+      "glossary": ["hbm", "cowos"],
+      "keywords": ["海力士", "sk hynix", "hynix", "hbm", "hbm4", "記憶體"],
+      "url": "https://finance.yahoo.com/quote/000660.KS/"
+    },
+    "005930.KS": {
+      "symbol": "005930.KS", "label": "三星電子", "market": "韓股", "group": "kr", "currency": "KRW",
+      "stage": "03 先進晶圓代工與 HBM 記憶體", "role": "全球記憶體大廠暨 2nm GAA 晶圓代工競爭者",
+      "summary": "唯一同時具備先進記憶體、晶圓代工與先進封裝一站式能力的巨頭，全力推動 HBM3E/HBM4 驗證放量與 2 奈米 SF2 良率提升。",
+      "moat": ["記憶體＋代工一條龍", "最早跨入 GAA", "龐大 DRAM 產能"],
+      "upstream": ["ASML", "AMAT", "LRCX", "KLAC", "3680.TWO"],
+      "downstream": ["NVDA", "AMD", "2317.TW", "2382.TW"],
+      "glossary": ["hbm", "gaa-2nm"],
+      "extraLink": { "label": "查看三星 SF2 製程路線圖 ↗", "url": "/chips/" },
+      "keywords": ["三星", "samsung", "sf2", "hbm", "dram"],
+      "url": "https://finance.yahoo.com/quote/005930.KS/"
+    },
+
+    "3711.TW": {
+      "symbol": "3711.TW", "label": "日月光投控", "market": "台股", "group": "tw", "currency": "TWD",
+      "stage": "04 先進封裝、測試與 ABF 載板", "role": "全球第一大專業封測與 CoWoS 外溢核心受惠者",
+      "summary": "在台積電 CoWoS 後段封裝產能吃緊下，承接大量高階先進封裝（FOCoS）與 AI 晶片成品測試訂單，是 AI 晶片落地出貨前的關鍵關卡。",
+      "moat": ["全球封測龍頭", "FOCoS 先進封裝", "高階 AI 測試產能"],
+      "upstream": ["3131.TWO", "2330.TW", "NVDA", "AMD", "AVGO", "MRVL", "2454.TW", "3661.TW", "3443.TW", "5274.TWO"],
+      "downstream": ["2317.TW", "2382.TW", "3231.TW", "6669.TW"],
+      "glossary": ["cowos"],
+      "keywords": ["日月光", "ase", "3711", "先進封裝", "封測", "cowos"],
+      "url": "https://finance.yahoo.com/quote/3711.TW/"
+    },
+    "2449.TW": {
+      "symbol": "2449.TW", "label": "京元電子", "market": "台股", "group": "tw", "currency": "TWD",
+      "stage": "04 先進封裝、測試與 ABF 載板", "role": "全球 AI GPU 晶片成品與預燒測試核心主力",
+      "summary": "因 Blackwell 與次世代 AI 晶片面積更大、架構更複雜，單顆晶片測試時間（Test Time）大幅拉長，京元電穩居美系 GPU 龍頭最大專業測試夥伴。",
+      "moat": ["AI GPU 測試主力", "高瓦數預燒測試", "測試時間拉長受惠"],
+      "upstream": ["2330.TW", "NVDA", "AMD", "2454.TW", "6515.TW"],
+      "downstream": ["2317.TW", "2382.TW", "3231.TW"],
+      "glossary": ["cowos"],
+      "keywords": ["京元電", "京元電子", "kyec", "2449", "測試"],
+      "url": "https://finance.yahoo.com/quote/2449.TW/"
+    },
+    "3037.TW": {
+      "symbol": "3037.TW", "label": "欣興", "market": "台股", "group": "tw", "currency": "TWD",
+      "stage": "04 先進封裝、測試與 ABF 載板", "role": "全球 ABF 高階載板龍頭・AI 晶片封裝底板基石",
+      "summary": "大型 AI GPU 與雲端 ASIC 需要超過 16～20 層的大面積高階 ABF 載板承載訊號與電流，欣興同時切入美系 GPU 載板與 OAM 加速卡高階 HDI 板。",
+      "moat": ["全球 ABF 載板龍頭", "高層數大面積製程", "光復廠高階產能"],
+      "upstream": [],
+      "downstream": ["NVDA", "AMD", "AVGO", "MRVL", "INTC", "3711.TW"],
+      "glossary": ["cowos"],
+      "keywords": ["欣興", "unimicron", "3037", "abf", "載板"],
+      "url": "https://finance.yahoo.com/quote/3037.TW/"
+    },
+    "6515.TW": {
+      "symbol": "6515.TW", "label": "穎崴", "market": "台股", "group": "tw", "currency": "TWD",
+      "stage": "04 先進封裝、測試與 ABF 載板", "role": "高頻高速 AI 晶片測試座（Test Socket）龍頭",
+      "summary": "專精高腳數、高頻高速同軸測試座與超大瓦數主動溫控系統，AI 與 HPC 產品營收占比極高，隨新世代 GPU 與 ASIC 改版頻率加快而持續受惠。",
+      "moat": ["高階測試座龍頭", "高瓦數溫控測試", "高 AI 營收純度"],
+      "upstream": [],
+      "downstream": ["NVDA", "AMD", "2449.TW"],
+      "glossary": [],
+      "keywords": ["穎崴", "winway", "6515", "測試座", "socket"],
+      "url": "https://finance.yahoo.com/quote/6515.TW/"
+    },
+
+    "2317.TW": {
+      "symbol": "2317.TW", "label": "鴻海", "market": "台股", "group": "tw", "currency": "TWD",
+      "stage": "05 AI 伺服器、液冷、電力與網通", "role": "全球旗艦 AI 伺服器整機機櫃製造龍頭",
+      "summary": "具備從 GPU 模組、高速交換器、液冷零組件到整座液冷機櫃垂直整合與全球快速量產能力，穩居 GB200 / GB300 等旗艦 AI 機櫃最大組裝夥伴。",
+      "moat": ["垂直整合製造", "旗艦液冷機櫃主力", "全球產能調度"],
+      "upstream": ["NVDA", "AMD", "AVGO", "2454.TW", "5274.TWO", "3711.TW", "2449.TW", "MU", "2308.TW", "3017.TW", "3324.TWO"],
+      "downstream": ["MSFT", "AMZN", "GOOGL", "META"],
+      "glossary": ["liquid-cooling"],
+      "keywords": ["鴻海", "foxconn", "2317", "gb200", "gb300", "ai 伺服器", "ai伺服器"],
+      "url": "https://finance.yahoo.com/quote/2317.TW/"
+    },
+    "2382.TW": {
+      "symbol": "2382.TW", "label": "廣達", "market": "台股", "group": "tw", "currency": "TWD",
+      "stage": "05 AI 伺服器、液冷、電力與網通", "role": "北美雲端巨頭 AI 伺服器主力代工廠",
+      "summary": "深耕微軟、Meta、Google 與 AWS 等超大型資料中心客戶多年，具備高度客製化伺服器板卡與整櫃液冷設計整合實力，雲端 AI 營收占比高。",
+      "moat": ["北美 CSP 核心夥伴", "高客製化機櫃設計", "雲端伺服器先驅"],
+      "upstream": ["NVDA", "AMD", "AVGO", "5274.TWO", "3711.TW", "2449.TW", "MU", "2308.TW", "3017.TW", "3324.TWO"],
+      "downstream": ["MSFT", "AMZN", "GOOGL", "META"],
+      "glossary": ["liquid-cooling"],
+      "keywords": ["廣達", "quanta", "2382", "ai 伺服器", "ai伺服器", "雲端伺服器"],
+      "url": "https://finance.yahoo.com/quote/2382.TW/"
+    },
+    "3231.TW": {
+      "symbol": "3231.TW", "label": "緯創", "market": "台股", "group": "tw", "currency": "TWD",
+      "stage": "05 AI 伺服器、液冷、電力與網通", "role": "旗艦 AI GPU 運算基板與 L10 伺服器主力製造商",
+      "summary": "掌握 NVIDIA 主力 GPU 運算板（Compute Board）與交換器板高市占份額，並透過子公司緯穎垂直布局北美雲端資料中心整機市場。",
+      "moat": ["GPU 基板核心份額", "自動化高良率產線", "集團垂直整合"],
+      "upstream": ["NVDA", "AMD", "5274.TWO", "3711.TW", "2449.TW"],
+      "downstream": ["6669.TW", "MSFT", "AMZN", "META"],
+      "glossary": ["liquid-cooling"],
+      "keywords": ["緯創", "wistron", "3231", "基板", "ai 伺服器", "ai伺服器"],
+      "url": "https://finance.yahoo.com/quote/3231.TW/"
+    },
+    "6669.TW": {
+      "symbol": "6669.TW", "label": "緯穎", "market": "台股", "group": "tw", "currency": "TWD",
+      "stage": "05 AI 伺服器、液冷、電力與網通", "role": "高純度北美雲端資料中心 AI 伺服器 ODM 大廠",
+      "summary": "專注直接服務 Meta、微軟與 AWS 等超大型雲端巨頭，除 GPU 機櫃外亦大舉受惠雲端自研 AI ASIC 伺服器專案放量。",
+      "moat": ["純雲端伺服器 ODM", "ASIC 伺服器主力", "液冷整櫃整合能力"],
+      "upstream": ["NVDA", "5274.TWO", "3231.TW", "3711.TW", "2308.TW", "3017.TW"],
+      "downstream": ["META", "MSFT", "AMZN"],
+      "glossary": ["asic", "liquid-cooling"],
+      "keywords": ["緯穎", "wiwynn", "6669", "ai 伺服器", "ai伺服器"],
+      "url": "https://finance.yahoo.com/quote/6669.TW/"
+    },
+    "2308.TW": {
+      "symbol": "2308.TW", "label": "台達電", "market": "台股", "group": "tw", "currency": "TWD",
+      "stage": "05 AI 伺服器、液冷、電力與網通", "role": "AI 資料中心高瓦數電源、BBU 與液冷散熱霸主",
+      "summary": "隨單櫃 AI 伺服器功耗突破百千瓦門檻，台達電的高壓直流電源機櫃、備援電池（BBU）與液冷分配單元（CDU）成為算力穩定運轉的基石。",
+      "moat": ["高瓦數電源霸主", "BBU 與 CDU 液冷", "資料中心基礎設施"],
+      "upstream": ["NVDA", "AMD"],
+      "downstream": ["2317.TW", "2382.TW", "6669.TW", "MSFT", "AMZN", "GOOGL", "META"],
+      "glossary": ["liquid-cooling"],
+      "keywords": ["台達電", "delta", "2308", "液冷", "散熱", "電源", "bbu", "資料中心"],
+      "url": "https://finance.yahoo.com/quote/2308.TW/"
+    },
+    "3017.TW": {
+      "symbol": "3017.TW", "label": "奇鋐", "market": "台股", "group": "tw", "currency": "TWD",
+      "stage": "05 AI 伺服器、液冷、電力與網通", "role": "全球 AI 伺服器水冷板與液冷散熱模組龍頭",
+      "summary": "具備從 3D VC 氣冷、水冷板（Cold Plate）、分歧管到快接頭的完整散熱量產能力，為北美四大 CSP 與主力 GPU 機櫃液冷轉換潮核心受惠者。",
+      "moat": ["水冷板市占領先", "散熱零組件一條龍", "深度認證北美 CSP"],
+      "upstream": ["NVDA"],
+      "downstream": ["2317.TW", "2382.TW", "6669.TW", "MSFT", "AMZN", "GOOGL", "META"],
+      "glossary": ["liquid-cooling"],
+      "keywords": ["奇鋐", "avc", "3017", "液冷", "水冷板", "散熱"],
+      "url": "https://finance.yahoo.com/quote/3017.TW/"
+    },
+    "3324.TWO": {
+      "symbol": "3324.TWO", "label": "雙鴻", "market": "台股", "group": "tw", "currency": "TWD",
+      "stage": "05 AI 伺服器、液冷、電力與網通", "role": "AI 伺服器液冷分歧管、水冷板與散熱系統大廠",
+      "summary": "積極佈局 Direct-to-Chip 直接液冷方案，手握高階水冷板、分歧管（Manifold）與液冷分配器產品，隨新世代高功耗晶片全面液冷化推升毛利結構。",
+      "moat": ["分歧管與水冷板", "高純度散熱專家", "液冷滲透率紅利"],
+      "upstream": ["NVDA"],
+      "downstream": ["2317.TW", "2382.TW", "META", "MSFT"],
+      "glossary": ["liquid-cooling"],
+      "keywords": ["雙鴻", "auras", "3324", "液冷", "水冷", "分歧管", "散熱"],
+      "url": "https://finance.yahoo.com/quote/3324.TWO/"
+    },
+    "2345.TW": {
+      "symbol": "2345.TW", "label": "智邦", "market": "台股", "group": "tw", "currency": "TWD",
+      "stage": "05 AI 伺服器、液冷、電力與網通", "role": "全球白牌 400G / 800G AI 資料中心交換器龍頭",
+      "summary": "當數萬顆 GPU 與 ASIC 串連成大型叢集時，東西向高速網路成為效能關鍵，智邦主力供應北美雲端大廠 800G 高速交換器與 AI 加速卡模組。",
+      "moat": ["800G 交換器主力", "北美雲端直供", "AI 加速卡組裝"],
+      "upstream": ["AVGO", "MRVL"],
+      "downstream": ["ANET", "AMZN", "META", "MSFT"],
+      "glossary": ["cpo"],
+      "keywords": ["智邦", "accton", "2345", "800g", "交換器", "網通"],
+      "url": "https://finance.yahoo.com/quote/2345.TW/"
+    },
+    "ANET": {
+      "symbol": "ANET", "label": "Arista", "market": "美股", "group": "us", "currency": "USD",
+      "stage": "05 AI 伺服器、液冷、電力與網通", "role": "超大型 AI 資料中心高速乙太網路交換器霸主",
+      "summary": "以 EOS 網路作業系統與超低延遲交換架構稱霸雲端後端網路，是微軟與 Meta 建置大規模乙太網 AI 叢集的核心夥伴，力抗封閉 InfiniBand 體系。",
+      "moat": ["EOS 軟體護城河", "AI 乙太網龍頭", "微軟與 Meta 核心商"],
+      "upstream": ["AVGO", "MRVL", "2345.TW"],
+      "downstream": ["MSFT", "META", "GOOGL", "AMZN"],
+      "glossary": ["cpo"],
+      "keywords": ["arista", "anet", "乙太網", "交換器"],
+      "url": "https://finance.yahoo.com/quote/ANET/"
+    },
+    "VRT": {
+      "symbol": "VRT", "label": "Vertiv", "market": "美股", "group": "us", "currency": "USD",
+      "stage": "05 AI 伺服器、液冷、電力與網通", "role": "美系 AI 資料中心電力管理與液冷機房基礎設施霸主",
+      "summary": "與 NVIDIA 深度合作制定新世代高壓直流配電與全液冷機房參考設計，提供不斷電系統（UPS）、配電盤與大型液冷冷卻設備，訂單積壓屢創新高。",
+      "moat": ["NVIDIA 參考架構夥伴", "機房電力與液冷整合", "全球維運服務網"],
+      "upstream": ["NVDA"],
+      "downstream": ["MSFT", "AMZN", "GOOGL", "META"],
+      "glossary": ["liquid-cooling"],
+      "keywords": ["vertiv", "vrt", "液冷", "機房電力", "資料中心"],
+      "url": "https://finance.yahoo.com/quote/VRT/"
+    },
+
+    "MSFT": {
+      "symbol": "MSFT", "label": "Microsoft 微軟", "market": "美股", "group": "us", "currency": "USD",
+      "stage": "06 雲端巨頭算力需求端（Hyperscalers）", "role": "Azure AI 雲端巨頭與 OpenAI 算力基建核心買家",
+      "summary": "全球最大 AI 算力資本支出投入者之一，大規模採購 NVIDIA 旗艦液冷機櫃與 AMD 加速器，並同步推動自研 Maia AI 晶片與 Cobalt CPU 落地。",
+      "moat": ["Azure 企業雲生態", "OpenAI 算力合作", "自研 Maia 晶片"],
+      "upstream": ["ARM", "NVDA", "AMD", "MRVL", "3661.TW", "3443.TW", "5274.TWO", "INTC", "2317.TW", "2382.TW", "3231.TW", "6669.TW", "2308.TW", "3017.TW", "3324.TWO", "2345.TW", "ANET", "VRT"],
+      "downstream": [],
+      "glossary": ["liquid-cooling", "asic"],
+      "extraLink": { "label": "查看微軟季度 CapEx 趨勢 ↗", "url": "/capex/" },
+      "keywords": ["微軟", "microsoft", "msft", "azure", "openai", "資本支出"],
+      "url": "https://finance.yahoo.com/quote/MSFT/"
+    },
+    "AMZN": {
+      "symbol": "AMZN", "label": "Amazon 亞馬遜", "market": "美股", "group": "us", "currency": "USD",
+      "stage": "06 雲端巨頭算力需求端（Hyperscalers）", "role": "AWS 全球雲端市占霸主與 Trainium 自研晶片推手",
+      "summary": "單季資本支出穩居四大巨頭前段班，除採購大量旗艦 GPU 外，更積極透過 3 奈米 Trainium3 叢集與 Anthropic 深度合作打造高性價比 AI 訓練與推論雲。",
+      "moat": ["AWS 雲端市占龍頭", "Trainium 自研 ASIC", "Anthropic 算力夥伴"],
+      "upstream": ["ARM", "NVDA", "MRVL", "3661.TW", "3443.TW", "5274.TWO", "INTC", "2317.TW", "2382.TW", "3231.TW", "6669.TW", "2308.TW", "3017.TW", "2345.TW", "ANET", "VRT"],
+      "downstream": [],
+      "glossary": ["asic", "hbm"],
+      "extraLink": { "label": "查看亞馬遜季度 CapEx 趨勢 ↗", "url": "/capex/" },
+      "keywords": ["amazon", "amzn", "亞馬遜", "aws", "trainium", "anthropic", "資本支出"],
+      "url": "https://finance.yahoo.com/quote/AMZN/"
+    },
+    "GOOGL": {
+      "symbol": "GOOGL", "label": "Alphabet (Google)", "market": "美股", "group": "us", "currency": "USD",
+      "stage": "06 雲端巨頭算力需求端（Hyperscalers）", "role": "自研 TPU 算力先驅與 Gemini 全棧 AI 巨頭",
+      "summary": "唯一從底層 TPU 晶片、光路交換機（OCS）、資料中心到前沿 Gemini 模型全棧自研的科技巨頭，第七代 TPU v7（Ironwood）主攻超大規模 AI 思考推論。",
+      "moat": ["自研 TPU 垂直整合", "Gemini 前沿模型", "Google Cloud 成長引擎"],
+      "upstream": ["ARM", "NVDA", "AVGO", "2454.TW", "3443.TW", "5274.TWO", "2317.TW", "2382.TW", "2308.TW", "3017.TW", "ANET", "VRT"],
+      "downstream": [],
+      "glossary": ["asic", "test-time-compute"],
+      "extraLink": { "label": "查看 Alphabet 季度 CapEx 趨勢 ↗", "url": "/capex/" },
+      "keywords": ["google", "alphabet", "googl", "gemini", "tpu", "資本支出"],
+      "url": "https://finance.yahoo.com/quote/GOOGL/"
+    },
+    "META": {
+      "symbol": "META", "label": "Meta", "market": "美股", "group": "us", "currency": "USD",
+      "stage": "06 雲端巨頭算力需求端（Hyperscalers）", "role": "開源大模型訓練叢集與超大型 AI 資料中心大買家",
+      "summary": "持續大幅上修年度 AI 資本支出，建置數十萬顆 GPU 級超大型液冷資料中心支撐 Llama 模型與廣告推薦系統，並同步擴大自研 MTIA 推論晶片部署。",
+      "moat": ["超大型開源模型叢集", "高強度 CapEx 投入", "自研 MTIA 推論晶片"],
+      "upstream": ["NVDA", "AMD", "AVGO", "3661.TW", "5274.TWO", "2317.TW", "2382.TW", "3231.TW", "6669.TW", "2308.TW", "3017.TW", "3324.TWO", "2345.TW", "ANET", "VRT"],
+      "downstream": [],
+      "glossary": ["cpo", "liquid-cooling"],
+      "extraLink": { "label": "查看 Meta 季度 CapEx 趨勢 ↗", "url": "/capex/" },
+      "keywords": ["meta", "llama", "mtia", "祖克柏", "資本支出"],
+      "url": "https://finance.yahoo.com/quote/META/"
+    }
+  }
+}

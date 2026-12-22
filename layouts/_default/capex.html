@@ -1,0 +1,513 @@
+{{- define "main" -}}
+{{- $capexData := site.Data.capex | default (dict) -}}
+{{- $cxPosts := slice -}}
+{{- range first 150 (where site.RegularPages "Section" "posts") -}}
+  {{- $cxPosts = $cxPosts | append (dict
+    "title" .Title
+    "url" .RelPermalink
+    "date" (.Date.Format "2006-01-02")
+    "tags" (.Params.tags | default (slice))
+  ) -}}
+{{- end -}}
+
+<div class="tp-cx-wrap" id="tp-cx">
+  <header class="tp-cx-hero">
+    <div class="tp-cx-hero-text">
+      <span class="tp-cx-eyebrow">HYPERSCALER AI CAPEX TRACKER</span>
+      <h1 class="tp-cx-title">雲端巨頭 AI 資本支出與景氣儀表</h1>
+      <p class="tp-cx-desc">
+        追蹤北美四大雲端巨頭（Microsoft、Amazon、Alphabet、Meta）每季投入資料中心與 AI 算力硬體的真實資金流，透視台美半導體供應鏈中長期景氣先行指標。
+      </p>
+    </div>
+
+    <div class="tp-cx-actions">
+      <span class="tp-cx-meta" id="tp-cx-meta">資料載入中…</span>
+    </div>
+  </header>
+
+  {{- /* 四大核心 KPI 摘要列 */ -}}
+  <section class="tp-cx-kpis" id="tp-cx-kpis" aria-label="資本支出關鍵指標"></section>
+
+  {{- /* 專區一：純 SVG 互動季度資本支出趨勢圖 */ -}}
+  <section class="tp-cx-card tp-cx-chart-section" aria-label="四大雲端巨頭季度資本支出趨勢圖">
+    <div class="tp-cx-sec-head">
+      <div>
+        <h2 class="tp-cx-sec-title">北美四大 CSP 季度資本支出趨勢（十億美元 USD）</h2>
+        <p class="tp-cx-sec-sub">滑鼠移過或點擊任一季度柱狀，即時檢視單季拆解、年增率與產業重點備註。</p>
+      </div>
+
+      <div class="tp-cx-mode-tabs" id="tp-cx-mode-tabs" role="group" aria-label="切換檢視維度">
+        <button type="button" class="tp-cx-chip is-active" data-mode="all">四大合計堆疊</button>
+        <button type="button" class="tp-cx-chip" data-mode="msft">Microsoft</button>
+        <button type="button" class="tp-cx-chip" data-mode="amzn">Amazon</button>
+        <button type="button" class="tp-cx-chip" data-mode="googl">Alphabet</button>
+        <button type="button" class="tp-cx-chip" data-mode="meta">Meta</button>
+      </div>
+    </div>
+
+    {{- /* 互動焦點季度詳細拆解列 */ -}}
+    <div class="tp-cx-inspector" id="tp-cx-inspector" aria-live="polite"></div>
+
+    {{- /* SVG 圖表容器 */ -}}
+    <div class="tp-cx-svg-wrap" id="tp-cx-svg-wrap"></div>
+
+    <div class="tp-cx-legend" id="tp-cx-legend"></div>
+  </section>
+
+  {{- /* 專區二：四大雲端巨頭 AI 投資重點解讀 */ -}}
+  <section class="tp-cx-section" aria-label="四大雲端巨頭 AI 基礎設施重點">
+    <div class="tp-cx-sec-head">
+      <div>
+        <h2 class="tp-cx-sec-title">四大巨頭算力佈局與自研晶片主軸</h2>
+        <p class="tp-cx-sec-sub">點擊任一巨頭卡片可立即將上方圖表切換至該公司獨立季度走勢。</p>
+      </div>
+    </div>
+    <div class="tp-cx-comp-grid" id="tp-cx-comp-grid"></div>
+  </section>
+
+  {{- /* 專區三：台廠核心 AI 供應鏈景氣脈動 */ -}}
+  <section class="tp-cx-section" aria-label="台廠核心 AI 供應鏈景氣脈動">
+    <div class="tp-cx-sec-head">
+      <div>
+        <h2 class="tp-cx-sec-title">台廠核心 AI 供應鏈景氣連動</h2>
+        <p class="tp-cx-sec-sub">從北美巨頭資本支出往下對照台灣晶圓代工、先進封裝、液冷機櫃與高瓦數電源受惠節點。</p>
+      </div>
+    </div>
+    <div class="tp-cx-tw-grid" id="tp-cx-tw-grid"></div>
+  </section>
+
+  {{- /* 專區四：站內相關深度報導 */ -}}
+  <section class="tp-cx-posts-card" id="tp-cx-posts-card" hidden>
+    <div class="tp-cx-posts-head">
+      <h2>站內最新雲端算力與財報相關報導</h2>
+      <a href="/archives/">瀏覽全部歸檔 →</a>
+    </div>
+    <div class="tp-cx-posts-grid" id="tp-cx-posts-grid"></div>
+  </section>
+
+  <p class="tp-cx-disclaimer">
+    本頁季度數據係依各雲端巨頭公開財報資本支出（含融資租賃或資料中心設備購置口徑）與市場共識彙整，每季財報季後定期更新，僅供科技產業投資趨勢研究參考，不構成任何投資建議。
+  </p>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById("tp-cx");
+    if (!root) return;
+
+    var rawData = {{ $capexData | jsonify | safeJS }};
+    var DATA = typeof rawData === "string" ? JSON.parse(rawData) : (rawData || {});
+    var COMPANIES = Array.isArray(DATA.companies) ? DATA.companies : [];
+    var QUARTERS = Array.isArray(DATA.quarters) ? DATA.quarters : [];
+    var TW_PULSE = Array.isArray(DATA.twSupplyPulse) ? DATA.twSupplyPulse : [];
+
+    var rawPosts = {{ $cxPosts | jsonify | safeJS }};
+    var SITE_POSTS = typeof rawPosts === "string"
+      ? JSON.parse(rawPosts)
+      : (Array.isArray(rawPosts) ? rawPosts : []);
+
+    var metaEl = document.getElementById("tp-cx-meta");
+    var kpisEl = document.getElementById("tp-cx-kpis");
+    var inspectorEl = document.getElementById("tp-cx-inspector");
+    var svgWrapEl = document.getElementById("tp-cx-svg-wrap");
+    var legendEl = document.getElementById("tp-cx-legend");
+    var compGridEl = document.getElementById("tp-cx-comp-grid");
+    var twGridEl = document.getElementById("tp-cx-tw-grid");
+    var postsCardEl = document.getElementById("tp-cx-posts-card");
+    var postsGridEl = document.getElementById("tp-cx-posts-grid");
+    var modeBtns = Array.prototype.slice.call(root.querySelectorAll("#tp-cx-mode-tabs .tp-cx-chip"));
+
+    var TICKER_NAMES = {
+      "2330.TW": "台積電",
+      "2454.TW": "聯發科",
+      "2317.TW": "鴻海",
+      "2382.TW": "廣達",
+      "3711.TW": "日月光",
+      "2308.TW": "台達電",
+      "NVDA": "NVIDIA",
+      "AVGO": "博通"
+    };
+
+    var GLOSSARY_NAMES = {
+      "cowos": "CoWoS",
+      "hbm": "HBM",
+      "asic": "AI ASIC",
+      "cpo": "CPO 矽光子",
+      "liquid-cooling": "液冷散熱",
+      "test-time-compute": "推論算力"
+    };
+
+    var compMap = {};
+    COMPANIES.forEach(function (c) { compMap[c.id] = c; });
+
+    var currentMode = "all";
+    var activeIdx = Math.max(0, QUARTERS.length - 1);
+
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function qTotal(row) {
+      if (!row) return 0;
+      return COMPANIES.reduce(function (sum, c) { return sum + (Number(row[c.id]) || 0); }, 0);
+    }
+
+    function qValue(row, mode) {
+      if (!row) return 0;
+      return mode === "all" ? qTotal(row) : (Number(row[mode]) || 0);
+    }
+
+    function calcYoY(idx, mode) {
+      if (idx < 4 || !QUARTERS[idx] || !QUARTERS[idx - 4]) return null;
+      var cur = qValue(QUARTERS[idx], mode);
+      var prev = qValue(QUARTERS[idx - 4], mode);
+      if (prev <= 0) return null;
+      return ((cur - prev) / prev) * 100;
+    }
+
+    function fmtB(val) {
+      return "$" + Number(val || 0).toFixed(1) + "B";
+    }
+
+    function fmtYoY(pct) {
+      if (typeof pct !== "number" || !isFinite(pct)) return "尚無去年同期";
+      return "YoY " + (pct >= 0 ? "+" : "") + pct.toFixed(1) + "%";
+    }
+
+    if (metaEl) {
+      metaEl.textContent = (DATA.updatedQuarter || "季度財報追蹤") + "・追蹤 " + QUARTERS.length + " 季數據";
+    }
+
+    // 1. 渲染四大 KPI
+    function renderKpis() {
+      if (!QUARTERS.length || !kpisEl) return;
+      var latestIdx = QUARTERS.length - 1;
+      var latest = QUARTERS[latestIdx];
+      var latestSum = qTotal(latest);
+      var latestYoY = calcYoY(latestIdx, "all");
+
+      var ttmSlice = QUARTERS.slice(Math.max(0, QUARTERS.length - 4));
+      var ttmSum = ttmSlice.reduce(function (s, r) { return s + qTotal(r); }, 0);
+
+      var topComp = COMPANIES.slice().sort(function (a, b) {
+        return (Number(latest[b.id]) || 0) - (Number(latest[a.id]) || 0);
+      })[0];
+
+      var guide = DATA.annualGuidance || {};
+
+      kpisEl.innerHTML =
+        '<article class="tp-cx-kpi">' +
+          '<span class="tp-cx-kpi-lbl">' + esc(latest.q) + ' 四巨頭總支出</span>' +
+          '<strong class="tp-cx-kpi-val">' + fmtB(latestSum) + '</strong>' +
+          '<small class="tp-cx-kpi-sub is-up">' + esc(fmtYoY(latestYoY)) + '</small>' +
+        '</article>' +
+        '<article class="tp-cx-kpi">' +
+          '<span class="tp-cx-kpi-lbl">近四季滾動總額（TTM）</span>' +
+          '<strong class="tp-cx-kpi-val">' + fmtB(ttmSum) + '</strong>' +
+          '<small class="tp-cx-kpi-sub">連續四個季度累計投資規模</small>' +
+        '</article>' +
+        '<article class="tp-cx-kpi">' +
+          '<span class="tp-cx-kpi-lbl">' + esc(latest.q) + ' 單季支出榜首</span>' +
+          '<strong class="tp-cx-kpi-val">' + (topComp ? esc(topComp.short) : '--') + '</strong>' +
+          '<small class="tp-cx-kpi-sub">' + (topComp ? '單季 ' + fmtB(latest[topComp.id]) + '（占 ' + Math.round((latest[topComp.id] / latestSum) * 100) + '%）' : '--') + '</small>' +
+        '</article>' +
+        '<article class="tp-cx-kpi is-accent">' +
+          '<span class="tp-cx-kpi-lbl">' + esc(guide.year || "年度預估") + '</span>' +
+          '<strong class="tp-cx-kpi-val">$' + esc(guide.total || "--") + '</strong>' +
+          '<small class="tp-cx-kpi-sub">' + esc(guide.note || "持續擴建 AI 算力基建") + '</small>' +
+        '</article>';
+    }
+
+    // 2. 渲染焦點季度拆解面板
+    function renderInspector() {
+      var row = QUARTERS[activeIdx];
+      if (!row || !inspectorEl) return;
+
+      var val = qValue(row, currentMode);
+      var yoy = calcYoY(activeIdx, currentMode);
+      var titleText = currentMode === "all"
+        ? row.q + " 四巨頭合計"
+        : row.q + " " + (compMap[currentMode] ? compMap[currentMode].name : currentMode);
+
+      var breakdownHtml = "";
+      if (currentMode === "all") {
+        var total = qTotal(row) || 1;
+        breakdownHtml =
+          '<div class="tp-cx-ins-pills">' +
+            COMPANIES.map(function (c) {
+              var v = Number(row[c.id]) || 0;
+              var share = Math.round((v / total) * 100);
+              return (
+                '<span class="tp-cx-ins-pill">' +
+                  '<i style="background:' + esc(c.color) + '"></i>' +
+                  esc(c.short) + ' <strong>' + fmtB(v) + '</strong> <small>(' + share + '%)</small>' +
+                '</span>'
+              );
+            }).join("") +
+          '</div>';
+      } else {
+        var totalAll = qTotal(row) || 1;
+        var shareOne = Math.round((val / totalAll) * 100);
+        breakdownHtml =
+          '<div class="tp-cx-ins-pills">' +
+            '<span class="tp-cx-ins-pill">' +
+              '<i style="background:' + esc(compMap[currentMode].color) + '"></i>' +
+              '占當季四巨頭總額 <strong>' + shareOne + '%</strong>（當季合計 ' + fmtB(totalAll) + '）' +
+            '</span>' +
+          '</div>';
+      }
+
+      inspectorEl.innerHTML =
+        '<div class="tp-cx-ins-top">' +
+          '<div class="tp-cx-ins-main">' +
+            '<span class="tp-cx-ins-q">' + esc(titleText) + '</span>' +
+            '<strong class="tp-cx-ins-num">' + fmtB(val) + '</strong>' +
+            '<span class="tp-cx-ins-yoy">' + esc(fmtYoY(yoy)) + '</span>' +
+          '</div>' +
+          '<p class="tp-cx-ins-note">' + esc(row.note || "") + '</p>' +
+        '</div>' +
+        breakdownHtml;
+    }
+
+    // 3. 渲染純 SVG 互動長條圖
+    function renderChart() {
+      if (!QUARTERS.length || !svgWrapEl) return;
+
+      var W = 760, H = 264;
+      var padL = 48, padR = 16, padT = 26, padB = 34;
+      var plotW = W - padL - padR;
+      var plotH = H - padT - padB;
+
+      var vals = QUARTERS.map(function (r) { return qValue(r, currentMode); });
+      var rawMax = Math.max.apply(null, vals) || 10;
+      var stepUnit = rawMax > 80 ? 25 : (rawMax > 30 ? 10 : 5);
+      var yMax = Math.ceil((rawMax * 1.12) / stepUnit) * stepUnit;
+
+      var gridLines = "";
+      var tickCount = 4;
+      for (var t = 0; t <= tickCount; t++) {
+        var gv = (yMax / tickCount) * t;
+        var gy = padT + plotH - (gv / yMax) * plotH;
+        gridLines +=
+          '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + gy.toFixed(1) + '" class="tp-cx-gridline"/>' +
+          '<text x="' + (padL - 8) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end" class="tp-cx-axis-txt">$' + Math.round(gv) + 'B</text>';
+      }
+
+      var slotW = plotW / QUARTERS.length;
+      var barW = Math.min(54, Math.max(24, slotW * 0.56));
+      var barsSvg = "";
+
+      QUARTERS.forEach(function (row, idx) {
+        var cx = padL + slotW * idx + slotW / 2;
+        var bx = cx - barW / 2;
+        var isActive = idx === activeIdx;
+        var totalVal = qValue(row, currentMode);
+        var topY = padT + plotH - (totalVal / yMax) * plotH;
+
+        var rects = "";
+        if (currentMode === "all") {
+          var accY = padT + plotH;
+          COMPANIES.forEach(function (c, cIdx) {
+            var v = Number(row[c.id]) || 0;
+            var segH = (v / yMax) * plotH;
+            accY -= segH;
+            var isTopSeg = cIdx === COMPANIES.length - 1;
+            rects +=
+              '<rect x="' + bx.toFixed(1) + '" y="' + accY.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(0, segH - 1).toFixed(1) + '" ' +
+              'rx="' + (isTopSeg ? 4 : 1) + '" fill="' + esc(c.color) + '" class="tp-cx-seg"/>';
+          });
+        } else {
+          var comp = compMap[currentMode];
+          var barH = (totalVal / yMax) * plotH;
+          rects =
+            '<rect x="' + bx.toFixed(1) + '" y="' + topY.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(2, barH).toFixed(1) + '" ' +
+            'rx="5" fill="' + esc(comp ? comp.color : "#0284c7") + '" class="tp-cx-seg"/>';
+        }
+
+        barsSvg +=
+          '<g class="tp-cx-col' + (isActive ? ' is-active' : '') + '" data-q-idx="' + idx + '" tabindex="0" role="button" aria-label="' + esc(row.q) + ' ' + fmtB(totalVal) + '">' +
+            '<rect x="' + (padL + slotW * idx + 3).toFixed(1) + '" y="' + padT + '" width="' + (slotW - 6).toFixed(1) + '" height="' + (plotH + padB - 4) + '" rx="8" class="tp-cx-hit"/>' +
+            rects +
+            '<text x="' + cx.toFixed(1) + '" y="' + (topY - 7).toFixed(1) + '" text-anchor="middle" class="tp-cx-val-txt">' + fmtB(totalVal) + '</text>' +
+            '<text x="' + cx.toFixed(1) + '" y="' + (padT + plotH + 20) + '" text-anchor="middle" class="tp-cx-q-txt">' + esc(row.q) + '</text>' +
+          '</g>';
+      });
+
+      svgWrapEl.innerHTML =
+        '<svg class="tp-cx-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet">' +
+          gridLines +
+          barsSvg +
+        '</svg>';
+
+      if (legendEl) {
+        legendEl.innerHTML = COMPANIES.map(function (c) {
+          var isMuted = currentMode !== "all" && currentMode !== c.id;
+          return (
+            '<button type="button" class="tp-cx-leg-btn' + (isMuted ? ' is-muted' : '') + '" data-leg-id="' + esc(c.id) + '">' +
+              '<i style="background:' + esc(c.color) + '"></i>' +
+              '<span>' + esc(c.name) + '</span>' +
+            '</button>'
+          );
+        }).join("");
+      }
+
+      renderInspector();
+    }
+
+    // 4. 渲染四大巨頭投資重點卡片
+    function renderCompanies() {
+      if (!compGridEl || !QUARTERS.length) return;
+      var latestIdx = QUARTERS.length - 1;
+      var latest = QUARTERS[latestIdx];
+
+      compGridEl.innerHTML = COMPANIES.map(function (c) {
+        var val = Number(latest[c.id]) || 0;
+        var yoy = calcYoY(latestIdx, c.id);
+        var isSelected = currentMode === c.id;
+
+        var tickersHtml = (c.tickers || []).map(function (sym) {
+          return '<a class="tp-cx-link is-stock" href="/supply-chain/#' + encodeURIComponent(sym) + '">' + esc(TICKER_NAMES[sym] || sym) + '</a>';
+        }).join("");
+
+        var glHtml = (c.glossary || []).map(function (gid) {
+          return '<a class="tp-cx-link is-gl" href="/glossary/#' + encodeURIComponent(gid) + '">' + esc(GLOSSARY_NAMES[gid] || gid) + '</a>';
+        }).join("");
+
+        return (
+          '<article class="tp-cx-comp-card' + (isSelected ? ' is-selected' : '') + '" data-comp-card="' + esc(c.id) + '">' +
+            '<div class="tp-cx-comp-top">' +
+              '<div class="tp-cx-comp-title">' +
+                '<i style="background:' + esc(c.color) + '"></i>' +
+                '<h3>' + esc(c.name) + '</h3>' +
+              '</div>' +
+              '<div class="tp-cx-comp-num">' +
+                '<strong>' + fmtB(val) + '</strong>' +
+                '<span>' + esc(latest.q) + (yoy !== null ? ' · ' + fmtYoY(yoy) : '') + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<p class="tp-cx-comp-focus"><strong>算力主軸：</strong>' + esc(c.focus) + '</p>' +
+            '<p class="tp-cx-comp-guide">' + esc(c.guidance) + '</p>' +
+            '<div class="tp-cx-comp-foot">' +
+              '<div class="tp-cx-links">' + tickersHtml + glHtml + '</div>' +
+              '<button type="button" class="tp-cx-focus-btn" data-focus-comp="' + esc(c.id) + '">' + (isSelected ? '已鎖定趨勢 ✓' : '看獨立趨勢 →') + '</button>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join("");
+    }
+
+    // 5. 渲染台廠核心 AI 供應鏈景氣連動卡
+    function renderTwPulse() {
+      if (!twGridEl) return;
+      twGridEl.innerHTML = TW_PULSE.map(function (item) {
+        var glLabel = GLOSSARY_NAMES[item.glossary] || item.glossary;
+        return (
+          '<article class="tp-cx-tw-card">' +
+            '<div class="tp-cx-tw-head">' +
+              '<div>' +
+                '<h3>' + esc(item.name) + ' <small>' + esc(item.ticker) + '</small></h3>' +
+                '<span class="tp-cx-tw-role">' + esc(item.role) + '</span>' +
+              '</div>' +
+              '<span class="tp-cx-tw-status is-' + esc(item.tone || "steady") + '">' + esc(item.status) + '</span>' +
+            '</div>' +
+            '<p class="tp-cx-tw-driver">' + esc(item.driver) + '</p>' +
+            '<div class="tp-cx-tw-foot">' +
+              '<a class="tp-cx-link is-stock" href="/supply-chain/#' + encodeURIComponent(item.ticker) + '">查看供應鏈即時走勢 ↗</a>' +
+              (item.glossary ? '<a class="tp-cx-link is-gl" href="/glossary/#' + encodeURIComponent(item.glossary) + '">' + esc(glLabel) + ' ↗</a>' : '') +
+            '</div>' +
+          '</article>'
+        );
+      }).join("");
+    }
+
+    // 6. 自動比對站內最新相關報導
+    function renderRelatedPosts() {
+      var kws = ["資本支出", "capex", "資料中心", "微軟", "google", "meta", "amazon", "aws", "azure", "伺服器", "財報", "台積電", "鴻海", "廣達"];
+      var matched = [];
+      for (var i = 0; i < SITE_POSTS.length; i++) {
+        var p = SITE_POSTS[i];
+        var hay = (String(p.title || "") + " " + (Array.isArray(p.tags) ? p.tags.join(" ") : "")).toLowerCase();
+        for (var j = 0; j < kws.length; j++) {
+          if (hay.indexOf(kws[j]) !== -1) {
+            matched.push(p);
+            break;
+          }
+        }
+        if (matched.length >= 4) break;
+      }
+
+      if (!matched.length || !postsCardEl || !postsGridEl) return;
+      postsCardEl.hidden = false;
+      postsGridEl.innerHTML = matched.map(function (p) {
+        return (
+          '<a class="tp-cx-post-item" href="' + esc(p.url) + '">' +
+            '<span class="tp-cx-post-date">' + esc(p.date) + '</span>' +
+            '<strong class="tp-cx-post-title">' + esc(p.title) + '</strong>' +
+          '</a>'
+        );
+      }).join("");
+    }
+
+    function setMode(nextMode) {
+      currentMode = nextMode;
+      modeBtns.forEach(function (b) {
+        b.classList.toggle("is-active", b.getAttribute("data-mode") === currentMode);
+      });
+      renderChart();
+      renderCompanies();
+    }
+
+    modeBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setMode(btn.getAttribute("data-mode") || "all");
+      });
+    });
+
+    svgWrapEl.addEventListener("mouseover", function (e) {
+      var col = e.target.closest("[data-q-idx]");
+      if (!col) return;
+      var idx = parseInt(col.getAttribute("data-q-idx"), 10);
+      if (isFinite(idx) && idx !== activeIdx) {
+        activeIdx = idx;
+        renderChart();
+      }
+    });
+
+    svgWrapEl.addEventListener("click", function (e) {
+      var col = e.target.closest("[data-q-idx]");
+      if (!col) return;
+      var idx = parseInt(col.getAttribute("data-q-idx"), 10);
+      if (isFinite(idx)) {
+        activeIdx = idx;
+        renderChart();
+      }
+    });
+
+    legendEl.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-leg-id]");
+      if (!btn) return;
+      var id = btn.getAttribute("data-leg-id");
+      setMode(currentMode === id ? "all" : id);
+    });
+
+    compGridEl.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-focus-comp]");
+      if (!btn) return;
+      var id = btn.getAttribute("data-focus-comp");
+      setMode(currentMode === id ? "all" : id);
+      var chartEl = root.querySelector(".tp-cx-chart-section");
+      if (chartEl) chartEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    renderKpis();
+    renderChart();
+    renderCompanies();
+    renderTwPulse();
+    renderRelatedPosts();
+  })();
+</script>
+{{- end -}}

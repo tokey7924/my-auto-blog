@@ -45,7 +45,7 @@
     </div>
   </section>
 
-  {{- /* 專區 2：恐懼貪婪指數與加密貨幣即時（/market/#crypto） */ -}}
+  {{- /* 專區 2：恐懼貪婪指數與 24 大加密貨幣即時（/market/#crypto） */ -}}
   <section id="tp-mp-panel-crypto" class="tp-mp-panel" aria-label="加密貨幣即時行情與恐懼貪婪指數" hidden>
     <div id="tp-mp-fng-card" class="tp-mp-featured">
       <div class="tp-mp-skeleton">正在載入加密貨幣恐懼與貪婪指數…</div>
@@ -53,13 +53,20 @@
 
     <div class="tp-mp-kpis" id="tp-mp-crypto-kpis">
       <div class="tp-mp-kpi"><span class="tp-mp-kpi-label">24H 漲跌家數</span><strong class="tp-mp-kpi-val">--</strong></div>
-      <div class="tp-mp-kpi"><span class="tp-mp-kpi-label">追蹤 10 幣總市值</span><strong class="tp-mp-kpi-val">--</strong></div>
+      <div class="tp-mp-kpi"><span class="tp-mp-kpi-label">追蹤幣種總市值</span><strong class="tp-mp-kpi-val">--</strong></div>
       <div class="tp-mp-kpi"><span class="tp-mp-kpi-label">24H 總成交量</span><strong class="tp-mp-kpi-val">--</strong></div>
       <div class="tp-mp-kpi"><span class="tp-mp-kpi-label">24H 最強勢幣種</span><strong class="tp-mp-kpi-val">--</strong></div>
     </div>
 
+    <div class="tp-mp-subfilters" role="group" aria-label="篩選加密貨幣賽道">
+      <button type="button" class="tp-mp-crypto-chip is-active" data-cgroup="all">全部（24）</button>
+      <button type="button" class="tp-mp-crypto-chip" data-cgroup="major">主流公鏈（10）</button>
+      <button type="button" class="tp-mp-crypto-chip" data-cgroup="ai">AI 與 DePIN（8）</button>
+      <button type="button" class="tp-mp-crypto-chip" data-cgroup="defi">DeFi・RWA・L2（6）</button>
+    </div>
+
     <div class="tp-mp-grid" id="tp-mp-crypto-grid">
-      <div class="tp-mp-skeleton">正在載入加密貨幣即時報價與 7 日走勢…</div>
+      <div class="tp-mp-skeleton">正在載入 24 大加密貨幣即時報價與 7 日走勢…</div>
     </div>
   </section>
 
@@ -90,21 +97,23 @@
     var schemeBtn = document.getElementById("tp-mp-scheme");
     var refreshBtn = document.getElementById("tp-mp-refresh");
     var filterChips = Array.prototype.slice.call(root.querySelectorAll(".tp-mp-chip"));
+    var cryptoChips = Array.prototype.slice.call(root.querySelectorAll(".tp-mp-crypto-chip"));
 
     var HERO_COPY = {
       stocks: {
         eyebrow: "AI SEMICONDUCTOR & TAIEX",
         title: "AI 半導體類股與台股大盤",
-        desc: "即時追蹤台灣加權股價指數與台美 AI 半導體供應鏈 12 檔指標股，整合日內走勢、價格區間與成交量動態。"
+        desc: "即時追蹤台灣加權股價指數、費城半導體指數與台美 AI 半導體供應鏈 12 檔指標股，整合台積電 ADR 溢折價即時換算。"
       },
       crypto: {
-        eyebrow: "CRYPTO MARKET & SENTIMENT",
+        eyebrow: "CRYPTO MARKET & AI / DEPIN",
         title: "加密貨幣即時行情與市場情緒",
-        desc: "即時掌握加密貨幣恐懼與貪婪指數與 10 大主流幣種報價、7 日走勢、24H 價格區間與總市值變化。"
+        desc: "即時掌握恐懼與貪婪指數與 24 大主流公鏈、AI DePIN、DeFi 與 RWA 代表幣種報價、7 日走勢與總市值變化。"
       }
     };
 
     var currentGroup = "all";
+    var currentCryptoGroup = "all";
     var lastData = null;
 
     function esc(str) {
@@ -137,7 +146,7 @@
       });
     }
 
-    // 2. 依頂部導覽列網址 Hash（#stocks / #crypto）自動切換對應專區、標題與右上角反色
+    // 2. 依網址 Hash 自動切換對應專區與導覽列反色
     function syncNavActive(key) {
       var navLinks = document.querySelectorAll('#menu a[href*="/market"]');
       navLinks.forEach(function (a) {
@@ -162,7 +171,16 @@
 
     function applyViewFromHash() {
       var h = (window.location.hash || "").replace("#", "").toLowerCase();
-      var key = h === "crypto" ? "crypto" : "stocks";
+      var isCrypto = h === "crypto" || h === "crypto-ai" || h === "crypto-defi" || h === "crypto-major";
+      var key = isCrypto ? "crypto" : "stocks";
+
+      if (h === "crypto-ai" || h === "crypto-defi" || h === "crypto-major") {
+        currentCryptoGroup = h.replace("crypto-", "");
+        cryptoChips.forEach(function (c) {
+          c.classList.toggle("is-active", c.getAttribute("data-cgroup") === currentCryptoGroup);
+        });
+      }
+
       Object.keys(panels).forEach(function (k) {
         if (panels[k]) panels[k].hidden = k !== key;
       });
@@ -171,12 +189,13 @@
       if (titleEl) titleEl.textContent = copy.title;
       if (descEl) descEl.textContent = copy.desc;
       syncNavActive(key);
+      if (lastData && key === "crypto") renderCrypto(lastData.crypto || []);
     }
 
     applyViewFromHash();
     window.addEventListener("hashchange", applyViewFromHash);
 
-    // 3. 台股／美股子篩選
+    // 3. 類股與加密貨幣賽道子篩選
     filterChips.forEach(function (chip) {
       chip.addEventListener("click", function () {
         currentGroup = chip.getAttribute("data-group") || "all";
@@ -184,6 +203,16 @@
           c.classList.toggle("is-active", c === chip);
         });
         if (lastData) renderStocks(lastData.stocks || []);
+      });
+    });
+
+    cryptoChips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        currentCryptoGroup = chip.getAttribute("data-cgroup") || "all";
+        cryptoChips.forEach(function (c) {
+          c.classList.toggle("is-active", c === chip);
+        });
+        if (lastData) renderCrypto(lastData.crypto || []);
       });
     });
 
@@ -474,9 +503,13 @@
       }).join("");
     }
 
-    // 8. 渲染加密貨幣即時
+    // 8. 渲染 24 大加密貨幣即時（支援賽道篩選）
     function renderCrypto(list) {
-      var valid = list.filter(function (x) { return typeof x.price === "number"; });
+      var filtered = currentCryptoGroup === "all"
+        ? list
+        : list.filter(function (x) { return (x.group || "major") === currentCryptoGroup; });
+
+      var valid = filtered.filter(function (x) { return typeof x.price === "number"; });
       var up = valid.filter(function (x) { return x.changePct > 0.005; }).length;
       var down = valid.filter(function (x) { return x.changePct < -0.005; }).length;
       var totalMcap = valid.reduce(function (s, x) { return s + (x.marketCap || 0); }, 0);
@@ -490,7 +523,7 @@
             '<strong class="tp-mp-kpi-val"><span class="tp-mp-tone is-up">' + up + ' 漲</span> / <span class="tp-mp-tone is-down">' + down + ' 跌</span></strong>' +
           '</div>' +
           '<div class="tp-mp-kpi">' +
-            '<span class="tp-mp-kpi-label">追蹤 10 幣總市值</span>' +
+            '<span class="tp-mp-kpi-label">目前分類 ' + filtered.length + ' 幣總市值</span>' +
             '<strong class="tp-mp-kpi-val">' + fmtNumShort(totalMcap, "$") + '</strong>' +
           '</div>' +
           '<div class="tp-mp-kpi">' +
@@ -503,12 +536,12 @@
           '</div>';
       }
 
-      if (!list.length) {
-        cryptoGrid.innerHTML = '<div class="tp-mp-skeleton">暫無加密貨幣報價資料</div>';
+      if (!filtered.length) {
+        cryptoGrid.innerHTML = '<div class="tp-mp-skeleton">暫無符合條件的加密貨幣報價資料</div>';
         return;
       }
 
-      cryptoGrid.innerHTML = list.map(function (item, idx) {
+      cryptoGrid.innerHTML = filtered.map(function (item, idx) {
         var cls24 = dirClass(item.changePct);
         var cls7d = dirClass(item.change7d);
         var uid = "cr-" + idx + "-" + item.symbol.replace(/[^a-zA-Z0-9]/g, "");

@@ -1,0 +1,295 @@
+{{- define "main" -}}
+{{- $bcData := site.Data.blockchain_ai | default (dict) -}}
+{{- $bcPosts := slice -}}
+{{- range first 150 (where site.RegularPages "Section" "posts") -}}
+  {{- $bcPosts = $bcPosts | append (dict
+    "title" .Title
+    "url" .RelPermalink
+    "date" (.Date.Format "2006-01-02")
+    "tags" (.Params.tags | default (slice))
+  ) -}}
+{{- end -}}
+
+<div class="tp-bc-wrap" id="tp-bc" data-scheme="tw">
+  <header class="tp-bc-hero">
+    <div class="tp-bc-hero-text">
+      <span class="tp-bc-eyebrow">AI × BLOCKCHAIN &amp; WEB3 INTELLIGENCE</span>
+      <h1 class="tp-bc-title">AI 與區塊鏈應用資訊中心</h1>
+      <p class="tp-bc-desc">
+        拆解 AI 與區塊鏈交會的六大實戰賽道——從去中心化 GPU 算力（DePIN）、擁有錢包的自主 AI 代理、真人防偽憑證到 zkML 可驗證推論，一站掌握技術邏輯與代表生態即時行情。
+      </p>
+    </div>
+
+    <div class="tp-bc-actions">
+      <span class="tp-bc-meta" id="tp-bc-meta">收錄 6 大核心賽道・8 個必懂名詞</span>
+    </div>
+  </header>
+
+  {{- /* 專區一：為什麼 AI 需要區塊鏈？（三組痛點 vs 解方） */ -}}
+  <section class="tp-bc-section" aria-label="AI 與區塊鏈的三大互補邏輯">
+    <div class="tp-bc-sec-head">
+      <div>
+        <h2 class="tp-bc-sec-title">為什麼 AI 需要區塊鏈？三大結構性互補</h2>
+        <p class="tp-bc-sec-sub">AI 負責「生產力與智慧決策」，區塊鏈負責「開放算力協調、機器微支付與防偽信任層」。</p>
+      </div>
+    </div>
+    <div class="tp-bc-synergy-grid" id="tp-bc-synergy-grid"></div>
+  </section>
+
+  {{- /* 專區二：六大 AI × 區塊鏈核心應用賽道（含即時幣價連動） */ -}}
+  <section class="tp-bc-section" aria-label="AI 與區塊鏈六大應用賽道">
+    <div class="tp-bc-sec-head">
+      <div>
+        <h2 class="tp-bc-sec-title">六大 AI × 區塊鏈應用賽道與代表生態</h2>
+        <p class="tp-bc-sec-sub">卡片內代表代幣自動同步即時行情，點擊代幣可直接跳轉加密貨幣看板查看 7 日走勢。</p>
+      </div>
+
+      <div class="tp-bc-filters" id="tp-bc-filters" role="group" aria-label="篩選應用賽道">
+        <button type="button" class="tp-bc-chip is-active" data-cat="all">全部賽道（6）</button>
+        <button type="button" class="tp-bc-chip" data-cat="infra">算力儲存</button>
+        <button type="button" class="tp-bc-chip" data-cat="model">AI 模型與代理</button>
+        <button type="button" class="tp-bc-chip" data-cat="trust">防偽與 zkML</button>
+        <button type="button" class="tp-bc-chip" data-cat="finance">數據與 RWA</button>
+      </div>
+    </div>
+
+    <div class="tp-bc-track-grid" id="tp-bc-track-grid"></div>
+  </section>
+
+  {{- /* 專區三：新手必懂 AI × Web3 核心名詞速查 */ -}}
+  <section class="tp-bc-section" aria-label="AI 與區塊鏈核心名詞白話速查">
+    <div class="tp-bc-sec-head">
+      <div>
+        <h2 class="tp-bc-sec-title">AI × Web3 核心名詞白話速懂</h2>
+        <p class="tp-bc-sec-sub">快速讀懂新聞裡最常出現的去中心化算力、AI 代理金融與鏈上驗證關鍵字。</p>
+      </div>
+      <a class="tp-bc-more-link" href="/glossary/">前往完整 AI 與晶片術語百科 →</a>
+    </div>
+
+    <div class="tp-bc-concept-grid" id="tp-bc-concept-grid"></div>
+  </section>
+
+  {{- /* 專區四：站內最新區塊鏈與加密相關報導 */ -}}
+  <section class="tp-bc-posts-card" id="tp-bc-posts-card" hidden>
+    <div class="tp-bc-posts-head">
+      <h2>站內最新區塊鏈與 Web3 相關報導</h2>
+      <a href="/archives/">瀏覽全部歸檔 →</a>
+    </div>
+    <div class="tp-bc-posts-grid" id="tp-bc-posts-grid"></div>
+  </section>
+
+  <p class="tp-bc-disclaimer">
+    本頁內容係就 AI 與區塊鏈跨領域之技術架構與應用生態進行產業科普整理，所列代幣行情由本站 /api/market 每 90 秒快取同步，僅供科技趨勢研究參考，不構成任何加密資產投資建議。
+  </p>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById("tp-bc");
+    if (!root) return;
+
+    var rawData = {{ $bcData | jsonify | safeJS }};
+    var DATA = typeof rawData === "string" ? JSON.parse(rawData) : (rawData || {});
+    var SYNERGY = Array.isArray(DATA.synergy) ? DATA.synergy : [];
+    var TRACKS = Array.isArray(DATA.tracks) ? DATA.tracks : [];
+    var CONCEPTS = Array.isArray(DATA.concepts) ? DATA.concepts : [];
+
+    var rawPosts = {{ $bcPosts | jsonify | safeJS }};
+    var SITE_POSTS = typeof rawPosts === "string"
+      ? JSON.parse(rawPosts)
+      : (Array.isArray(rawPosts) ? rawPosts : []);
+
+    var synergyEl = document.getElementById("tp-bc-synergy-grid");
+    var trackEl = document.getElementById("tp-bc-track-grid");
+    var conceptEl = document.getElementById("tp-bc-concept-grid");
+    var postsCardEl = document.getElementById("tp-bc-posts-card");
+    var postsGridEl = document.getElementById("tp-bc-posts-grid");
+    var metaEl = document.getElementById("tp-bc-meta");
+    var filterBtns = Array.prototype.slice.call(root.querySelectorAll("#tp-bc-filters .tp-bc-chip"));
+
+    var currentCat = "all";
+    var cryptoMap = {};
+
+    // 同步全站紅漲綠跌配色
+    try {
+      var savedScheme = localStorage.getItem("tp_mkt_scheme");
+      if (savedScheme === "intl" || savedScheme === "tw") {
+        root.setAttribute("data-scheme", savedScheme);
+      }
+    } catch (e) {}
+
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function fmtPrice(val) {
+      if (typeof val !== "number" || !isFinite(val)) return "";
+      if (val >= 1000) return "$" + val.toLocaleString("en-US", { maximumFractionDigits: 0 });
+      if (val >= 1) return "$" + val.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return "$" + val.toLocaleString("en-US", { minimumFractionDigits: 3, maximumFractionDigits: 4 });
+    }
+
+    function dirClass(pct) {
+      if (typeof pct !== "number" || !isFinite(pct)) return "is-flat";
+      if (pct > 0.005) return "is-up";
+      if (pct < -0.005) return "is-down";
+      return "is-flat";
+    }
+
+    function fmtPct(pct) {
+      if (typeof pct !== "number" || !isFinite(pct)) return "";
+      return (pct > 0.005 ? "+" : "") + pct.toFixed(1) + "%";
+    }
+
+    // 1. 渲染三大互補卡片
+    function renderSynergy() {
+      if (!synergyEl) return;
+      synergyEl.innerHTML = SYNERGY.map(function (s, idx) {
+        return (
+          '<article class="tp-bc-syn-card">' +
+            '<div class="tp-bc-syn-num">0' + (idx + 1) + '</div>' +
+            '<div class="tp-bc-syn-pain"><span>AI 痛點</span><strong>' + esc(s.pain) + '</strong></div>' +
+            '<div class="tp-bc-syn-arrow" aria-hidden="true">↓ 區塊鏈解方</div>' +
+            '<h3 class="tp-bc-syn-sol">' + esc(s.solution) + '</h3>' +
+            '<p class="tp-bc-syn-desc">' + esc(s.desc) + '</p>' +
+          '</article>'
+        );
+      }).join("");
+    }
+
+    // 2. 渲染六大應用賽道卡片（內嵌即時幣價標籤）
+    function renderTracks() {
+      if (!trackEl) return;
+      var list = currentCat === "all"
+        ? TRACKS
+        : TRACKS.filter(function (t) { return t.category === currentCat; });
+
+      trackEl.innerHTML = list.map(function (t) {
+        var casesHtml = (t.useCases || []).map(function (c) {
+          return '<li>' + esc(c) + '</li>';
+        }).join("");
+
+        var tokensHtml = (t.tokens || []).map(function (sym) {
+          var q = cryptoMap[sym];
+          var cls = q ? dirClass(q.changePct) : "is-flat";
+          var pricePart = q && typeof q.price === "number"
+            ? ' <em>' + fmtPrice(q.price) + '</em> <b class="' + cls + '">' + fmtPct(q.changePct) + '</b>'
+            : '';
+          var hash = t.cryptoFilter ? "#" + t.cryptoFilter : "#crypto";
+          return (
+            '<a class="tp-bc-token-pill" href="/market/' + hash + '" title="前往加密貨幣行情看板">' +
+              '<span>' + esc(sym) + '</span>' + pricePart +
+            '</a>'
+          );
+        }).join("");
+
+        return (
+          '<article class="tp-bc-track-card is-' + esc(t.category) + '">' +
+            '<div class="tp-bc-track-top">' +
+              '<span class="tp-bc-cat-pill is-' + esc(t.category) + '">' + esc(t.categoryLabel) + '</span>' +
+              '<span class="tp-bc-tagline">' + esc(t.tagline) + '</span>' +
+            '</div>' +
+            '<h3 class="tp-bc-track-title">' + esc(t.title) + '</h3>' +
+            '<p class="tp-bc-track-summary">' + esc(t.summary) + '</p>' +
+            '<ul class="tp-bc-cases">' + casesHtml + '</ul>' +
+            '<div class="tp-bc-token-row">' +
+              '<span class="tp-bc-token-lbl">代表生態</span>' +
+              '<div class="tp-bc-token-list">' + tokensHtml + '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join("");
+    }
+
+    // 3. 渲染核心名詞速查
+    function renderConcepts() {
+      if (!conceptEl) return;
+      conceptEl.innerHTML = CONCEPTS.map(function (c) {
+        return (
+          '<article class="tp-bc-concept-card">' +
+            '<div class="tp-bc-concept-head">' +
+              '<strong>' + esc(c.term) + '</strong>' +
+              '<span>' + esc(c.full) + '</span>' +
+            '</div>' +
+            '<p>' + esc(c.desc) + '</p>' +
+          '</article>'
+        );
+      }).join("");
+    }
+
+    // 4. 自動掛載站內最新區塊鏈相關報導
+    function renderRelatedPosts() {
+      var kws = ["區塊鏈", "blockchain", "比特幣", "bitcoin", "以太坊", "ethereum", "加密貨幣", "crypto", "web3", "depin", "rwa", "穩定幣", "代幣", "solana", "defi"];
+      var matched = [];
+      for (var i = 0; i < SITE_POSTS.length; i++) {
+        var p = SITE_POSTS[i];
+        var hay = (String(p.title || "") + " " + (Array.isArray(p.tags) ? p.tags.join(" ") : "")).toLowerCase();
+        for (var j = 0; j < kws.length; j++) {
+          if (hay.indexOf(kws[j]) !== -1) {
+            matched.push(p);
+            break;
+          }
+        }
+        if (matched.length >= 4) break;
+      }
+
+      if (!matched.length || !postsCardEl || !postsGridEl) return;
+      postsCardEl.hidden = false;
+      postsGridEl.innerHTML = matched.map(function (p) {
+        return (
+          '<a class="tp-bc-post-item" href="' + esc(p.url) + '">' +
+            '<span class="tp-bc-post-date">' + esc(p.date) + '</span>' +
+            '<strong class="tp-bc-post-title">' + esc(p.title) + '</strong>' +
+          '</a>'
+        );
+      }).join("");
+    }
+
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        currentCat = btn.getAttribute("data-cat") || "all";
+        filterBtns.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+        renderTracks();
+      });
+    });
+
+    function ingestMarket(data) {
+      if (!data || !Array.isArray(data.crypto)) return;
+      var next = {};
+      data.crypto.forEach(function (c) {
+        if (c && c.symbol) next[c.symbol] = c;
+      });
+      cryptoMap = next;
+      if (metaEl && data.updatedAt) {
+        metaEl.textContent = "收錄 " + TRACKS.length + " 大賽道・幣價 " + data.updatedAt + " 同步";
+      }
+      renderTracks();
+    }
+
+    renderSynergy();
+    renderTracks();
+    renderConcepts();
+    renderRelatedPosts();
+
+    // 先吃本機快取秒開，再同步最新報價
+    try {
+      var cached = localStorage.getItem("tp_mp_last_data_v3");
+      if (cached) ingestMarket(JSON.parse(cached));
+    } catch (e) {}
+
+    fetch("/api/market")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (data && data.ok) {
+          ingestMarket(data);
+          try { localStorage.setItem("tp_mp_last_data_v3", JSON.stringify(data)); } catch (e) {}
+        }
+      })
+      .catch(function () {});
+  })();
+</script>
+{{- end -}}

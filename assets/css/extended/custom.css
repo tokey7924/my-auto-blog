@@ -8512,3 +8512,9 @@ article.post-entry:not(.home-info) {
     padding: 5px 8px;
   }
 }
+
+/* 可選：將第一行「待讀＋深淺色鈕」推至最右側與內容右緣對齊 */
+.nav .logo {
+  width: 100%;
+  justify-content: space-between;
+}

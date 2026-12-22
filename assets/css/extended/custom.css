@@ -6470,3 +6470,11 @@ article.post-single .post-content img.tp-zoomable:hover {
 .tp-sc-post-title {
   text-wrap: pretty;
 }
+
+/* 淺色模式微調：讓圖譜內層卡片與白底外框拉出微層次 */
+:root:not([data-theme="dark"]):not(.dark) .tp-sc-node,
+:root:not([data-theme="dark"]):not(.dark) .tp-sc-detail-market,
+:root:not([data-theme="dark"]):not(.dark) .tp-sc-post-item {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}

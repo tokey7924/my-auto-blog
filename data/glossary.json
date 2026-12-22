@@ -6,8 +6,8 @@
     "category": "semi",
     "summary": "台積電主導的 2.5D 先進封裝技術，先將運算晶片（GPU/ASIC）與高頻寬記憶體（HBM）緊密拼裝在矽中介層上，再整體封裝到載板。",
     "why": "AI 晶片算力暴增後，資料在 GPU 與記憶體間傳輸變成最大瓶頸；CoWoS 產能幾乎直接決定全球 AI 伺服器的交貨上限。",
-    "tickers": ["2330.TW", "3711.TW", "NVDA"],
-    "keywords": ["cowos", "先進封裝", "中介層", "日月光"]
+    "tickers": ["2330.TW", "3711.TW", "3131.TWO", "2449.TW", "NVDA"],
+    "keywords": ["cowos", "先進封裝", "中介層", "日月光", "弘塑"]
   },
   {
     "id": "hbm",
@@ -16,7 +16,7 @@
     "category": "semi",
     "summary": "透過矽穿孔（TSV）技術將多層 DRAM 晶片垂直堆疊的高速記憶體架構，大幅縮短資料傳輸距離並提供遠高於傳統記憶體的頻寬。",
     "why": "大型語言模型動輒數百億至數兆參數，必須把權重塞進高頻寬記憶體才能高速運算，是僅次於 GPU 本體的 AI 算力核心瓶頸。",
-    "tickers": ["MU", "NVDA", "AMD", "2330.TW"],
+    "tickers": ["000660.KS", "MU", "005930.KS", "NVDA", "AMD", "2330.TW"],
     "keywords": ["hbm", "hbm3e", "hbm4", "美光", "海力士", "記憶體"]
   },
   {
@@ -25,9 +25,9 @@
     "zh": "高數值孔徑極紫外光曝光機",
     "category": "semi",
     "summary": "ASML 打造的新世代微影設備，將鏡頭數值孔徑由 0.33 提升至 0.55，能在晶圓上一次曝光刻畫出更極細的奈米級電路。",
-    "why": "單台造價逼近 4 億美元，是邁向 2 奈米以下（如 A16、1.4 奈米）先進製程量產與縮減多重曝光步驟的關鍵門票。",
-    "tickers": ["ASML", "2330.TW"],
-    "keywords": ["high-na", "euv", "asml", "艾司摩爾", "曝光機", "光刻"]
+    "why": "單台造價逼近 4 億美元，是邁向 2 奈米以下（如 14A、A14）先進製程量產與縮減多重曝光步驟的關鍵門票。",
+    "tickers": ["ASML", "2330.TW", "INTC", "3680.TWO"],
+    "keywords": ["high-na", "euv", "asml", "艾司摩爾", "曝光機", "光刻", "家登"]
   },
   {
     "id": "gaa-2nm",
@@ -36,8 +36,8 @@
     "category": "semi",
     "summary": "取代傳統 FinFET 的新世代電晶體結構，讓閘極從四面完整包覆奈米片通道，大幅降低微縮後的漏電問題並提升能效。",
     "why": "成為 2026–2027 年旗艦手機 SoC 與次世代 AI 加速器的主戰場，並逐步結合背面供電網路（BSPDN）進一步壓低功耗。",
-    "tickers": ["2330.TW", "TSM", "2454.TW"],
-    "keywords": ["2奈米", "2nm", "gaa", "a16", "背面供電", "台積電"]
+    "tickers": ["2330.TW", "TSM", "INTC", "005930.KS", "2454.TW"],
+    "keywords": ["2奈米", "2nm", "gaa", "a16", "18a", "台積電"]
   },
   {
     "id": "cpo",
@@ -46,18 +46,98 @@
     "category": "semi",
     "summary": "把光電轉換引擎直接與交換晶片或運算晶片封裝在一起，改用光訊號取代傳統銅線完成資料中心機櫃內外的高速傳輸。",
     "why": "當單櫃傳輸速度邁向 1.6T 以上，銅線的耗電與發熱已逼近物理極限，矽光子與 CPO 被視為下一波 AI 基礎設施升級主線。",
-    "tickers": ["2330.TW", "AVGO", "NVDA"],
-    "keywords": ["cpo", "矽光子", "光通訊", "博通"]
+    "tickers": ["2330.TW", "AVGO", "MRVL", "NVDA"],
+    "keywords": ["cpo", "矽光子", "光通訊", "博通", "邁威爾"]
+  },
+  {
+    "id": "bspdn",
+    "term": "BSPDN",
+    "zh": "背面供電網路",
+    "category": "semi",
+    "summary": "Backside Power Delivery Network。將原本擠在晶圓正面的電力輸送線路移至晶圓背面，讓正面空間專心負責高速訊號繞線。",
+    "why": "可顯著降低電壓降（IR Drop）並提升邏輯密度與電源效率，是台積電 A16（Super Power Rail）與 Intel 18A（PowerVia）決勝 AI 晶片的核心技術。",
+    "tickers": ["2330.TW", "INTC", "AMAT", "005930.KS"],
+    "keywords": ["bspdn", "背面供電", "a16", "powervia", "super power rail"]
+  },
+  {
+    "id": "soic",
+    "term": "SoIC",
+    "zh": "系統整合晶片 3D 堆疊封裝",
+    "category": "semi",
+    "summary": "台積電的無凸塊 3D 混合鍵合（Hybrid Bonding）封裝技術，可將多顆不同製程的功能晶片垂直堆疊直接連通，大幅縮小體積與互連延遲。",
+    "why": "當 2.5D 平面封裝面積逼近光罩極限，SoIC 能把快取、邏輯與記憶體立體整合，已是高階 CPU 與次世代 AI 晶片演進方向。",
+    "tickers": ["2330.TW", "AMD", "3131.TWO", "3711.TW"],
+    "keywords": ["soic", "3d 封裝", "混合鍵合", "hybrid bonding", "先進封裝"]
+  },
+  {
+    "id": "foplp",
+    "term": "FOPLP",
+    "zh": "扇出型面板級封裝",
+    "category": "semi",
+    "summary": "Fan-Out Panel Level Packaging。改用大型矩形玻璃或有機面板取代圓形晶圓進行封裝，可大幅提升有效面積利用率並同時封裝更多顆大型晶片。",
+    "why": "AI GPU 尺寸越來越大導致 12 吋圓形晶圓邊緣浪費嚴重，面板級封裝被視為中長期突破 CoWoS 產能與成本天花板的關鍵技術。",
+    "tickers": ["2330.TW", "3711.TW", "3131.TWO"],
+    "keywords": ["foplp", "面板級封裝", "玻璃基板", "先進封裝"]
+  },
+  {
+    "id": "chiplet",
+    "term": "Chiplet",
+    "zh": "小晶片模組化架構",
+    "category": "semi",
+    "summary": "將單一顆超大面積晶片拆分成多個較小的運算、I/O 與快取裸晶，依需求選擇不同奈米製程製造後再透過先進封裝組合成完整處理器。",
+    "why": "單顆巨型晶片面積越大良率越低；改採 Chiplet 既能避開光罩尺寸限制，又能把非核心電路留在成熟製程以大幅節省成本。",
+    "tickers": ["AMD", "NVDA", "2330.TW", "AVGO", "INTC"],
+    "keywords": ["chiplet", "小晶片", "裸晶", "uci-e", "先進封裝"]
+  },
+  {
+    "id": "tsv",
+    "term": "TSV",
+    "zh": "矽穿孔垂直互連技術",
+    "category": "semi",
+    "summary": "Through-Silicon Via。在極薄的矽晶圓內部直接蝕刻出微米級垂直孔洞並填入金屬銅，讓上下堆疊的多層晶片能像電梯般直線傳輸訊號。",
+    "why": "HBM 記憶體從 8 層堆疊邁向 12 層、16 層，每一層的垂直連通都仰賴高深寬比 TSV 蝕刻與電鍍，直接帶動設備與材料需求。",
+    "tickers": ["LRCX", "AMAT", "000660.KS", "MU", "2330.TW"],
+    "keywords": ["tsv", "矽穿孔", "蝕刻", "科林", "hbm"]
+  },
+  {
+    "id": "abf-substrate",
+    "term": "ABF Substrate",
+    "zh": "ABF 高階晶片載板",
+    "category": "semi",
+    "summary": "採用味之素堆積膜（Ajinomoto Build-up Film）製成的高密度多層 IC 載板，負責將奈米級運算晶片與外部主機板之間的數千條高速線路與大電流接腳完美銜接。",
+    "why": "旗艦 AI GPU 與雲端 ASIC 動輒需要 16 至 20 層以上的大面積高階 ABF 載板，層數倍增與良率門檻使高階載板長期扮演關鍵角色。",
+    "tickers": ["3037.TW", "NVDA", "AMD", "AVGO"],
+    "keywords": ["abf", "載板", "欣興", "封裝載板"]
+  },
+  {
+    "id": "mr-muf",
+    "term": "MR-MUF",
+    "zh": "批量迴流模製底部填充",
+    "category": "semi",
+    "summary": "Mass Reflow Molded Underfill。SK 海力士主導的 HBM 封裝工藝，先堆疊多層 DRAM 晶片一次加熱焊接，再注入高導熱液態環氧樹脂填充縫隙。",
+    "why": "相較傳統逐層熱壓封裝，MR-MUF 散熱效率更高且良率表現優異，是 SK 海力士穩居全球 HBM 龍頭並拿下旗艦 GPU 主力訂單的技術護城河。",
+    "tickers": ["000660.KS", "NVDA", "2330.TW"],
+    "keywords": ["mr-muf", "海力士", "hbm", "封裝", "散熱"]
+  },
+  {
+    "id": "tape-out",
+    "term": "Tape-out",
+    "zh": "晶片流片・設計定案",
+    "category": "semi",
+    "summary": "IC 設計公司完成電路設計、模擬與驗證後，將最終藍圖檔案（GDSII）交付給晶圓代工廠製作光罩並試產首批樣品晶片的重要里程碑。",
+    "why": "先進 3nm / 2nm 單次流片光罩與工程費動輒數千萬美元，流片進度往往直接預告新世代 AI 晶片距離正式量產還有 2 至 3 個季度。",
+    "tickers": ["SNPS", "2330.TW", "3661.TW", "3443.TW"],
+    "keywords": ["tape-out", "流片", "eda", "新思", "世芯", "創意"]
   },
   {
     "id": "asic",
     "term": "AI ASIC",
     "zh": "客製化專用積體電路",
     "category": "hw",
-    "summary": "針對單一雲端巨頭特定 AI 模型與推論場景量身訂做的專屬晶片（如 Google TPU、AWS Trainium），捨棄通用功能以換取極致能效比。",
-    "why": "為了降低對單一 GPU 供應商的依賴與長期電費成本，各大雲端巨頭（CSP）正加速擴大自研 ASIC 佈局。",
-    "tickers": ["AVGO", "2454.TW", "2330.TW"],
-    "keywords": ["asic", "客製化晶片", "tpu", "博通", "聯發科"]
+    "summary": "針對單一雲端巨頭特定 AI 模型與推論場景量身訂做的專屬晶片（如 Google TPU、AWS Trainium、Meta MTIA），捨棄通用功能以換取極致能效比。",
+    "why": "為了降低對單一 GPU 供應商的依賴與長期電費成本，各大雲端巨頭（CSP）正加速擴大自研 ASIC 佈局，帶動設計服務廠長線成長。",
+    "tickers": ["AVGO", "MRVL", "2454.TW", "3661.TW", "3443.TW", "2330.TW"],
+    "keywords": ["asic", "客製化晶片", "tpu", "trainium", "博通", "聯發科", "世芯", "創意"]
   },
   {
     "id": "liquid-cooling",
@@ -65,9 +145,9 @@
     "zh": "AI 伺服器液冷散熱",
     "category": "hw",
     "summary": "利用冷卻液直接流經晶片水冷板（Direct-to-Chip）或將整台伺服器浸入絕緣液體（浸沒式）的高效散熱架構。",
-    "why": "新一代旗艦 AI 機櫃功耗動輒突破 100kW，傳統氣冷風扇已無法負荷，液冷與高瓦數電源正式從選配變標配。",
-    "tickers": ["2308.TW", "2317.TW", "2382.TW", "NVDA"],
-    "keywords": ["液冷", "水冷", "散熱", "台達電", "gb200", "gb300"]
+    "why": "新一代旗艦 AI 機櫃功耗動輒突破 100kW，傳統氣冷風扇已無法負荷，水冷板、分歧管與高瓦數電源正式從選配變標配。",
+    "tickers": ["2308.TW", "3017.TW", "3324.TWO", "VRT", "2317.TW", "2382.TW"],
+    "keywords": ["液冷", "水冷", "散熱", "台達電", "奇鋐", "雙鴻", "gb200", "gb300"]
   },
   {
     "id": "npu",
@@ -76,8 +156,88 @@
     "category": "hw",
     "summary": "專為手機、筆電等終端裝置內建的低功耗 AI 加速晶片，專門處理矩陣乘法與本機推論運算，不必事事連回雲端。",
     "why": "推動 AI PC 與 AI 手機落地的核心硬體，兼顧即時回應速度、離線可用性與個人資料隱私保護。",
-    "tickers": ["2454.TW", "AMD", "2330.TW"],
+    "tickers": ["2454.TW", "AMD", "ARM", "INTC", "2330.TW"],
     "keywords": ["npu", "ai pc", "邊緣 ai", "端側", "聯發科"]
+  },
+  {
+    "id": "fp4-fp8",
+    "term": "FP4 / FP8",
+    "zh": "低精度 AI 浮點算力格式",
+    "category": "hw",
+    "summary": "專為深度學習打造的 4 位元與 8 位元超低精度浮點數格式；相較傳統 FP16/FP32，能在幾乎不影響語言模型表現的前提下大幅縮減資料位寬。",
+    "why": "NVIDIA Blackwell、Rubin 與 AMD MI355X 皆導入原生 FP4 硬體加速，讓同一顆晶片推論吞吐量翻倍、顯著壓低每個 Token 的電費與硬體成本。",
+    "tickers": ["NVDA", "AMD", "AVGO"],
+    "keywords": ["fp4", "fp8", "算力", "pflops", "blackwell", "量化"]
+  },
+  {
+    "id": "nvlink-serdes",
+    "term": "NVLink / SerDes",
+    "zh": "高速晶片互連與串並轉換",
+    "category": "hw",
+    "summary": "NVLink 是 NVIDIA 讓數十顆 GPU 像單一巨型晶片般共享記憶體的超高速互連通道；SerDes 則是所有高速晶片間收發大量序列資料的底層關鍵介面電路。",
+    "why": "大模型訓練需要跨機櫃同步數千億參數，互連頻寬決定整座 AI 叢集的實際算力利用率，也是高階 ASIC 廠最核心的技術門檻之一。",
+    "tickers": ["NVDA", "AVGO", "MRVL", "2454.TW", "SNPS"],
+    "keywords": ["nvlink", "serdes", "互連", "頻寬", "機櫃"]
+  },
+  {
+    "id": "bmc",
+    "term": "BMC",
+    "zh": "伺服器遠端管理晶片",
+    "category": "hw",
+    "summary": "Baseboard Management Controller。內建於每台伺服器主機板與機櫃中的獨立微控制器，即使主系統當機也能遠端監控溫度、電壓、散熱風扇與重啟維護。",
+    "why": "AI 伺服器造價極高且架構複雜，單座旗艦液冷機櫃搭載的 BMC 數量較傳統伺服器倍增，成為觀察全球伺服器出貨景氣的關鍵風向球。",
+    "tickers": ["5274.TWO", "2317.TW", "2382.TW", "6669.TW"],
+    "keywords": ["bmc", "信驊", "遠端管理", "伺服器晶片"]
+  },
+  {
+    "id": "bbu",
+    "term": "BBU",
+    "zh": "伺服器備援電池模組",
+    "category": "hw",
+    "summary": "Battery Backup Unit。直接配置在 AI 伺服器機櫃內部的高功率鋰電池備援模組，當電網瞬間斷電或電壓驟降時能毫秒級接手供電，確保運算資料安全寫入不中斷。",
+    "why": "高耗能 AI 機櫃一旦瞬間斷電將造成龐大訓練進度與硬體損失，BBU 正從傳統集中式 UPS 走向機櫃內標配，成為 AI 電源新藍海。",
+    "tickers": ["2308.TW", "VRT", "2317.TW"],
+    "keywords": ["bbu", "備援電池", "ups", "電源", "台達電"]
+  },
+  {
+    "id": "cdu",
+    "term": "CDU",
+    "zh": "液冷冷卻液分配單元",
+    "category": "hw",
+    "summary": "Coolant Distribution Unit。AI 液冷散熱系統的心臟，負責精準控制冷卻液流量、壓力、過濾雜質並透過熱交換器將晶片帶出的高溫廢熱排離機櫃。",
+    "why": "隨單櫃功耗跨過百千瓦大關，CDU 具備高度客製化與防漏水驗證門檻，單價與毛利遠高於傳統氣冷風扇，是液冷供應鏈含金量最高的環節之一。",
+    "tickers": ["2308.TW", "3017.TW", "3324.TWO", "VRT"],
+    "keywords": ["cdu", "液冷", "冷卻液", "散熱", "奇鋐", "雙鴻", "台達電"]
+  },
+  {
+    "id": "optical-transceiver",
+    "term": "800G / 1.6T Optical",
+    "zh": "超高速光收發模組",
+    "category": "hw",
+    "summary": "安裝在資料中心交換器與伺服器網卡上的光電轉換模組，負責把晶片輸出的電訊號轉為雷射光脈衝，經由光纖以每秒 800Gbps 至 1.6Tbps 速度跨機櫃傳輸。",
+    "why": "數萬顆 GPU 組成超大 AI 訓練叢集時，交換器與高速光模組用量呈指數級放大，是 CPO 全面普及前資料中心升級最快的高成長賽道。",
+    "tickers": ["2345.TW", "ANET", "MRVL", "AVGO"],
+    "keywords": ["800g", "1.6t", "光模組", "交換器", "智邦", "arista", "乙太網"]
+  },
+  {
+    "id": "hyperscaler-capex",
+    "term": "Hyperscaler / CapEx",
+    "zh": "超大規模雲端巨頭與資本支出",
+    "category": "hw",
+    "summary": "Hyperscaler 指 Microsoft、Amazon、Alphabet、Meta 等具備全球超大資料中心規模的科技巨頭；CapEx 則是其每季購買 AI 晶片、伺服器機櫃與興建機房的資本支出。",
+    "why": "北美四大巨頭單季資本支出合計已站上千億美元級距，其財報對未來資本支出的上修或下修，幾乎直接牽動整條台美 AI 半導體供應鏈股價。",
+    "tickers": ["MSFT", "AMZN", "GOOGL", "META", "2330.TW", "NVDA"],
+    "keywords": ["capex", "資本支出", "雲端巨頭", "csp", "hyperscaler", "資料中心"]
+  },
+  {
+    "id": "pue",
+    "term": "PUE",
+    "zh": "資料中心電力使用效率",
+    "category": "hw",
+    "summary": "Power Usage Effectiveness。計算方式為「整座資料中心總耗電量 ÷ IT 運算設備耗電量」，理想值為 1.0，數值越接近 1 代表花在冷氣散熱與配電損耗上的浪費越少。",
+    "why": "在各國嚴格限制機房碳排與電力配額的背景下，導入液冷散熱與高效率電源將 PUE 壓低至 1.1 以下，已成為新世代 AI 資料中心獲准興建的必備條件。",
+    "tickers": ["2308.TW", "VRT", "3017.TW", "MSFT", "AMZN"],
+    "keywords": ["pue", "電力", "能耗", "綠能", "液冷", "資料中心"]
   },
   {
     "id": "agentic-ai",
@@ -86,7 +246,7 @@
     "category": "ai",
     "summary": "不只被動回答問題，而是能自主拆解複雜目標、規劃步驟、呼叫外部工具與 API、並在出錯時自我修正直到完成任務的 AI 系統。",
     "why": "AI 應用正從「聊天對話框」跨入「自主執行工作流」階段，重塑寫程式、客服、資料分析與企業自動化軟體版圖。",
-    "tickers": ["NVDA", "AVGO"],
+    "tickers": ["NVDA", "MSFT", "GOOGL", "META"],
     "keywords": ["agent", "ai 代理", "代理", "自動化", "工作流"]
   },
   {
@@ -96,7 +256,7 @@
     "category": "ai",
     "summary": "由 Anthropic 提出並獲業界廣泛採納的開放標準（Model Context Protocol），用來統一 AI 模型與本地檔案、資料庫及外部工具之間的連接介面。",
     "why": "如同 AI 界的 USB-C 介面，開發者只需實作一次協議，就能讓不同模型安全且標準化地讀取並操作外部系統。",
-    "tickers": [],
+    "tickers": ["MSFT", "GOOGL", "AMZN"],
     "keywords": ["mcp", "anthropic", "claude", "協議", "工具"]
   },
   {
@@ -106,7 +266,7 @@
     "category": "ai",
     "summary": "將大型模型拆分為多個擅長不同領域的子網路（專家），每次回答問題時僅由路由器動態喚醒其中少數幾個專家參與運算。",
     "why": "讓模型能維持龐大總參數量與高智商，同時將每次推論的實際算力消耗與 API 成本大幅壓低，成為前沿大模型主流設計。",
-    "tickers": ["NVDA", "AMD"],
+    "tickers": ["NVDA", "AMD", "GOOGL"],
     "keywords": ["moe", "混合專家", "參數", "模型架構", "推論"]
   },
   {
@@ -116,7 +276,7 @@
     "category": "ai",
     "summary": "在大型語言模型產生答案前，先從外部最新資料庫或企業文件檢索相關段落，再將資料作為參考依據交給模型整合輸出。",
     "why": "能有效減少模型一本正經胡說八道（幻覺），並在不重新訓練模型的情況下，即時注入最新資訊與內部專有知識。",
-    "tickers": [],
+    "tickers": ["MSFT", "AMZN", "GOOGL"],
     "keywords": ["rag", "檢索", "向量資料庫", "幻覺", "知識庫"]
   },
   {
@@ -126,7 +286,7 @@
     "category": "ai",
     "summary": "在模型回答問題的當下（而非只在訓練階段）投入更多運算資源，讓 AI 進行多步思考、驗證與自我反思以提升解題準確率。",
     "why": "開闢了預訓練規模定律之外的新成長曲線，使數學、程式與科研推理能力大躍進，也讓推論端算力需求持續暴增。",
-    "tickers": ["NVDA", "AMD", "AVGO"],
+    "tickers": ["NVDA", "AMD", "AVGO", "GOOGL"],
     "keywords": ["推理模型", "推論", "thinking", "算力", "openai"]
   },
   {
@@ -136,8 +296,68 @@
     "category": "ai",
     "summary": "將模型原本高精度的浮點數權重（如 FP16）壓縮轉換為較低位元格式（如 FP8、INT4），大幅縮小模型體積與記憶體頻寬需求。",
     "why": "讓原本需要整排機房才能跑的大模型，得以在消費級顯卡、筆電甚至手機上以極小精度損失高速運作。",
-    "tickers": ["NVDA", "2454.TW"],
+    "tickers": ["NVDA", "2454.TW", "AMD"],
     "keywords": ["量化", "fp8", "int4", "本機模型", "地端", "顯卡"]
+  },
+  {
+    "id": "distillation",
+    "term": "Model Distillation",
+    "zh": "模型知識蒸餾",
+    "category": "ai",
+    "summary": "用龐大且昂貴的旗艦「教師模型」生成高品質推理過程與答案，來訓練體積更小、速度更快的「學生模型」，將高階智慧濃縮進輕量參數中。",
+    "why": "大幅壓低企業部署高效能 AI 的門檻與 API 單價，讓開源小模型在特定任務上也能逼近頂級閉源模型的水準。",
+    "tickers": ["META", "GOOGL", "MSFT"],
+    "keywords": ["蒸餾", "distillation", "開源模型", "小模型", "deepseek"]
+  },
+  {
+    "id": "kv-cache",
+    "term": "KV Cache",
+    "zh": "鍵值快取推論加速",
+    "category": "ai",
+    "summary": "大型語言模型逐字生成回覆時，把先前已經算過的上下文注意力向量（Key 與 Value）暫存在高頻寬記憶體中重複利用，避免每生成一個字就從頭重算。",
+    "why": "當對話長度邁向數十萬至百萬 Token，KV Cache 佔用的記憶體容量暴增，直接推動 AI 晶片需要更大容量的 HBM 與更快的記憶體頻寬。",
+    "tickers": ["NVDA", "000660.KS", "MU", "AMD"],
+    "keywords": ["kv cache", "推論加速", "hbm", "記憶體頻寬", "上下文"]
+  },
+  {
+    "id": "context-window",
+    "term": "Context Window",
+    "zh": "上下文視窗長度",
+    "category": "ai",
+    "summary": "AI 模型在單次對話或請求中能夠同時「記住並閱讀」的總字詞容量（以 Token 計算），涵蓋系統指令、上傳文件、整份程式碼庫與歷史對話紀錄。",
+    "why": "百萬級超長上下文讓模型能一口氣研讀整本財報、大型軟體專案或數小時影片而不遺忘細節，是評估大模型實戰生產力的重要指標。",
+    "tickers": ["GOOGL", "MSFT", "NVDA"],
+    "keywords": ["context window", "上下文", "token", "長文本", "gemini"]
+  },
+  {
+    "id": "rlvr",
+    "term": "RLVR",
+    "zh": "可驗證獎勵強化學習",
+    "category": "ai",
+    "summary": "Reinforcement Learning with Verifiable Rewards。在數學解題、寫程式跑測試案例等「答案可客觀驗證對錯」的領域，讓模型透過大量試錯與自動評分自我進化出深度思考能力。",
+    "why": "擺脫過度仰賴昂貴人工標註的瓶頸，成為推動現代推理模型在程式競賽、資安除錯與科學研究屢破紀錄的核心後訓練方法。",
+    "tickers": ["NVDA", "GOOGL", "MSFT", "META"],
+    "keywords": ["rlvr", "強化學習", "後訓練", "推理模型", "程式"]
+  },
+  {
+    "id": "world-model",
+    "term": "World Model",
+    "zh": "世界模型與物理 AI",
+    "category": "ai",
+    "summary": "能理解三維空間幾何、重力、光影與因果物理規律的次世代 AI 模型，可在內部模擬真實世界隨時間與動作演變的結果，而不只是預測下一個文字。",
+    "why": "是自駕車、人形機器人與工業自動化跨越真實物理環境門檻的關鍵大腦，開啟軟體 AI 走向「實體 AI（Physical AI）」的新戰場。",
+    "tickers": ["NVDA", "GOOGL", "META", "2317.TW"],
+    "keywords": ["world model", "世界模型", "物理 ai", "機器人", "自駕車"]
+  },
+  {
+    "id": "multimodal",
+    "term": "Multimodal AI",
+    "zh": "原生多模態模型",
+    "category": "ai",
+    "summary": "在單一統一神經網路架構內，原生同時理解並生成文字、圖片、語音、即時視訊與 3D 結構，無須像早期系統般把語音轉文字再拼接獨立視覺模型。",
+    "why": "大幅降低即時語音對話與視覺辨識延遲，讓 AI 助理能透過鏡頭與螢幕即時「看見並聽懂」用戶情境，引爆穿戴裝置與互動應用創新。",
+    "tickers": ["GOOGL", "MSFT", "META", "2454.TW"],
+    "keywords": ["多模態", "multimodal", "語音", "視覺", "影片生成"]
   },
   {
     "id": "rwa",
@@ -147,7 +367,7 @@
     "summary": "將美國公債、貨幣基金、黃金或不動產等傳統金融資產，透過合規架構映射到區塊鏈上發行與全天候結算。",
     "why": "成為傳統大型資管機構進場鏈上金融的核心橋梁，將穩健的實體收益導入 24 小時運作的數位資產市場。",
     "tickers": [],
-    "keywords": ["rwa", "代幣化", "美債", "chainlink", "加密貨幣"]
+    "keywords": ["rwa", "代幣化", "美債", "chainlink", "ondo", "加密貨幣"]
   },
   {
     "id": "layer2-rollup",
@@ -155,9 +375,9 @@
     "zh": "區塊鏈二層擴容網路",
     "category": "crypto",
     "summary": "架設在以太坊等主鏈之上的高速執行層，先將大量交易在鏈下打包壓縮，再把驗證證明寫回主鏈以繼承其安全性。",
-    "why": "大幅降低手續費並提升每秒交易吞吐量，是鏈上應用走向日常支付與大規模消費級應用的基礎工程。",
+    "why": "大幅降低手續費並提升每秒交易吞吐量，是高頻 AI 微支付與大規模消費級鏈上應用的基礎工程。",
     "tickers": [],
-    "keywords": ["layer 2", "l2", "rollup", "以太坊", "eth"]
+    "keywords": ["layer 2", "l2", "rollup", "arbitrum", "以太坊", "eth"]
   },
   {
     "id": "depin",
@@ -167,7 +387,7 @@
     "summary": "運用代幣激勵機制，號召全球散戶與業者貢獻閒置 GPU 算力、儲存空間、頻寬或感測器，共同組成分散式硬體網路。",
     "why": "在 AI 算力短缺與雲端費用高漲背景下，探索透過群眾協作建立低門檻分散式算力與資料網路的新模式。",
     "tickers": [],
-    "keywords": ["depin", "去中心化", "算力網路", "solana", "near"]
+    "keywords": ["depin", "去中心化", "算力網路", "render", "akash", "solana", "near"]
   },
   {
     "id": "stablecoin",
@@ -175,8 +395,68 @@
     "zh": "美元穩定幣",
     "category": "crypto",
     "summary": "與美元等法定貨幣維持 1:1 價值錨定的加密資產（如 USDT、USDC），多以現金與短期美國國債作為儲備支撐。",
-    "why": "不僅是加密市場最主要的交易計價與避險工具，也因跨境轉帳秒級結算與低手續費，成為全球企業支付新通道。",
+    "why": "不僅是加密市場最主要的交易計價與避險工具，也因跨境秒級結算與極低手續費，成為企業支付與自主 AI 代理微支付的首選通道。",
     "tickers": [],
     "keywords": ["穩定幣", "usdt", "usdc", "加密貨幣", "支付"]
+  },
+  {
+    "id": "defai",
+    "term": "DeFAI",
+    "zh": "AI 代理驅動去中心化金融",
+    "category": "crypto",
+    "summary": "將自主 AI 代理（AI Agents）與鏈上智能合約及錢包權限結合，讓用戶以自然語言下達目標，由 AI 自動跨鏈尋找最佳流動性、換幣、質押與監控風控。",
+    "why": "大幅消除普通人操作助記詞、跨鏈橋與複雜協議的門檻，同時讓機器與機器之間（M2M）實現 24 小時無人值守的自動結算。",
+    "tickers": [],
+    "keywords": ["defai", "ai agent", "defi", "區塊鏈", "fet", "near"]
+  },
+  {
+    "id": "zkml",
+    "term": "zkML",
+    "zh": "零知識機器學習",
+    "category": "crypto",
+    "summary": "Zero-Knowledge Machine Learning。結合零知識密碼學與 AI 推論，讓運算方在不公開敏感資料與核心模型權重的前提下，向鏈上合約證明「輸出結果確實依指定模型正確計算」。",
+    "why": "解決雲端閉源 AI 黑箱信任與隱私合規兩大難題，讓醫療、金融風控與高價值鏈上 AI 代理的推論過程具備可稽核的數學保證。",
+    "tickers": [],
+    "keywords": ["zkml", "零知識證明", "zk", "隱私", "可驗證推論", "區塊鏈"]
+  },
+  {
+    "id": "oracle",
+    "term": "Blockchain Oracle",
+    "zh": "區塊鏈預言機",
+    "category": "crypto",
+    "summary": "連結封閉區塊鏈與外部真實世界的去中心化資料橋樑，透過多節點共識與加密驗證，把股價、匯率、利率或現實事件安全餵送給鏈上智能合約。",
+    "why": "區塊鏈本身無法直接上網抓取數據；從 DeFi 清算、RWA 淨值同步到 AI 代理觸發外部條件，全都仰賴預言機作為可信資料神經系統。",
+    "tickers": [],
+    "keywords": ["預言機", "oracle", "chainlink", "link", "rwa", "defi"]
+  },
+  {
+    "id": "proof-of-humanity",
+    "term": "Proof of Humanity",
+    "zh": "AI 時代真人身份憑證",
+    "category": "crypto",
+    "summary": "結合生物特徵雜湊與零知識密碼學的鏈上身份驗證機制，讓使用者能在不揭露真實姓名與隱私的前提下，向網路服務證明自己是獨一無二的真實人類。",
+    "why": "隨生成式 AI 能低成本批量偽造逼真社群帳號與深偽影音，傳統驗證碼逐漸失效，隱私防偽真人憑證成為對抗機器人與假帳號的新防線。",
+    "tickers": [],
+    "keywords": ["真人驗證", "proof of humanity", "worldcoin", "wld", "深偽", "deepfake"]
+  },
+  {
+    "id": "chain-abstraction",
+    "term": "Chain Abstraction",
+    "zh": "鏈抽象無感跨鏈",
+    "category": "crypto",
+    "summary": "將底層不同區塊鏈之間的跨鏈橋、Gas 手續費代幣切換與多錢包簽章複雜度全數封裝隱藏，讓終端用戶只需維護單一帳戶即可流暢使用跨鏈應用。",
+    "why": "就像上網不必理解底層 TCP/IP 協議一樣，鏈抽象消除 Web3 碎片化體驗，被視為區塊鏈與鏈上 AI 服務邁向億級日常用戶的必經關卡。",
+    "tickers": [],
+    "keywords": ["鏈抽象", "chain abstraction", "跨鏈", "near", "web3"]
+  },
+  {
+    "id": "staking-restaking",
+    "term": "Staking / Restaking",
+    "zh": "質押與再質押安全共享",
+    "category": "crypto",
+    "summary": "Staking 是將原生代幣鎖定至權益證明（PoS）公鏈以維護帳本安全並賺取收益；Restaking 則將已質押的資產進一步重複授權，為預言機、跨鏈橋與 AI 驗證網路提供共享經濟安全。",
+    "why": "讓新興去中心化 AI 驗證層與基礎設施協議不必從零建立龐大節點群，就能直接借用以太坊等主網級別的資產安全性。",
+    "tickers": [],
+    "keywords": ["staking", "restaking", "質押", "再質押", "pos", "以太坊"]
   }
 ]

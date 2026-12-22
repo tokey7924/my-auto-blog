@@ -1,5 +1,5 @@
 const CACHE_TTL_SECONDS = 90;
-const CACHE_KEY_URL = "https://techpulsetw.com/__internal_cache/api-market-v3";
+const CACHE_KEY_URL = "https://techpulsetw.com/__internal_cache/api-market-v4";
 
 const BROWSER_UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
@@ -154,6 +154,38 @@ async function fetchTaiex() {
     low52: q ? q.low52 : null,
     state: q ? q.state : "",
     sparkline: q ? q.sparkline : [],
+  };
+}
+
+async function fetchSox() {
+  const q = await fetchYahooQuote("^SOX");
+  return {
+    symbol: "^SOX",
+    label: "費城半導體指數",
+    url: "https://finance.yahoo.com/quote/%5ESOX/",
+    price: q ? q.price : null,
+    prevClose: q ? q.prevClose : null,
+    change: q ? q.change : null,
+    changePct: q ? q.changePct : null,
+    dayHigh: q ? q.dayHigh : null,
+    dayLow: q ? q.dayLow : null,
+    high52: q ? q.high52 : null,
+    low52: q ? q.low52 : null,
+    state: q ? q.state : "",
+    sparkline: q ? q.sparkline : [],
+  };
+}
+
+async function fetchUsdTwd() {
+  const q = await fetchYahooQuote("TWD=X");
+  return {
+    symbol: "TWD=X",
+    label: "美元／新台幣",
+    price: q ? q.price : null,
+    prevClose: q ? q.prevClose : null,
+    change: q ? q.change : null,
+    changePct: q ? q.changePct : null,
+    state: q ? q.state : "",
   };
 }
 
@@ -364,8 +396,10 @@ export async function onRequestGet({ waitUntil }) {
     }
   } catch (_) {}
 
-  const [taiex, stocks, cryptoRes, fearGreed] = await Promise.all([
+  const [taiex, sox, usdtwd, stocks, cryptoRes, fearGreed] = await Promise.all([
     fetchTaiex(),
+    fetchSox(),
+    fetchUsdTwd(),
     fetchAllStocks(),
     fetchAllCrypto(),
     fetchFearGreed(),
@@ -373,6 +407,7 @@ export async function onRequestGet({ waitUntil }) {
 
   const hasData =
     (taiex && taiex.price !== null) ||
+    (sox && sox.price !== null) ||
     stocks.some((s) => s.price !== null) ||
     cryptoRes.items.some((c) => c.price !== null);
 
@@ -381,6 +416,8 @@ export async function onRequestGet({ waitUntil }) {
     updatedAt: getTaipeiTimeString(),
     cryptoSource: cryptoRes.source,
     taiex,
+    sox,
+    usdtwd,
     fearGreed,
     stocks,
     crypto: cryptoRes.items,

@@ -1,0 +1,106 @@
+{
+  "updatedQuarter": "2026 Q3 財報季基準",
+  "annualGuidance": {
+    "year": "2026 全年預估",
+    "total": "385B+",
+    "note": "四大 CSP 持續上修 AI 資料中心與自研晶片基礎設施預算"
+  },
+  "companies": [
+    {
+      "id": "msft",
+      "name": "Microsoft 微軟",
+      "short": "Microsoft",
+      "color": "#0284c7",
+      "focus": "Azure AI 機房擴建、OpenAI 算力叢集與 Maia 自研晶片",
+      "guidance": "高比例投入伺服器與 GPU 等短期折舊算力資產",
+      "tickers": ["NVDA", "2330.TW", "2382.TW"],
+      "glossary": ["cowos", "liquid-cooling"]
+    },
+    {
+      "id": "amzn",
+      "name": "Amazon 亞馬遜",
+      "short": "Amazon",
+      "color": "#f59e0b",
+      "focus": "AWS 雲端基礎設施、Trainium3 自研 ASIC 叢集與電力基建",
+      "guidance": "多數資本支出鎖定 AWS 生成式 AI 算力與客製化伺服器",
+      "tickers": ["2330.TW", "2382.TW", "2308.TW"],
+      "glossary": ["asic", "hbm"]
+    },
+    {
+      "id": "googl",
+      "name": "Alphabet (Google)",
+      "short": "Alphabet",
+      "color": "#10b981",
+      "focus": "TPU v7 (Ironwood) 大規模推論 Pod、全球海纜與資料中心",
+      "guidance": "與博通深度協作擴大自研 TPU 部署以壓低推論單位成本",
+      "tickers": ["AVGO", "2330.TW", "2317.TW"],
+      "glossary": ["asic", "test-time-compute"]
+    },
+    {
+      "id": "meta",
+      "name": "Meta",
+      "short": "Meta",
+      "color": "#8b5cf6",
+      "focus": "Llama 前沿模型訓練叢集、MTIA 推論晶片與超大型 AI 園區",
+      "guidance": "積極採購液冷旗艦 GPU 機櫃並同步擴編高速光通訊互連",
+      "tickers": ["NVDA", "AVGO", "2382.TW"],
+      "glossary": ["cpo", "liquid-cooling"]
+    }
+  ],
+  "quarters": [
+    { "q": "2025 Q1", "msft": 21.4, "amzn": 24.3, "googl": 17.2, "meta": 13.7, "note": "Blackwell 機櫃進入量產出貨爬坡，四大巨頭單季合計突破 760 億美元。" },
+    { "q": "2025 Q2", "msft": 23.8, "amzn": 26.8, "googl": 19.6, "meta": 15.8, "note": "AI 推理模型帶動推論算力需求急升，雲端大廠同步追加下半年預算。" },
+    { "q": "2025 Q3", "msft": 26.2, "amzn": 28.5, "googl": 21.4, "meta": 17.9, "note": "自研 AI ASIC 與液冷伺服器機櫃出貨加速，單季總額站上 940 億美元。" },
+    { "q": "2025 Q4", "msft": 28.1, "amzn": 30.2, "googl": 22.8, "meta": 19.4, "note": "年底資料中心建置高峰，四巨頭首度出現單季合計突破千億美元大關。" },
+    { "q": "2026 Q1", "msft": 26.9, "amzn": 28.9, "googl": 21.9, "meta": 18.6, "note": "年初季節性微調但年增率仍維持逾兩成高檔，HBM3e 採購持續吃緊。" },
+    { "q": "2026 Q2", "msft": 28.8, "amzn": 31.4, "googl": 23.6, "meta": 20.5, "note": "Blackwell Ultra (B300) 與 3nm 雲端 ASIC 放量，液冷電源成採購重點。" },
+    { "q": "2026 Q3", "msft": 30.5, "amzn": 33.1, "googl": 24.9, "meta": 22.1, "note": "單季合計突破 1,100 億美元，提前卡位 2nm、HBM4 與矽光子機櫃升級潮。" }
+  ],
+  "twSupplyPulse": [
+    {
+      "ticker": "2330.TW",
+      "name": "台積電",
+      "role": "先進製程 ＆ CoWoS 封裝",
+      "status": "高檔滿載",
+      "tone": "strong",
+      "driver": "受惠 GPU 與雲端自研 ASIC 雙線下單，3nm 滿載並推進 2nm 與 CoWoS-L 擴產。",
+      "glossary": "cowos"
+    },
+    {
+      "ticker": "2317.TW",
+      "name": "鴻海",
+      "role": "旗艦 AI 機櫃整機組裝",
+      "status": "出貨放量",
+      "tone": "strong",
+      "driver": "掌握高密度液冷機櫃主力份額，隨四大 CSP 資本支出拉升帶動雲端網路營收占比。",
+      "glossary": "liquid-cooling"
+    },
+    {
+      "ticker": "2382.TW",
+      "name": "廣達",
+      "role": "雲端 AI 伺服器主力代工",
+      "status": "動能延續",
+      "tone": "strong",
+      "driver": "深度綁定北美大型雲端巨頭通用與 AI 伺服器訂單，高單價機櫃推升營收規模。",
+      "glossary": "liquid-cooling"
+    },
+    {
+      "ticker": "3711.TW",
+      "name": "日月光投控",
+      "role": "先進封裝與高階測試",
+      "status": "穩步擴張",
+      "tone": "steady",
+      "driver": "承接 CoWoS 後段封測外溢與 FoCoS 訂單，高階 AI 測試機台稼動率維持高檔。",
+      "glossary": "cowos"
+    },
+    {
+      "ticker": "2308.TW",
+      "name": "台達電",
+      "role": "高瓦數電源與液冷散熱",
+      "status": "結構升級",
+      "tone": "strong",
+      "driver": "單機櫃功耗突破百千瓦門檻，高壓直流電源、BBU 與液冷 CDU 滲透率同步躍升。",
+      "glossary": "liquid-cooling"
+    }
+  ]
+}

@@ -53,25 +53,31 @@ timeZone = "Asia/Taipei"
   identifier = "glossary"
   name = "術語百科"
   url = "/glossary/"
-  weight = 30
+  weight = 35
 
 [[menu.main]]
   identifier = "ai-tools"
   name = "AI 工具導覽"
   url = "/ai-tools/"
-  weight = 20
+  weight = 15
 
 [[menu.main]]
   identifier = "stocks"
   name = "AI 半導體資訊"
   url = "/market/#stocks"
-  weight = 24
+  weight = 20
 
 [[menu.main]]
   identifier = "crypto"
   name = "加密貨幣"
   url = "/market/#crypto"
-  weight = 26
+  weight = 25
+
+[[menu.main]]
+  identifier = "blockchain"
+  name = "區塊鏈資訊"
+  url = "/blockchain/"
+  weight = 30
 
 [[menu.main]]
   identifier = "archives"
@@ -83,7 +89,7 @@ timeZone = "Asia/Taipei"
   identifier = "search"
   name = "站內搜尋"
   url = "/search/"
-  weight = 50
+  weight = 45
 
 [params.assets]
   favicon = "/favicon.svg"
@@ -95,7 +101,7 @@ timeZone = "Asia/Taipei"
   identifier = "about"
   name = "關於我們"
   url = "/about/"
-  weight = 60
+  weight = 50
 
 [params.label]
   text = "科技脈動 TechPulse"

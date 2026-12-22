@@ -197,13 +197,15 @@
     "https://techorange.com/2026/12/22/e-l-f-beauty-ai/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
     "https://www.ithome.com.tw/news/181509",
     "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
-    "https://finance.technews.tw/2026/12/22/u-s-continues-to-emphasize-ai-chip-manufacturing-in-taiwan/"
+    "https://finance.technews.tw/2026/12/22/u-s-continues-to-emphasize-ai-chip-manufacturing-in-taiwan/",
+    "https://www.cool3c.com/article/255047",
+    "https://www.ettoday.net/news/20261222/3292761.htm",
+    "https://www.cool3c.com/article/255046",
+    "https://www.cool3c.com/article/254942",
+    "https://techorange.com/2026/12/22/openai-voyager-project-explained/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://www.ithome.com.tw/news/181555"
   ],
   "titles": [
-    "Signal’s Meredith Whittaker warns AI could end private messaging within two years",
-    "密碼學專家震撼預言：人工智慧恐在兩年內徹底摧毀端對端加密通訊",
-    "Google 推出 Gemini Titanium 資安模型！48 小時助研究員找出逾百個零時差漏洞",
-    "Google 推出 Gemini Titanium 資安模型：48 小時助研究員找出逾百個零時差漏洞",
     "Congress found a guy they’re madder at than Jensen Huang",
     "美國商務部長霍華德·盧特尼克出席參議院聽證會：輝達晶片走私案成箭靶",
     "回顧2026年網路安全態勢，Cloudflare觀察漏洞利用相關流量占比倍增、HTTPS後量子加密採用率逾7成",
@@ -399,7 +401,11 @@
     "Palo Alto Networks併購Clutch Security，擴大身分安全布局，強化AI代理的身分識別及存取權限控管",
     "資安巨擘Palo Alto Networks宣布併購Clutch Security 強化AI代理身分安全與權限控管",
     "美持續強調 AI 晶片台灣製造，郭明錤：恐引爆輝達治理與美中貿易雙重變數",
-    "美高層爭論AI晶片台灣製造 郭明錤示警2027迎雙重變數"
+    "美高層爭論AI晶片台灣製造 郭明錤示警2027迎雙重變數",
+    "OpenAI Voyager 計畫是什麼？首個模型 GPT-Ada 七大能力解析，AMD、Shopify、Epic Games 搶先試用",
+    "OpenAI 推出 Voyager 合作計畫與 GPT-Ada 模型！橫跨晶片設計與遊戲開發七大領域",
+    "OpenAI推出GPT-6.2 Cyber，強化自主漏洞探索及修補能力",
+    "OpenAI 發表 GPT-6.2 Cyber 資安模型，以 82.7% 漏洞探索成功率全面超越同業"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -543,6 +549,8 @@
     "https://images.unsplash.com/photo-1760842543713-108c3cadbba1",
     "https://images.unsplash.com/photo-1601034913836-a1f43e143611",
     "https://images.unsplash.com/photo-1573164713988-8665fc963095",
-    "https://images.unsplash.com/photo-1606857521015-7f9fcf423740"
+    "https://images.unsplash.com/photo-1606857521015-7f9fcf423740",
+    "https://images.unsplash.com/photo-1765256931521-0f843b7b3100",
+    "https://images.unsplash.com/photo-1608742213509-815b97c30b36"
   ]
 }

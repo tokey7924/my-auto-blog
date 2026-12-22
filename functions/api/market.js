@@ -1,5 +1,5 @@
 const CACHE_TTL_SECONDS = 90;
-const CACHE_KEY_URL = "https://techpulsetw.com/__internal_cache/api-market-v2";
+const CACHE_KEY_URL = "https://techpulsetw.com/__internal_cache/api-market-v3";
 
 const BROWSER_UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
@@ -66,6 +66,15 @@ function mapMarketState(state) {
   }
 }
 
+function mapFngLabel(score, rawClass) {
+  const cls = String(rawClass || "").toLowerCase();
+  if (cls.includes("extreme fear") || score < 25) return { zh: "極度恐懼", level: "extreme-fear" };
+  if (cls.includes("fear") || score < 47) return { zh: "恐懼", level: "fear" };
+  if (cls.includes("neutral") || score <= 54) return { zh: "中性", level: "neutral" };
+  if (cls.includes("extreme greed") || score >= 75) return { zh: "極度貪婪", level: "extreme-greed" };
+  return { zh: "貪婪", level: "greed" };
+}
+
 async function fetchYahooQuote(symbol) {
   const hosts = ["query1.finance.yahoo.com", "query2.finance.yahoo.com"];
   const encoded = encodeURIComponent(symbol);
@@ -128,6 +137,62 @@ async function fetchYahooQuote(symbol) {
   return null;
 }
 
+async function fetchTaiex() {
+  const q = await fetchYahooQuote("^TWII");
+  return {
+    symbol: "^TWII",
+    label: "台灣加權股價指數",
+    shortLabel: "台股加權指數",
+    url: "https://finance.yahoo.com/quote/%5ETWII/",
+    price: q ? q.price : null,
+    prevClose: q ? q.prevClose : null,
+    change: q ? q.change : null,
+    changePct: q ? q.changePct : null,
+    dayHigh: q ? q.dayHigh : null,
+    dayLow: q ? q.dayLow : null,
+    high52: q ? q.high52 : null,
+    low52: q ? q.low52 : null,
+    state: q ? q.state : "",
+    sparkline: q ? q.sparkline : [],
+  };
+}
+
+async function fetchFearGreed() {
+  try {
+    const res = await fetchWithTimeout(
+      "https://api.alternative.me/fng/?limit=2",
+      {
+        headers: {
+          "User-Agent": BROWSER_UA,
+          Accept: "application/json",
+        },
+      }
+    );
+    if (!res.ok) return null;
+    const json = await res.json();
+    const list = Array.isArray(json?.data) ? json.data : [];
+    const today = list[0];
+    const yesterday = list[1];
+    const value = parseInt(today?.value, 10);
+    if (!Number.isFinite(value)) return null;
+
+    const prevValue = parseInt(yesterday?.value, 10);
+    const mapped = mapFngLabel(value, today?.value_classification);
+
+    return {
+      value: Math.max(0, Math.min(100, value)),
+      classification: today?.value_classification || "",
+      labelZh: mapped.zh,
+      level: mapped.level,
+      prevValue: Number.isFinite(prevValue) ? prevValue : null,
+      delta: Number.isFinite(prevValue) ? value - prevValue : null,
+      url: "https://alternative.me/crypto/fear-and-greed-index/",
+    };
+  } catch (_) {
+    return null;
+  }
+}
+
 async function fetchAllStocks() {
   const settled = await Promise.allSettled(
     STOCK_LIST.map(async (item) => {
@@ -177,7 +242,6 @@ async function fetchAllStocks() {
 }
 
 async function fetchAllCrypto() {
-  // 主來源：CoinGecko markets 單次批次抓齊 10 幣種（含市值、成交量、7D 漲跌與 7D 走勢）
   try {
     const ids = CRYPTO_LIST.map((c) => c.cgId).join(",");
     const res = await fetchWithTimeout(
@@ -300,12 +364,15 @@ export async function onRequestGet({ waitUntil }) {
     }
   } catch (_) {}
 
-  const [stocks, cryptoRes] = await Promise.all([
+  const [taiex, stocks, cryptoRes, fearGreed] = await Promise.all([
+    fetchTaiex(),
     fetchAllStocks(),
     fetchAllCrypto(),
+    fetchFearGreed(),
   ]);
 
   const hasData =
+    (taiex && taiex.price !== null) ||
     stocks.some((s) => s.price !== null) ||
     cryptoRes.items.some((c) => c.price !== null);
 
@@ -313,6 +380,8 @@ export async function onRequestGet({ waitUntil }) {
     ok: hasData,
     updatedAt: getTaipeiTimeString(),
     cryptoSource: cryptoRes.source,
+    taiex,
+    fearGreed,
     stocks,
     crypto: cryptoRes.items,
   };

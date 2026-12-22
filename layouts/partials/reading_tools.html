@@ -1,0 +1,356 @@
+{{- /* 1. 文章頂部閱讀進度條（僅在文章頁顯示） */ -}}
+<div class="tp-prog-track" id="tp-prog-track" hidden aria-hidden="true">
+  <div class="tp-prog-bar" id="tp-prog-bar"></div>
+</div>
+
+{{- /* 2. 右側滑出「稍後閱讀」抽屜 */ -}}
+<div class="tp-rl-backdrop" id="tp-rl-backdrop" hidden aria-hidden="true">
+  <aside class="tp-rl-drawer" role="dialog" aria-modal="true" aria-labelledby="tp-rl-heading">
+    <div class="tp-rl-head">
+      <div>
+        <h2 class="tp-rl-heading" id="tp-rl-heading">稍後閱讀清單</h2>
+        <span class="tp-rl-sub" id="tp-rl-sub">本機瀏覽器自動保存・無須登入</span>
+      </div>
+      <button type="button" class="tp-rl-close" id="tp-rl-close" aria-label="關閉待讀清單">✕</button>
+    </div>
+
+    <div class="tp-rl-list" id="tp-rl-list"></div>
+
+    <div class="tp-rl-foot">
+      <span class="tp-rl-foot-note" id="tp-rl-foot-note">已收藏 0 篇文章</span>
+      <button type="button" class="tp-rl-clear" id="tp-rl-clear" hidden>清空全部</button>
+    </div>
+  </aside>
+</div>
+
+<script>
+  (function () {
+    var STORAGE_KEY = "tp_read_later_v1";
+
+    var BOOKMARK_SVG =
+      '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>' +
+      '</svg>';
+
+    var BOOKMARK_SOLID_SVG =
+      '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>' +
+      '</svg>';
+
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function normalizePath(href) {
+      try {
+        var u = new URL(href, window.location.origin);
+        return u.pathname.replace(/\/+$/, "") + "/";
+      } catch (e) {
+        return String(href || "");
+      }
+    }
+
+    function extractDate(text) {
+      var m = String(text || "").match(/\d{4}-\d{2}-\d{2}/);
+      return m ? m[0] : "";
+    }
+
+    function loadList() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        var arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveList(arr) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+      } catch (e) {}
+    }
+
+    function isSaved(path) {
+      var list = loadList();
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].path === path) return true;
+      }
+      return false;
+    }
+
+    function toggleItem(item) {
+      var list = loadList();
+      var idx = -1;
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].path === item.path) {
+          idx = i;
+          break;
+        }
+      }
+      var added = false;
+      if (idx >= 0) {
+        list.splice(idx, 1);
+      } else {
+        list.unshift({
+          path: item.path,
+          title: item.title,
+          date: item.date || "",
+          savedAt: Date.now()
+        });
+        if (list.length > 50) list = list.slice(0, 50);
+        added = true;
+      }
+      saveList(list);
+      syncAllUI();
+      return added;
+    }
+
+    // ===== A. 文章頂部閱讀進度條 =====
+    var singleArticle = document.querySelector("article.post-single");
+    var postContent = singleArticle ? singleArticle.querySelector(".post-content") : null;
+    var progTrack = document.getElementById("tp-prog-track");
+    var progBar = document.getElementById("tp-prog-bar");
+
+    if (singleArticle && postContent && progTrack && progBar) {
+      progTrack.hidden = false;
+      progTrack.setAttribute("aria-hidden", "false");
+
+      var ticking = false;
+      function updateProgress() {
+        ticking = false;
+        var rect = postContent.getBoundingClientRect();
+        var contentBottom = window.scrollY + rect.bottom;
+        var maxScroll = Math.max(
+          1,
+          Math.min(
+            document.documentElement.scrollHeight - window.innerHeight,
+            contentBottom - window.innerHeight * 0.85
+          )
+        );
+        var pct = Math.max(0, Math.min(100, (window.scrollY / maxScroll) * 100));
+        progBar.style.width = pct.toFixed(2) + "%";
+      }
+
+      window.addEventListener("scroll", function () {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateProgress);
+        }
+      }, { passive: true });
+      window.addEventListener("resize", updateProgress, { passive: true });
+      updateProgress();
+    }
+
+    // ===== B. 抽屜開關與標頭入口按鈕 =====
+    var backdrop = document.getElementById("tp-rl-backdrop");
+    var listEl = document.getElementById("tp-rl-list");
+    var closeBtn = document.getElementById("tp-rl-close");
+    var clearBtn = document.getElementById("tp-rl-clear");
+    var footNote = document.getElementById("tp-rl-foot-note");
+
+    // 將待讀清單按鈕放進第一行右上角（緊鄰深淺色切換鈕）
+    var triggerBtn = null;
+    var switches = document.querySelector(".logo-switches");
+    if (switches && !document.getElementById("tp-rl-trigger")) {
+      triggerBtn = document.createElement("button");
+      triggerBtn.type = "button";
+      triggerBtn.id = "tp-rl-trigger";
+      triggerBtn.className = "tp-rl-trigger";
+      triggerBtn.setAttribute("aria-label", "開啟稍後閱讀清單");
+      triggerBtn.title = "稍後閱讀清單";
+      triggerBtn.innerHTML =
+        BOOKMARK_SVG +
+        '<span class="tp-rl-trigger-label">待讀</span>' +
+        '<span class="tp-rl-badge" id="tp-rl-badge" hidden>0</span>';
+      switches.insertBefore(triggerBtn, switches.firstChild);
+    }
+
+    var badgeEl = document.getElementById("tp-rl-badge");
+
+    function renderDrawer() {
+      var list = loadList();
+      if (footNote) footNote.textContent = "已收藏 " + list.length + " 篇文章";
+      if (clearBtn) clearBtn.hidden = list.length === 0;
+
+      if (badgeEl) {
+        badgeEl.textContent = list.length > 99 ? "99+" : String(list.length);
+        badgeEl.hidden = list.length === 0;
+      }
+      if (triggerBtn) {
+        triggerBtn.classList.toggle("has-items", list.length > 0);
+      }
+
+      if (!listEl) return;
+      if (!list.length) {
+        listEl.innerHTML =
+          '<div class="tp-rl-empty">' +
+            '<div class="tp-rl-empty-icon">' + BOOKMARK_SVG + '</div>' +
+            '<p><strong>還沒有收藏任何文章</strong></p>' +
+            '<p>點擊首頁文章右上角或內頁標題旁的書籤圖示，即可把有興趣的深度報導收進這裡慢慢讀。</p>' +
+          '</div>';
+        return;
+      }
+
+      listEl.innerHTML = list.map(function (item) {
+        return (
+          '<div class="tp-rl-item">' +
+            '<a class="tp-rl-item-link" href="' + esc(item.path) + '">' +
+              (item.date ? '<span class="tp-rl-item-date">' + esc(item.date) + '</span>' : '') +
+              '<span class="tp-rl-item-title">' + esc(item.title) + '</span>' +
+            '</a>' +
+            '<button type="button" class="tp-rl-item-del" data-del-path="' + esc(item.path) + '" aria-label="從清單移除" title="移除">✕</button>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    function openDrawer() {
+      if (!backdrop) return;
+      renderDrawer();
+      backdrop.hidden = false;
+      backdrop.setAttribute("aria-hidden", "false");
+      document.documentElement.classList.add("tp-rl-lock");
+    }
+
+    function closeDrawer() {
+      if (!backdrop || backdrop.hidden) return;
+      backdrop.hidden = true;
+      backdrop.setAttribute("aria-hidden", "true");
+      document.documentElement.classList.remove("tp-rl-lock");
+    }
+
+    if (triggerBtn) triggerBtn.addEventListener("click", openDrawer);
+    if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
+    if (backdrop) {
+      backdrop.addEventListener("click", function (e) {
+        if (e.target === backdrop) closeDrawer();
+      });
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener("click", function () {
+        saveList([]);
+        syncAllUI();
+      });
+    }
+
+    if (listEl) {
+      listEl.addEventListener("click", function (e) {
+        var delBtn = e.target.closest("[data-del-path]");
+        if (!delBtn) return;
+        var path = delBtn.getAttribute("data-del-path");
+        var list = loadList().filter(function (x) { return x.path !== path; });
+        saveList(list);
+        syncAllUI();
+      });
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeDrawer();
+    });
+
+    // ===== C. 文章內頁收藏按鈕 =====
+    var singleBtn = null;
+    var singleMeta = null;
+
+    if (singleArticle && postContent) {
+      var titleNode = singleArticle.querySelector(".post-title");
+      var metaNode = singleArticle.querySelector(".post-meta");
+      var headerNode = singleArticle.querySelector(".post-header");
+      var postTitle = titleNode ? titleNode.textContent.trim() : document.title;
+      var postDate = metaNode ? extractDate(metaNode.textContent) : "";
+      var postPath = normalizePath(window.location.pathname);
+
+      singleMeta = { path: postPath, title: postTitle, date: postDate };
+
+      if (headerNode) {
+        var bar = document.createElement("div");
+        bar.className = "tp-bm-post-bar";
+
+        singleBtn = document.createElement("button");
+        singleBtn.type = "button";
+        singleBtn.className = "tp-bm-post-btn";
+        singleBtn.addEventListener("click", function () {
+          toggleItem(singleMeta);
+        });
+
+        var openListBtn = document.createElement("button");
+        openListBtn.type = "button";
+        openListBtn.className = "tp-bm-open-drawer";
+        openListBtn.textContent = "查看待讀清單";
+        openListBtn.addEventListener("click", openDrawer);
+
+        bar.appendChild(singleBtn);
+        bar.appendChild(openListBtn);
+        headerNode.appendChild(bar);
+      }
+    }
+
+    // ===== D. 首頁與列表文章卡片右上角收藏按鈕 =====
+    var cardButtons = [];
+    var entries = document.querySelectorAll("article.post-entry:not(.home-info)");
+
+    entries.forEach(function (card) {
+      var link = card.querySelector("a.entry-link");
+      var h2 = card.querySelector(".entry-header h2");
+      if (!link || !h2) return;
+
+      var path = normalizePath(link.getAttribute("href"));
+      if (!path || path === "/") return;
+
+      var title = h2.textContent.trim();
+      var footer = card.querySelector(".entry-footer");
+      var date = footer ? extractDate(footer.textContent) : "";
+
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tp-bm-card-btn";
+      btn.setAttribute("data-bm-path", path);
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleItem({ path: path, title: title, date: date });
+      });
+
+      card.appendChild(btn);
+      cardButtons.push({ btn: btn, path: path });
+    });
+
+    // ===== E. 統一同步所有書籤圖示與抽屜狀態 =====
+    function syncAllUI() {
+      var savedSet = {};
+      loadList().forEach(function (item) { savedSet[item.path] = true; });
+
+      if (singleBtn && singleMeta) {
+        var on = Boolean(savedSet[singleMeta.path]);
+        singleBtn.classList.toggle("is-saved", on);
+        singleBtn.setAttribute("aria-pressed", on ? "true" : "false");
+        singleBtn.innerHTML =
+          (on ? BOOKMARK_SOLID_SVG : BOOKMARK_SVG) +
+          '<span>' + (on ? "已加入稍後閱讀" : "加入稍後閱讀") + '</span>';
+      }
+
+      cardButtons.forEach(function (entry) {
+        var on = Boolean(savedSet[entry.path]);
+        entry.btn.classList.toggle("is-saved", on);
+        entry.btn.setAttribute("aria-pressed", on ? "true" : "false");
+        entry.btn.setAttribute("aria-label", on ? "已收藏，點擊移除" : "加入稍後閱讀");
+        entry.btn.title = on ? "已加入稍後閱讀（點擊移除）" : "加入稍後閱讀";
+        entry.btn.innerHTML = on ? BOOKMARK_SOLID_SVG : BOOKMARK_SVG;
+      });
+
+      renderDrawer();
+    }
+
+    window.addEventListener("storage", function (e) {
+      if (e.key === STORAGE_KEY) syncAllUI();
+    });
+
+    syncAllUI();
+  })();
+</script>

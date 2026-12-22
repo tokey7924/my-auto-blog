@@ -597,7 +597,7 @@
     }
 
     try {
-      var cached = localStorage.getItem("tp_mp_last_data_v3");
+      var cached = localStorage.getItem("tp_mp_last_data_v4") || localStorage.getItem("tp_mp_last_data_v3");
       if (cached) renderAll(JSON.parse(cached));
     } catch (e) {}
 
@@ -607,12 +607,27 @@
       loading = true;
       if (refreshBtn) refreshBtn.disabled = true;
 
-      fetch("/api/market")
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (data) {
-          if (data && data.ok) {
-            renderAll(data);
-            try { localStorage.setItem("tp_mp_last_data_v3", JSON.stringify(data)); } catch (e) {}
+      Promise.allSettled([
+        fetch("/api/market").then(function (r) { return r.ok ? r.json() : null; }),
+        fetch("/api/crypto").then(function (r) { return r.ok ? r.json() : null; })
+      ])
+        .then(function (results) {
+          var mData = results[0].status === "fulfilled" ? results[0].value : null;
+          var cData = results[1].status === "fulfilled" ? results[1].value : null;
+
+          if ((mData && mData.ok) || (cData && cData.ok)) {
+            var merged = Object.assign({}, lastData || {}, mData || {});
+            if (cData && cData.ok) {
+              if (cData.fearGreed) merged.fearGreed = cData.fearGreed;
+              if (Array.isArray(cData.crypto) && cData.crypto.length) merged.crypto = cData.crypto;
+              if (cData.updatedAt) merged.updatedAt = cData.updatedAt;
+            }
+            renderAll(merged);
+            try {
+              localStorage.setItem("tp_mp_last_data_v4", JSON.stringify(merged));
+              localStorage.setItem("tp_mp_last_data_v3", JSON.stringify(merged));
+              if (cData && cData.ok) localStorage.setItem("tp_mp_crypto_v1", JSON.stringify(cData));
+            } catch (e) {}
           } else if (updatedEl) {
             updatedEl.textContent = "報價暫時無法取得，請稍後重試";
           }

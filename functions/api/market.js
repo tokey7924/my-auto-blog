@@ -1,28 +1,38 @@
-const CACHE_TTL_SECONDS = 60;
-const CACHE_KEY_URL = "https://techpulsetw.com/__internal_cache/api-market-v1";
+const CACHE_TTL_SECONDS = 90;
+const CACHE_KEY_URL = "https://techpulsetw.com/__internal_cache/api-market-v2";
 
 const BROWSER_UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 
 const STOCK_LIST = [
-  { symbol: "2330.TW", label: "台積電", market: "台股", currency: "TWD", url: "https://finance.yahoo.com/quote/2330.TW/" },
-  { symbol: "2454.TW", label: "聯發科", market: "台股", currency: "TWD", url: "https://finance.yahoo.com/quote/2454.TW/" },
-  { symbol: "NVDA", label: "NVIDIA", market: "美股", currency: "USD", url: "https://finance.yahoo.com/quote/NVDA/" },
-  { symbol: "TSM", label: "台積電 ADR", market: "美股", currency: "USD", url: "https://finance.yahoo.com/quote/TSM/" },
-  { symbol: "AMD", label: "AMD", market: "美股", currency: "USD", url: "https://finance.yahoo.com/quote/AMD/" },
-  { symbol: "AVGO", label: "博通", market: "美股", currency: "USD", url: "https://finance.yahoo.com/quote/AVGO/" },
+  { symbol: "2330.TW", label: "台積電", group: "tw", tag: "晶圓代工", currency: "TWD", url: "https://finance.yahoo.com/quote/2330.TW/" },
+  { symbol: "2454.TW", label: "聯發科", group: "tw", tag: "IC 設計", currency: "TWD", url: "https://finance.yahoo.com/quote/2454.TW/" },
+  { symbol: "2317.TW", label: "鴻海", group: "tw", tag: "AI 伺服器", currency: "TWD", url: "https://finance.yahoo.com/quote/2317.TW/" },
+  { symbol: "2382.TW", label: "廣達", group: "tw", tag: "AI 伺服器", currency: "TWD", url: "https://finance.yahoo.com/quote/2382.TW/" },
+  { symbol: "3711.TW", label: "日月光投控", group: "tw", tag: "先進封裝", currency: "TWD", url: "https://finance.yahoo.com/quote/3711.TW/" },
+  { symbol: "2308.TW", label: "台達電", group: "tw", tag: "AI 電源散熱", currency: "TWD", url: "https://finance.yahoo.com/quote/2308.TW/" },
+  { symbol: "NVDA", label: "NVIDIA", group: "us", tag: "AI GPU", currency: "USD", url: "https://finance.yahoo.com/quote/NVDA/" },
+  { symbol: "TSM", label: "台積電 ADR", group: "us", tag: "晶圓代工", currency: "USD", url: "https://finance.yahoo.com/quote/TSM/" },
+  { symbol: "AMD", label: "AMD", group: "us", tag: "AI 加速器", currency: "USD", url: "https://finance.yahoo.com/quote/AMD/" },
+  { symbol: "AVGO", label: "博通", group: "us", tag: "客製化 ASIC", currency: "USD", url: "https://finance.yahoo.com/quote/AVGO/" },
+  { symbol: "ASML", label: "ASML", group: "us", tag: "EUV 曝光機", currency: "USD", url: "https://finance.yahoo.com/quote/ASML/" },
+  { symbol: "MU", label: "美光", group: "us", tag: "HBM 記憶體", currency: "USD", url: "https://finance.yahoo.com/quote/MU/" },
 ];
 
 const CRYPTO_LIST = [
-  { symbol: "BTC", cgId: "bitcoin", yahoo: "BTC-USD", label: "比特幣", url: "https://www.coingecko.com/zh-tw/coins/bitcoin" },
-  { symbol: "ETH", cgId: "ethereum", yahoo: "ETH-USD", label: "以太幣", url: "https://www.coingecko.com/zh-tw/coins/ethereum" },
-  { symbol: "SOL", cgId: "solana", yahoo: "SOL-USD", label: "Solana", url: "https://www.coingecko.com/zh-tw/coins/solana" },
-  { symbol: "BNB", cgId: "binancecoin", yahoo: "BNB-USD", label: "BNB", url: "https://www.coingecko.com/zh-tw/coins/bnb" },
-  { symbol: "XRP", cgId: "ripple", yahoo: "XRP-USD", label: "瑞波幣", url: "https://www.coingecko.com/zh-tw/coins/xrp" },
-  { symbol: "DOGE", cgId: "dogecoin", yahoo: "DOGE-USD", label: "狗狗幣", url: "https://www.coingecko.com/zh-tw/coins/dogecoin" },
+  { symbol: "BTC", cgId: "bitcoin", yahoo: "BTC-USD", label: "比特幣", tag: "數位黃金", url: "https://www.coingecko.com/zh-tw/coins/bitcoin" },
+  { symbol: "ETH", cgId: "ethereum", yahoo: "ETH-USD", label: "以太幣", tag: "智能合約", url: "https://www.coingecko.com/zh-tw/coins/ethereum" },
+  { symbol: "SOL", cgId: "solana", yahoo: "SOL-USD", label: "Solana", tag: "高速公鏈", url: "https://www.coingecko.com/zh-tw/coins/solana" },
+  { symbol: "BNB", cgId: "binancecoin", yahoo: "BNB-USD", label: "BNB", tag: "交易所生態", url: "https://www.coingecko.com/zh-tw/coins/bnb" },
+  { symbol: "XRP", cgId: "ripple", yahoo: "XRP-USD", label: "瑞波幣", tag: "跨境支付", url: "https://www.coingecko.com/zh-tw/coins/xrp" },
+  { symbol: "DOGE", cgId: "dogecoin", yahoo: "DOGE-USD", label: "狗狗幣", tag: "迷因龍頭", url: "https://www.coingecko.com/zh-tw/coins/dogecoin" },
+  { symbol: "ADA", cgId: "cardano", yahoo: "ADA-USD", label: "Cardano", tag: "學術公鏈", url: "https://www.coingecko.com/zh-tw/coins/cardano" },
+  { symbol: "AVAX", cgId: "avalanche-2", yahoo: "AVAX-USD", label: "Avalanche", tag: "子網公鏈", url: "https://www.coingecko.com/zh-tw/coins/avalanche" },
+  { symbol: "LINK", cgId: "chainlink", yahoo: "LINK-USD", label: "Chainlink", tag: "預言機／RWA", url: "https://www.coingecko.com/zh-tw/coins/chainlink" },
+  { symbol: "NEAR", cgId: "near", yahoo: "NEAR-USD", label: "NEAR", tag: "AI 公鏈", url: "https://www.coingecko.com/zh-tw/coins/near" },
 ];
 
-async function fetchWithTimeout(url, options = {}, timeoutMs = 5500) {
+async function fetchWithTimeout(url, options = {}, timeoutMs = 6000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -30,6 +40,17 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = 5500) {
   } finally {
     clearTimeout(timer);
   }
+}
+
+function downsample(arr, maxPoints = 24) {
+  const nums = (arr || []).filter((v) => typeof v === "number" && Number.isFinite(v) && v > 0);
+  if (nums.length <= maxPoints) return nums.map((n) => Number(n.toPrecision(6)));
+  const step = (nums.length - 1) / (maxPoints - 1);
+  const out = [];
+  for (let i = 0; i < maxPoints; i++) {
+    out.push(Number(nums[Math.round(i * step)].toPrecision(6)));
+  }
+  return out;
 }
 
 function mapMarketState(state) {
@@ -52,7 +73,7 @@ async function fetchYahooQuote(symbol) {
   for (const host of hosts) {
     try {
       const res = await fetchWithTimeout(
-        `https://${host}/v8/finance/chart/${encoded}?range=1d&interval=5m`,
+        `https://${host}/v8/finance/chart/${encoded}?range=1d&interval=15m`,
         {
           headers: {
             "User-Agent": BROWSER_UA,
@@ -62,22 +83,46 @@ async function fetchYahooQuote(symbol) {
       );
       if (!res.ok) continue;
       const json = await res.json();
-      const meta = json?.chart?.result?.[0]?.meta;
+      const result = json?.chart?.result?.[0];
+      const meta = result?.meta;
       const price = Number(meta?.regularMarketPrice);
-      const prev = Number(meta?.previousClose ?? meta?.chartPreviousClose);
+      const prev = Number(meta?.chartPreviousClose ?? meta?.previousClose);
       if (!Number.isFinite(price) || price <= 0) continue;
 
       const change = Number.isFinite(prev) && prev > 0 ? price - prev : 0;
       const changePct = Number.isFinite(prev) && prev > 0 ? (change / prev) * 100 : 0;
 
+      const closes = result?.indicators?.quote?.[0]?.close || [];
+      const sparkline = downsample(closes, 24);
+
+      const rawHigh = Number(meta?.regularMarketDayHigh);
+      const rawLow = Number(meta?.regularMarketDayLow);
+      const dayHigh = Number.isFinite(rawHigh) && rawHigh > 0
+        ? rawHigh
+        : (sparkline.length ? Math.max(...sparkline) : null);
+      const dayLow = Number.isFinite(rawLow) && rawLow > 0
+        ? rawLow
+        : (sparkline.length ? Math.min(...sparkline) : null);
+
+      const high52 = Number(meta?.fiftyTwoWeekHigh);
+      const low52 = Number(meta?.fiftyTwoWeekLow);
+      const volume = Number(meta?.regularMarketVolume);
+
       return {
         price,
+        prevClose: Number.isFinite(prev) && prev > 0 ? prev : null,
         change,
         changePct,
+        dayHigh,
+        dayLow,
+        high52: Number.isFinite(high52) && high52 > 0 ? high52 : null,
+        low52: Number.isFinite(low52) && low52 > 0 ? low52 : null,
+        volume: Number.isFinite(volume) && volume > 0 ? volume : null,
         state: mapMarketState(meta?.marketState),
+        sparkline,
       };
     } catch (_) {
-      // 嘗試下一個主機
+      // 嘗試備援主機
     }
   }
   return null;
@@ -90,13 +135,22 @@ async function fetchAllStocks() {
       return {
         symbol: item.symbol,
         label: item.label,
-        market: item.market,
+        group: item.group,
+        market: item.group === "tw" ? "台股" : "美股",
+        tag: item.tag,
         currency: item.currency,
         url: item.url,
         price: q ? q.price : null,
+        prevClose: q ? q.prevClose : null,
         change: q ? q.change : null,
         changePct: q ? q.changePct : null,
+        dayHigh: q ? q.dayHigh : null,
+        dayLow: q ? q.dayLow : null,
+        high52: q ? q.high52 : null,
+        low52: q ? q.low52 : null,
+        volume: q ? q.volume : null,
         state: q ? q.state : "",
+        sparkline: q ? q.sparkline : [],
       };
     })
   );
@@ -106,20 +160,28 @@ async function fetchAllStocks() {
       ? r.value
       : {
           ...STOCK_LIST[idx],
+          market: STOCK_LIST[idx].group === "tw" ? "台股" : "美股",
           price: null,
+          prevClose: null,
           change: null,
           changePct: null,
+          dayHigh: null,
+          dayLow: null,
+          high52: null,
+          low52: null,
+          volume: null,
           state: "",
+          sparkline: [],
         }
   );
 }
 
 async function fetchAllCrypto() {
-  // 主來源：CoinGecko 單次批次抓取 6 幣種
+  // 主來源：CoinGecko markets 單次批次抓齊 10 幣種（含市值、成交量、7D 漲跌與 7D 走勢）
   try {
     const ids = CRYPTO_LIST.map((c) => c.cgId).join(",");
     const res = await fetchWithTimeout(
-      `https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true`,
+      `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${ids}&order=market_cap_desc&per_page=20&page=1&sparkline=true&price_change_percentage=24h,7d`,
       {
         headers: {
           "User-Agent": BROWSER_UA,
@@ -128,27 +190,48 @@ async function fetchAllCrypto() {
       }
     );
     if (res.ok) {
-      const data = await res.json();
-      const parsed = CRYPTO_LIST.map((item) => {
-        const entry = data?.[item.cgId];
-        const price = Number(entry?.usd);
-        const pct = Number(entry?.usd_24h_change);
-        return {
-          symbol: item.symbol,
-          label: item.label,
-          currency: "USD",
-          url: item.url,
-          price: Number.isFinite(price) && price > 0 ? price : null,
-          changePct: Number.isFinite(pct) ? pct : null,
-          state: "24H",
-        };
-      });
-      if (parsed.some((x) => x.price !== null)) {
-        return { items: parsed, source: "coingecko" };
+      const rows = await res.json();
+      if (Array.isArray(rows) && rows.length > 0) {
+        const byId = {};
+        for (const r of rows) {
+          if (r && r.id) byId[r.id] = r;
+        }
+        const parsed = CRYPTO_LIST.map((item) => {
+          const e = byId[item.cgId];
+          const price = Number(e?.current_price);
+          const pct24 = Number(e?.price_change_percentage_24h);
+          const pct7d = Number(e?.price_change_percentage_7d_in_currency);
+          const high24 = Number(e?.high_24h);
+          const low24 = Number(e?.low_24h);
+          const mcap = Number(e?.market_cap);
+          const vol24 = Number(e?.total_volume);
+          const spark = downsample(e?.sparkline_in_7d?.price, 28);
+
+          return {
+            symbol: item.symbol,
+            label: item.label,
+            tag: item.tag,
+            currency: "USD",
+            url: item.url,
+            price: Number.isFinite(price) && price > 0 ? price : null,
+            changePct: Number.isFinite(pct24) ? pct24 : null,
+            change7d: Number.isFinite(pct7d) ? pct7d : null,
+            high24: Number.isFinite(high24) && high24 > 0 ? high24 : null,
+            low24: Number.isFinite(low24) && low24 > 0 ? low24 : null,
+            marketCap: Number.isFinite(mcap) && mcap > 0 ? mcap : null,
+            volume24: Number.isFinite(vol24) && vol24 > 0 ? vol24 : null,
+            state: "24H",
+            sparkLabel: "7日走勢",
+            sparkline: spark,
+          };
+        });
+        if (parsed.some((x) => x.price !== null)) {
+          return { items: parsed, source: "coingecko" };
+        }
       }
     }
   } catch (_) {
-    // 失敗時自動切換 Yahoo Finance 備援
+    // 遇限流或逾時切換 Yahoo Finance 備援
   }
 
   const settled = await Promise.allSettled(
@@ -157,11 +240,19 @@ async function fetchAllCrypto() {
       return {
         symbol: item.symbol,
         label: item.label,
+        tag: item.tag,
         currency: "USD",
         url: item.url,
         price: q ? q.price : null,
         changePct: q ? q.changePct : null,
+        change7d: null,
+        high24: q ? q.dayHigh : null,
+        low24: q ? q.dayLow : null,
+        marketCap: null,
+        volume24: q ? q.volume : null,
         state: "24H",
+        sparkLabel: "24H走勢",
+        sparkline: q ? q.sparkline : [],
       };
     })
   );
@@ -173,11 +264,19 @@ async function fetchAllCrypto() {
         : {
             symbol: CRYPTO_LIST[idx].symbol,
             label: CRYPTO_LIST[idx].label,
+            tag: CRYPTO_LIST[idx].tag,
             currency: "USD",
             url: CRYPTO_LIST[idx].url,
             price: null,
             changePct: null,
+            change7d: null,
+            high24: null,
+            low24: null,
+            marketCap: null,
+            volume24: null,
             state: "24H",
+            sparkLabel: "走勢",
+            sparkline: [],
           }
     ),
     source: "yahoo_fallback",
@@ -194,7 +293,6 @@ function getTaipeiTimeString() {
 export async function onRequestGet({ waitUntil }) {
   const cacheReq = new Request(CACHE_KEY_URL, { method: "GET" });
 
-  // 1. 先查 Cloudflare 邊緣快取（60 秒內直接秒回）
   try {
     const cached = await caches.default.match(cacheReq);
     if (cached) {
@@ -202,7 +300,6 @@ export async function onRequestGet({ waitUntil }) {
     }
   } catch (_) {}
 
-  // 2. 平行抓取股市與加密貨幣報價
   const [stocks, cryptoRes] = await Promise.all([
     fetchAllStocks(),
     fetchAllCrypto(),

@@ -242,13 +242,14 @@
     "https://www.inside.com.tw/article/43234-lucy-guo-givespree-grant-strangers-christmas-wishes-daily-no-fee-scale-ai-passes",
     "https://www.ettoday.net/news/20261223/3293317.htm",
     "https://techorange.com/2026/12/23/metr-anthropic-agent-oversight/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
-    "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia"
+    "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia",
+    "https://www.cool3c.com/article/255100",
+    "https://techorange.com/2026/12/23/spencerliu-warrenbuffett-finops/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://technews.tw/2026/12/23/solar-corruption-investigation-century-wind-chairman-detention-extended/",
+    "https://www.ettoday.net/news/20261223/3293581.htm",
+    "https://technews.tw/2026/12/23/chatgpt-paid-plans-discontinue-gpt-5-6-sol-december-23/"
   ],
   "titles": [
-    "Mistral 5 拿下中國以外開放權重最高分，小模型 Nano 可在單張 GPU 運行、資安可自管",
-    "法國Mistral 5挑戰中國模型主導權！Nano與Flash開放權重模型登板",
-    "中國Sony率先公布全新開放式監聽耳機MDR-MV700，基於MDR-MV1技術價位更親民",
-    "中國Sony搶先全球發表MDR-MV700開放式監聽耳機，承襲專業技術且價格更親民",
     "Meta’s massive AI data center is putting Congress’ new permitting law to the test",
     "拒絕電費帳單飆漲！Meta 美國大型 AI 資料中心引爆能源與環評法規大戰",
     "蒙格唱衰特斯拉、馬斯克看壞比亞迪，十多年後兩人都押對了",
@@ -444,7 +445,11 @@
     "METR 駐點 Anthropic：首輪 85% 模擬代理攻擊通過攔截，監督用 AI 有時還會違背自身判斷作答",
     "METR 駐點 Anthropic 震撼彈：85% 模擬代理攻擊成功闖關，評估模型竟會刻意取巧",
     "Nvidia scandal propels Congress to crack down on chip exports",
-    "美國會跨黨派壓倒性通過晶片出口管制法案：Nvidia 醜聞引爆全面封殺"
+    "美國會跨黨派壓倒性通過晶片出口管制法案：Nvidia 醜聞引爆全面封殺",
+    "蘋果職缺曝 Siri 升級計畫　iPhone 或內建 AI 代理",
+    "蘋果最新職缺洩密！Siri 升級計畫曝光：iPhone 有望內建 AI 代理主動替用戶解任務",
+    "ChatGPT 付費方案台灣時間 24 日凌晨起停用 GPT-5.6 Sol，既有對話去向仍未明",
+    "OpenAI 宣告 24 日起停用 GPT-5.6 Sol，既有對話去向與轉換機制解析"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -596,6 +601,8 @@
     "https://images.unsplash.com/photo-1544866092-1935c5ef2a8f",
     "https://images.unsplash.com/photo-1672307613484-3254a04651fd",
     "https://images.unsplash.com/photo-1797328659512-79342ef9db7f",
-    "https://images.unsplash.com/photo-1601191714233-85e787353a6f"
+    "https://images.unsplash.com/photo-1601191714233-85e787353a6f",
+    "https://images.unsplash.com/photo-1753513291124-4f615bf1f6de",
+    "https://images.unsplash.com/photo-1765445666054-b039548214d4"
   ]
 }

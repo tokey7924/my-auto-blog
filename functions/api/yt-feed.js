@@ -1,7 +1,7 @@
 const CACHE_TTL_API = 2400; // 啟用 API Key 時快取 40 分鐘（每天最多 36 次 × 200 單位 = 7,200，穩在免費 10,000 額度內）
 const CACHE_TTL_RSS = 900;  // 純 RSS 模式快取 15 分鐘（零額度限制）
 const HANDLE_CACHE_TTL = 604800; // @handle -> channelId 解析結果快取 7 天
-const CACHE_KEY_URL = "https://techpulsetw.com/__internal_cache/api-yt-feed-v1";
+const CACHE_KEY_URL = "https://techpulsetw.com/__internal_cache/api-yt-feed-v2";
 
 const BROWSER_UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";

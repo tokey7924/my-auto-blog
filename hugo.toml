@@ -80,6 +80,18 @@ timeZone = "Asia/Taipei"
   weight = 30
 
 [[menu.main]]
+  identifier = "forex"
+  name = "即時匯率"
+  url = "/forex/"
+  weight = 36
+
+[[menu.main]]
+  identifier = "metals"
+  name = "金屬行情"
+  url = "/metals/"
+  weight = 38
+  
+[[menu.main]]
   identifier = "archives"
   name = "文章歸檔"
   url = "/archives/"

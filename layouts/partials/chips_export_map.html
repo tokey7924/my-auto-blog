@@ -1,0 +1,356 @@
+<section class="tp-ch-section tp-ec-sec" id="export-map" aria-label="AI 晶片美國出口管制座標圖">
+  <div class="tp-ch-sec-head">
+    <div>
+      <h2 class="tp-ch-sec-title">06｜AI 晶片美國出口管制座標圖（TPP × 算力密度）</h2>
+      <p class="tp-ch-sec-sub">依據美國商務部 BIS 總運算效能（TPP）與算力密度（PD）紅線繪製，一眼看懂旗艦算力、特規降規卡與中國替代架構的地緣座標。</p>
+    </div>
+
+    <div class="tp-ec-filters" id="tp-ec-filters" role="group" aria-label="篩選晶片陣營">
+      <button type="button" class="tp-ec-chip is-active" data-ec-cat="all">全部（16）</button>
+      <button type="button" class="tp-ec-chip" data-ec-cat="gpu">美系 GPU / 加速器</button>
+      <button type="button" class="tp-ec-chip" data-ec-cat="asic">雲端自研 ASIC</button>
+      <button type="button" class="tp-ec-chip" data-ec-cat="special">特規・邊緣・替代</button>
+    </div>
+  </div>
+
+  <div class="tp-ec-panel" id="tp-ec-root">
+    <div class="tp-ec-grid">
+      {{- /* 左欄：純 SVG 雙對數出口管制座標散點圖 */ -}}
+      <div class="tp-ec-chart-col">
+        <div class="tp-ec-legend-bar">
+          <span><i class="tp-ec-dot is-red"></i>嚴格管制區（TPP ≥ 4,800）</span>
+          <span><i class="tp-ec-dot is-amber"></i>審查通報帶（2,400–4,800）</span>
+          <span><i class="tp-ec-dot is-green"></i>消費／低密度豁免</span>
+          <span><i class="tp-ec-dot is-purple"></i>中國本土替代</span>
+        </div>
+
+        <div class="tp-ec-svg-wrap" id="tp-ec-svg-wrap"></div>
+
+        <p class="tp-ec-formula">
+          BIS 指標換算：<strong>TPP（總運算效能）</strong> ≈ 稠密非稀疏算力（TFLOPS）× 位元數；<strong>PD（算力密度）</strong> = TPP ÷ 裸晶面積（mm²）。圖表採雙對數座標呈現。
+        </p>
+      </div>
+
+      {{- /* 右欄：選取晶片地緣政治與管制解讀卡 */ -}}
+      <aside class="tp-ec-detail-col" id="tp-ec-detail" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.getElementById("tp-ec-root");
+    if (!root) return;
+
+    var svgWrapEl = document.getElementById("tp-ec-svg-wrap");
+    var detailEl = document.getElementById("tp-ec-detail");
+    var filterBtns = Array.prototype.slice.call(document.querySelectorAll("#tp-ec-filters .tp-ec-chip"));
+
+    // 15 款站內晶片 ＋ 1 款 NVIDIA H20（特規對照基準點）
+    var POINTS = [
+      {
+        id: "nvda-rubin", short: "Rubin", name: "NVIDIA Vera Rubin (R200)", cat: "gpu", zone: "strict",
+        tpp: 100000, pd: 62.5, dx: -8, dy: -10, anchor: "end",
+        tierLabel: "嚴格禁止出口（次世代超標逾 20 倍）",
+        note: "跨入 3nm 與 HBM4 世代，稠密算力與雙裸晶密度大幅突破 BIS 4,800 紅線，僅限合規盟友與雲端巨頭資料中心部署。",
+        impact: "推升台積電 3nm、CoWoS-L 與 HBM4 產能集中於北美與盟國 AI 工廠。"
+      },
+      {
+        id: "amd-mi450x", short: "MI450X", name: "AMD Instinct MI450X", cat: "gpu", zone: "strict",
+        tpp: 80400, pd: 73.1, dx: -8, dy: 4, anchor: "end",
+        tierLabel: "嚴格禁止出口（2nm 極高密度）",
+        note: "採台積電 2nm 運算小晶片與 HBM4，單位裸晶面積算力密度逼近物理前緣，遠超過出口管制上限。",
+        impact: "與 NVIDIA 共同構成北美雲端開放標準（UALink）與封閉生態雙引擎。"
+      },
+      {
+        id: "cerebras-wse3t", short: "WSE-3T", name: "Cerebras WSE-3 Turbo", cat: "gpu", zone: "strict",
+        tpp: 220000, pd: 10.8, dx: -8, dy: -10, anchor: "end",
+        tierLabel: "嚴格禁止出口（超巨型晶圓級算力）",
+        note: "雖然整片 12 吋晶圓面積龐大讓單位密度（PD）低於雙裸晶 GPU，但單片總算力 TPP 高達數十萬級，直接觸發最高等級管制。",
+        impact: "受美國出口審查高度監控，主力供應美國政府實驗室、中東合規主權雲與企業推論服務。"
+      },
+      {
+        id: "nvda-b300", short: "B300", name: "NVIDIA Blackwell Ultra (B300)", cat: "gpu", zone: "strict",
+        tpp: 42000, pd: 26.3, dx: 8, dy: -8, anchor: "start",
+        tierLabel: "嚴格禁止出口（超標約 8.7 倍）",
+        note: "Blackwell 旗艦推論主力，無法對中國與受限地區出貨，迫使中國市場只能尋找特規降規版本或本土方案。",
+        impact: "加速全球 AI 算力版圖分流為「美系 NVL72 液冷陣營」與「非美系自主替代陣營」。"
+      },
+      {
+        id: "amd-mi355x", short: "MI355X", name: "AMD Instinct MI355X", cat: "gpu", zone: "strict",
+        tpp: 36000, pd: 36.0, dx: 8, dy: -6, anchor: "start",
+        tierLabel: "嚴格禁止出口（3nm 3D 小晶片）",
+        note: "3nm CDNA 4 架構兼具高總算力與極高密度，同樣全數列管於美國先進算力出口限制清單。",
+        impact: "AMD 專注搶攻微軟、Meta 等北美超大雲端推論第二供應商市占。"
+      },
+      {
+        id: "google-tpu-v7", short: "TPU v7", name: "Google TPU v7 (Ironwood)", cat: "asic", zone: "strict",
+        tpp: 36900, pd: 30.8, dx: -8, dy: 14, anchor: "end",
+        tierLabel: "嚴格管制（雲端自用不出貨）",
+        note: "Google 自研脈動陣列 ASIC，規格大幅高於 BIS 紅線，且僅部署於 Google Cloud 全球合規機房內，不對外單獨販售晶片。",
+        impact: "雲端 API 成為地緣管制下新的「雲端算力存取合規（KYC）」審查焦點。"
+      },
+      {
+        id: "nvda-b200", short: "B200", name: "NVIDIA Blackwell (B200)", cat: "gpu", zone: "strict",
+        tpp: 34000, pd: 21.3, dx: 8, dy: 12, anchor: "start",
+        tierLabel: "嚴格禁止出口（超標逾 7 倍）",
+        note: "雙裸晶滿光罩設計一舉把單卡 TPP 推上 3 萬大關，徹底跨越美方 4,800 門檻。",
+        impact: "帶動台灣 CoWoS-L、高階 ABF 載板與液冷散熱廠優先承接非中系北美大單。"
+      },
+      {
+        id: "amd-mi325x", short: "MI325X", name: "AMD Instinct MI325X", cat: "gpu", zone: "strict",
+        tpp: 20900, pd: 20.9, dx: -8, dy: -6, anchor: "end",
+        tierLabel: "嚴格禁止出口（超標約 4.3 倍）",
+        note: "256 GB HBM3e 加上逾 2 萬 TPP，完整落於美國出口禁令範圍內。",
+        impact: "與 MI300X 共同受限於美國對中出口新規，銷售重心集中歐美與日韓雲端客戶。"
+      },
+      {
+        id: "aws-trainium3", short: "Trainium3", name: "AWS Trainium3", cat: "asic", zone: "strict",
+        tpp: 21000, pd: 28.0, dx: 8, dy: -6, anchor: "start",
+        tierLabel: "嚴格管制（AWS 內部雲端專用）",
+        note: "跨入台積電 3nm 後算力與密度雙雙躍升，採 AWS 自有資料中心封閉營運模式。",
+        impact: "讓台灣 ASIC 設計服務廠（世芯-KY）與緯穎伺服器產線緊密對接北美雲端資本支出。"
+      },
+      {
+        id: "msft-maia200", short: "Maia 200", name: "Microsoft Maia 200", cat: "asic", zone: "strict",
+        tpp: 20000, pd: 25.0, dx: -8, dy: 14, anchor: "end",
+        tierLabel: "嚴格管制（Azure 內部機房專用）",
+        note: "台積電 3nm 打造的高密度推論 ASIC，僅於微軟全球合規 Azure 區域資料中心內部啟用。",
+        impact: "強化台積電＋創意（GUC）在美系雲端自研晶片陣營的不可替代性。"
+      },
+      {
+        id: "nvda-h200", short: "H200", name: "NVIDIA Hopper (H200)", cat: "gpu", zone: "strict",
+        tpp: 15830, pd: 19.4, dx: 8, dy: 4, anchor: "start",
+        tierLabel: "嚴格禁止出口（超標約 3.3 倍）",
+        note: "單顆 814 mm² 裸晶即達 15,830 TPP 與 19.4 密度，正是促使美國 2023 年改採 TPP＋PD 雙指標防堵的關鍵參考基準。",
+        impact: "催生後續大幅降規的中國特規版 H20，也成為跨國租賃雲端算力合規稽核的重點型號。"
+      },
+      {
+        id: "intel-gaudi3", short: "Gaudi 3", name: "Intel Gaudi 3", cat: "gpu", zone: "strict",
+        tpp: 14680, pd: 14.7, dx: -8, dy: 13, anchor: "end",
+        tierLabel: "嚴格禁止出口（另設中國降規版）",
+        note: "標準版 Gaudi 3 遠超 4,800 門檻，Intel 曾比照對手策略推出大幅削減算力與頻寬的特規版本因應。",
+        impact: "反映出口管制不僅影響龍頭，全體美系 AI 加速器皆須為地緣法規拆分產品線。"
+      },
+      {
+        id: "meta-mtia300", short: "MTIA 300", name: "Meta MTIA 300", cat: "asic", zone: "strict",
+        tpp: 9600, pd: 14.8, dx: -8, dy: -8, anchor: "end",
+        tierLabel: "嚴格管制（Meta 自建機房專用）",
+        note: "第三代導入 HBM 後總算力跨過 4,800 門檻兩倍，全數用於 Meta 自有資料中心廣告排序與 Llama 推論。",
+        impact: "進一步減少對單一外部 GPU 採購依賴，拉高台美 ASIC 與開放機架 ODM 訂單能見度。"
+      },
+      {
+        id: "huawei-910c", short: "昇騰 910C", name: "Huawei 昇騰 Ascend 910C", cat: "special", zone: "alt",
+        tpp: 12800, pd: 11.6, dx: 8, dy: 13, anchor: "start",
+        tierLabel: "中國本土替代架構（突破無 EUV 限制）",
+        note: "美方禁令無法取得台積電先進代工與 EUV 設備下，華為改以雙裸晶先進封裝將單卡 TPP 推上 12,800 級距，並用 384 卡光互連超節點彌補單卡密度落差。",
+        impact: "代表出口管制倒逼出的「先進封裝＋超節點規模化」系統級突圍路線，改寫中國境內 AI 採購格局。"
+      },
+      {
+        id: "nvda-h20-ref", short: "H20 (特規基準)", name: "NVIDIA H20（中國特規降規對照基準）", cat: "special", zone: "grey",
+        tpp: 2368, pd: 2.91, dx: 8, dy: -8, anchor: "start", isRef: true,
+        tierLabel: "灰區壓線特規卡（後續仍遭升級許可管制）",
+        note: "刻意將 Hopper 算力大砍逾 85%、把 TPP 精準壓在 2,400 以下並維持 96 GB 以上 HBM 頻寬以符合 2023 年 BIS 規則；但 2025 年美方進一步收緊許可，顯示單純「卡線降規」已難保長期通行。",
+        impact: "讓讀者一眼看懂為何 H20 會緊貼 2,400 / 3.2 虛線交會處，以及地緣法規如何持續收緊。"
+      },
+      {
+        id: "apple-m5-ultra", short: "M5 Ultra", name: "Apple M5 Ultra", cat: "special", zone: "safe",
+        tpp: 2800, pd: 2.67, dx: 8, dy: 14, anchor: "start",
+        tierLabel: "消費級工作站豁免（低算力密度）",
+        note: "雖擁最高 512 GB 統一記憶體適合地端跑大模型，但雙 SoC 裸晶內含大量 CPU、媒體引擎與 I/O，使單位面積 AI 算力密度（PD < 3.2）遠低於資料中心紅線，適用消費性電子豁免。",
+        impact: "說明為何個人 AI 工作站與筆電 NPU 仍可全球自由販售，不受資料中心禁令波及。"
+      }
+    ];
+
+    var currentCat = "all";
+    var activeId = "nvda-h20-ref";
+
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderSvg() {
+      var W = 620, H = 370;
+      var padL = 56, padR = 24, padT = 22, padB = 46;
+      var plotW = W - padL - padR;
+      var plotH = H - padT - padB;
+
+      // 雙對數座標範圍：X = TPP (1,000 ~ 320,000), Y = PD (1.5 ~ 100)
+      var xMin = Math.log10(1000), xMax = Math.log10(320000);
+      var yMin = Math.log10(1.5), yMax = Math.log10(100);
+
+      function mapX(tpp) {
+        var v = Math.max(1000, Math.min(320000, tpp));
+        return padL + ((Math.log10(v) - xMin) / (xMax - xMin)) * plotW;
+      }
+
+      function mapY(pd) {
+        var v = Math.max(1.5, Math.min(100, pd));
+        return padT + plotH - ((Math.log10(v) - yMin) / (yMax - yMin)) * plotH;
+      }
+
+      var x2400 = mapX(2400);
+      var x4800 = mapX(4800);
+      var y32 = mapY(3.2);
+      var y592 = mapY(5.92);
+
+      // 三區管制背景底色
+      var zonesSvg =
+        // 安全免管制區（底層綠）
+        '<rect x="' + padL + '" y="' + padT + '" width="' + plotW + '" height="' + plotH + '" class="tp-ec-zone-safe"/>' +
+        // 灰區審查帶（TPP 2,400~4,800 且 PD >= 3.2）
+        '<rect x="' + x2400.toFixed(1) + '" y="' + padT + '" width="' + (x4800 - x2400).toFixed(1) + '" height="' + (y32 - padT).toFixed(1) + '" class="tp-ec-zone-grey"/>' +
+        // 嚴格禁止出口區（TPP >= 4,800）
+        '<rect x="' + x4800.toFixed(1) + '" y="' + padT + '" width="' + (padL + plotW - x4800).toFixed(1) + '" height="' + plotH + '" class="tp-ec-zone-strict"/>';
+
+      // 格線與刻度
+      var xTicks = [
+        { v: 1000, l: "1K" }, { v: 2400, l: "2.4K" }, { v: 4800, l: "4.8K" },
+        { v: 15000, l: "15K" }, { v: 50000, l: "50K" }, { v: 200000, l: "200K" }
+      ];
+      var yTicks = [
+        { v: 2, l: "2" }, { v: 3.2, l: "3.2" }, { v: 5.92, l: "5.9" },
+        { v: 15, l: "15" }, { v: 40, l: "40" }, { v: 80, l: "80" }
+      ];
+
+      var gridSvg = "";
+      xTicks.forEach(function (t) {
+        var gx = mapX(t.v);
+        var isLine = t.v === 4800 || t.v === 2400;
+        gridSvg +=
+          '<line x1="' + gx.toFixed(1) + '" y1="' + padT + '" x2="' + gx.toFixed(1) + '" y2="' + (padT + plotH) + '" class="' + (t.v === 4800 ? 'tp-ec-redline' : (t.v === 2400 ? 'tp-ec-amberline' : 'tp-ec-gridline')) + '"/>' +
+          '<text x="' + gx.toFixed(1) + '" y="' + (padT + plotH + 17) + '" text-anchor="middle" class="tp-ec-axis-txt' + (isLine ? ' is-warn' : '') + '">' + t.l + '</text>';
+      });
+
+      yTicks.forEach(function (t) {
+        var gy = mapY(t.v);
+        var isLine = t.v === 5.92 || t.v === 3.2;
+        gridSvg +=
+          '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (padL + plotW) + '" y2="' + gy.toFixed(1) + '" class="' + (isLine ? 'tp-ec-amberline' : 'tp-ec-gridline') + '"/>' +
+          '<text x="' + (padL - 8) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end" class="tp-ec-axis-txt' + (isLine ? ' is-warn' : '') + '">' + t.l + '</text>';
+      });
+
+      // 區域標題水印與軸標題
+      var labelsSvg =
+        '<text x="' + (x4800 + 8).toFixed(1) + '" y="' + (padT + 16) + '" class="tp-ec-zone-lbl is-red">BIS 嚴格出口管制紅線區（TPP ≥ 4,800）</text>' +
+        '<text x="' + (padL + 8) + '" y="' + (padT + plotH - 8) + '" class="tp-ec-zone-lbl is-green">消費／低密度豁免區</text>' +
+        '<text x="' + (padL + plotW / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" class="tp-ec-axis-title">總運算效能 TPP（對數刻度 · 越高越強）→</text>' +
+        '<text x="15" y="' + (padT + plotH / 2).toFixed(1) + '" text-anchor="middle" class="tp-ec-axis-title" transform="rotate(-90 15 ' + (padT + plotH / 2).toFixed(1) + ')">算力密度 PD（TPP / mm²）→</text>';
+
+      // 資料點
+      var filtered = currentCat === "all"
+        ? POINTS
+        : POINTS.filter(function (p) { return p.cat === currentCat; });
+
+      var dotsSvg = filtered.map(function (p) {
+        var cx = mapX(p.tpp);
+        var cy = mapY(p.pd);
+        var isSel = p.id === activeId;
+        var r = isSel ? 7.5 : 5.5;
+        var shape = p.zone === "alt"
+          ? '<polygon points="' + cx.toFixed(1) + ',' + (cy - r - 1).toFixed(1) + ' ' + (cx + r + 1).toFixed(1) + ',' + cy.toFixed(1) + ' ' + cx.toFixed(1) + ',' + (cy + r + 1).toFixed(1) + ' ' + (cx - r - 1).toFixed(1) + ',' + cy.toFixed(1) + '" class="tp-ec-pt is-' + p.zone + '"/>'
+          : '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + r + '" class="tp-ec-pt is-' + p.zone + '"/>';
+
+        var ring = isSel
+          ? '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="12" class="tp-ec-ring"/>'
+          : '';
+
+        return (
+          '<g class="tp-ec-node' + (isSel ? ' is-active' : '') + '" data-ec-id="' + esc(p.id) + '" tabindex="0" role="button" aria-label="' + esc(p.name) + ' TPP ' + p.tpp + '">' +
+            ring +
+            shape +
+            '<text x="' + (cx + (p.dx || 8)).toFixed(1) + '" y="' + (cy + (p.dy || 4)).toFixed(1) + '" text-anchor="' + (p.anchor || "start") + '" class="tp-ec-pt-lbl' + (isSel ? ' is-active' : '') + '">' + esc(p.short) + '</text>' +
+          '</g>'
+        );
+      }).join("");
+
+      svgWrapEl.innerHTML =
+        '<svg class="tp-ec-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet">' +
+          zonesSvg +
+          gridSvg +
+          labelsSvg +
+          dotsSvg +
+        '</svg>';
+    }
+
+    function renderDetail() {
+      var p = POINTS[0];
+      for (var i = 0; i < POINTS.length; i++) {
+        if (POINTS[i].id === activeId) { p = POINTS[i]; break; }
+      }
+
+      var ratio4800 = (p.tpp / 4800).toFixed(2);
+      var jumpHtml = p.isRef
+        ? '<a class="tp-ec-jump-btn" href="/glossary/#fp4-fp8">了解 FP4 / FP8 與算力精度 ↗</a>'
+        : '<button type="button" class="tp-ec-jump-btn" data-ec-jump="' + esc(p.id) + '">前往 ' + esc(p.short) + ' 構造解剖與製程 ↑</button>';
+
+      detailEl.innerHTML =
+        '<div class="tp-ec-dhead">' +
+          '<span class="tp-ec-tier is-' + esc(p.zone) + '">' + esc(p.tierLabel) + '</span>' +
+          '<h3>' + esc(p.name) + '</h3>' +
+        '</div>' +
+        '<div class="tp-ec-metrics">' +
+          '<div><span>估算總算力 TPP</span><strong>' + p.tpp.toLocaleString("en-US") + '</strong><small>為 4,800 紅線 ' + ratio4800 + '×</small></div>' +
+          '<div><span>算力密度 PD</span><strong>' + p.pd.toFixed(1) + '</strong><small>TPP / mm²（門檻 3.2 / 5.92）</small></div>' +
+        '</div>' +
+        '<div class="tp-ec-block">' +
+          '<span>管制判定解析</span>' +
+          '<p>' + esc(p.note) + '</p>' +
+        '</div>' +
+        '<div class="tp-ec-block is-geo">' +
+          '<span>對全球與台美供應鏈影響</span>' +
+          '<p>' + esc(p.impact) + '</p>' +
+        '</div>' +
+        '<div class="tp-ec-dfoot">' + jumpHtml + '</div>';
+    }
+
+    svgWrapEl.addEventListener("mouseover", function (e) {
+      var node = e.target.closest("[data-ec-id]");
+      if (!node) return;
+      var id = node.getAttribute("data-ec-id");
+      if (id && id !== activeId) {
+        activeId = id;
+        renderSvg();
+        renderDetail();
+      }
+    });
+
+    svgWrapEl.addEventListener("click", function (e) {
+      var node = e.target.closest("[data-ec-id]");
+      if (!node) return;
+      activeId = node.getAttribute("data-ec-id");
+      renderSvg();
+      renderDetail();
+    });
+
+    detailEl.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-ec-jump]");
+      if (!btn) return;
+      var targetId = btn.getAttribute("data-ec-jump");
+      var tabBtn = document.querySelector('#tp-ch-an-tabs [data-an-id="' + targetId + '"]');
+      var anSec = document.getElementById("tp-ch-anatomy-sec");
+      if (tabBtn) tabBtn.click();
+      if (anSec) anSec.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        currentCat = btn.getAttribute("data-ec-cat") || "all";
+        filterBtns.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+        var visible = currentCat === "all" ? POINTS : POINTS.filter(function (p) { return p.cat === currentCat; });
+        if (visible.length && !visible.some(function (p) { return p.id === activeId; })) {
+          activeId = visible[0].id;
+        }
+        renderSvg();
+        renderDetail();
+      });
+    });
+
+    renderSvg();
+    renderDetail();
+  })();
+</script>

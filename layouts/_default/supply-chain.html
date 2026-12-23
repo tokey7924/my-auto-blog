@@ -16,7 +16,7 @@
       <span class="tp-sc-eyebrow">AI SEMICONDUCTOR SUPPLY CHAIN · 6 LAYERS</span>
       <h1 class="tp-sc-title">AI 半導體供應鏈互動圖譜</h1>
       <p class="tp-sc-desc">
-        涵蓋上游 EDA／設備、晶片設計、晶圓代工與 HBM、封測載板、AI 伺服器液冷網通到北美四大雲端巨頭共 40 家台美韓核心企業，點擊任一節點即刻追蹤上下游連動與即時報價。
+        涵蓋上游 EDA／設備、晶片設計、晶圓代工與 HBM、封測載板、AI 伺服器液冷網通到北美四大雲端巨頭共 40 家台美韓核心企業，支援「泳道連動」與「資金熱力圖」雙視角即時切換。
       </p>
     </div>
 
@@ -29,7 +29,7 @@
     </div>
   </header>
 
-  {{- /* 搜尋與市場篩選工具列 */ -}}
+  {{- /* 搜尋、市場篩選與視角切換工具列 */ -}}
   <div class="tp-sc-toolbar">
     <div class="tp-sc-search-box">
       <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
@@ -45,27 +45,45 @@
       <button type="button" class="tp-sc-filter" data-market="us">美股 <span id="tp-sc-cnt-us">19</span></button>
       <button type="button" class="tp-sc-filter" data-market="kr">韓股 <span id="tp-sc-cnt-kr">2</span></button>
     </div>
+
+    <div class="tp-sc-view-switch" id="tp-sc-view-switch" role="tablist" aria-label="切換供應鏈檢視模式">
+      <button type="button" class="tp-sc-vbtn is-active" data-view="lane" role="tab" aria-selected="true">泳道連動</button>
+      <button type="button" class="tp-sc-vbtn" data-view="heatmap" role="tab" aria-selected="false">資金熱力圖</button>
+    </div>
   </div>
 
   <div class="tp-sc-legend" aria-label="互動狀態圖例">
-    <div class="tp-sc-legend-left">
+    <div class="tp-sc-legend-left" id="tp-sc-legend-lane">
       <span class="tp-sc-legend-item"><i class="tp-sc-dot is-sel"></i>目前選取</span>
       <span class="tp-sc-legend-item"><i class="tp-sc-dot is-up-link"></i>上游關鍵供應</span>
       <span class="tp-sc-legend-item"><i class="tp-sc-dot is-down-link"></i>下游合作應用</span>
     </div>
+
+    <div class="tp-sc-legend-left tp-hm-scale" id="tp-sc-legend-heat" hidden>
+      <span class="tp-hm-scale-lbl">漲跌色階</span>
+      <span class="tp-hm-swatch is-heat-dn3">≤ -3%</span>
+      <span class="tp-hm-swatch is-heat-dn2">-1%</span>
+      <span class="tp-hm-swatch is-heat-flat">平盤</span>
+      <span class="tp-hm-swatch is-heat-up2">+1%</span>
+      <span class="tp-hm-swatch is-heat-up3">≥ +3%</span>
+    </div>
+
     <button type="button" class="tp-sc-jump-detail" id="tp-sc-jump-detail">
       目前檢視：<strong id="tp-sc-active-label">台積電</strong> · 查看詳情與報導 ↓
     </button>
   </div>
 
-  {{- /* 六大供應鏈階層橫向泳道互動地圖 */ -}}
+  {{- /* 視角一：六大供應鏈階層橫向泳道互動地圖 */ -}}
   <section class="tp-sc-map" id="tp-sc-map" aria-label="AI 半導體六層供應鏈流程圖"></section>
+
+  {{- /* 視角二：40 家 AI 供應鏈即時漲跌熱力圖 */ -}}
+  <section class="tp-sc-heatmap" id="tp-sc-heatmap" aria-label="AI 半導體六層即時資金熱力圖" hidden></section>
 
   {{- /* 下方深度詳情＋即時走勢＋站內相關報導面板 */ -}}
   <section class="tp-sc-detail" id="tp-sc-detail" aria-live="polite"></section>
 
   <p class="tp-sc-disclaimer">
-    本圖譜涵蓋台、美、韓公開掛牌之 AI 半導體與雲端算力 40 家指標企業，透過雙分流邊緣端點每 90 秒快取更新報價。上下游連動標示係依公開產業鏈角色整理，僅供科技趨勢研究參考，不構成任何投資建議。
+    本圖譜涵蓋台、美、韓公開掛牌之 AI 半導體與雲端算力 40 家指標企業，透過雙分流邊緣端點每 90 秒快取更新報價。上下游連動與產業層級均幅係依公開資料即時運算，僅供科技趨勢研究參考，不構成任何投資建議。
   </p>
 </div>
 
@@ -96,12 +114,16 @@
     };
 
     var mapEl = document.getElementById("tp-sc-map");
+    var heatmapEl = document.getElementById("tp-sc-heatmap");
     var detailEl = document.getElementById("tp-sc-detail");
     var updatedEl = document.getElementById("tp-sc-updated");
     var schemeBtn = document.getElementById("tp-sc-scheme");
     var refreshBtn = document.getElementById("tp-sc-refresh");
     var searchInput = document.getElementById("tp-sc-search");
     var filterBtns = Array.prototype.slice.call(root.querySelectorAll("#tp-sc-filters .tp-sc-filter"));
+    var viewBtns = Array.prototype.slice.call(root.querySelectorAll("#tp-sc-view-switch .tp-sc-vbtn"));
+    var legendLaneEl = document.getElementById("tp-sc-legend-lane");
+    var legendHeatEl = document.getElementById("tp-sc-legend-heat");
     var jumpDetailBtn = document.getElementById("tp-sc-jump-detail");
     var activeLabelEl = document.getElementById("tp-sc-active-label");
 
@@ -109,6 +131,7 @@
     var quoteMap = {};
     var currentMarket = "all";
     var searchQuery = "";
+    var currentView = "lane";
 
     function esc(str) {
       return String(str == null ? "" : str)
@@ -166,6 +189,17 @@
       if (pct > 0.005) return "is-up";
       if (pct < -0.005) return "is-down";
       return "is-flat";
+    }
+
+    function heatClass(pct) {
+      if (typeof pct !== "number" || !isFinite(pct)) return "is-heat-na";
+      if (pct >= 3) return "is-heat-up3";
+      if (pct >= 1) return "is-heat-up2";
+      if (pct > 0.05) return "is-heat-up1";
+      if (pct <= -3) return "is-heat-dn3";
+      if (pct <= -1) return "is-heat-dn2";
+      if (pct < -0.05) return "is-heat-dn1";
+      return "is-heat-flat";
     }
 
     function fmtPrice(val, currency) {
@@ -278,7 +312,7 @@
       return true;
     }
 
-    // 3. 渲染六層橫向泳道供應鏈地圖
+    // 3. 視角一：渲染六層橫向泳道供應鏈地圖
     function renderMap() {
       var active = NODES[selectedSymbol] || NODES["2330.TW"];
       if (!active) return;
@@ -359,7 +393,138 @@
       mapEl.innerHTML = htmlParts.join("");
     }
 
-    // 4. 渲染下方深度詳情＋站內相關報導面板
+    // 4. 視角二：渲染 40 家即時漲跌熱力圖與六大層級資金排行
+    function renderHeatmap() {
+      if (!heatmapEl) return;
+      var active = NODES[selectedSymbol] || NODES["2330.TW"];
+      if (active && activeLabelEl) {
+        activeLabelEl.textContent = active.label + "（" + active.symbol + "）";
+      }
+
+      var upSet = {};
+      var downSet = {};
+      if (active) {
+        (active.upstream || []).forEach(function (s) { upSet[s] = true; });
+        (active.downstream || []).forEach(function (s) { downSet[s] = true; });
+      }
+
+      var stageStats = STAGES.map(function (stage) {
+        var vis = (stage.symbols || []).filter(function (sym) {
+          return nodeMatchesFilter(NODES[sym]);
+        });
+        var valid = vis.filter(function (sym) {
+          var q = quoteMap[sym];
+          return q && typeof q.changePct === "number" && isFinite(q.changePct);
+        });
+        var avg = valid.length
+          ? valid.reduce(function (acc, sym) { return acc + quoteMap[sym].changePct; }, 0) / valid.length
+          : null;
+        var up = valid.filter(function (sym) { return quoteMap[sym].changePct > 0.005; }).length;
+        var dn = valid.filter(function (sym) { return quoteMap[sym].changePct < -0.005; }).length;
+        var leader = valid.slice().sort(function (a, b) {
+          return (quoteMap[b].changePct || -999) - (quoteMap[a].changePct || -999);
+        })[0] || null;
+        return { stage: stage, vis: vis, avg: avg, up: up, dn: dn, leader: leader };
+      }).filter(function (s) { return s.vis.length > 0; });
+
+      if (!stageStats.length) {
+        heatmapEl.innerHTML =
+          '<div class="tp-sc-empty-filter">找不到符合「' + esc(searchQuery) + '」的供應鏈企業，請清除關鍵字或切換市場篩選。</div>';
+        return;
+      }
+
+      // 上半部：六大供應鏈層級強弱排行
+      var ranked = stageStats.slice().sort(function (a, b) {
+        var av = typeof a.avg === "number" ? a.avg : -999;
+        var bv = typeof b.avg === "number" ? b.avg : -999;
+        return bv - av;
+      });
+
+      var rankCardsHtml = ranked.map(function (item, idx) {
+        var avgCls = dirClass(item.avg);
+        var leaderNode = item.leader ? NODES[item.leader] : null;
+        var leaderQ = item.leader ? quoteMap[item.leader] : null;
+        var shortTitle = String(item.stage.title || "").split("（")[0];
+        return (
+          '<button type="button" class="tp-hm-rank-card" data-hm-stage="' + esc(item.stage.id) + '">' +
+            '<div class="tp-hm-rank-top">' +
+              '<span class="tp-hm-rank-no">#' + (idx + 1) + '</span>' +
+              '<strong class="tp-hm-rank-avg ' + avgCls + '">' + fmtPct(item.avg, true) + '</strong>' +
+            '</div>' +
+            '<div class="tp-hm-rank-name">' + esc(shortTitle) + '</div>' +
+            '<div class="tp-hm-rank-meta">' +
+              '<span>' + item.up + ' 漲 / ' + item.dn + ' 跌</span>' +
+              (leaderNode && leaderQ ? '<em>領漲 ' + esc(leaderNode.label) + ' ' + fmtPct(leaderQ.changePct, false) + '</em>' : '') +
+            '</div>' +
+          '</button>'
+        );
+      }).join("");
+
+      // 下半部：依供應鏈 01 → 06 分組的漲跌色塊熱力圖（組內由強至弱排序）
+      var groupsHtml = stageStats.map(function (item) {
+        var sortedSyms = item.vis.slice().sort(function (a, b) {
+          var qa = quoteMap[a];
+          var qb = quoteMap[b];
+          var pa = qa && typeof qa.changePct === "number" ? qa.changePct : -999;
+          var pb = qb && typeof qb.changePct === "number" ? qb.changePct : -999;
+          return pb - pa;
+        });
+
+        var tilesHtml = sortedSyms.map(function (sym) {
+          var node = NODES[sym];
+          var q = quoteMap[sym] || null;
+          var hCls = heatClass(q ? q.changePct : null);
+          var isSel = sym === selectedSymbol;
+          var relTag = "";
+          if (isSel) relTag = '<span class="tp-hm-rel is-sel">檢視中</span>';
+          else if (upSet[sym]) relTag = '<span class="tp-hm-rel is-up-link">上游</span>';
+          else if (downSet[sym]) relTag = '<span class="tp-hm-rel is-down-link">下游</span>';
+
+          return (
+            '<button type="button" class="tp-hm-tile ' + hCls + (isSel ? ' is-selected' : '') + '" data-symbol="' + esc(sym) + '" aria-pressed="' + (isSel ? "true" : "false") + '">' +
+              '<div class="tp-hm-tile-top">' +
+                '<span class="tp-hm-tile-name">' + esc(node.label) + '</span>' +
+                relTag +
+              '</div>' +
+              '<div class="tp-hm-tile-pct">' + fmtPct(q ? q.changePct : null, false) + '</div>' +
+              '<div class="tp-hm-tile-foot">' +
+                '<span>' + esc(sym) + '</span>' +
+                '<strong>' + fmtPrice(q ? q.price : null, node.currency) + '</strong>' +
+              '</div>' +
+            '</button>'
+          );
+        }).join("");
+
+        var avgCls = dirClass(item.avg);
+        return (
+          '<div class="tp-hm-group is-' + esc(item.stage.id) + '" id="tp-hm-stage-' + esc(item.stage.id) + '">' +
+            '<div class="tp-hm-group-head">' +
+              '<div class="tp-hm-group-title-wrap">' +
+                '<span class="tp-sc-step">' + esc(item.stage.step) + '</span>' +
+                '<h2 class="tp-sc-stage-title">' + esc(item.stage.title) + '</h2>' +
+              '</div>' +
+              '<div class="tp-hm-group-stats">' +
+                '<span class="tp-hm-group-avg ' + avgCls + '">層級均幅 ' + fmtPct(item.avg, true) + '</span>' +
+                '<span class="tp-sc-stage-count">' + item.vis.length + ' 家</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="tp-hm-grid">' + tilesHtml + '</div>' +
+          '</div>'
+        );
+      }).join("");
+
+      heatmapEl.innerHTML =
+        '<div class="tp-hm-rank-wrap">' +
+          '<div class="tp-hm-rank-head">' +
+            '<strong>今日六大供應鏈層級資金強弱排行</strong>' +
+            '<span>點擊任一層級可快速定位下方色塊</span>' +
+          '</div>' +
+          '<div class="tp-hm-rank-grid">' + rankCardsHtml + '</div>' +
+        '</div>' +
+        '<div class="tp-hm-groups">' + groupsHtml + '</div>';
+    }
+
+    // 5. 渲染下方深度詳情＋站內相關報導面板
     function renderDetail() {
       var node = NODES[selectedSymbol] || NODES["2330.TW"];
       if (!node) return;
@@ -483,9 +648,32 @@
         '</div>';
     }
 
+    function applyViewMode(nextView) {
+      currentView = nextView === "heatmap" ? "heatmap" : "lane";
+      if (mapEl) mapEl.hidden = currentView !== "lane";
+      if (heatmapEl) heatmapEl.hidden = currentView !== "heatmap";
+      if (legendLaneEl) legendLaneEl.hidden = currentView !== "lane";
+      if (legendHeatEl) legendHeatEl.hidden = currentView !== "heatmap";
+      viewBtns.forEach(function (b) {
+        var active = b.getAttribute("data-view") === currentView;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      renderActiveView();
+    }
+
+    function renderActiveView() {
+      if (currentView === "heatmap") renderHeatmap();
+      else renderMap();
+    }
+
+    function renderAll() {
+      renderActiveView();
+      renderDetail();
+    }
+
     function selectNode(sym, scrollToDetail) {
       if (!NODES[sym]) return;
-      // 若從夥伴標籤跳轉到被目前篩選藏起來的節點，自動重設篩選讓目標可見
       if (!nodeMatchesFilter(NODES[sym])) {
         currentMarket = "all";
         searchQuery = "";
@@ -504,17 +692,26 @@
       }
     }
 
-    function renderAll() {
-      renderMap();
-      renderDetail();
-    }
-
     // 互動事件綁定
     mapEl.addEventListener("click", function (e) {
       var btn = e.target.closest(".tp-sc-node");
       if (!btn) return;
       selectNode(btn.getAttribute("data-symbol"), true);
     });
+
+    if (heatmapEl) {
+      heatmapEl.addEventListener("click", function (e) {
+        var stageBtn = e.target.closest("[data-hm-stage]");
+        if (stageBtn) {
+          var target = document.getElementById("tp-hm-stage-" + stageBtn.getAttribute("data-hm-stage"));
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+        var tile = e.target.closest(".tp-hm-tile");
+        if (!tile) return;
+        selectNode(tile.getAttribute("data-symbol"), true);
+      });
+    }
 
     detailEl.addEventListener("click", function (e) {
       var btn = e.target.closest("[data-jump]");
@@ -531,7 +728,7 @@
     if (searchInput) {
       searchInput.addEventListener("input", function () {
         searchQuery = searchInput.value.trim();
-        renderMap();
+        renderActiveView();
       });
     }
 
@@ -539,17 +736,25 @@
       btn.addEventListener("click", function () {
         currentMarket = btn.getAttribute("data-market") || "all";
         filterBtns.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
-        renderMap();
+        renderActiveView();
       });
     });
 
-    // 支援網址直接指定公司（例如 /supply-chain/#3017.TW 或 #MSFT）
+    viewBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        applyViewMode(btn.getAttribute("data-view"));
+      });
+    });
+
+    // 支援網址直接帶指定公司（#NVDA）或直接開熱力圖（#heatmap）
     var initHash = decodeURIComponent((window.location.hash || "").replace("#", ""));
-    if (initHash && NODES[initHash]) {
+    if (initHash.toLowerCase() === "heatmap") {
+      applyViewMode("heatmap");
+    } else if (initHash && NODES[initHash]) {
       selectedSymbol = initHash;
     }
 
-    // 5. 雙軌報價整合（/api/market 既有 12 檔 ＋ /api/sc-quotes 擴充 28 檔）
+    // 6. 雙軌報價整合（/api/market 既有 12 檔 ＋ /api/sc-quotes 擴充 28 檔）
     function mergeQuotes(marketData, extraData) {
       var next = Object.assign({}, quoteMap);
       var ts = "";
@@ -579,7 +784,6 @@
       renderAll();
     }
 
-    // 讀取本地合併快取秒開渲染
     try {
       var cachedSc = localStorage.getItem("tp_sc_quotes_v2");
       if (cachedSc) {

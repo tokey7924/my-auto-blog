@@ -1818,3 +1818,6 @@
 {{- if and .IsPage (eq .Section "posts") -}}
   {{- partial "post_intel_enhance.html" . -}}
 {{- end -}}
+{{- if or (eq .Layout "events") (in .RelPermalink "/events") -}}
+  {{- partial "events_post_linker.html" . -}}
+{{- end -}}

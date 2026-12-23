@@ -13134,3 +13134,471 @@ header.header .header-nav #menu a {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ===== AI 超算叢集與資料中心電力模擬器（/chips/#cluster-sim） ===== */
+.tp-cs-badge {
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #0369a1;
+  background: rgba(2, 132, 199, 0.12);
+  border: 1px solid rgba(2, 132, 199, 0.28);
+  border-radius: 999px;
+}
+
+.tp-cs-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.tp-cs-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.tp-cs-ctrl-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);
+  gap: 14px;
+  align-items: end;
+}
+
+.tp-cs-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tp-cs-field span,
+.tp-cs-field-lbl {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #64748b;
+}
+
+.tp-cs-select {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.tp-cs-presets-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tp-cs-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tp-cs-preset {
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.tp-cs-preset:hover {
+  border-color: #0284c7;
+  color: #0369a1;
+}
+
+.tp-cs-preset.is-active {
+  color: #ffffff;
+  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
+  border-color: #0284c7;
+}
+
+.tp-cs-sliders {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
+.tp-cs-slider-box {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tp-cs-slider-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.tp-cs-slider-top strong {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-cs-slider-box input[type="range"] {
+  width: 100%;
+  accent-color: #0284c7;
+  cursor: pointer;
+}
+
+.tp-cs-slider-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: #94a3b8;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 核心 KPI 4 格 */
+.tp-cs-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tp-cs-kpi {
+  padding: 13px 14px;
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tp-cs-kpi.is-power {
+  border-color: rgba(245, 158, 11, 0.45);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, var(--theme) 100%);
+}
+
+.tp-cs-kpi.is-capex {
+  border-color: rgba(16, 185, 129, 0.42);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, var(--theme) 100%);
+}
+
+.tp-cs-kpi-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.tp-cs-kpi-val {
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-cs-kpi small {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 具象生活與產業換算 4 格 */
+.tp-cs-insights {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tp-cs-ins-box {
+  padding: 11px 13px;
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-left: 3px solid #0284c7;
+  border-radius: 0 10px 10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tp-cs-ins-box span {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.tp-cs-ins-box strong {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-cs-ins-box small {
+  font-size: 11px;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+.tp-cs-ins-box small a {
+  color: #0369a1;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: none !important;
+}
+
+.tp-cs-ins-box small a:hover {
+  text-decoration: underline;
+}
+
+/* 下半部雙欄：電力拆解條 ＋ 基礎設施門檻 */
+.tp-cs-lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 12px;
+}
+
+.tp-cs-power-card,
+.tp-cs-infra-card {
+  padding: 14px 16px;
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tp-cs-subhead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tp-cs-subhead h3 {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.tp-cs-subhead span {
+  font-size: 12px;
+  font-weight: 800;
+  color: #b45309;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.tp-cs-stack-bar {
+  display: flex;
+  height: 16px;
+  width: 100%;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(148, 163, 184, 0.2);
+}
+
+.tp-cs-seg {
+  display: block;
+  height: 100%;
+  transition: width 0.22s ease;
+}
+
+.tp-cs-seg.is-chip,
+.tp-cs-stack-legend i.is-chip { background: #0284c7; }
+
+.tp-cs-seg.is-sys,
+.tp-cs-stack-legend i.is-sys  { background: #8b5cf6; }
+
+.tp-cs-seg.is-cool,
+.tp-cs-stack-legend i.is-cool { background: #f59e0b; }
+
+.tp-cs-stack-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: #475569;
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-cs-stack-legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.tp-cs-stack-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.tp-cs-stack-legend strong {
+  color: var(--primary);
+}
+
+/* 基礎設施門檻卡 */
+.tp-cs-tier-head {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tp-cs-tier-pill {
+  align-self: flex-start;
+  padding: 2px 9px;
+  font-size: 10.5px;
+  font-weight: 800;
+  border-radius: 999px;
+}
+
+.tp-cs-tier-pill.is-air      { color: #047857; background: rgba(16, 185, 129, 0.14); }
+.tp-cs-tier-pill.is-hybrid   { color: #0369a1; background: rgba(2, 132, 199, 0.14); }
+.tp-cs-tier-pill.is-liquid   { color: #b45309; background: rgba(245, 158, 11, 0.16); }
+.tp-cs-tier-pill.is-gigawatt { color: #b91c1c; background: rgba(220, 38, 38, 0.14); }
+
+.tp-cs-tier-title {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--primary);
+}
+
+.tp-cs-tier-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #475569;
+}
+
+.tp-cs-tier-links {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tp-cs-tier-links > span {
+  font-size: 11px;
+  font-weight: 800;
+  color: #64748b;
+}
+
+.tp-cs-tier-links .tp-ch-links-row {
+  padding-top: 0;
+  border-top: none;
+  margin-top: 0;
+}
+
+.tp-cs-note {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: #64748b;
+}
+
+/* 淺色模式內層微層次 */
+:root:not([data-theme="dark"]):not(.dark) .tp-cs-controls,
+:root:not([data-theme="dark"]):not(.dark) .tp-cs-kpi,
+:root:not([data-theme="dark"]):not(.dark) .tp-cs-ins-box,
+:root:not([data-theme="dark"]):not(.dark) .tp-cs-power-card,
+:root:not([data-theme="dark"]):not(.dark) .tp-cs-infra-card {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+:root:not([data-theme="dark"]):not(.dark) .tp-cs-ins-box {
+  border-left-color: #0284c7;
+}
+
+/* 深色模式高對比調校 */
+:is([data-theme="dark"], .dark) .tp-cs-badge,
+:is([data-theme="dark"], .dark) .tp-cs-ins-box small a,
+:is([data-theme="dark"], .dark) .tp-cs-tier-pill.is-hybrid {
+  color: #7dd3fc;
+}
+
+:is([data-theme="dark"], .dark) .tp-cs-subhead span,
+:is([data-theme="dark"], .dark) .tp-cs-tier-pill.is-liquid {
+  color: #fcd34d;
+}
+
+:is([data-theme="dark"], .dark) .tp-cs-tier-pill.is-air {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.2);
+}
+
+:is([data-theme="dark"], .dark) .tp-cs-tier-pill.is-gigawatt {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.22);
+}
+
+:is([data-theme="dark"], .dark) .tp-cs-ins-box {
+  border-left-color: #38bdf8;
+}
+
+:is([data-theme="dark"], .dark) .tp-cs-slider-box input[type="range"] {
+  accent-color: #38bdf8;
+}
+
+:is([data-theme="dark"], .dark) .tp-cs-field span,
+:is([data-theme="dark"], .dark) .tp-cs-field-lbl,
+:is([data-theme="dark"], .dark) .tp-cs-preset:not(.is-active),
+:is([data-theme="dark"], .dark) .tp-cs-slider-top,
+:is([data-theme="dark"], .dark) .tp-cs-kpi-lbl,
+:is([data-theme="dark"], .dark) .tp-cs-kpi small,
+:is([data-theme="dark"], .dark) .tp-cs-ins-box span,
+:is([data-theme="dark"], .dark) .tp-cs-ins-box small,
+:is([data-theme="dark"], .dark) .tp-cs-stack-legend,
+:is([data-theme="dark"], .dark) .tp-cs-tier-desc,
+:is([data-theme="dark"], .dark) .tp-cs-tier-links > span,
+:is([data-theme="dark"], .dark) .tp-cs-note {
+  color: #cbd5e1;
+}
+
+@media (max-width: 980px) {
+  .tp-cs-ctrl-top,
+  .tp-cs-sliders,
+  .tp-cs-lower {
+    grid-template-columns: 1fr;
+  }
+  .tp-cs-kpis,
+  .tp-cs-insights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .tp-cs-kpis,
+  .tp-cs-insights {
+    grid-template-columns: 1fr;
+  }
+}

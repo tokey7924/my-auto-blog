@@ -1815,3 +1815,6 @@
 {{- partial "cmd_palette.html" . -}}
 {{- partial "nav_dropdown.html" . -}}
 {{- partial "reading_tools.html" . -}}
+{{- if and .IsPage (eq .Section "posts") -}}
+  {{- partial "post_intel_enhance.html" . -}}
+{{- end -}}

@@ -1,0 +1,430 @@
+{{- define "main" -}}
+<div class="tp-mt-wrap" id="tp-mt" data-scheme="tw">
+  <header class="tp-mt-hero">
+    <div class="tp-mt-hero-text">
+      <span class="tp-mt-eyebrow">PRECIOUS, INDUSTRIAL &amp; AI TECH METALS</span>
+      <h1 class="tp-mt-title">各類金屬價格行情與台錢即時換算</h1>
+      <p class="tp-mt-desc">
+        即時掌握國際黃金、白銀、白金、鈀金貴金屬期貨（自動換算新台幣／台錢與公克）、期銅／期鋁／鋼鐵工業金屬，以及鈾礦、稀土與鋰電池等 AI 算力關鍵金屬指標。
+      </p>
+    </div>
+
+    <div class="tp-mt-actions">
+      <span class="tp-mt-updated" id="tp-mt-updated">正在同步國際金屬即時報價…</span>
+      <div class="tp-mt-action-btns">
+        <button type="button" class="tp-mt-btn" id="tp-mt-scheme">紅漲綠跌</button>
+        <button type="button" class="tp-mt-btn is-primary" id="tp-mt-refresh">↻ 立即更新</button>
+      </div>
+    </div>
+  </header>
+
+  {{- /* 上半雙欄：左側黃金重點卡、右側貴金屬重量計價換算器（台錢／台兩／公克／盎司） */ -}}
+  <section class="tp-mt-top-grid" aria-label="國際金價看板與貴金屬台錢換算器">
+    <article class="tp-mt-card tp-mt-gold-card" id="tp-mt-gold-card">
+      <div class="tp-mt-skeleton">正在載入國際黃金即時報價…</div>
+    </article>
+
+    <article class="tp-mt-card tp-mt-calc-card">
+      <div class="tp-mt-calc-head">
+        <div>
+          <span class="tp-mt-mini-eye">TAIWAN WEIGHT CALCULATOR</span>
+          <h2 class="tp-mt-card-title">貴金屬台錢／公克／盎司即時換算器</h2>
+        </div>
+        <span class="tp-mt-fx-pill" id="tp-mt-fx-pill">匯率同步中</span>
+      </div>
+
+      <div class="tp-mt-calc-form">
+        <div class="tp-mt-field">
+          <label for="tp-mt-metal">選擇貴金屬</label>
+          <select id="tp-mt-metal">
+            <option value="GC=F">黃金（Gold）</option>
+            <option value="SI=F">白銀（Silver）</option>
+            <option value="PL=F">白金／鉑金（Platinum）</option>
+            <option value="PA=F">鈀金（Palladium）</option>
+          </select>
+        </div>
+
+        <div class="tp-mt-field">
+          <label for="tp-mt-weight">輸入重量</label>
+          <input type="number" id="tp-mt-weight" value="1" min="0" step="any" inputmode="decimal" />
+        </div>
+
+        <div class="tp-mt-field">
+          <label for="tp-mt-unit">重量單位</label>
+          <select id="tp-mt-unit">
+            <option value="qian">台錢（3.75 公克）</option>
+            <option value="liang">台兩（37.5 公克）</option>
+            <option value="gram">公克（g）</option>
+            <option value="oz">國際盎司（31.1035 g）</option>
+            <option value="kg">公斤（1,000 g）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tp-mt-calc-out">
+        <div class="tp-mt-calc-box is-primary">
+          <span>折合新台幣估算</span>
+          <strong id="tp-mt-out-twd">--</strong>
+        </div>
+        <div class="tp-mt-calc-box">
+          <span>折合美元估算</span>
+          <strong id="tp-mt-out-usd">--</strong>
+        </div>
+      </div>
+      <div class="tp-mt-calc-sub" id="tp-mt-calc-sub">1 台兩 = 10 台錢 = 37.5 公克｜純國際期貨理論價（不含銀樓工資與買賣價差）</div>
+    </article>
+  </section>
+
+  {{- /* 4 格核心指標：金銀比、白銀、期銅每噸、當日最強金屬 */ -}}
+  <section class="tp-mt-kpis" id="tp-mt-kpis" aria-label="金屬市場重點指標"></section>
+
+  {{- /* 分類篩選列 */ -}}
+  <div class="tp-mt-filters" id="tp-mt-filters" role="group" aria-label="篩選金屬類別">
+    <button type="button" class="tp-mt-chip is-active" data-group="all">全部金屬（12）</button>
+    <button type="button" class="tp-mt-chip" data-group="precious">貴金屬期貨（4）</button>
+    <button type="button" class="tp-mt-chip" data-group="industrial">工業金屬期貨（3）</button>
+    <button type="button" class="tp-mt-chip" data-group="tech">AI 能源與戰略金屬（5）</button>
+  </div>
+
+  {{- /* 12 項金屬報價卡片網格 */ -}}
+  <section class="tp-mt-grid" id="tp-mt-grid" aria-label="各類金屬即時價格卡片">
+    <div class="tp-mt-skeleton">正在載入貴金屬、工業金屬與 AI 科技金屬報價…</div>
+  </section>
+
+  <p class="tp-mt-disclaimer">
+    資料來源：Yahoo Finance 公開期貨與金屬主題追蹤指標（90 秒邊緣快取）。黃金與白銀之新台幣「台錢／公克」為依即時匯率換算之理論參考價，實際交易價格以台灣銀行黃金存摺或各地銀樓牌告為準，本頁資訊不構成投資建議。
+  </p>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById("tp-mt");
+    if (!root) return;
+
+    var goldCard = document.getElementById("tp-mt-gold-card");
+    var kpisEl = document.getElementById("tp-mt-kpis");
+    var gridEl = document.getElementById("tp-mt-grid");
+    var updatedEl = document.getElementById("tp-mt-updated");
+    var schemeBtn = document.getElementById("tp-mt-scheme");
+    var refreshBtn = document.getElementById("tp-mt-refresh");
+    var filterBtns = Array.prototype.slice.call(root.querySelectorAll("#tp-mt-filters .tp-mt-chip"));
+
+    var fxPill = document.getElementById("tp-mt-fx-pill");
+    var metalSel = document.getElementById("tp-mt-metal");
+    var weightInput = document.getElementById("tp-mt-weight");
+    var unitSel = document.getElementById("tp-mt-unit");
+    var outTwdEl = document.getElementById("tp-mt-out-twd");
+    var outUsdEl = document.getElementById("tp-mt-out-usd");
+
+    var TROY_OZ_GRAMS = 31.1034768;
+    var UNIT_TO_GRAMS = { qian: 3.75, liang: 37.5, gram: 1, oz: TROY_OZ_GRAMS, kg: 1000 };
+
+    var currentGroup = "all";
+    var lastData = null;
+
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // 同步全站紅漲綠跌配色
+    var scheme = "tw";
+    try {
+      var saved = localStorage.getItem("tp_mkt_scheme");
+      if (saved === "intl" || saved === "tw") scheme = saved;
+    } catch (e) {}
+
+    function applyScheme(next) {
+      scheme = next;
+      root.setAttribute("data-scheme", scheme);
+      if (schemeBtn) schemeBtn.textContent = scheme === "tw" ? "紅漲綠跌" : "綠漲紅跌";
+      try { localStorage.setItem("tp_mkt_scheme", scheme); } catch (e) {}
+      if (lastData) renderAll(lastData);
+    }
+    applyScheme(scheme);
+
+    if (schemeBtn) {
+      schemeBtn.addEventListener("click", function () {
+        applyScheme(scheme === "tw" ? "intl" : "tw");
+      });
+    }
+
+    function dirClass(pct) {
+      if (typeof pct !== "number" || !isFinite(pct)) return "is-flat";
+      if (pct > 0.005) return "is-up";
+      if (pct < -0.005) return "is-down";
+      return "is-flat";
+    }
+
+    function fmtUsd(val, dec) {
+      if (typeof val !== "number" || !isFinite(val)) return "--";
+      var d = typeof dec === "number" ? dec : (val >= 100 ? 2 : (val >= 10 ? 2 : 3));
+      return "$" + val.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+    }
+
+    function fmtTwd(val) {
+      if (typeof val !== "number" || !isFinite(val)) return "--";
+      var d = val >= 100 ? 0 : 1;
+      return "NT$" + val.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+    }
+
+    function fmtPct(pct, withArrow) {
+      if (typeof pct !== "number" || !isFinite(pct)) return "--";
+      var sign = pct > 0.005 ? "+" : "";
+      var arrow = withArrow ? (pct > 0.005 ? "▲ " : (pct < -0.005 ? "▼ " : "")) : "";
+      return arrow + sign + pct.toFixed(2) + "%";
+    }
+
+    function buildSparklineSvg(points, cls, uid) {
+      var pts = Array.isArray(points) ? points.filter(function (n) { return typeof n === "number" && isFinite(n); }) : [];
+      if (pts.length < 2) return '<div class="tp-mt-spark-empty">日內走勢建立中</div>';
+      var w = 220, h = 44, pad = 4;
+      var min = Math.min.apply(null, pts);
+      var max = Math.max.apply(null, pts);
+      var span = max - min || 1;
+      var coords = pts.map(function (v, i) {
+        var x = (i / (pts.length - 1)) * w;
+        var y = pad + (1 - (v - min) / span) * (h - pad * 2);
+        return x.toFixed(1) + "," + y.toFixed(1);
+      });
+      var poly = coords.join(" ");
+      var area = "0," + h + " " + poly + " " + w + "," + h;
+      var gid = "mt-spg-" + uid;
+      return (
+        '<svg class="tp-mt-spark ' + cls + '" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" aria-hidden="true">' +
+          '<defs>' +
+            '<linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="currentColor" stop-opacity="0.28"/>' +
+              '<stop offset="100%" stop-color="currentColor" stop-opacity="0"/>' +
+            '</linearGradient>' +
+          '</defs>' +
+          '<polygon points="' + area + '" fill="url(#' + gid + ')"/>' +
+          '<polyline points="' + poly + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '</svg>'
+      );
+    }
+
+    function updateCalculator() {
+      if (!lastData || !Array.isArray(lastData.metals)) return;
+      var fx = Number(lastData.usdTwd) || 32.5;
+      if (fxPill) fxPill.textContent = "USD/TWD " + fx.toFixed(2);
+
+      var sym = metalSel.value;
+      var weight = parseFloat(weightInput.value);
+      var grams = (isFinite(weight) && weight >= 0 ? weight : 0) * (UNIT_TO_GRAMS[unitSel.value] || 3.75);
+
+      var target = null;
+      for (var i = 0; i < lastData.metals.length; i++) {
+        if (lastData.metals[i].symbol === sym) { target = lastData.metals[i]; break; }
+      }
+      if (!target || typeof target.price !== "number") {
+        outTwdEl.textContent = "--";
+        outUsdEl.textContent = "--";
+        return;
+      }
+
+      var usdVal = (target.price / TROY_OZ_GRAMS) * grams;
+      var twdVal = usdVal * fx;
+      outTwdEl.textContent = fmtTwd(twdVal);
+      outUsdEl.textContent = fmtUsd(usdVal, 2);
+    }
+
+    function renderGoldHero(metals) {
+      if (!goldCard) return;
+      var gold = null;
+      for (var i = 0; i < metals.length; i++) {
+        if (metals[i].symbol === "GC=F") { gold = metals[i]; break; }
+      }
+      if (!gold || typeof gold.price !== "number") {
+        goldCard.innerHTML = '<div class="tp-mt-skeleton">暫無法取得國際黃金即時報價</div>';
+        return;
+      }
+      var cls = dirClass(gold.changePct);
+      var range52 = (gold.low52 && gold.high52) ? fmtUsd(gold.low52, 0) + " – " + fmtUsd(gold.high52, 0) : "--";
+      goldCard.innerHTML =
+        '<div class="tp-mt-gold-head">' +
+          '<div>' +
+            '<span class="tp-mt-mini-eye">COMEX GOLD FUTURES · GC=F</span>' +
+            '<h2 class="tp-mt-card-title">國際黃金期貨 <small>USD / 盎司</small></h2>' +
+          '</div>' +
+          '<a class="tp-mt-ext" href="' + esc(gold.url) + '" target="_blank" rel="noopener noreferrer">線圖 ↗</a>' +
+        '</div>' +
+        '<div class="tp-mt-gold-price-row">' +
+          '<strong class="tp-mt-gold-price">' + fmtUsd(gold.price, 2) + '</strong>' +
+          '<span class="tp-mt-chg-pill ' + cls + '">' + fmtPct(gold.changePct, true) + '</span>' +
+        '</div>' +
+        '<div class="tp-mt-spark-box">' + buildSparklineSvg(gold.sparkline, cls, "gold-hero") + '</div>' +
+        '<div class="tp-mt-gold-tw">' +
+          '<div><span>每台錢（3.75g）</span><strong>' + fmtTwd(gold.twdPerQian) + '</strong></div>' +
+          '<div><span>每公克（1g）</span><strong>' + fmtTwd(gold.twdPerGram) + '</strong></div>' +
+          '<div><span>52 週區間</span><strong>' + range52 + '</strong></div>' +
+        '</div>';
+    }
+
+    function renderKpis(data) {
+      if (!kpisEl) return;
+      var list = Array.isArray(data.metals) ? data.metals : [];
+      var bySym = {};
+      list.forEach(function (m) { bySym[m.symbol] = m; });
+
+      var silver = bySym["SI=F"];
+      var copper = bySym["HG=F"];
+      var valid = list.filter(function (m) { return typeof m.changePct === "number"; });
+      var top = valid.slice().sort(function (a, b) { return b.changePct - a.changePct; })[0];
+      var gsr = typeof data.goldSilverRatio === "number" ? data.goldSilverRatio : null;
+
+      kpisEl.innerHTML =
+        '<div class="tp-mt-kpi">' +
+          '<span>金銀比（Gold / Silver）</span>' +
+          '<strong>' + (gsr ? gsr.toFixed(1) + ' 倍' : '--') + '</strong>' +
+          '<small>' + (gsr ? (gsr > 80 ? '偏高・白銀相對低估' : (gsr < 65 ? '偏低・白銀動能強' : '歷史常態區間')) : '貴金屬強弱指標') + '</small>' +
+        '</div>' +
+        '<div class="tp-mt-kpi">' +
+          '<span>國際白銀（SI=F）</span>' +
+          '<strong>' + (silver && silver.price ? fmtUsd(silver.price, 2) : '--') + ' <em class="tp-mt-tone ' + dirClass(silver ? silver.changePct : null) + '">' + fmtPct(silver ? silver.changePct : null, false) + '</em></strong>' +
+          '<small>' + (silver && silver.twdPerQian ? '每台錢 ≈ ' + fmtTwd(silver.twdPerQian) : 'USD / 盎司') + '</small>' +
+        '</div>' +
+        '<div class="tp-mt-kpi">' +
+          '<span>AI 算力指標・期銅（HG=F）</span>' +
+          '<strong>' + (copper && copper.price ? fmtUsd(copper.price, 3) : '--') + ' <em class="tp-mt-tone ' + dirClass(copper ? copper.changePct : null) + '">' + fmtPct(copper ? copper.changePct : null, false) + '</em></strong>' +
+          '<small>' + (copper && copper.usdPerTon ? '折合 ≈ ' + fmtUsd(copper.usdPerTon, 0) + ' / 公噸' : 'USD / 磅') + '</small>' +
+        '</div>' +
+        '<div class="tp-mt-kpi">' +
+          '<span>今日最強勢金屬</span>' +
+          '<strong>' + (top ? esc(top.name) + ' <em class="tp-mt-tone ' + dirClass(top.changePct) + '">' + fmtPct(top.changePct, false) + '</em>' : '--') + '</strong>' +
+          '<small>' + (top ? esc(top.tag + ' · ' + top.symbol) : '--') + '</small>' +
+        '</div>';
+    }
+
+    function renderGrid(list) {
+      var filtered = currentGroup === "all"
+        ? list
+        : list.filter(function (m) { return m.group === currentGroup; });
+
+      if (!filtered.length) {
+        gridEl.innerHTML = '<div class="tp-mt-skeleton">暫無符合條件的金屬報價資料</div>';
+        return;
+      }
+
+      gridEl.innerHTML = filtered.map(function (m, idx) {
+        var cls = dirClass(m.changePct);
+        var range52 = (m.low52 && m.high52) ? fmtUsd(m.low52, m.price >= 100 ? 0 : 2) + " – " + fmtUsd(m.high52, m.price >= 100 ? 0 : 2) : "--";
+
+        var convLine = "";
+        if (m.group === "precious" && m.twdPerQian) {
+          convLine = '<div class="tp-mt-conv-strip"><span>台錢估算 <strong>' + fmtTwd(m.twdPerQian) + '</strong></span><span>每公克 <strong>' + fmtTwd(m.twdPerGram) + '</strong></span></div>';
+        } else if (m.usdPerTon) {
+          convLine = '<div class="tp-mt-conv-strip"><span>折合每公噸 <strong>' + fmtUsd(m.usdPerTon, 0) + '</strong></span><span>1 公噸 = 2,204.6 磅</span></div>';
+        }
+
+        var rangeBar = "";
+        if (typeof m.dayLow === "number" && typeof m.dayHigh === "number" && m.dayHigh > m.dayLow && typeof m.price === "number") {
+          var pos = Math.max(0, Math.min(100, ((m.price - m.dayLow) / (m.dayHigh - m.dayLow)) * 100));
+          rangeBar =
+            '<div class="tp-mt-range">' +
+              '<div class="tp-mt-range-top"><span>今日低 ' + fmtUsd(m.dayLow) + '</span><span>高 ' + fmtUsd(m.dayHigh) + '</span></div>' +
+              '<div class="tp-mt-range-track"><span class="tp-mt-range-dot" style="left:' + pos.toFixed(1) + '%"></span></div>' +
+            '</div>';
+        }
+
+        return (
+          '<article class="tp-mt-item-card is-' + esc(m.group) + '">' +
+            '<div class="tp-mt-item-head">' +
+              '<div>' +
+                '<div class="tp-mt-name-row">' +
+                  '<h3>' + esc(m.name) + '</h3>' +
+                  '<span class="tp-mt-kind is-' + esc(m.group) + '">' + esc(m.kind) + '</span>' +
+                  '<span class="tp-mt-tag">' + esc(m.tag) + '</span>' +
+                '</div>' +
+                '<div class="tp-mt-sym">' + esc(m.symbol) + ' · ' + esc(m.unit) + '</div>' +
+              '</div>' +
+              '<a class="tp-mt-ext" href="' + esc(m.url) + '" target="_blank" rel="noopener noreferrer">詳情 ↗</a>' +
+            '</div>' +
+
+            '<div class="tp-mt-price-row">' +
+              '<strong class="tp-mt-price">' + fmtUsd(m.price) + '</strong>' +
+              '<span class="tp-mt-chg-pill ' + cls + '">' + fmtPct(m.changePct, true) + '</span>' +
+            '</div>' +
+
+            convLine +
+
+            '<div class="tp-mt-spark-box">' + buildSparklineSvg(m.sparkline, cls, idx + "-" + m.code) + '</div>' +
+
+            rangeBar +
+
+            '<p class="tp-mt-use"><strong>科技與產業用途：</strong>' + esc(m.techUse) + '</p>' +
+
+            '<div class="tp-mt-item-foot">' +
+              '<span>52 週區間 <strong>' + range52 + '</strong></span>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join("");
+    }
+
+    function renderAll(data) {
+      if (!data) return;
+      lastData = data;
+      renderGoldHero(data.metals || []);
+      renderKpis(data);
+      renderGrid(data.metals || []);
+      updateCalculator();
+      if (updatedEl && data.updatedAt) {
+        updatedEl.textContent = "台北時間 " + data.updatedAt + " 同步（90 秒快取）";
+      }
+    }
+
+    metalSel.addEventListener("change", updateCalculator);
+    weightInput.addEventListener("input", updateCalculator);
+    unitSel.addEventListener("change", updateCalculator);
+
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        currentGroup = btn.getAttribute("data-group") || "all";
+        filterBtns.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+        if (lastData) renderGrid(lastData.metals || []);
+      });
+    });
+
+    try {
+      var cached = localStorage.getItem("tp_mt_last_v1");
+      if (cached) renderAll(JSON.parse(cached));
+    } catch (e) {}
+
+    var loading = false;
+    function fetchMetals() {
+      if (loading) return;
+      loading = true;
+      if (refreshBtn) refreshBtn.disabled = true;
+
+      fetch("/api/metals")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (data && data.ok) {
+            renderAll(data);
+            try { localStorage.setItem("tp_mt_last_v1", JSON.stringify(data)); } catch (e) {}
+          } else if (updatedEl) {
+            updatedEl.textContent = "金屬報價暫時無法取得，請稍後重試";
+          }
+        })
+        .catch(function () {
+          if (updatedEl) updatedEl.textContent = "連線逾時，請稍後重試";
+        })
+        .finally(function () {
+          loading = false;
+          if (refreshBtn) refreshBtn.disabled = false;
+        });
+    }
+
+    if (refreshBtn) refreshBtn.addEventListener("click", fetchMetals);
+    fetchMetals();
+
+    setInterval(function () {
+      if (document.visibilityState === "visible") fetchMetals();
+    }, 90000);
+  })();
+</script>
+{{- end -}}

@@ -34,6 +34,13 @@
       <small>四大 CSP AI 資本支出與台廠景氣</small>
     </span>
   </a>
+  <a class="tp-dd-item" role="menuitem" href="/videos/" data-dd-key="videos">
+    <span class="tp-dd-dot is-red"></span>
+    <span class="tp-dd-text">
+      <strong>YouTube 影音與直播</strong>
+      <small>AI 半導體最新影片與即時直播雷達</small>
+    </span>
+  </a>
 </div>
 
 <script>
@@ -83,6 +90,8 @@
         activeKey = "chips";
       } else if (path.indexOf("/capex") === 0) {
         activeKey = "capex";
+      } else if (path.indexOf("/videos") === 0) {
+        activeKey = "videos";
       } else if (path.indexOf("/market") === 0 && hash !== "#crypto") {
         activeKey = "stocks";
       }

@@ -1,5 +1,6 @@
 {{- define "main" -}}
 {{- $capexData := site.Data.capex | default (dict) -}}
+{{- $revData := site.Data.tw_revenue | default (dict) -}}
 {{- $cxPosts := slice -}}
 {{- range first 150 (where site.RegularPages "Section" "posts") -}}
   {{- $cxPosts = $cxPosts | append (dict
@@ -10,13 +11,13 @@
   ) -}}
 {{- end -}}
 
-<div class="tp-cx-wrap" id="tp-cx">
+<div class="tp-cx-wrap" id="tp-cx" data-scheme="tw">
   <header class="tp-cx-hero">
     <div class="tp-cx-hero-text">
-      <span class="tp-cx-eyebrow">HYPERSCALER AI CAPEX TRACKER</span>
-      <h1 class="tp-cx-title">雲端巨頭 AI 資本支出與景氣儀表</h1>
+      <span class="tp-cx-eyebrow">HYPERSCALER CAPEX &amp; TW REVENUE PULSE</span>
+      <h1 class="tp-cx-title">雲端巨頭 AI 資本支出與台廠月營收儀表</h1>
       <p class="tp-cx-desc">
-        追蹤北美四大雲端巨頭（Microsoft、Amazon、Alphabet、Meta）每季投入資料中心與 AI 算力硬體的真實資金流，透視台美半導體供應鏈中長期景氣先行指標。
+        左手追蹤北美四大雲端巨頭（Microsoft、Amazon、Alphabet、Meta）季度資本支出，右手直擊台灣 9 大核心 AI 半導體與伺服器供應鏈單月營收動能，從上游資金到實際出貨一次對照。
       </p>
     </div>
 
@@ -45,12 +46,8 @@
       </div>
     </div>
 
-    {{- /* 互動焦點季度詳細拆解列 */ -}}
     <div class="tp-cx-inspector" id="tp-cx-inspector" aria-live="polite"></div>
-
-    {{- /* SVG 圖表容器 */ -}}
     <div class="tp-cx-svg-wrap" id="tp-cx-svg-wrap"></div>
-
     <div class="tp-cx-legend" id="tp-cx-legend"></div>
   </section>
 
@@ -65,15 +62,24 @@
     <div class="tp-cx-comp-grid" id="tp-cx-comp-grid"></div>
   </section>
 
-  {{- /* 專區三：台廠核心 AI 供應鏈景氣脈動 */ -}}
-  <section class="tp-cx-section" aria-label="台廠核心 AI 供應鏈景氣脈動">
+  {{- /* 專區三：台廠核心 AI 供應鏈月營收動能儀表（自動同步） */ -}}
+  <section class="tp-cx-section" id="tp-rv-section" aria-label="台廠核心 AI 供應鏈月營收動能">
     <div class="tp-cx-sec-head">
       <div>
-        <h2 class="tp-cx-sec-title">台廠核心 AI 供應鏈景氣連動</h2>
-        <p class="tp-cx-sec-sub">從北美巨頭資本支出往下對照台灣晶圓代工、先進封裝、液冷機櫃與高瓦數電源受惠節點。</p>
+        <h2 class="tp-cx-sec-title">台廠核心 AI 供應鏈月營收動能追蹤</h2>
+        <p class="tp-cx-sec-sub" id="tp-rv-sub">每月自動同步 9 大台廠公開營收公告，點擊任一公司卡片展開近 12 個月營收柱狀走勢。</p>
       </div>
+      <span class="tp-rv-badge-sync" id="tp-rv-sync" hidden></span>
     </div>
+
+    {{- /* 月營收總覽摘要條 */ -}}
+    <div class="tp-rv-summary" id="tp-rv-summary" hidden></div>
+
+    {{- /* 9 大台廠選擇卡片網格（若尚未跑過首次排程則自動降級顯示靜態景氣卡） */ -}}
     <div class="tp-cx-tw-grid" id="tp-cx-tw-grid"></div>
+
+    {{- /* 近 12 個月互動 SVG 營收長條圖面板 */ -}}
+    <div class="tp-rv-chart-panel" id="tp-rv-chart-panel" hidden></div>
   </section>
 
   {{- /* 專區四：站內相關深度報導 */ -}}
@@ -86,7 +92,7 @@
   </section>
 
   <p class="tp-cx-disclaimer">
-    本頁季度數據係依各雲端巨頭公開財報資本支出（含融資租賃或資料中心設備購置口徑）與市場共識彙整，每季財報季後定期更新，僅供科技產業投資趨勢研究參考，不構成任何投資建議。
+    北美巨頭季度數據係依公開財報與市場共識彙整；台廠月營收數據由排程自動同步公開申報資料（單位：新台幣億元），僅供科技產業趨勢研究參考，不構成任何投資建議。
   </p>
 </div>
 
@@ -95,11 +101,23 @@
     var root = document.getElementById("tp-cx");
     if (!root) return;
 
+    // 同步全站紅漲綠跌配色（tw=紅增綠減、intl=綠增紅減）
+    try {
+      var savedScheme = localStorage.getItem("tp_mkt_scheme");
+      if (savedScheme === "intl" || savedScheme === "tw") {
+        root.setAttribute("data-scheme", savedScheme);
+      }
+    } catch (e) {}
+
     var rawData = {{ $capexData | jsonify | safeJS }};
     var DATA = typeof rawData === "string" ? JSON.parse(rawData) : (rawData || {});
     var COMPANIES = Array.isArray(DATA.companies) ? DATA.companies : [];
     var QUARTERS = Array.isArray(DATA.quarters) ? DATA.quarters : [];
     var TW_PULSE = Array.isArray(DATA.twSupplyPulse) ? DATA.twSupplyPulse : [];
+
+    var rawRev = {{ $revData | jsonify | safeJS }};
+    var REV_DATA = typeof rawRev === "string" ? JSON.parse(rawRev) : (rawRev || {});
+    var REV_LIST = Array.isArray(REV_DATA.companies) ? REV_DATA.companies : [];
 
     var rawPosts = {{ $cxPosts | jsonify | safeJS }};
     var SITE_POSTS = typeof rawPosts === "string"
@@ -113,27 +131,30 @@
     var legendEl = document.getElementById("tp-cx-legend");
     var compGridEl = document.getElementById("tp-cx-comp-grid");
     var twGridEl = document.getElementById("tp-cx-tw-grid");
+    var revSummaryEl = document.getElementById("tp-rv-summary");
+    var revSyncEl = document.getElementById("tp-rv-sync");
+    var revChartPanelEl = document.getElementById("tp-rv-chart-panel");
     var postsCardEl = document.getElementById("tp-cx-posts-card");
     var postsGridEl = document.getElementById("tp-cx-posts-grid");
     var modeBtns = Array.prototype.slice.call(root.querySelectorAll("#tp-cx-mode-tabs .tp-cx-chip"));
 
     var TICKER_NAMES = {
-      "2330.TW": "台積電",
-      "2454.TW": "聯發科",
-      "2317.TW": "鴻海",
-      "2382.TW": "廣達",
-      "3711.TW": "日月光",
-      "2308.TW": "台達電",
-      "NVDA": "NVIDIA",
-      "AVGO": "博通"
+      "2330.TW": "台積電", "2454.TW": "聯發科", "2317.TW": "鴻海",
+      "2382.TW": "廣達", "6669.TW": "緯穎", "3711.TW": "日月光",
+      "2308.TW": "台達電", "3017.TW": "奇鋐", "5274.TWO": "信驊",
+      "2345.TW": "智邦", "NVDA": "NVIDIA", "AVGO": "博通"
     };
 
     var GLOSSARY_NAMES = {
-      "cowos": "CoWoS",
-      "hbm": "HBM",
+      "cowos": "CoWoS 先進封裝",
+      "hbm": "HBM 記憶體",
       "asic": "AI ASIC",
       "cpo": "CPO 矽光子",
       "liquid-cooling": "液冷散熱",
+      "bbu": "BBU 備援電池",
+      "cdu": "CDU 液冷分配",
+      "bmc": "BMC 管理晶片",
+      "optical-transceiver": "800G 光模組",
       "test-time-compute": "推論算力"
     };
 
@@ -142,6 +163,10 @@
 
     var currentMode = "all";
     var activeIdx = Math.max(0, QUARTERS.length - 1);
+
+    // 台廠月營收互動狀態
+    var activeRevCode = REV_LIST[0] ? REV_LIST[0].code : "";
+    var activeRevMonthIdx = 0;
 
     function esc(str) {
       return String(str == null ? "" : str)
@@ -178,8 +203,33 @@
       return "YoY " + (pct >= 0 ? "+" : "") + pct.toFixed(1) + "%";
     }
 
+    function dirClass(pct) {
+      if (typeof pct !== "number" || !isFinite(pct)) return "is-flat";
+      if (pct > 0.005) return "is-up";
+      if (pct < -0.005) return "is-down";
+      return "is-flat";
+    }
+
+    function fmtSignedPct(pct) {
+      if (typeof pct !== "number" || !isFinite(pct)) return "--";
+      return (pct > 0 ? "+" : "") + pct.toFixed(1) + "%";
+    }
+
+    function fmtYi(val) {
+      if (typeof val !== "number" || !isFinite(val)) return "--";
+      if (val >= 1000) return val.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " 億";
+      return val.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " 億";
+    }
+
+    function fmtYmZh(ym) {
+      if (!ym || ym.indexOf("-") === -1) return ym || "--";
+      var p = ym.split("-");
+      return p[0] + " 年 " + parseInt(p[1], 10) + " 月";
+    }
+
     if (metaEl) {
-      metaEl.textContent = (DATA.updatedQuarter || "季度財報追蹤") + "・追蹤 " + QUARTERS.length + " 季數據";
+      var revNote = REV_DATA.latestMonth ? "・台廠營收同步至 " + REV_DATA.latestMonth : "";
+      metaEl.textContent = (DATA.updatedQuarter || "季度財報追蹤") + revNote;
     }
 
     // 1. 渲染四大 KPI
@@ -273,7 +323,7 @@
         breakdownHtml;
     }
 
-    // 3. 渲染純 SVG 互動長條圖
+    // 3. 渲染北美四大 CSP 季度 SVG 長條圖
     function renderChart() {
       if (!QUARTERS.length || !svgWrapEl) return;
 
@@ -400,33 +450,213 @@
       }).join("");
     }
 
-    // 5. 渲染台廠核心 AI 供應鏈景氣連動卡
-    function renderTwPulse() {
+    // 5. 渲染台廠核心 AI 供應鏈月營收動能儀表（無資料時平滑降級為原本靜態卡）
+    function getActiveRevCompany() {
+      for (var i = 0; i < REV_LIST.length; i++) {
+        if (REV_LIST[i].code === activeRevCode) return REV_LIST[i];
+      }
+      return REV_LIST[0] || null;
+    }
+
+    function renderRevChartPanel() {
+      var comp = getActiveRevCompany();
+      if (!comp || !revChartPanelEl) return;
+      var hist = Array.isArray(comp.history) ? comp.history : [];
+      if (!hist.length) {
+        revChartPanelEl.hidden = true;
+        return;
+      }
+
+      if (activeRevMonthIdx < 0 || activeRevMonthIdx >= hist.length) {
+        activeRevMonthIdx = hist.length - 1;
+      }
+
+      var cur = hist[activeRevMonthIdx];
+      var latest = comp.latest || {};
+      var glLabel = GLOSSARY_NAMES[comp.glossary] || comp.glossary || "";
+
+      // 純 SVG 近 12 個月營收長條圖
+      var W = 760, H = 236;
+      var padL = 56, padR = 16, padT = 26, padB = 34;
+      var plotW = W - padL - padR;
+      var plotH = H - padT - padB;
+
+      var revs = hist.map(function (h) { return Number(h.rev) || 0; });
+      var rawMax = Math.max.apply(null, revs) || 10;
+      var yMax = rawMax * 1.18;
+
+      var gridLines = "";
+      for (var t = 0; t <= 4; t++) {
+        var gv = (yMax / 4) * t;
+        var gy = padT + plotH - (gv / yMax) * plotH;
+        var labelVal = gv >= 100 ? Math.round(gv).toLocaleString("en-US") : gv.toFixed(1);
+        gridLines +=
+          '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + gy.toFixed(1) + '" class="tp-cx-gridline"/>' +
+          '<text x="' + (padL - 8) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end" class="tp-cx-axis-txt">' + labelVal + '億</text>';
+      }
+
+      var slotW = plotW / hist.length;
+      var barW = Math.min(40, Math.max(18, slotW * 0.58));
+      var barsSvg = "";
+
+      hist.forEach(function (h, idx) {
+        var cx = padL + slotW * idx + slotW / 2;
+        var bx = cx - barW / 2;
+        var rv = Number(h.rev) || 0;
+        var bh = (rv / yMax) * plotH;
+        var by = padT + plotH - bh;
+        var isAct = idx === activeRevMonthIdx;
+        var barCls = dirClass(h.yoy);
+        var shortYm = h.ym ? h.ym.slice(2) : "";
+        var topTxt = rv >= 1000 ? Math.round(rv).toLocaleString("en-US") : (rv >= 100 ? rv.toFixed(0) : rv.toFixed(1));
+
+        barsSvg +=
+          '<g class="tp-rv-col ' + barCls + (isAct ? ' is-active' : '') + '" data-rv-midx="' + idx + '" tabindex="0" role="button" aria-label="' + esc(h.ym) + ' ' + fmtYi(rv) + '">' +
+            '<rect x="' + (padL + slotW * idx + 2).toFixed(1) + '" y="' + padT + '" width="' + (slotW - 4).toFixed(1) + '" height="' + (plotH + padB - 4) + '" rx="7" class="tp-cx-hit"/>' +
+            '<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(2, bh).toFixed(1) + '" rx="4" class="tp-rv-bar"/>' +
+            '<text x="' + cx.toFixed(1) + '" y="' + (by - 7).toFixed(1) + '" text-anchor="middle" class="tp-cx-val-txt">' + topTxt + '</text>' +
+            '<text x="' + cx.toFixed(1) + '" y="' + (padT + plotH + 20) + '" text-anchor="middle" class="tp-cx-q-txt">' + esc(shortYm) + '</text>' +
+          '</g>';
+      });
+
+      revChartPanelEl.hidden = false;
+      revChartPanelEl.innerHTML =
+        '<div class="tp-rv-cp-head">' +
+          '<div>' +
+            '<div class="tp-rv-cp-title-row">' +
+              '<h3>' + esc(comp.name) + ' <small>' + esc(comp.ticker) + '</small></h3>' +
+              '<span class="tp-rv-role-pill">' + esc(comp.role) + '</span>' +
+              (latest.is_record_high ? '<span class="tp-rv-high-badge">★ 創歷史新高</span>' : '') +
+            '</div>' +
+            '<p class="tp-rv-cp-driver">' + esc(comp.driver) + '</p>' +
+          '</div>' +
+          '<div class="tp-rv-cp-links">' +
+            '<a class="tp-cx-link is-stock" href="/supply-chain/#' + encodeURIComponent(comp.ticker) + '">供應鏈即時走勢 ↗</a>' +
+            (comp.glossary ? '<a class="tp-cx-link is-gl" href="/glossary/#' + encodeURIComponent(comp.glossary) + '">' + esc(glLabel) + ' ↗</a>' : '') +
+          '</div>' +
+        '</div>' +
+
+        '<div class="tp-rv-inspector">' +
+          '<div class="tp-rv-ins-item">' +
+            '<span>焦點月份</span>' +
+            '<strong>' + esc(fmtYmZh(cur.ym)) + '</strong>' +
+          '</div>' +
+          '<div class="tp-rv-ins-item">' +
+            '<span>單月合併營收</span>' +
+            '<strong>NT$' + esc(fmtYi(cur.rev)) + '</strong>' +
+          '</div>' +
+          '<div class="tp-rv-ins-item">' +
+            '<span>月增率（MoM）</span>' +
+            '<strong class="tp-rv-tone ' + dirClass(cur.mom) + '">' + esc(fmtSignedPct(cur.mom)) + '</strong>' +
+          '</div>' +
+          '<div class="tp-rv-ins-item">' +
+            '<span>年增率（YoY）</span>' +
+            '<strong class="tp-rv-tone ' + dirClass(cur.yoy) + '">' + esc(fmtSignedPct(cur.yoy)) + '</strong>' +
+          '</div>' +
+          '<div class="tp-rv-ins-item">' +
+            '<span>今年累計年增（YTD）</span>' +
+            '<strong class="tp-rv-tone ' + dirClass(latest.ytd_yoy) + '">' + esc(fmtSignedPct(latest.ytd_yoy)) + '</strong>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="tp-cx-svg-wrap" id="tp-rv-svg-wrap">' +
+          '<svg class="tp-cx-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet">' +
+            gridLines +
+            barsSvg +
+          '</svg>' +
+        '</div>';
+    }
+
+    function renderTwRevenue() {
       if (!twGridEl) return;
-      twGridEl.innerHTML = TW_PULSE.map(function (item) {
-        var glLabel = GLOSSARY_NAMES[item.glossary] || item.glossary;
-        return (
-          '<article class="tp-cx-tw-card">' +
-            '<div class="tp-cx-tw-head">' +
-              '<div>' +
-                '<h3>' + esc(item.name) + ' <small>' + esc(item.ticker) + '</small></h3>' +
-                '<span class="tp-cx-tw-role">' + esc(item.role) + '</span>' +
+
+      // 若尚未跑首次自動抓取排程，降級顯示原本 capex.json 內的靜態景氣卡
+      if (!REV_LIST.length) {
+        if (revSummaryEl) revSummaryEl.hidden = true;
+        if (revChartPanelEl) revChartPanelEl.hidden = true;
+        twGridEl.innerHTML = TW_PULSE.map(function (item) {
+          var glLabel = GLOSSARY_NAMES[item.glossary] || item.glossary;
+          return (
+            '<article class="tp-cx-tw-card">' +
+              '<div class="tp-cx-tw-head">' +
+                '<div>' +
+                  '<h3>' + esc(item.name) + ' <small>' + esc(item.ticker) + '</small></h3>' +
+                  '<span class="tp-cx-tw-role">' + esc(item.role) + '</span>' +
+                '</div>' +
+                '<span class="tp-cx-tw-status is-' + esc(item.tone || "steady") + '">' + esc(item.status) + '</span>' +
               '</div>' +
-              '<span class="tp-cx-tw-status is-' + esc(item.tone || "steady") + '">' + esc(item.status) + '</span>' +
+              '<p class="tp-cx-tw-driver">' + esc(item.driver) + '</p>' +
+              '<div class="tp-cx-tw-foot">' +
+                '<a class="tp-cx-link is-stock" href="/supply-chain/#' + encodeURIComponent(item.ticker) + '">查看供應鏈即時走勢 ↗</a>' +
+                (item.glossary ? '<a class="tp-cx-link is-gl" href="/glossary/#' + encodeURIComponent(item.glossary) + '">' + esc(glLabel) + ' ↗</a>' : '') +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+        return;
+      }
+
+      if (revSyncEl && REV_DATA.updatedAt) {
+        revSyncEl.hidden = false;
+        revSyncEl.textContent = "自動同步：" + REV_DATA.updatedAt;
+      }
+
+      // 統計 9 家台廠當月亮點
+      var yoyUp = REV_LIST.filter(function (c) { return c.latest && typeof c.latest.yoy === "number" && c.latest.yoy > 0; }).length;
+      var recordCount = REV_LIST.filter(function (c) { return c.latest && c.latest.is_record_high; }).length;
+      var topYoy = REV_LIST.slice().sort(function (a, b) {
+        var av = a.latest && typeof a.latest.yoy === "number" ? a.latest.yoy : -999;
+        var bv = b.latest && typeof b.latest.yoy === "number" ? b.latest.yoy : -999;
+        return bv - av;
+      })[0];
+
+      if (revSummaryEl) {
+        revSummaryEl.hidden = false;
+        revSummaryEl.innerHTML =
+          '<div class="tp-rv-sum-box"><span>最新公告月份</span><strong>' + esc(fmtYmZh(REV_DATA.latestMonth)) + '</strong></div>' +
+          '<div class="tp-rv-sum-box"><span>年增成長家數</span><strong class="tp-rv-tone is-up">' + yoyUp + ' / ' + REV_LIST.length + ' 家</strong></div>' +
+          '<div class="tp-rv-sum-box"><span>創歷史新高</span><strong>' + recordCount + ' 家</strong></div>' +
+          '<div class="tp-rv-sum-box"><span>單月年增最強</span><strong>' +
+            (topYoy ? esc(topYoy.name) + ' <em class="tp-rv-tone ' + dirClass(topYoy.latest.yoy) + '">' + fmtSignedPct(topYoy.latest.yoy) + '</em>' : '--') +
+          '</strong></div>';
+      }
+
+      // 9 大台廠營收選擇卡
+      twGridEl.className = "tp-rv-grid";
+      twGridEl.innerHTML = REV_LIST.map(function (c) {
+        var lt = c.latest || {};
+        var isSel = c.code === activeRevCode;
+        var yoyCls = dirClass(lt.yoy);
+        var momCls = dirClass(lt.mom);
+        return (
+          '<button type="button" class="tp-rv-card' + (isSel ? ' is-selected' : '') + '" data-rv-code="' + esc(c.code) + '" aria-pressed="' + (isSel ? "true" : "false") + '">' +
+            '<div class="tp-rv-card-top">' +
+              '<div>' +
+                '<h3>' + esc(c.name) + ' <small>' + esc(c.code) + '</small></h3>' +
+                '<span class="tp-rv-card-role">' + esc(c.role) + '</span>' +
+              '</div>' +
+              (lt.is_record_high
+                ? '<span class="tp-rv-high-badge">★ 新高</span>'
+                : '<span class="tp-rv-ym-pill">' + esc(lt.ym || "--") + '</span>') +
             '</div>' +
-            '<p class="tp-cx-tw-driver">' + esc(item.driver) + '</p>' +
-            '<div class="tp-cx-tw-foot">' +
-              '<a class="tp-cx-link is-stock" href="/supply-chain/#' + encodeURIComponent(item.ticker) + '">查看供應鏈即時走勢 ↗</a>' +
-              (item.glossary ? '<a class="tp-cx-link is-gl" href="/glossary/#' + encodeURIComponent(item.glossary) + '">' + esc(glLabel) + ' ↗</a>' : '') +
+            '<div class="tp-rv-card-val">' +
+              '<strong>NT$' + esc(fmtYi(lt.rev)) + '</strong>' +
+              '<span class="tp-rv-yoy-pill ' + yoyCls + '">YoY ' + esc(fmtSignedPct(lt.yoy)) + '</span>' +
             '</div>' +
-          '</article>'
+            '<div class="tp-rv-card-foot">' +
+              '<span>MoM <b class="tp-rv-tone ' + momCls + '">' + esc(fmtSignedPct(lt.mom)) + '</b></span>' +
+              '<span>累計年增 <b class="tp-rv-tone ' + dirClass(lt.ytd_yoy) + '">' + esc(fmtSignedPct(lt.ytd_yoy)) + '</b></span>' +
+            '</div>' +
+          '</button>'
         );
       }).join("");
+
+      renderRevChartPanel();
     }
 
     // 6. 自動比對站內最新相關報導
     function renderRelatedPosts() {
-      var kws = ["資本支出", "capex", "資料中心", "微軟", "google", "meta", "amazon", "aws", "azure", "伺服器", "財報", "台積電", "鴻海", "廣達"];
+      var kws = ["資本支出", "capex", "資料中心", "微軟", "google", "meta", "amazon", "aws", "azure", "伺服器", "財報", "營收", "台積電", "鴻海", "廣達"];
       var matched = [];
       for (var i = 0; i < SITE_POSTS.length; i++) {
         var p = SITE_POSTS[i];
@@ -503,10 +733,47 @@
       if (chartEl) chartEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
 
+    // 台廠月營收卡片切換與 12 個月圖表互動
+    if (twGridEl) {
+      twGridEl.addEventListener("click", function (e) {
+        var card = e.target.closest("[data-rv-code]");
+        if (!card) return;
+        activeRevCode = card.getAttribute("data-rv-code");
+        var target = getActiveRevCompany();
+        activeRevMonthIdx = target && Array.isArray(target.history) ? Math.max(0, target.history.length - 1) : 0;
+        renderTwRevenue();
+        if (window.innerWidth <= 768 && revChartPanelEl) {
+          revChartPanelEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+    }
+
+    if (revChartPanelEl) {
+      revChartPanelEl.addEventListener("mouseover", function (e) {
+        var col = e.target.closest("[data-rv-midx]");
+        if (!col) return;
+        var idx = parseInt(col.getAttribute("data-rv-midx"), 10);
+        if (isFinite(idx) && idx !== activeRevMonthIdx) {
+          activeRevMonthIdx = idx;
+          renderRevChartPanel();
+        }
+      });
+
+      revChartPanelEl.addEventListener("click", function (e) {
+        var col = e.target.closest("[data-rv-midx]");
+        if (!col) return;
+        var idx = parseInt(col.getAttribute("data-rv-midx"), 10);
+        if (isFinite(idx)) {
+          activeRevMonthIdx = idx;
+          renderRevChartPanel();
+        }
+      });
+    }
+
     renderKpis();
     renderChart();
     renderCompanies();
-    renderTwPulse();
+    renderTwRevenue();
     renderRelatedPosts();
   })();
 </script>

@@ -1,0 +1,474 @@
+{{- define "main" -}}
+<div class="tp-fx-wrap" id="tp-fx" data-scheme="tw">
+  <header class="tp-fx-hero">
+    <div class="tp-fx-hero-text">
+      <span class="tp-fx-eyebrow">LIVE FOREX &amp; CURRENCY CONVERTER</span>
+      <h1 class="tp-fx-title">全球主要即時匯率與雙向換算</h1>
+      <p class="tp-fx-desc">
+        即時追蹤美元指數（DXY）與 11 大主要貨幣對新台幣（TWD）及國際美元即時報價、日內走勢，內建雙向匯率計算機與旅日／外匯速算。
+      </p>
+    </div>
+
+    <div class="tp-fx-actions">
+      <span class="tp-fx-updated" id="tp-fx-updated">正在同步國際即時匯率…</span>
+      <div class="tp-fx-action-btns">
+        <button type="button" class="tp-fx-btn" id="tp-fx-scheme">紅漲綠跌</button>
+        <button type="button" class="tp-fx-btn is-primary" id="tp-fx-refresh">↻ 立即更新</button>
+      </div>
+    </div>
+  </header>
+
+  {{- /* 上半雙欄：左側美元指數 DXY、右側雙向即時匯率換算器 */ -}}
+  <section class="tp-fx-top-grid" aria-label="美元指數與雙向即時匯率換算器">
+    <article class="tp-fx-card tp-fx-dxy-card" id="tp-fx-dxy-card">
+      <div class="tp-fx-skeleton">正在載入美元指數（DXY）…</div>
+    </article>
+
+    <article class="tp-fx-card tp-fx-conv-card">
+      <div class="tp-fx-conv-head">
+        <div>
+          <span class="tp-fx-mini-eye">INSTANT CONVERTER</span>
+          <h2 class="tp-fx-card-title">雙向即時匯率換算器</h2>
+        </div>
+        <div class="tp-fx-quick-pairs" id="tp-fx-quick-pairs">
+          <button type="button" data-pair="USD,TWD,100">100 美元</button>
+          <button type="button" data-pair="JPY,TWD,10000">1 萬日圓</button>
+          <button type="button" data-pair="TWD,JPY,10000">1 萬台幣→日圓</button>
+          <button type="button" data-pair="KRW,TWD,100000">10 萬韓元</button>
+        </div>
+      </div>
+
+      <div class="tp-fx-conv-body">
+        <div class="tp-fx-conv-row">
+          <div class="tp-fx-input-group">
+            <label for="tp-fx-amount">換算金額</label>
+            <input type="number" id="tp-fx-amount" value="1000" min="0" step="any" inputmode="decimal" />
+          </div>
+          <div class="tp-fx-select-group">
+            <label for="tp-fx-from">來源幣別</label>
+            <select id="tp-fx-from"></select>
+          </div>
+          <button type="button" class="tp-fx-swap-btn" id="tp-fx-swap" title="對調幣別" aria-label="對調來源與目標幣別">⇄</button>
+          <div class="tp-fx-select-group">
+            <label for="tp-fx-to">目標幣別</label>
+            <select id="tp-fx-to"></select>
+          </div>
+        </div>
+
+        <div class="tp-fx-conv-result">
+          <div class="tp-fx-conv-main" id="tp-fx-conv-main">--</div>
+          <div class="tp-fx-conv-sub" id="tp-fx-conv-sub">匯率同步中…</div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  {{- /* 4 格重點匯率速覽（USD / JPY / EUR / CNY 對台幣） */ -}}
+  <section class="tp-fx-kpis" id="tp-fx-kpis" aria-label="熱門台幣匯率速覽"></section>
+
+  {{- /* 篩選與報價模式切換列 */ -}}
+  <div class="tp-fx-toolbar">
+    <div class="tp-fx-chips" id="tp-fx-filters" role="group" aria-label="篩選幣別區域">
+      <button type="button" class="tp-fx-chip is-active" data-group="all">全部幣別（11）</button>
+      <button type="button" class="tp-fx-chip" data-group="asia">亞幣與旅外（5）</button>
+      <button type="button" class="tp-fx-chip" data-group="major">歐美主要（4）</button>
+      <button type="button" class="tp-fx-chip" data-group="commodity">商品貨幣（2）</button>
+    </div>
+
+    <div class="tp-fx-mode-switch" id="tp-fx-mode-switch" role="tablist" aria-label="切換基準報價">
+      <button type="button" class="tp-fx-mbtn is-active" data-base="twd" role="tab" aria-selected="true">對新台幣（TWD）</button>
+      <button type="button" class="tp-fx-mbtn" data-base="usd" role="tab" aria-selected="false">國際美元報價</button>
+    </div>
+  </div>
+
+  {{- /* 11 大貨幣卡片網格 */ -}}
+  <section class="tp-fx-grid" id="tp-fx-grid" aria-label="主要貨幣即時行情卡片">
+    <div class="tp-fx-skeleton">正在載入 11 大國際即時匯率與走勢…</div>
+  </section>
+
+  <p class="tp-fx-disclaimer">
+    資料來源：Yahoo Finance 與開放外匯即期中間價介面，透過邊緣節點每 90 秒快取更新。即期匯率與各商業銀行實際現金／即期買賣牌告價存在匯差，僅供科技產業觀察與日常試算參考。
+  </p>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById("tp-fx");
+    if (!root) return;
+
+    var dxyCard = document.getElementById("tp-fx-dxy-card");
+    var kpisEl = document.getElementById("tp-fx-kpis");
+    var gridEl = document.getElementById("tp-fx-grid");
+    var updatedEl = document.getElementById("tp-fx-updated");
+    var schemeBtn = document.getElementById("tp-fx-scheme");
+    var refreshBtn = document.getElementById("tp-fx-refresh");
+    var filterBtns = Array.prototype.slice.call(root.querySelectorAll("#tp-fx-filters .tp-fx-chip"));
+    var modeBtns = Array.prototype.slice.call(root.querySelectorAll("#tp-fx-mode-switch .tp-fx-mbtn"));
+
+    var amountInput = document.getElementById("tp-fx-amount");
+    var fromSel = document.getElementById("tp-fx-from");
+    var toSel = document.getElementById("tp-fx-to");
+    var swapBtn = document.getElementById("tp-fx-swap");
+    var quickPairsEl = document.getElementById("tp-fx-quick-pairs");
+    var convMainEl = document.getElementById("tp-fx-conv-main");
+    var convSubEl = document.getElementById("tp-fx-conv-sub");
+
+    var currentGroup = "all";
+    var baseMode = "twd";
+    var lastData = null;
+    var rateInTwd = { TWD: 1 };
+
+    var CONV_OPTIONS = [
+      { code: "TWD", label: "🇹🇼 TWD 新台幣" },
+      { code: "USD", label: "🇺🇸 USD 美元" },
+      { code: "JPY", label: "🇯🇵 JPY 日圓" },
+      { code: "EUR", label: "🇪🇺 EUR 歐元" },
+      { code: "CNY", label: "🇨🇳 CNY 人民幣" },
+      { code: "KRW", label: "🇰🇷 KRW 韓元" },
+      { code: "HKD", label: "🇭🇰 HKD 港幣" },
+      { code: "GBP", label: "🇬🇧 GBP 英鎊" },
+      { code: "AUD", label: "🇦🇺 AUD 澳幣" },
+      { code: "SGD", label: "🇸🇬 SGD 新加坡幣" },
+      { code: "CHF", label: "🇨🇭 CHF 瑞士法郎" },
+      { code: "CAD", label: "🇨🇦 CAD 加幣" }
+    ];
+
+    var optHtml = CONV_OPTIONS.map(function (o) {
+      return '<option value="' + o.code + '">' + o.label + '</option>';
+    }).join("");
+    fromSel.innerHTML = optHtml;
+    toSel.innerHTML = optHtml;
+    fromSel.value = "USD";
+    toSel.value = "TWD";
+
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // 同步全站紅漲綠跌開關
+    var scheme = "tw";
+    try {
+      var saved = localStorage.getItem("tp_mkt_scheme");
+      if (saved === "intl" || saved === "tw") scheme = saved;
+    } catch (e) {}
+
+    function applyScheme(next) {
+      scheme = next;
+      root.setAttribute("data-scheme", scheme);
+      if (schemeBtn) schemeBtn.textContent = scheme === "tw" ? "紅漲綠跌" : "綠漲紅跌";
+      try { localStorage.setItem("tp_mkt_scheme", scheme); } catch (e) {}
+      if (lastData) renderAll(lastData);
+    }
+    applyScheme(scheme);
+
+    if (schemeBtn) {
+      schemeBtn.addEventListener("click", function () {
+        applyScheme(scheme === "tw" ? "intl" : "tw");
+      });
+    }
+
+    function dirClass(pct) {
+      if (typeof pct !== "number" || !isFinite(pct)) return "is-flat";
+      if (pct > 0.005) return "is-up";
+      if (pct < -0.005) return "is-down";
+      return "is-flat";
+    }
+
+    function fmtRate(val) {
+      if (typeof val !== "number" || !isFinite(val)) return "--";
+      if (val >= 100) return val.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (val >= 1) return val.toLocaleString("en-US", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+      if (val >= 0.1) return val.toFixed(4);
+      return val.toFixed(5);
+    }
+
+    function fmtPct(pct, withArrow) {
+      if (typeof pct !== "number" || !isFinite(pct)) return "--";
+      var sign = pct > 0.005 ? "+" : "";
+      var arrow = withArrow ? (pct > 0.005 ? "▲ " : (pct < -0.005 ? "▼ " : "")) : "";
+      return arrow + sign + pct.toFixed(2) + "%";
+    }
+
+    function buildSparklineSvg(points, cls, uid) {
+      var pts = Array.isArray(points) ? points.filter(function (n) { return typeof n === "number" && isFinite(n); }) : [];
+      if (pts.length < 2) return '<div class="tp-fx-spark-empty">日內走勢建立中</div>';
+      var w = 220, h = 44, pad = 4;
+      var min = Math.min.apply(null, pts);
+      var max = Math.max.apply(null, pts);
+      var span = max - min || 1;
+      var coords = pts.map(function (v, i) {
+        var x = (i / (pts.length - 1)) * w;
+        var y = pad + (1 - (v - min) / span) * (h - pad * 2);
+        return x.toFixed(1) + "," + y.toFixed(1);
+      });
+      var poly = coords.join(" ");
+      var area = "0," + h + " " + poly + " " + w + "," + h;
+      var gid = "fx-spg-" + uid;
+      return (
+        '<svg class="tp-fx-spark ' + cls + '" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" aria-hidden="true">' +
+          '<defs>' +
+            '<linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="currentColor" stop-opacity="0.28"/>' +
+              '<stop offset="100%" stop-color="currentColor" stop-opacity="0"/>' +
+            '</linearGradient>' +
+          '</defs>' +
+          '<polygon points="' + area + '" fill="url(#' + gid + ')"/>' +
+          '<polyline points="' + poly + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '</svg>'
+      );
+    }
+
+    function updateConverter() {
+      var amt = parseFloat(amountInput.value);
+      var from = fromSel.value;
+      var to = toSel.value;
+      var rFrom = rateInTwd[from];
+      var rTo = rateInTwd[to];
+      if (!isFinite(amt) || amt < 0 || !rFrom || !rTo) {
+        convMainEl.textContent = "--";
+        return;
+      }
+      var unitRate = rFrom / rTo;
+      var out = amt * unitRate;
+      var outDecimals = out >= 1000 ? 1 : (out >= 1 ? 2 : 4);
+      convMainEl.innerHTML =
+        '<span class="tp-fx-conv-in">' + amt.toLocaleString("en-US", { maximumFractionDigits: 4 }) + ' ' + esc(from) + ' =</span> ' +
+        '<strong>' + out.toLocaleString("en-US", { minimumFractionDigits: outDecimals, maximumFractionDigits: outDecimals }) + ' ' + esc(to) + '</strong>';
+      convSubEl.textContent = "即時中間匯率：1 " + from + " ≈ " + fmtRate(unitRate) + " " + to + "｜1 " + to + " ≈ " + fmtRate(1 / unitRate) + " " + from;
+    }
+
+    function renderDxy(dxy) {
+      if (!dxyCard) return;
+      if (!dxy || typeof dxy.price !== "number") {
+        dxyCard.innerHTML = '<div class="tp-fx-skeleton">暫無法取得美元指數（DXY）報價</div>';
+        return;
+      }
+      var cls = dirClass(dxy.changePct);
+      var range52 = (dxy.low52 && dxy.high52) ? dxy.low52.toFixed(2) + " – " + dxy.high52.toFixed(2) : "--";
+      var barHtml = "";
+      if (typeof dxy.dayLow === "number" && typeof dxy.dayHigh === "number" && dxy.dayHigh > dxy.dayLow) {
+        var pos = Math.max(0, Math.min(100, ((dxy.price - dxy.dayLow) / (dxy.dayHigh - dxy.dayLow)) * 100));
+        barHtml =
+          '<div class="tp-fx-range">' +
+            '<div class="tp-fx-range-top"><span>今日低 ' + dxy.dayLow.toFixed(2) + '</span><span>高 ' + dxy.dayHigh.toFixed(2) + '</span></div>' +
+            '<div class="tp-fx-range-track"><span class="tp-fx-range-dot" style="left:' + pos.toFixed(1) + '%"></span></div>' +
+          '</div>';
+      }
+
+      dxyCard.innerHTML =
+        '<div class="tp-fx-dxy-head">' +
+          '<div>' +
+            '<span class="tp-fx-mini-eye">US DOLLAR INDEX</span>' +
+            '<h2 class="tp-fx-card-title">美元指數 <small>DXY</small></h2>' +
+          '</div>' +
+          '<a class="tp-fx-ext" href="' + esc(dxy.url) + '" target="_blank" rel="noopener noreferrer">線圖 ↗</a>' +
+        '</div>' +
+        '<div class="tp-fx-dxy-price-row">' +
+          '<strong class="tp-fx-dxy-price">' + dxy.price.toFixed(2) + '</strong>' +
+          '<span class="tp-fx-chg-pill ' + cls + '">' + fmtPct(dxy.changePct, true) + '</span>' +
+        '</div>' +
+        '<div class="tp-fx-spark-box">' + buildSparklineSvg(dxy.sparkline, cls, "dxy-main") + '</div>' +
+        barHtml +
+        '<div class="tp-fx-dxy-foot">' +
+          '<div><span>52 週區間</span><strong>' + range52 + '</strong></div>' +
+          '<div><span>宏觀風向</span><strong>牽動亞幣、金價與外資流向</strong></div>' +
+        '</div>';
+    }
+
+    function renderKpis(list) {
+      if (!kpisEl) return;
+      var byCode = {};
+      list.forEach(function (c) { byCode[c.code] = c; });
+      var picks = [
+        { code: "USD", sub: "台積電 ADR 與科技出口基準" },
+        { code: "JPY", sub: byCode.JPY && byCode.JPY.twdRate ? ("1 萬台幣 ≈ " + Math.round(10000 / byCode.JPY.twdRate).toLocaleString("en-US") + " 日圓") : "旅日換匯參考" },
+        { code: "EUR", sub: "ASML 歐系設備結算基準" },
+        { code: "KRW", sub: byCode.KRW && byCode.KRW.twdRate ? ("1 千台幣 ≈ " + Math.round(1000 / byCode.KRW.twdRate).toLocaleString("en-US") + " 韓元") : "韓國半導體計價" }
+      ];
+
+      kpisEl.innerHTML = picks.map(function (p) {
+        var c = byCode[p.code];
+        var cls = c ? dirClass(c.twdChangePct) : "is-flat";
+        return (
+          '<button type="button" class="tp-fx-kpi" data-pick-code="' + p.code + '">' +
+            '<div class="tp-fx-kpi-top">' +
+              '<span>' + (c ? c.flag + ' ' + esc(c.name) + ' (' + p.code + ')' : p.code) + '</span>' +
+              '<em class="tp-fx-tone ' + cls + '">' + fmtPct(c ? c.twdChangePct : null, false) + '</em>' +
+            '</div>' +
+            '<strong>' + (c && c.twdRate ? 'NT$' + fmtRate(c.twdRate) : '--') + '</strong>' +
+            '<small>' + esc(p.sub) + '</small>' +
+          '</button>'
+        );
+      }).join("");
+    }
+
+    function renderGrid(list) {
+      var filtered = currentGroup === "all"
+        ? list
+        : list.filter(function (c) { return c.group === currentGroup; });
+
+      if (!filtered.length) {
+        gridEl.innerHTML = '<div class="tp-fx-skeleton">暫無符合條件的匯率資料</div>';
+        return;
+      }
+
+      gridEl.innerHTML = filtered.map(function (item, idx) {
+        var isTwd = baseMode === "twd";
+        var rate = isTwd ? item.twdRate : item.usdRate;
+        var pct = isTwd ? item.twdChangePct : item.usdChangePct;
+        var pair = isTwd ? item.pairLabel : item.usdPairLabel;
+        var spark = isTwd ? item.twdSparkline : item.usdSparkline;
+        var cls = dirClass(pct);
+        var invText = (isTwd && typeof item.twdRate === "number" && item.twdRate > 0)
+          ? ("100 TWD ≈ " + (100 / item.twdRate).toLocaleString("en-US", { maximumFractionDigits: (100 / item.twdRate >= 100 ? 0 : 2) }) + " " + item.code)
+          : (item.twdRate ? "折合 NT$" + fmtRate(item.twdRate) : "--");
+
+        return (
+          '<article class="tp-fx-item-card">' +
+            '<div class="tp-fx-item-head">' +
+              '<div>' +
+                '<div class="tp-fx-name-row">' +
+                  '<span class="tp-fx-flag">' + item.flag + '</span>' +
+                  '<h3>' + esc(item.name) + '</h3>' +
+                  '<span class="tp-fx-code">' + esc(item.code) + '</span>' +
+                  '<span class="tp-fx-tag">' + esc(item.tag) + '</span>' +
+                '</div>' +
+                '<div class="tp-fx-pair">' + esc(pair) + '</div>' +
+              '</div>' +
+              '<a class="tp-fx-ext" href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">線圖 ↗</a>' +
+            '</div>' +
+
+            '<div class="tp-fx-price-row">' +
+              '<strong class="tp-fx-price">' + (isTwd ? 'NT$' : '') + fmtRate(rate) + '</strong>' +
+              '<span class="tp-fx-chg-pill ' + cls + '">' + fmtPct(pct, true) + '</span>' +
+            '</div>' +
+
+            '<div class="tp-fx-spark-box">' + buildSparklineSvg(spark, cls, idx + "-" + item.code) + '</div>' +
+
+            '<div class="tp-fx-item-foot">' +
+              '<span>' + esc(invText) + '</span>' +
+              '<button type="button" class="tp-fx-use-conv" data-use-code="' + esc(item.code) + '">帶入換算 →</button>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join("");
+    }
+
+    function renderAll(data) {
+      if (!data) return;
+      lastData = data;
+      rateInTwd = { TWD: 1 };
+      (data.currencies || []).forEach(function (c) {
+        if (c && c.code && typeof c.twdRate === "number" && c.twdRate > 0) {
+          rateInTwd[c.code] = c.twdRate;
+        }
+      });
+      renderDxy(data.dxy);
+      renderKpis(data.currencies || []);
+      renderGrid(data.currencies || []);
+      updateConverter();
+      if (updatedEl && data.updatedAt) {
+        updatedEl.textContent = "台北時間 " + data.updatedAt + " 同步（90 秒快取）";
+      }
+    }
+
+    // 互動事件
+    amountInput.addEventListener("input", updateConverter);
+    fromSel.addEventListener("change", updateConverter);
+    toSel.addEventListener("change", updateConverter);
+
+    swapBtn.addEventListener("click", function () {
+      var tmp = fromSel.value;
+      fromSel.value = toSel.value;
+      toSel.value = tmp;
+      updateConverter();
+    });
+
+    quickPairsEl.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-pair]");
+      if (!btn) return;
+      var parts = btn.getAttribute("data-pair").split(",");
+      if (parts.length === 3) {
+        fromSel.value = parts[0];
+        toSel.value = parts[1];
+        amountInput.value = parts[2];
+        updateConverter();
+      }
+    });
+
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        currentGroup = btn.getAttribute("data-group") || "all";
+        filterBtns.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+        if (lastData) renderGrid(lastData.currencies || []);
+      });
+    });
+
+    modeBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        baseMode = btn.getAttribute("data-base") || "twd";
+        modeBtns.forEach(function (b) {
+          var act = b === btn;
+          b.classList.toggle("is-active", act);
+          b.setAttribute("aria-selected", act ? "true" : "false");
+        });
+        if (lastData) renderGrid(lastData.currencies || []);
+      });
+    });
+
+    root.addEventListener("click", function (e) {
+      var pick = e.target.closest("[data-use-code], [data-pick-code]");
+      if (!pick) return;
+      var code = pick.getAttribute("data-use-code") || pick.getAttribute("data-pick-code");
+      if (code) {
+        fromSel.value = code;
+        toSel.value = "TWD";
+        amountInput.value = (code === "JPY" || code === "KRW") ? "10000" : "100";
+        updateConverter();
+        amountInput.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+
+    try {
+      var cached = localStorage.getItem("tp_fx_last_v1");
+      if (cached) renderAll(JSON.parse(cached));
+    } catch (e) {}
+
+    var loading = false;
+    function fetchForex() {
+      if (loading) return;
+      loading = true;
+      if (refreshBtn) refreshBtn.disabled = true;
+
+      fetch("/api/forex")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (data && data.ok) {
+            renderAll(data);
+            try { localStorage.setItem("tp_fx_last_v1", JSON.stringify(data)); } catch (e) {}
+          } else if (updatedEl) {
+            updatedEl.textContent = "匯率暫時無法取得，請稍後重試";
+          }
+        })
+        .catch(function () {
+          if (updatedEl) updatedEl.textContent = "連線逾時，請稍後重試";
+        })
+        .finally(function () {
+          loading = false;
+          if (refreshBtn) refreshBtn.disabled = false;
+        });
+    }
+
+    if (refreshBtn) refreshBtn.addEventListener("click", fetchForex);
+    fetchForex();
+
+    setInterval(function () {
+      if (document.visibilityState === "visible") fetchForex();
+    }, 90000);
+  })();
+</script>
+{{- end -}}

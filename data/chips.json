@@ -19,8 +19,25 @@
       "tdp_text": "1,400 W（液冷）",
       "cooling": "Direct-to-Chip 液冷",
       "highlight": "記憶體容量較 B200 提升 50%，大幅強化長上下文推理模型（Test-Time Compute）吞吐表現。",
-      "tickers": ["NVDA", "2330.TW", "2317.TW", "2382.TW", "2308.TW"],
-      "glossary": ["cowos", "hbm", "liquid-cooling"]
+      "tickers": ["NVDA", "2330.TW", "000660.KS", "3037.TW", "2449.TW", "2317.TW", "3017.TW"],
+      "glossary": ["cowos", "hbm", "fp4-fp8", "nvlink-serdes", "liquid-cooling"],
+      "anatomy": {
+        "diagram": "dual-cowos-l",
+        "die_label": "雙滿光罩 Blackwell 裸晶",
+        "bridge_label": "10 TB/s NV-HBI 矽橋",
+        "hbm_label": "8 顆 12-Hi HBM3e（共 288 GB）",
+        "pkg_label": "CoWoS-L（有機重分佈層 RDL ＋ 本地矽互連橋 LSI）",
+        "substrate_label": "20 層級大面積高階 ABF 載板",
+        "core_arch": "第五代 Tensor Core（強化 FP4 注意力算子與微張量縮放）＋ 2,080 億電晶體統一記憶體視圖",
+        "die_layout": "由 2 顆逼近光罩極限（Reticle Limit）的運算裸晶透過 10 TB/s NV-HBI 介面無縫耦合，對軟體呈現單一巨型 GPU。",
+        "mem_hierarchy": "左右兩側共配置 8 顆 12 層堆疊（12-Hi）HBM3e，搭配大容量片上 L2 快取與解壓縮引擎，專治超長 KV Cache 瓶頸。",
+        "fab_route": [
+          "晶圓前段：台積電客製化 4NP 製程微影製造 2 顆超大面積運算裸晶。",
+          "記憶體堆疊：SK 海力士／美光以 TSV 矽穿孔與 MR-MUF 打造 12 層超高堆疊 HBM3e。",
+          "先進封裝：改採台積電 CoWoS-L（於有機中介層埋入多顆 LSI 微型矽橋），突破全矽中介層尺寸與翹曲極限。",
+          "封測與整機：京元電執行高瓦數預燒測試，再交由鴻海／廣達整合 1,400W 液冷水冷板與 GB300 NVL72 機櫃。"
+        ]
+      }
     },
     {
       "id": "nvda-rubin",
@@ -41,8 +58,25 @@
       "tdp_text": "1,800 W 級（全液冷）",
       "cooling": "高瓦數全液冷機櫃",
       "highlight": "首度導入 HBM4 與 NVLink 6 雙倍頻寬互連，搭配 Vera 自研 CPU 領軍次世代 AI 工廠架構。",
-      "tickers": ["NVDA", "2330.TW", "MU", "2308.TW"],
-      "glossary": ["cowos", "hbm", "cpo", "liquid-cooling"]
+      "tickers": ["NVDA", "2330.TW", "000660.KS", "MU", "3037.TW", "2308.TW"],
+      "glossary": ["cowos", "hbm", "cpo", "fp4-fp8", "liquid-cooling"],
+      "anatomy": {
+        "diagram": "dual-cowos-l",
+        "die_label": "雙 3nm Rubin 運算裸晶",
+        "bridge_label": "次世代高速裸晶互連橋",
+        "hbm_label": "8 顆 HBM4（2048-bit 寬介面）",
+        "pkg_label": "超大尺寸 CoWoS-L（預留 CPO 光學互連升級）",
+        "substrate_label": "次世代超大面積高層數 ABF 載板",
+        "core_arch": "第六代 Tensor Core 與 Transformer Engine，專為極低精度推論與百萬級上下文思考模型優化。",
+        "die_layout": "跨入台積電 3 奈米世代的雙裸晶封裝，單顆封裝面積進一步擴大，並與 Vera 自研 ARM CPU 組成超級晶片模組。",
+        "mem_hierarchy": "首發採用 2048-bit 雙倍通道寬度的 HBM4，基礎裸晶（Base Die）首度交由台積電先進邏輯製程代工以大幅壓低能耗。",
+        "fab_route": [
+          "晶圓前段：台積電 N3P 先進 3 奈米製程量產 Rubin 雙運算裸晶與 HBM4 客製化邏輯基礎裸晶。",
+          "記憶體堆疊：SK 海力士與美光完成 HBM4 垂直 TSV 堆疊並與台積電基礎裸晶整合。",
+          "先進封裝：台積電升級版超大尺寸 CoWoS-L 承載雙計算裸晶與 8 顆 HBM4，並由日月光分擔後段封測。",
+          "機櫃與互連：導入 NVLink 6 與 1.6T 光通訊／矽光子網路，搭配高壓直流電源與全液冷 CDU 機櫃。"
+        ]
+      }
     },
     {
       "id": "nvda-b200",
@@ -63,8 +97,25 @@
       "tdp_text": "1,000 W（氣冷／液冷）",
       "cooling": "氣冷或液冷機櫃",
       "highlight": "採用雙裸晶 10 TB/s 晶片間互連封裝，奠定 FP4 原生推論與兆級參數模型訓練主力基準。",
-      "tickers": ["NVDA", "2330.TW", "3711.TW", "2317.TW"],
-      "glossary": ["cowos", "hbm", "quantization"]
+      "tickers": ["NVDA", "2330.TW", "3711.TW", "2449.TW", "2317.TW"],
+      "glossary": ["cowos", "hbm", "fp4-fp8", "nvlink-serdes"],
+      "anatomy": {
+        "diagram": "dual-cowos-l",
+        "die_label": "雙滿光罩 Blackwell 裸晶",
+        "bridge_label": "10 TB/s NV-HBI 矽橋",
+        "hbm_label": "8 顆 8-Hi HBM3e（共 192 GB）",
+        "pkg_label": "CoWoS-L（RDL 重分佈層 ＋ 埋入式 LSI 矽橋）",
+        "substrate_label": "高層數大面積 ABF 載板",
+        "core_arch": "第二代 Transformer Engine 原生支援 FP4／FP6 算力，內建專屬 RAS 可靠度引擎與高速解壓縮單元。",
+        "die_layout": "NVIDIA 首款打破單裸晶光罩面積上限的資料中心 GPU，兩顆對稱裸晶以極低延遲互連成單一快取一致系統。",
+        "mem_hierarchy": "配置 8 顆 8-Hi HBM3e，總頻寬達 8.0 TB/s，確保千億至兆級參數 MoE 模型高速讀取權重。",
+        "fab_route": [
+          "晶圓前段：台積電 4NP（4 奈米強化版）生產 2 顆對稱滿光罩尺寸裸晶。",
+          "記憶體堆疊：SK 海力士與美光供應 8 層堆疊（8-Hi）24GB HBM3e 顆粒。",
+          "先進封裝：首度大規模量產台積電 CoWoS-L，並搭配弘塑濕製程設備與欣興高階 ABF 載板。",
+          "封測與整機：京元電執行高瓦數成品與預燒測試，緯創製造運算基板，鴻海／廣達完成 NVL72 整櫃組裝。"
+        ]
+      }
     },
     {
       "id": "nvda-h200",
@@ -85,8 +136,25 @@
       "tdp_text": "700 W（氣冷）",
       "cooling": "傳統風扇氣冷",
       "highlight": "首款搭載 HBM3e 的 Hopper 升級版，記憶體頻寬較 H100 提升逾 40%，仍為現有資料中心常見主力。",
-      "tickers": ["NVDA", "2330.TW", "MU"],
-      "glossary": ["cowos", "hbm"]
+      "tickers": ["NVDA", "2330.TW", "000660.KS", "MU"],
+      "glossary": ["cowos", "hbm", "fp4-fp8"],
+      "anatomy": {
+        "diagram": "monolithic-cowos-s",
+        "die_label": "單顆 814 mm² GH100 裸晶",
+        "bridge_label": "全片矽中介層（Si Interposer）",
+        "hbm_label": "6 顆 HBM3e（共 141 GB）",
+        "pkg_label": "CoWoS-S（整片單一矽晶圓中介層）",
+        "substrate_label": "16 層級標準大型 ABF 載板",
+        "core_arch": "第四代 Tensor Core 與首代 Transformer Engine，首度將 FP8 混合精度訓練導入大規模 LLM 工廠。",
+        "die_layout": "經典單一大裸晶（Monolithic Die）設計，800 億電晶體全數整合在單一 814 mm² 矽片內，無須跨裸晶通訊。",
+        "mem_hierarchy": "沿用 H100 運算裸晶但將兩側 6 顆記憶體升級為 HBM3e，容量由 80 GB 躍升至 141 GB、頻寬提升至 4.8 TB/s。",
+        "fab_route": [
+          "晶圓前段：台積電 4N 製程生產單顆逼近光罩尺寸極限的 GH100 運算裸晶。",
+          "記憶體堆疊：美光與 SK 海力士供應 8-Hi HBM3e 顆粒（單顆 24 GB，啟用 6 顆共 141 GB）。",
+          "先進封裝：台積電最成熟的 CoWoS-S（整片完整矽中介層）完成 GPU 與 6 顆 HBM 微凸塊鍵合。",
+          "封測與整機：針腳完全相容既有 H100 HGX 氣冷基板，可直接升級既有資料中心而不必大改機房水路。"
+        ]
+      }
     },
     {
       "id": "amd-mi355x",
@@ -107,8 +175,25 @@
       "tdp_text": "1,400 W（液冷）",
       "cooling": "Direct-to-Chip 液冷",
       "highlight": "升級台積電 3 奈米與 CDNA 4 架構，首度原生支援 FP4／FP6 精度，直球對決 Blackwell 推論市場。",
-      "tickers": ["AMD", "2330.TW", "MU"],
-      "glossary": ["cowos", "hbm", "liquid-cooling"]
+      "tickers": ["AMD", "2330.TW", "000660.KS", "MU", "3711.TW"],
+      "glossary": ["chiplet", "soic", "cowos", "hbm", "liquid-cooling"],
+      "anatomy": {
+        "diagram": "chiplet-3d",
+        "die_label": "8 顆 3nm CDNA 4 運算小晶片（XCD）",
+        "bridge_label": "4 顆 6nm I/O 基礎裸晶（IOD・3D 混合鍵合）",
+        "hbm_label": "8 顆 12-Hi HBM3e（共 288 GB）",
+        "pkg_label": "台積電 SoIC 3D 堆疊 ＋ 2.5D CoWoS 異質整合",
+        "substrate_label": "超大尺寸多層 ABF 載板",
+        "core_arch": "CDNA 4 矩陣核心原生支援 FP4／FP6 推論加速，主打單卡 288 GB 超大容量可裝載更少卡數跑超大模型。",
+        "die_layout": "極致 3D 小晶片（Chiplet）架構：上方 8 顆 3nm 運算裸晶透過無凸塊 3D 混合鍵合直接堆疊在 4 顆 6nm I/O 與快取基礎裸晶之上。",
+        "mem_hierarchy": "透過底層 IOD 內建的 256 MB Infinity Cache 緩衝，左右連接 8 顆 12-Hi HBM3e，頻寬達 8.0 TB/s。",
+        "fab_route": [
+          "異質前段：台積電 N3P（3nm）生產高密度 XCD 運算小晶片，成熟 6nm 生產含記憶體控制器與快取的 IOD 裸晶。",
+          "3D 垂直堆疊：採用台積電 SoIC 無凸塊混合鍵合（Hybrid Bonding），將 XCD 精準堆疊至 IOD 上方大幅提升良率。",
+          "2.5D 封裝：再將 3D 堆疊模組與 8 顆 12-Hi HBM3e 透過 CoWoS 封裝至大型 ABF 載板。",
+          "測試與液冷：導入高瓦數液冷 OAM 加速卡模組，直供北美雲端巨頭開放式標準機櫃。"
+        ]
+      }
     },
     {
       "id": "amd-mi325x",
@@ -129,8 +214,25 @@
       "tdp_text": "1,000 W（氣冷）",
       "cooling": "高風量氣冷模組",
       "highlight": "主打單卡超大 256 GB 容量與高性價比，適合企業以較少卡數部署大型開源模型推論。",
-      "tickers": ["AMD", "2330.TW", "MU"],
-      "glossary": ["hbm", "moe"]
+      "tickers": ["AMD", "2330.TW", "000660.KS", "MU"],
+      "glossary": ["chiplet", "soic", "hbm", "moe"],
+      "anatomy": {
+        "diagram": "chiplet-3d",
+        "die_label": "8 顆 5nm CDNA 3 運算小晶片（XCD）",
+        "bridge_label": "4 顆 6nm IOD 基礎裸晶（SoIC 3D 鍵合）",
+        "hbm_label": "8 顆 HBM3e（共 256 GB）",
+        "pkg_label": "台積電 SoIC 3D 堆疊 ＋ CoWoS 先進封裝",
+        "substrate_label": "高層數大型 ABF 載板",
+        "core_arch": "CDNA 3 矩陣架構支援 FP8 稀疏運算與完整 FP64 科學運算，兼顧開源 LLM 推論與 HPC 超算需求。",
+        "die_layout": "承襲 MI300X 成熟的 12 顆主動裸晶 3D 堆疊設計，透過小晶片切分避開單一大裸晶良率損耗，有效壓低單位成本。",
+        "mem_hierarchy": "左右兩側搭載 8 顆 32 GB HBM3e（總容量 256 GB、6.0 TB/s），單張卡即可直接容納大型開源模型權重。",
+        "fab_route": [
+          "異質前段：台積電 5nm 生產 8 顆 XCD 運算裸晶、6nm 生產 4 顆含 256 MB 快取的 IOD 基礎裸晶。",
+          "3D 鍵合：透過台積電 SoIC 技術完成垂直面對面鍵合，形成超短距離低耗電資料通道。",
+          "2.5D 整合：與 8 顆高容量 HBM3e 一同封裝於中介層與 ABF 載板之上。",
+          "系統部署：沿用開放標準 OAM 介面，無痛升級既有 MI300X 8 卡氣冷伺服器平台。"
+        ]
+      }
     },
     {
       "id": "google-tpu-v7",
@@ -151,8 +253,25 @@
       "tdp_text": "約 950 W 級（液冷）",
       "cooling": "Google 自研液冷機櫃",
       "highlight": "Google 首款專為「大規模 AI 思考推論」打造的第七代 TPU，單一 Pod 叢集規模突破 9,216 顆晶片。",
-      "tickers": ["AVGO", "2330.TW"],
-      "glossary": ["asic", "hbm", "test-time-compute"]
+      "tickers": ["GOOGL", "AVGO", "2330.TW", "3711.TW", "2317.TW"],
+      "glossary": ["asic", "hbm", "test-time-compute", "nvlink-serdes"],
+      "anatomy": {
+        "diagram": "asic-systolic",
+        "die_label": "雙核心脈動陣列 MXU ＋ SparseCore",
+        "bridge_label": "博通高速 SerDes ＋ 1.2 TB/s ICI 光互連",
+        "hbm_label": "HBM3e（共 192 GB・7.2 TB/s）",
+        "pkg_label": "台積電 CoWoS 先進封裝（ASIC 客製架構）",
+        "substrate_label": "客製化低損耗高速 ABF 載板",
+        "core_arch": "捨棄 GPU 通用圖形與大量控制邏輯，全面投入巨型「脈動陣列（Systolic Array）」矩陣乘法單元（MXU）與稀疏嵌入加速器 SparseCore。",
+        "die_layout": "高度精簡的雲端專用 ASIC 結構，資料像心臟泵血般在矩陣陣列中節拍流動重複利用，把每瓦電力的矩陣算力推向極致。",
+        "mem_hierarchy": "內建超大容量高頻寬片上 SRAM（VMEM）搭配 192 GB HBM3e，並以 3D 環面光路交換機（OCS）將 9,216 顆晶片串成巨型超算。",
+        "fab_route": [
+          "協作設計：Google 主導前端架構與 XLA 編譯器，博通（Broadcom）負責後段實體設計、高速 SerDes IP 與封裝整合。",
+          "晶圓製造：由台積電先進製程代工生產核心運算裸晶，避開 GPU 冗餘單元以提升每片晶圓可用晶片數。",
+          "封裝與記憶體：台積電 CoWoS 整合 HBM3e 記憶體，搭配高階 ABF 載板與高速 I/O 封裝。",
+          "全棧機房：直接導入 Google 自研液冷機櫃與光路交換機（OCS），專供 Gemini 訓練與大規模推論服務。"
+        ]
+      }
     },
     {
       "id": "aws-trainium3",
@@ -173,8 +292,93 @@
       "tdp_text": "能效較前代提升 40%",
       "cooling": "氣冷／液冷 UltraServer",
       "highlight": "AWS 首款邁入 3 奈米的自研 AI 訓練與推論晶片，主打雲端大規模叢集的每瓦算力成本優勢。",
-      "tickers": ["2330.TW", "2382.TW"],
-      "glossary": ["asic", "hbm"]
+      "tickers": ["AMZN", "3661.TW", "MRVL", "2330.TW", "2382.TW", "6669.TW"],
+      "glossary": ["asic", "hbm", "chiplet", "cowos"],
+      "anatomy": {
+        "diagram": "asic-systolic",
+        "die_label": "3nm NeuronCore 脈動陣列叢集",
+        "bridge_label": "NeuronLink 高速互連 ＋ 集合通訊引擎",
+        "hbm_label": "高能效 HBM3e 堆疊群組",
+        "pkg_label": "台積電 3nm ＋ 先進多晶片 CoWoS 封裝",
+        "substrate_label": "雲端客製高階 ABF 載板",
+        "core_arch": "自研多代 NeuronCore 張量與向量引擎，原生針對 Transformer、MoE 與 FP8／MXFP 低精度訓練與推論管線深度裁剪。",
+        "die_layout": "AWS 旗下 Annapurna Labs 設計團隊打造，跨入 3 奈米後大幅提升電晶體密度，專注壓低雲端每百萬 Token 算力成本。",
+        "mem_hierarchy": "強化片上高速 SRAM 搭配高頻寬 HBM3e，並內建硬體級集合通訊引擎（Collective Comm）降低跨卡同步延遲。",
+        "fab_route": [
+          "設計服務：AWS Annapurna Labs 攜手世芯-KY（Alchip）與邁威爾（Marvell）等夥伴完成 3nm 後段設計與流片。",
+          "先進代工：成為最早跨入台積電 3 奈米量產的雲端自研 AI ASIC 之一，兼顧高密度與低漏電表現。",
+          "封裝測試：透過台積電先進封裝與台系封測廠整合 HBM3e 與高階載板，嚴控良率與交期。",
+          "雲端部署：交由緯穎、廣達與智邦打造 UltraServer 機櫃與高速網通交換架構，支撐 Anthropic 與 AWS Bedrock 雲端算力。"
+        ]
+      }
+    }
+  ],
+  "manufacturing_flow": [
+    {
+      "step": "01",
+      "phase": "IC 設計與流片",
+      "title": "架構定義、EDA 模擬與 Tape-out",
+      "duration": "12 – 18 個月",
+      "bottleneck": "高速 SerDes IP、3nm/2nm 驗證複雜度與千萬美元級光罩費",
+      "summary": "晶片商定義 Tensor Core 或脈動陣列微架構，透過 EDA 軟體完成數千億顆電晶體的佈局、散熱與訊號模擬，最終交付 GDSII 藍圖進行「流片（Tape-out）」。",
+      "detail": "此階段決定晶片是通用 GPU（如 NVIDIA、AMD）還是針對特定模型裁剪的雲端 ASIC（如 Google TPU、AWS Trainium）；雲端大廠通常會委託博通、世芯-KY 或創意協助完成實體佈局與高速介面整合。",
+      "tickers": ["NVDA", "AMD", "AVGO", "SNPS", "ARM", "3661.TW", "3443.TW"],
+      "glossary": ["tape-out", "asic", "nvlink-serdes"]
+    },
+    {
+      "step": "02",
+      "phase": "前段晶圓製造",
+      "title": "EUV 極紫外光微影與奈米電晶體成形",
+      "duration": "3 – 4 個月（逾千道工序）",
+      "bottleneck": "ASML EUV 設備產能、2nm GAA 良率與背面供電精準對位",
+      "summary": "在 12 吋超高純度矽晶圓上，反覆歷經薄膜沉積、塗佈光阻、EUV 極紫外光曝光顯影、蝕刻與離子佈植，將電晶體（FinFET / GAA）與十餘層銅導線刻畫成形。",
+      "detail": "一顆旗艦 AI GPU 單裸晶面積可達 800 mm² 以上，一片 12 吋晶圓僅能切出數十顆有效裸晶；進入 2nm / A16 世代更須導入四面包覆通道的 GAA 奈米片與背面供電（BSPDN），全程仰賴極高精度缺陷檢測控管良率。",
+      "tickers": ["2330.TW", "ASML", "AMAT", "LRCX", "KLAC", "3680.TWO", "INTC"],
+      "glossary": ["gaa-2nm", "high-na-euv", "bspdn"]
+    },
+    {
+      "step": "03",
+      "phase": "HBM 記憶體堆疊",
+      "title": "TSV 矽穿孔與 12-Hi 高頻寬垂直堆疊",
+      "duration": "2 – 3 個月",
+      "bottleneck": "極薄晶圓 TSV 鑽孔良率、多層堆疊散熱與 HBM4 基礎裸晶整合",
+      "summary": "將 8 層至 12 層極薄 DRAM 晶片垂直疊成摩天大樓，內部以數千條微米級「矽穿孔（TSV）」垂直貫穿連通，底部接上邏輯基礎裸晶並填入高導熱樹脂（如 MR-MUF）。",
+      "detail": "相較傳統平面記憶體，HBM 透過極寬的 1024-bit（HBM3e）至 2048-bit（HBM4）介面，讓單顆 AI 晶片獲得每秒 8 至 13 TB 以上的驚人頻寬，是支撐大模型 KV Cache 與高速推論不可或缺的命脈。",
+      "tickers": ["000660.KS", "MU", "005930.KS", "LRCX", "AMAT"],
+      "glossary": ["hbm", "tsv", "mr-muf"]
+    },
+    {
+      "step": "04",
+      "phase": "先進封裝整合",
+      "title": "CoWoS-L / SoIC 異質整合與 ABF 載板鍵合",
+      "duration": "1 – 2 個月",
+      "bottleneck": "CoWoS 先進封裝產能、大尺寸中介層翹曲控制與高層數 ABF 載板",
+      "summary": "將運算裸晶（單顆、雙裸晶或 3D 堆疊 Chiplet）與 6～8 顆 HBM 緊密拼裝在中介層（矽中介層或 RDL＋LSI 矽橋）上，再整體封裝至 16～20 層高階 ABF 載板。",
+      "detail": "隨 AI 晶片尺寸超過單一光罩極限，業界正由全矽中介層（CoWoS-S）全面轉向埋入局部矽橋的 CoWoS-L，並搭配 SoIC 3D 堆疊與未來的面板級封裝（FOPLP）持續擴張算力密度。",
+      "tickers": ["2330.TW", "3711.TW", "3131.TWO", "3037.TW"],
+      "glossary": ["cowos", "soic", "chiplet", "abf-substrate", "foplp"]
+    },
+    {
+      "step": "05",
+      "phase": "封測與高壓預燒",
+      "title": "晶圓針測（CP）、成品測試（FT）與 Burn-in 預燒",
+      "duration": "2 – 4 週",
+      "bottleneck": "單顆測試時間暴增 2–3 倍、千瓦級溫控測試座（Test Socket）",
+      "summary": "因為單顆 AI 晶片封裝成品價值高達數萬美元，出貨前必須在極端高溫與滿載功耗下進行長時間預燒（Burn-in）與高速介面測試，提前篩除任何早期失效缺陷。",
+      "detail": "雙裸晶與多晶片架構使測試向量與時間大幅拉長，必須採用支援超高頻與主動溫控的高階同軸測試座，成為台系專業封測廠含金量快速跳升的關鍵環節。",
+      "tickers": ["2449.TW", "6515.TW", "3711.TW"],
+      "glossary": ["cowos", "fp4-fp8"]
+    },
+    {
+      "step": "06",
+      "phase": "整機機櫃與上雲",
+      "title": "運算基板、液冷 CDU、800G 網通與機房部署",
+      "duration": "4 – 8 週",
+      "bottleneck": "百千瓦級液冷防漏驗證、高壓電源與機房電力配額（PUE）",
+      "summary": "將通過驗證的 AI 晶片焊接至運算板、裝上水冷板（Cold Plate）與 BMC 管理晶片，再整合至配備高瓦數電源、BBU 備援電池、液冷 CDU 與 800G/1.6T 交換器的整座 AI 機櫃。",
+      "detail": "整櫃完成 L11/L12 系統級燒機驗證後，直接空運或海運交付北美四大雲端巨頭（Microsoft、Amazon、Alphabet、Meta）資料中心通電投入訓練與推論服務。",
+      "tickers": ["2317.TW", "2382.TW", "3231.TW", "6669.TW", "2308.TW", "3017.TW", "3324.TWO", "2345.TW", "5274.TWO", "MSFT", "AMZN", "GOOGL", "META"],
+      "glossary": ["liquid-cooling", "cdu", "bbu", "bmc", "optical-transceiver", "pue"]
     }
   ],
   "foundries": [
@@ -230,7 +434,7 @@
     {
       "id": "intel",
       "name": "Intel Foundry 英特爾",
-      "ticker": "",
+      "ticker": "INTC",
       "badge": "搶攻背面供電",
       "summary": "押注 18A 率先量產 GAA 與 PowerVia 背面供電，並搶先取得全球首批 High-NA EUV 設備備戰 14A。",
       "nodes": [
@@ -269,7 +473,7 @@
     {
       "id": "samsung",
       "name": "Samsung Foundry 三星",
-      "ticker": "",
+      "ticker": "005930.KS",
       "badge": "最早導入 GAA",
       "summary": "最早於 3 奈米跨入 GAA 技術，現階段全力衝刺 2 奈米（SF2）良率穩定並結合自有 HBM4 封裝搶單。",
       "nodes": [

@@ -12715,3 +12715,422 @@ header.header .header-nav #menu a {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ===== 台廠核心 AI 供應鏈月營收動能儀表（/capex/ 升級） ===== */
+.tp-rv-badge-sync {
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #047857;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-rv-badge-sync[hidden],
+.tp-rv-summary[hidden],
+.tp-rv-chart-panel[hidden] {
+  display: none !important;
+}
+
+.tp-rv-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.tp-rv-sum-box {
+  padding: 11px 14px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tp-rv-sum-box span {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.tp-rv-sum-box strong {
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-rv-sum-box em {
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* 9 大台廠選擇卡（3×3 網格） */
+.tp-rv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.tp-rv-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 13px 14px;
+  text-align: left;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.14s ease, box-shadow 0.15s ease;
+}
+
+.tp-rv-card:hover {
+  border-color: #0284c7;
+  transform: translateY(-1px);
+}
+
+.tp-rv-card.is-selected {
+  border-color: #0284c7;
+  background: linear-gradient(180deg, rgba(2, 132, 199, 0.08) 0%, var(--entry) 100%);
+  box-shadow: 0 0 0 1px rgba(2, 132, 199, 0.35);
+}
+
+.tp-rv-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tp-rv-card-top h3 {
+  margin: 0 0 2px 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.tp-rv-card-top small {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-rv-card-role {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.tp-rv-high-badge {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(245, 158, 11, 0.42);
+  border-radius: 999px;
+}
+
+.tp-rv-ym-pill {
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #64748b;
+  background: rgba(148, 163, 184, 0.16);
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-rv-card-val {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.tp-rv-card-val strong {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-rv-yoy-pill {
+  padding: 2px 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+  background: rgba(148, 163, 184, 0.16);
+  color: #475569;
+}
+
+.tp-rv-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--border);
+  font-size: 11.5px;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-rv-card-foot b {
+  font-weight: 800;
+}
+
+/* 12 個月互動長條圖詳情面板 */
+.tp-rv-chart-panel {
+  padding: 18px 20px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.tp-rv-cp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin-bottom: 12px;
+}
+
+.tp-rv-cp-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.tp-rv-cp-title-row h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.tp-rv-cp-title-row small {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.tp-rv-role-pill {
+  padding: 2px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0369a1;
+  background: rgba(2, 132, 199, 0.12);
+  border-radius: 999px;
+}
+
+.tp-rv-cp-driver {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.58;
+  color: #475569;
+  max-width: 66ch;
+}
+
+.tp-rv-cp-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tp-rv-inspector {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  padding: 11px 13px;
+  margin-bottom: 12px;
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-left: 3px solid #0284c7;
+  border-radius: 0 10px 10px 0;
+}
+
+.tp-rv-ins-item span {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.tp-rv-ins-item strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 12 個月 SVG 柱狀色調（正成長亮藍、負成長灰藍、焦點加亮） */
+.tp-rv-col {
+  cursor: pointer;
+  outline: none;
+}
+
+.tp-rv-bar {
+  fill: #0284c7;
+  opacity: 0.78;
+  transition: opacity 0.14s ease;
+}
+
+.tp-rv-col.is-down .tp-rv-bar {
+  fill: #64748b;
+}
+
+.tp-rv-col:hover .tp-rv-bar,
+.tp-rv-col.is-active .tp-rv-bar {
+  opacity: 1;
+}
+
+.tp-rv-col:hover .tp-cx-hit,
+.tp-rv-col.is-active .tp-cx-hit {
+  fill: rgba(2, 132, 199, 0.09);
+}
+
+.tp-rv-col.is-active .tp-cx-q-txt {
+  fill: #0369a1;
+  font-weight: 800;
+}
+
+/* 成長率語意色（同步全站紅漲綠跌開關） */
+.tp-cx-wrap[data-scheme="tw"] .tp-rv-tone.is-up,
+.tp-cx-wrap[data-scheme="intl"] .tp-rv-tone.is-down {
+  color: #dc2626;
+}
+
+.tp-cx-wrap[data-scheme="tw"] .tp-rv-tone.is-down,
+.tp-cx-wrap[data-scheme="intl"] .tp-rv-tone.is-up {
+  color: #059669;
+}
+
+.tp-cx-wrap[data-scheme="tw"] .tp-rv-yoy-pill.is-up,
+.tp-cx-wrap[data-scheme="intl"] .tp-rv-yoy-pill.is-down {
+  color: #dc2626;
+  background: rgba(220, 38, 38, 0.12);
+}
+
+.tp-cx-wrap[data-scheme="tw"] .tp-rv-yoy-pill.is-down,
+.tp-cx-wrap[data-scheme="intl"] .tp-rv-yoy-pill.is-up {
+  color: #059669;
+  background: rgba(5, 150, 105, 0.12);
+}
+
+/* 淺色模式微層次 */
+:root:not([data-theme="dark"]):not(.dark) .tp-rv-inspector {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  border-left-color: #0284c7;
+}
+
+/* 深色模式高對比調校 */
+:is([data-theme="dark"], .dark) .tp-rv-badge-sync {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.16);
+}
+
+:is([data-theme="dark"], .dark) .tp-rv-high-badge {
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.2);
+  border-color: rgba(251, 191, 36, 0.45);
+}
+
+:is([data-theme="dark"], .dark) .tp-rv-role-pill {
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.18);
+}
+
+:is([data-theme="dark"], .dark) .tp-rv-card:hover,
+:is([data-theme="dark"], .dark) .tp-rv-card.is-selected {
+  border-color: #38bdf8;
+}
+
+:is([data-theme="dark"], .dark) .tp-rv-inspector {
+  border-left-color: #38bdf8;
+}
+
+:is([data-theme="dark"], .dark) .tp-rv-bar {
+  fill: #38bdf8;
+}
+
+:is([data-theme="dark"], .dark) .tp-rv-col.is-down .tp-rv-bar {
+  fill: #94a3b8;
+}
+
+:is([data-theme="dark"], .dark) .tp-rv-col.is-active .tp-cx-q-txt {
+  fill: #7dd3fc;
+}
+
+:is([data-theme="dark"], .dark) .tp-rv-sum-box span,
+:is([data-theme="dark"], .dark) .tp-rv-card-top small,
+:is([data-theme="dark"], .dark) .tp-rv-card-role,
+:is([data-theme="dark"], .dark) .tp-rv-ym-pill,
+:is([data-theme="dark"], .dark) .tp-rv-card-foot,
+:is([data-theme="dark"], .dark) .tp-rv-cp-title-row small,
+:is([data-theme="dark"], .dark) .tp-rv-cp-driver,
+:is([data-theme="dark"], .dark) .tp-rv-ins-item span {
+  color: #cbd5e1;
+}
+
+:is([data-theme="dark"], .dark) .tp-cx-wrap[data-scheme="tw"] .tp-rv-tone.is-up,
+:is([data-theme="dark"], .dark) .tp-cx-wrap[data-scheme="intl"] .tp-rv-tone.is-down {
+  color: #f87171;
+}
+
+:is([data-theme="dark"], .dark) .tp-cx-wrap[data-scheme="tw"] .tp-rv-tone.is-down,
+:is([data-theme="dark"], .dark) .tp-cx-wrap[data-scheme="intl"] .tp-rv-tone.is-up {
+  color: #34d399;
+}
+
+:is([data-theme="dark"], .dark) .tp-cx-wrap[data-scheme="tw"] .tp-rv-yoy-pill.is-up,
+:is([data-theme="dark"], .dark) .tp-cx-wrap[data-scheme="intl"] .tp-rv-yoy-pill.is-down {
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.16);
+}
+
+:is([data-theme="dark"], .dark) .tp-cx-wrap[data-scheme="tw"] .tp-rv-yoy-pill.is-down,
+:is([data-theme="dark"], .dark) .tp-cx-wrap[data-scheme="intl"] .tp-rv-yoy-pill.is-up {
+  color: #34d399;
+  background: rgba(52, 211, 153, 0.16);
+}
+
+@media (max-width: 960px) {
+  .tp-rv-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tp-rv-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tp-rv-inspector {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .tp-rv-grid {
+    grid-template-columns: 1fr;
+  }
+  .tp-rv-inspector {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

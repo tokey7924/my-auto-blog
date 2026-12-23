@@ -210,13 +210,25 @@
     "https://www.ettoday.net/news/20261222/3292895.htm",
     "https://www.cool3c.com/article/255060",
     "https://www.inside.com.tw/article/43235-us-congress-331-0-chip-export-control-package-blackwell-match-act-chip-security-act-trump-signature",
-    "https://techorange.com/2026/12/22/claude-opus-sonnet-5-6-launch/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss"
+    "https://techorange.com/2026/12/22/claude-opus-sonnet-5-6-launch/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://technews.tw/2026/12/23/anthropic-post-quantum-defense-bitcoin-squeeze-zcash-surges/",
+    "https://www.cool3c.com/article/255072",
+    "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+    "https://www.ettoday.net/news/20261222/3292763.htm",
+    "https://techorange.com/2026/12/23/anthropic-economic-index-taiwan/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://technews.tw/2026/12/23/us-china-chip-and-match-act/",
+    "https://www.inside.com.tw/article/43232-meta-muse-network-shared-spaces-muse-to-muse-agents-whatsapp-secure-vm",
+    "https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize",
+    "https://www.ettoday.net/news/20261222/3292765.htm",
+    "https://techorange.com/2026/12/23/amazon-lets-instinct-recommend-products/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://technews.tw/2026/12/23/ai-can-create-a-song-in-seconds-but-its-abysmal-at-actually-listening-to-music/",
+    "https://www.inside.com.tw/article/43233-proton-translate",
+    "https://www.ithome.com.tw/news/181541",
+    "https://www.cool3c.com/article/255059",
+    "https://www.ithome.com.tw/news/181578",
+    "https://www.cool3c.com/article/255062"
   ],
   "titles": [
-    "傳 Google Gemini 加入「找人功能」　一句指令變身定位 App",
-    "Google Gemini 傳將內建找人功能！一句語音指令秒變即時定位 App",
-    "美國晶圓製造再擴張！繼台積電、三星之後，格羅方德獲 210 億美元融資進行擴產",
-    "格羅方德海砸 210 億美元擴產！美國晶圓製造在地化再添關鍵拼圖",
     "Google 付 10 億美元和解兒少隱私案，FTC 點名 Gemini 預設開啟、搜尋 AI 關不掉",
     "Google 砸 10 億美元和解兒少隱私案！Gemini 預設開啟與搜尋 AI 關不掉惹怒 FTC",
     "6 分 50.964 秒刷新紐柏林紀錄，比亞迪騰勢 Z 擊敗 Porsche Taycan Turbo GT",
@@ -412,7 +424,11 @@
     "美國國會 331 比 0 通過晶片出口管制法案包，Blackwell 禁售中國、設備與走私一併收緊，等川普簽署",
     "美國會 331 比 0 強勢通過晶片管制法案：Blackwell 晶片輸中之路徹底斷絕",
     "Claude Opus 5.6、Sonnet 5.6 登場！新功能「3D Builds」描述需求就能建模，還能 3D 列印",
-    "Anthropic 發表 Claude Opus 5.6 與 Sonnet 5.6：導入 3D 建模與嚴密安全防線"
+    "Anthropic 發表 Claude Opus 5.6 與 Sonnet 5.6：導入 3D 建模與嚴密安全防線",
+    "美國眾院通過AI晶片出口管制案，將送交川普簽署",
+    "美國眾院壓倒性通過出口管制現代化法案：全面封殺先進AI晶片輸中與雲端漏洞",
+    "三星公布Exynos 2700，10核Arm C2 CPU、Xclipse 970 GPU搭配第二代2nm製程及SbS並列封裝",
+    "三星發表旗艦處理器Exynos 2700！導入第二代2nm製程、10核心Arm C2 CPU與SbS並列封裝"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -560,6 +576,8 @@
     "https://images.unsplash.com/photo-1765256931521-0f843b7b3100",
     "https://images.unsplash.com/photo-1608742213509-815b97c30b36",
     "https://images.unsplash.com/photo-1695668548342-c0c1ad479aee",
-    "https://images.unsplash.com/photo-1588357767511-c6b3010409a3"
+    "https://images.unsplash.com/photo-1588357767511-c6b3010409a3",
+    "https://images.unsplash.com/photo-1544866092-1935c5ef2a8f",
+    "https://images.unsplash.com/photo-1672307613484-3254a04651fd"
   ]
 }

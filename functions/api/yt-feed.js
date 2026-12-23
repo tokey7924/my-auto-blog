@@ -232,12 +232,42 @@ function getTaipeiTimeString() {
   return `${hh}:${mm}`;
 }
 
-export async function onRequestGet({ env, waitUntil }) {
+const FORCE_COOLDOWN_MS = 60 * 1000;
+
+export async function onRequestGet({ request, env, waitUntil }) {
+  const url = new URL(request.url);
+  const force = url.searchParams.get("force") === "1";
   const cacheReq = new Request(CACHE_KEY_URL, { method: "GET" });
 
   try {
     const cached = await caches.default.match(cacheReq);
-    if (cached) return cached;
+    if (cached) {
+      if (!force) {
+        return new Response(cached.body, {
+          status: cached.status,
+          headers: {
+            "Content-Type": "application/json; charset=utf-8",
+            "Cache-Control": "no-store",
+          },
+        });
+      }
+
+      const cachedJson = await cached.clone().json();
+      const elapsed = Date.now() - (Number(cachedJson.fetchedAt) || 0);
+      if (cachedJson.fetchedAt && elapsed < FORCE_COOLDOWN_MS) {
+        const cooldownSec = Math.max(1, Math.ceil((FORCE_COOLDOWN_MS - elapsed) / 1000));
+        return new Response(
+          JSON.stringify({ ...cachedJson, fromCache: true, cooldownSec }),
+          {
+            status: 200,
+            headers: {
+              "Content-Type": "application/json; charset=utf-8",
+              "Cache-Control": "no-store",
+            },
+          }
+        );
+      }
+    }
   } catch (_) {}
 
   const apiKey = String(env?.YOUTUBE_API_KEY || "").trim();
@@ -248,7 +278,6 @@ export async function onRequestGet({ env, waitUntil }) {
     fetchRssVideos(waitUntil),
   ]);
 
-  // 合併去重（API 直播優先，其次依發布時間由新到舊）
   const byId = new Map();
   const pushList = (list) => {
     for (const item of list) {
@@ -279,27 +308,36 @@ export async function onRequestGet({ env, waitUntil }) {
     ok: hasData,
     mode: hasApiKey ? "api+rss" : "rss_only",
     updatedAt: getTaipeiTimeString(),
+    fetchedAt: Date.now(),
+    fromCache: false,
     liveCount: live.length,
     videoCount: videos.length,
     live,
     videos,
   };
 
-  const response = new Response(JSON.stringify(payload), {
-    status: hasData ? 200 : 503,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": hasData ? `public, max-age=${ttl}, s-maxage=${ttl}` : "no-store",
-    },
-  });
+  const bodyStr = JSON.stringify(payload);
 
   if (hasData) {
     try {
-      const p = caches.default.put(cacheReq, response.clone());
+      const cacheResp = new Response(bodyStr, {
+        status: 200,
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          "Cache-Control": `public, max-age=${ttl}`,
+        },
+      });
+      const p = caches.default.put(cacheReq, cacheResp);
       if (typeof waitUntil === "function") waitUntil(p);
       else await p;
     } catch (_) {}
   }
 
-  return response;
+  return new Response(bodyStr, {
+    status: hasData ? 200 : 503,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+    },
+  });
 }

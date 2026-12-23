@@ -1,0 +1,326 @@
+{{- define "main" -}}
+<div class="tp-yt-wrap" id="tp-yt">
+  <header class="tp-yt-hero">
+    <div class="tp-yt-hero-text">
+      <span class="tp-yt-eyebrow">YOUTUBE AI SEMICONDUCTOR LIVE &amp; VIDEOS</span>
+      <h1 class="tp-yt-title">AI 半導體影音與即時直播中心</h1>
+      <p class="tp-yt-desc">
+        即時追蹤 YouTube 上最新 AI 晶片發表會、法說會直播、NVIDIA／AMD／Intel／ASML 官方頻道與全球半導體深度解析，點擊任意影片即可於站內劇院視窗直接觀看。
+      </p>
+    </div>
+
+    <div class="tp-yt-actions">
+      <span class="tp-yt-updated" id="tp-yt-updated">正在同步 YouTube 最新影音…</span>
+      <div class="tp-yt-action-btns">
+        <span class="tp-yt-mode-badge" id="tp-yt-mode-badge">同步中</span>
+        <button type="button" class="tp-yt-btn is-primary" id="tp-yt-refresh">↻ 更新影音</button>
+      </div>
+    </div>
+  </header>
+
+  {{- /* 區塊一：YouTube 即時直播雷達捷徑（永遠可用，一鍵直達 YouTube 原生 LIVE 篩選） */ -}}
+  <section class="tp-yt-radar" aria-label="YouTube 即時直播雷達捷徑">
+    <div class="tp-yt-radar-head">
+      <span class="tp-yt-live-dot" aria-hidden="true"></span>
+      <strong>YouTube 即時直播雷達</strong>
+      <small>一鍵直達 YouTube 正在直播中之半導體、法說會與美股盤中影音</small>
+    </div>
+    <div class="tp-yt-radar-links">
+      <a href="https://www.youtube.com/results?search_query=AI+%E5%8D%8A%E5%B0%8E%E9%AB%94+%E5%8F%B0%E7%A9%8D%E9%9B%BB&sp=EgJAAQ%253D%253D" target="_blank" rel="noopener noreferrer">🔴 台積電 / AI 半導體直播 ↗</a>
+      <a href="https://www.youtube.com/results?search_query=NVIDIA+AI+Keynote+Semiconductor&sp=EgJAAQ%253D%253D" target="_blank" rel="noopener noreferrer">🔴 NVIDIA / 晶片發表會直播 ↗</a>
+      <a href="https://www.youtube.com/results?search_query=%E5%8F%B0%E8%82%A1+%E7%BE%8E%E8%82%A1+%E5%8D%8A%E5%B0%8E%E9%AB%94+%E7%9B%B4%E6%92%AD&sp=EgJAAQ%253D%253D" target="_blank" rel="noopener noreferrer">🔴 台美股盤中財經直播 ↗</a>
+      <a href="https://www.youtube.com/results?search_query=AI+%E5%8D%8A%E5%B0%8E%E9%AB%94+%E6%9C%80%E6%96%B0&sp=EgIIAg%253D%253D" target="_blank" rel="noopener noreferrer">⚡ 今日最新上傳影片 ↗</a>
+    </div>
+  </section>
+
+  {{- /* 區塊二：即時偵測到的 LIVE 直播專區（有直播時自動展開） */ -}}
+  <section class="tp-yt-live-sec" id="tp-yt-live-sec" hidden aria-label="正在直播中的 AI 半導體影音">
+    <div class="tp-yt-sec-head">
+      <h2><span class="tp-yt-live-pill">● LIVE</span> 正在直播中</h2>
+    </div>
+    <div class="tp-yt-grid" id="tp-yt-live-grid"></div>
+  </section>
+
+  {{- /* 工具列：關鍵字篩選 ＋ 分類頁籤 */ -}}
+  <div class="tp-yt-toolbar">
+    <div class="tp-yt-search-box">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="search" id="tp-yt-search" placeholder="篩選影片標題或頻道（例：Blackwell、台積電、ASML、HBM）…" autocomplete="off" />
+    </div>
+
+    <div class="tp-yt-filters" id="tp-yt-filters" role="group" aria-label="篩選影音分類">
+      <button type="button" class="tp-yt-chip is-active" data-cat="all">全部影音</button>
+      <button type="button" class="tp-yt-chip" data-cat="keynote">發表會／法說</button>
+      <button type="button" class="tp-yt-chip" data-cat="zh">中文情報</button>
+      <button type="button" class="tp-yt-chip" data-cat="official">晶片官方頻道</button>
+      <button type="button" class="tp-yt-chip" data-cat="analysis">深度分析</button>
+      <button type="button" class="tp-yt-chip" data-cat="finance">全球財經</button>
+    </div>
+  </div>
+
+  {{- /* 區塊三：最新影音卡片網格 */ -}}
+  <section class="tp-yt-grid" id="tp-yt-grid" aria-label="最新 AI 半導體 YouTube 影片">
+    <div class="tp-yt-skeleton">正在載入最新 AI 半導體影音與官方頻道更新…</div>
+  </section>
+
+  <p class="tp-yt-disclaimer">
+    影音內容均透過 YouTube 官方公開介面與無追蹤嵌入播放器（youtube-nocookie.com）串流呈現，著作權歸各原創頻道所有；邊緣節點定時快取刷新以兼顧載入速度。
+  </p>
+</div>
+
+{{- /* 站內劇院播放彈窗（Theater Modal） */ -}}
+<div class="tp-yt-modal" id="tp-yt-modal" role="dialog" aria-modal="true" aria-labelledby="tp-yt-modal-title" hidden>
+  <div class="tp-yt-modal-backdrop" data-yt-close="1"></div>
+  <div class="tp-yt-modal-box">
+    <div class="tp-yt-modal-head">
+      <div class="tp-yt-modal-meta">
+        <span class="tp-yt-modal-ch" id="tp-yt-modal-ch"></span>
+        <h2 class="tp-yt-modal-title" id="tp-yt-modal-title"></h2>
+      </div>
+      <div class="tp-yt-modal-acts">
+        <a class="tp-yt-modal-ext" id="tp-yt-modal-ext" href="#" target="_blank" rel="noopener noreferrer">前往 YouTube ↗</a>
+        <button type="button" class="tp-yt-modal-close" data-yt-close="1" aria-label="關閉播放器">✕</button>
+      </div>
+    </div>
+    <div class="tp-yt-player-ratio">
+      <iframe
+        id="tp-yt-iframe"
+        src=""
+        title="YouTube 影片播放器"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById("tp-yt");
+    if (!root) return;
+
+    var updatedEl = document.getElementById("tp-yt-updated");
+    var modeBadgeEl = document.getElementById("tp-yt-mode-badge");
+    var refreshBtn = document.getElementById("tp-yt-refresh");
+    var liveSecEl = document.getElementById("tp-yt-live-sec");
+    var liveGridEl = document.getElementById("tp-yt-live-grid");
+    var gridEl = document.getElementById("tp-yt-grid");
+    var searchInput = document.getElementById("tp-yt-search");
+    var filterBtns = Array.prototype.slice.call(root.querySelectorAll("#tp-yt-filters .tp-yt-chip"));
+
+    var modalEl = document.getElementById("tp-yt-modal");
+    var modalTitleEl = document.getElementById("tp-yt-modal-title");
+    var modalChEl = document.getElementById("tp-yt-modal-ch");
+    var modalExtEl = document.getElementById("tp-yt-modal-ext");
+    var iframeEl = document.getElementById("tp-yt-iframe");
+
+    var CAT_NAMES = {
+      live: "直播中",
+      zh: "中文情報",
+      official: "官方頻道",
+      analysis: "深度分析",
+      finance: "全球財經"
+    };
+
+    var lastData = null;
+    var currentCat = "all";
+    var searchQuery = "";
+
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function fmtRelTime(iso) {
+      var ms = Date.parse(iso);
+      if (!isFinite(ms)) return "";
+      var diffMin = Math.max(0, Math.floor((Date.now() - ms) / 60000));
+      if (diffMin < 60) return diffMin <= 1 ? "剛剛" : diffMin + " 分鐘前";
+      var diffHr = Math.floor(diffMin / 60);
+      if (diffHr < 24) return diffHr + " 小時前";
+      var diffDay = Math.floor(diffHr / 24);
+      if (diffDay < 30) return diffDay + " 天前";
+      var d = new Date(ms);
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+
+    function fmtViews(v) {
+      if (typeof v !== "number" || !isFinite(v) || v <= 0) return "";
+      if (v >= 1e6) return (v / 1e6).toFixed(1) + "M 次觀看";
+      if (v >= 1e4) return (v / 1e4).toFixed(1) + " 萬次觀看";
+      return v.toLocaleString("en-US") + " 次觀看";
+    }
+
+    function buildCardHtml(v) {
+      var rel = v.isLive ? "LIVE 直播中" : fmtRelTime(v.publishedAt);
+      var viewsStr = fmtViews(v.views);
+      var catLabel = CAT_NAMES[v.cat] || "精選影音";
+      var ytUrl = "https://www.youtube.com/watch?v=" + encodeURIComponent(v.videoId);
+
+      return (
+        '<article class="tp-yt-card' + (v.isLive ? ' is-live' : '') + '">' +
+          '<button type="button" class="tp-yt-thumb-btn" data-play-id="' + esc(v.videoId) + '" data-play-title="' + esc(v.title) + '" data-play-ch="' + esc(v.channelTitle) + '">' +
+            '<img src="' + esc(v.thumbnail) + '" alt="' + esc(v.title) + '" loading="lazy" />' +
+            '<span class="tp-yt-play-ic" aria-hidden="true">▶</span>' +
+            (v.isLive
+              ? '<span class="tp-yt-badge-live">● LIVE</span>'
+              : (v.isKeynote ? '<span class="tp-yt-badge-keynote">發表會／法說</span>' : '')) +
+          '</button>' +
+          '<div class="tp-yt-body">' +
+            '<div class="tp-yt-meta-row">' +
+              '<span class="tp-yt-cat is-' + esc(v.cat || "analysis") + '">' + esc(catLabel) + '</span>' +
+              '<span class="tp-yt-ch">' + esc(v.channelTitle) + '</span>' +
+            '</div>' +
+            '<h3 class="tp-yt-card-title">' +
+              '<button type="button" data-play-id="' + esc(v.videoId) + '" data-play-title="' + esc(v.title) + '" data-play-ch="' + esc(v.channelTitle) + '">' + esc(v.title) + '</button>' +
+            '</h3>' +
+            '<div class="tp-yt-foot">' +
+              '<span>' + esc(rel) + (viewsStr ? ' · ' + esc(viewsStr) : '') + '</span>' +
+              '<a href="' + ytUrl + '" target="_blank" rel="noopener noreferrer">YouTube ↗</a>' +
+            '</div>' +
+          '</div>' +
+        '</article>'
+      );
+    }
+
+    function matchesFilter(v) {
+      if (currentCat === "keynote" && !v.isKeynote && !v.isLive) return false;
+      else if (currentCat === "zh" && v.lang !== "zh") return false;
+      else if (currentCat !== "all" && currentCat !== "keynote" && currentCat !== "zh" && v.cat !== currentCat) return false;
+
+      if (searchQuery) {
+        var hay = (String(v.title || "") + " " + String(v.channelTitle || "")).toLowerCase();
+        return hay.indexOf(searchQuery.toLowerCase()) !== -1;
+      }
+      return true;
+    }
+
+    function renderAll(data) {
+      if (!data) return;
+      lastData = data;
+
+      var liveList = Array.isArray(data.live) ? data.live : [];
+      var videoList = Array.isArray(data.videos) ? data.videos : [];
+
+      if (modeBadgeEl) {
+        modeBadgeEl.textContent = data.mode === "api+rss" ? "全網直播＋頻道同步" : "精選頻道 RSS 同步";
+        modeBadgeEl.classList.toggle("is-api", data.mode === "api+rss");
+      }
+
+      if (updatedEl && data.updatedAt) {
+        updatedEl.textContent = "台北時間 " + data.updatedAt + " 同步（共 " + (liveList.length + videoList.length) + " 部）";
+      }
+
+      if (liveSecEl && liveGridEl) {
+        if (liveList.length > 0) {
+          liveSecEl.hidden = false;
+          liveGridEl.innerHTML = liveList.map(buildCardHtml).join("");
+        } else {
+          liveSecEl.hidden = true;
+        }
+      }
+
+      var filtered = videoList.filter(matchesFilter);
+      if (!filtered.length) {
+        gridEl.innerHTML =
+          '<div class="tp-yt-skeleton">此分類或關鍵字目前無符合影音，可切換「全部影音」或點擊上方即時直播雷達探索更多內容。</div>';
+        return;
+      }
+
+      gridEl.innerHTML = filtered.map(buildCardHtml).join("");
+    }
+
+    // 站內劇院彈窗控制
+    function openModal(vid, title, ch) {
+      if (!vid || !modalEl || !iframeEl) return;
+      modalTitleEl.textContent = title || "YouTube 影片";
+      modalChEl.textContent = ch || "YouTube";
+      modalExtEl.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(vid);
+      iframeEl.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(vid) + "?autoplay=1&rel=0";
+      modalEl.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      if (!modalEl || !iframeEl) return;
+      modalEl.hidden = true;
+      iframeEl.src = "";
+      document.body.style.overflow = "";
+    }
+
+    root.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-play-id]");
+      if (!btn) return;
+      openModal(
+        btn.getAttribute("data-play-id"),
+        btn.getAttribute("data-play-title"),
+        btn.getAttribute("data-play-ch")
+      );
+    });
+
+    if (modalEl) {
+      modalEl.addEventListener("click", function (e) {
+        if (e.target.closest("[data-yt-close]")) closeModal();
+      });
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && modalEl && !modalEl.hidden) closeModal();
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener("input", function () {
+        searchQuery = searchInput.value.trim();
+        if (lastData) renderAll(lastData);
+      });
+    }
+
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        currentCat = btn.getAttribute("data-cat") || "all";
+        filterBtns.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+        if (lastData) renderAll(lastData);
+      });
+    });
+
+    try {
+      var cached = localStorage.getItem("tp_yt_feed_v1");
+      if (cached) renderAll(JSON.parse(cached));
+    } catch (e) {}
+
+    var loading = false;
+    function fetchFeed() {
+      if (loading) return;
+      loading = true;
+      if (refreshBtn) refreshBtn.disabled = true;
+
+      fetch("/api/yt-feed")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (data && data.ok) {
+            renderAll(data);
+            try { localStorage.setItem("tp_yt_feed_v1", JSON.stringify(data)); } catch (e) {}
+          } else if (updatedEl) {
+            updatedEl.textContent = "影音串流暫時無法取得，可直接使用上方直播雷達捷徑";
+          }
+        })
+        .catch(function () {
+          if (updatedEl) updatedEl.textContent = "連線逾時，請稍後重試";
+        })
+        .finally(function () {
+          loading = false;
+          if (refreshBtn) refreshBtn.disabled = false;
+        });
+    }
+
+    if (refreshBtn) refreshBtn.addEventListener("click", fetchFeed);
+    fetchFeed();
+  })();
+</script>
+{{- end -}}

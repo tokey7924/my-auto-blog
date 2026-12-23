@@ -1,0 +1,647 @@
+{{- $glData := site.Data.glossary | default (slice) -}}
+{{- $scData := site.Data.supply_chain | default (dict) -}}
+{{- $scNodes := index $scData "nodes" | default (dict) -}}
+{{- $scSlim := slice -}}
+{{- range $sym, $node := $scNodes -}}
+  {{- $scSlim = $scSlim | append (dict
+    "symbol" $sym
+    "label" ($node.label | default $sym)
+    "market" ($node.market | default "")
+    "group" ($node.group | default "us")
+    "currency" ($node.currency | default "USD")
+    "role" ($node.role | default "")
+  ) -}}
+{{- end -}}
+
+<div class="tp-gl-popover" id="tp-gl-popover" role="tooltip" hidden>
+  <div class="tp-gl-pop-head">
+    <span class="tp-gl-pop-cat" id="tp-gl-pop-cat"></span>
+    <button type="button" class="tp-gl-pop-close" id="tp-gl-pop-close" aria-label="關閉提示">✕</button>
+  </div>
+  <div class="tp-gl-pop-title">
+    <strong id="tp-gl-pop-term"></strong>
+    <span id="tp-gl-pop-zh"></span>
+  </div>
+  <p class="tp-gl-pop-sum" id="tp-gl-pop-sum"></p>
+  <div class="tp-gl-pop-why">
+    <span>為何關鍵</span>
+    <p id="tp-gl-pop-why"></p>
+  </div>
+  <a class="tp-gl-pop-link" id="tp-gl-pop-link" href="/glossary/">前往完整術語百科 →</a>
+</div>
+
+<script>
+  (function () {
+    var contentEl = document.querySelector(".post-single .post-content") || document.querySelector("article .post-content");
+    if (!contentEl) return;
+
+    var rawGl = {{ $glData | jsonify | safeJS }};
+    var GLOSSARY = typeof rawGl === "string" ? JSON.parse(rawGl) : (Array.isArray(rawGl) ? rawGl : []);
+
+    var rawSc = {{ $scSlim | jsonify | safeJS }};
+    var SC_LIST = typeof rawSc === "string" ? JSON.parse(rawSc) : (Array.isArray(rawSc) ? rawSc : []);
+
+    var rawTitle = {{ .Title | jsonify | safeJS }};
+    var POST_TITLE = typeof rawTitle === "string" ? rawTitle : "";
+
+    var rawTags = {{ (.Params.tags | default (slice)) | jsonify | safeJS }};
+    var POST_TAGS = typeof rawTags === "string" ? JSON.parse(rawTags) : (Array.isArray(rawTags) ? rawTags : []);
+
+    var CORE_12 = {
+      "2330.TW": 1, "2454.TW": 1, "2317.TW": 1, "2382.TW": 1, "3711.TW": 1, "2308.TW": 1,
+      "NVDA": 1, "TSM": 1, "AMD": 1, "AVGO": 1, "ASML": 1, "MU": 1
+    };
+
+    var CAT_LABELS = {
+      semi: "半導體製程",
+      hw: "算力硬體",
+      ai: "AI 模型架構",
+      crypto: "區塊鏈 Web3"
+    };
+
+    // 精準企業別名表（刻意排除「創意」「測試」「散熱」「記憶體」等易誤判日常詞）
+    var SC_ALIASES = {
+      "2330.TW": ["台積電", "TSMC", "2330"],
+      "TSM": ["台積電 ADR", "台積電ADR", "TSM"],
+      "NVDA": ["NVIDIA", "輝達", "NVDA", "黃仁勳", "Blackwell", "Vera Rubin", "GB200", "GB300", "B200", "B300", "H200", "H100"],
+      "AMD": ["AMD", "超微", "蘇姿丰", "Instinct", "MI325X", "MI355X", "MI450X", "EPYC", "ROCm"],
+      "AVGO": ["博通", "Broadcom", "AVGO"],
+      "MRVL": ["邁威爾", "Marvell", "MRVL"],
+      "2454.TW": ["聯發科", "MediaTek", "天璣", "Dimensity", "2454"],
+      "3661.TW": ["世芯-KY", "世芯", "Alchip", "3661"],
+      "3443.TW": ["創意電子", "GUC", "3443"],
+      "5274.TWO": ["信驊", "ASPEED", "5274"],
+      "ASML": ["ASML", "艾司摩爾", "艾斯摩爾"],
+      "ARM": ["ARM", "安謀"],
+      "SNPS": ["新思科技", "Synopsys", "SNPS"],
+      "AMAT": ["應用材料", "應材", "Applied Materials", "AMAT"],
+      "LRCX": ["科林研發", "Lam Research", "LRCX"],
+      "KLAC": ["科磊", "KLAC", "KLA"],
+      "3131.TWO": ["弘塑", "3131"],
+      "3680.TWO": ["家登", "3680"],
+      "INTC": ["Intel", "英特爾", "INTC", "Intel 18A", "Gaudi"],
+      "MU": ["美光", "Micron"],
+      "000660.KS": ["SK 海力士", "SK海力士", "海力士", "SK Hynix", "Hynix"],
+      "005930.KS": ["三星電子", "三星", "Samsung"],
+      "3711.TW": ["日月光投控", "日月光", "3711"],
+      "2449.TW": ["京元電子", "京元電", "KYEC", "2449"],
+      "3037.TW": ["欣興電子", "欣興", "Unimicron", "3037"],
+      "6515.TW": ["穎崴", "WinWay", "6515"],
+      "2317.TW": ["鴻海", "Foxconn", "2317"],
+      "2382.TW": ["廣達", "Quanta", "2382"],
+      "3231.TW": ["緯創", "Wistron", "3231"],
+      "6669.TW": ["緯穎", "Wiwynn", "6669"],
+      "2308.TW": ["台達電", "Delta Electronics", "2308"],
+      "3017.TW": ["奇鋐", "3017"],
+      "3324.TWO": ["雙鴻", "Auras", "3324"],
+      "2345.TW": ["智邦", "Accton", "2345"],
+      "ANET": ["Arista", "ANET"],
+      "VRT": ["Vertiv", "VRT"],
+      "MSFT": ["Microsoft", "微軟", "MSFT", "Azure", "Maia 200", "Maia"],
+      "AMZN": ["Amazon", "亞馬遜", "AMZN", "AWS", "Trainium"],
+      "GOOGL": ["Alphabet", "Google", "GOOGL", "TPU", "Gemini"],
+      "META": ["Meta", "MTIA", "Llama", "祖克柏"]
+    };
+
+    // 術語中文常見寫法補強（同步涵蓋 data/glossary.json 所有 46 筆詞條）
+    var GL_EXTRA_ALIASES = {
+      "cowos": ["CoWoS-L", "CoWoS-S", "CoWoS"],
+      "hbm": ["HBM3e", "HBM3E", "HBM4", "HBM"],
+      "high-na-euv": ["High-NA EUV", "High-NA"],
+      "gaa-2nm": ["2奈米", "2 奈米", "2nm", "GAA"],
+      "cpo": ["矽光子", "共同封裝光學", "CPO"],
+      "bspdn": ["背面供電", "BSPDN", "PowerVia", "Super Power Rail"],
+      "soic": ["SoIC"],
+      "foplp": ["面板級封裝", "FOPLP"],
+      "chiplet": ["小晶片", "Chiplet"],
+      "tsv": ["矽穿孔", "TSV"],
+      "abf-substrate": ["ABF 載板", "ABF載板"],
+      "mr-muf": ["MR-MUF"],
+      "tape-out": ["Tape-out", "流片"],
+      "asic": ["AI ASIC", "客製化晶片", "ASIC"],
+      "liquid-cooling": ["液冷散熱", "水冷板", "直接液冷", "Liquid Cooling"],
+      "npu": ["NPU", "神經網路處理器"],
+      "fp4-fp8": ["MXFP4", "FP4", "FP8"],
+      "nvlink-serdes": ["NVLink", "SerDes"],
+      "bmc": ["BMC"],
+      "bbu": ["BBU", "備援電池"],
+      "cdu": ["CDU", "冷卻液分配單元"],
+      "optical-transceiver": ["光收發模組", "800G", "1.6T"],
+      "hyperscaler-capex": ["Hyperscaler", "CapEx", "資本支出"],
+      "pue": ["PUE"],
+      "agentic-ai": ["Agentic AI", "AI Agent", "AI 代理", "代理型 AI"],
+      "mcp": ["MCP", "Model Context Protocol"],
+      "moe": ["MoE", "混合專家"],
+      "rag": ["RAG", "檢索增強生成"],
+      "test-time-compute": ["Test-Time Compute", "推論算力"],
+      "quantization": ["模型量化", "Quantization"],
+      "distillation": ["知識蒸餾", "模型蒸餾", "Distillation"],
+      "kv-cache": ["KV Cache"],
+      "context-window": ["Context Window", "上下文視窗"],
+      "rlvr": ["RLVR"],
+      "world-model": ["World Model", "世界模型"],
+      "multimodal": ["原生多模態", "多模態模型", "Multimodal"],
+      "rwa": ["RWA", "資產代幣化"],
+      "layer2-rollup": ["Layer 2", "Rollup"],
+      "depin": ["DePIN"],
+      "stablecoin": ["穩定幣", "Stablecoin"],
+      "defai": ["DeFAI"],
+      "zkml": ["zkML"],
+      "oracle": ["預言機"],
+      "proof-of-humanity": ["Proof of Humanity", "真人憑證"],
+      "chain-abstraction": ["鏈抽象", "Chain Abstraction"],
+      "staking-restaking": ["Restaking", "再質押"]
+    };
+
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function isAsciiAlnum(ch) {
+      if (!ch) return false;
+      var c = ch.charCodeAt(0);
+      return (c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122);
+    }
+
+    function isPureAscii(str) {
+      for (var i = 0; i < str.length; i++) {
+        if (str.charCodeAt(i) > 127) return false;
+      }
+      return true;
+    }
+
+    function findPhrasePos(text, startIdx, item) {
+      var hay = item.caseSensitive ? text : text.toLowerCase();
+      var needle = item.caseSensitive ? item.phrase : item.lower;
+      var idx = startIdx;
+      while (idx < hay.length) {
+        var pos = hay.indexOf(needle, idx);
+        if (pos === -1) return -1;
+        var ok = true;
+        if (item.startAscii && isAsciiAlnum(text.charAt(pos - 1))) ok = false;
+        if (ok && item.endAscii && isAsciiAlnum(text.charAt(pos + item.len))) ok = false;
+        if (ok && item.requireUpper) {
+          var raw = text.slice(pos, pos + item.len);
+          if (raw === raw.toLowerCase()) ok = false;
+        }
+        if (ok) return pos;
+        idx = pos + 1;
+      }
+      return -1;
+    }
+
+    function buildPhraseRule(phrase, id) {
+      var p = String(phrase || "").trim();
+      if (!p) return null;
+      var ascii = isPureAscii(p);
+      // 4 字元以內的純英數縮寫（如 RAG / ARM / Meta / BMC / FP4）要求至少含大寫字元，防誤判一般英文單字
+      var requireUpper = ascii && p.length <= 4 && p !== p.toLowerCase();
+      return {
+        id: id,
+        phrase: p,
+        lower: p.toLowerCase(),
+        len: p.length,
+        startAscii: isAsciiAlnum(p.charAt(0)),
+        endAscii: isAsciiAlnum(p.charAt(p.length - 1)),
+        caseSensitive: false,
+        requireUpper: requireUpper
+      };
+    }
+
+    // =========================================================================
+    // 功能 1：文首「本文提及 AI 供應鏈」即時報價列
+    // =========================================================================
+    var SC_MAP = {};
+    SC_LIST.forEach(function (n) {
+      if (n && n.symbol) SC_MAP[n.symbol] = n;
+    });
+
+    function detectMentionedTickers() {
+      var bodyText = contentEl.textContent || "";
+      var tagText = Array.isArray(POST_TAGS) ? POST_TAGS.join(" ") : "";
+      var scores = [];
+
+      Object.keys(SC_MAP).forEach(function (sym) {
+        var aliases = SC_ALIASES[sym] || [SC_MAP[sym].label];
+        var score = 0;
+
+        for (var i = 0; i < aliases.length; i++) {
+          var rule = buildPhraseRule(aliases[i], sym);
+          if (!rule) continue;
+          if (POST_TITLE && findPhrasePos(POST_TITLE, 0, rule) !== -1) score += 10;
+          if (tagText && findPhrasePos(tagText, 0, rule) !== -1) score += 6;
+          if (bodyText && findPhrasePos(bodyText, 0, rule) !== -1) score += 2;
+        }
+
+        if (score > 0) {
+          scores.push({ symbol: sym, score: score });
+        }
+      });
+
+      scores.sort(function (a, b) {
+        if (b.score !== a.score) return b.score - a.score;
+        return (CORE_12[b.symbol] || 0) - (CORE_12[a.symbol] || 0);
+      });
+
+      return scores.slice(0, 8).map(function (s) { return s.symbol; });
+    }
+
+    function fmtPrice(val, currency) {
+      if (typeof val !== "number" || !isFinite(val)) return "";
+      if (currency === "TWD") {
+        var dec = val >= 100 ? 1 : 2;
+        return "NT$" + val.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: dec });
+      }
+      if (currency === "KRW") {
+        return "₩" + Math.round(val).toLocaleString("en-US");
+      }
+      return "$" + val.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function dirClass(pct) {
+      if (typeof pct !== "number" || !isFinite(pct)) return "is-flat";
+      if (pct > 0.005) return "is-up";
+      if (pct < -0.005) return "is-down";
+      return "is-flat";
+    }
+
+    function fmtPct(pct) {
+      if (typeof pct !== "number" || !isFinite(pct)) return "";
+      return (pct > 0.005 ? "+" : "") + pct.toFixed(2) + "%";
+    }
+
+    function initSupplyChainStrip() {
+      var symbols = detectMentionedTickers();
+      if (!symbols.length) return;
+
+      var scheme = "tw";
+      try {
+        var savedScheme = localStorage.getItem("tp_mkt_scheme");
+        if (savedScheme === "intl" || savedScheme === "tw") scheme = savedScheme;
+      } catch (e) {}
+
+      var strip = document.createElement("aside");
+      strip.className = "tp-pi-strip";
+      strip.id = "tp-pi-strip";
+      strip.setAttribute("data-scheme", scheme);
+      strip.setAttribute("aria-label", "本文提及 AI 供應鏈即時報價");
+
+      strip.innerHTML =
+        '<div class="tp-pi-head">' +
+          '<div class="tp-pi-title-wrap">' +
+            '<span class="tp-pi-dot" aria-hidden="true"></span>' +
+            '<span class="tp-pi-title">本文提及供應鏈即時行情</span>' +
+            '<span class="tp-pi-time" id="tp-pi-time"></span>' +
+          '</div>' +
+          '<a class="tp-pi-more" href="/supply-chain/">完整 40 家圖譜 ↗</a>' +
+        '</div>' +
+        '<div class="tp-pi-pills" id="tp-pi-pills"></div>';
+
+      if (contentEl.parentNode) {
+        contentEl.parentNode.insertBefore(strip, contentEl);
+      }
+
+      var pillsEl = document.getElementById("tp-pi-pills");
+      var timeEl = document.getElementById("tp-pi-time");
+      var quoteMap = {};
+
+      function renderPills(tsText) {
+        if (!pillsEl) return;
+        if (timeEl && tsText) timeEl.textContent = "· " + tsText + " 同步";
+
+        pillsEl.innerHTML = symbols.map(function (sym) {
+          var node = SC_MAP[sym];
+          var q = quoteMap[sym] || null;
+          var cls = q ? dirClass(q.changePct) : "is-flat";
+          var priceStr = q && typeof q.price === "number" ? fmtPrice(q.price, node.currency) : "";
+          var pctStr = q && typeof q.changePct === "number" ? fmtPct(q.changePct) : "";
+          var showCode = node.label.toUpperCase() !== sym.toUpperCase();
+
+          return (
+            '<a class="tp-pi-pill ' + cls + '" href="/supply-chain/#' + encodeURIComponent(sym) + '" title="' + esc(node.label + "｜" + node.role) + '">' +
+              '<span class="tp-pi-name">' + esc(node.label) + (showCode ? ' <small>' + esc(sym) + '</small>' : '') + '</span>' +
+              (priceStr ? '<strong class="tp-pi-price">' + esc(priceStr) + '</strong>' : '') +
+              (pctStr ? '<em class="tp-pi-chg ' + cls + '">' + esc(pctStr) + '</em>' : '<em class="tp-pi-chg is-flat">圖譜 ↗</em>') +
+            '</a>'
+          );
+        }).join("");
+      }
+
+      // 1. 先從全站既有本地快取讀取（秒開不閃爍）
+      var cachedTs = "";
+      try {
+        var cSc = localStorage.getItem("tp_sc_quotes_v2");
+        if (cSc) {
+          var pSc = JSON.parse(cSc);
+          if (pSc && pSc.quotes) {
+            Object.assign(quoteMap, pSc.quotes);
+            if (pSc.updatedAt) cachedTs = pSc.updatedAt;
+          }
+        }
+        var cMkt = localStorage.getItem("tp_mp_last_data_v4") || localStorage.getItem("tp_mp_last_data_v3");
+        if (cMkt) {
+          var pMkt = JSON.parse(cMkt);
+          if (pMkt && Array.isArray(pMkt.stocks)) {
+            pMkt.stocks.forEach(function (st) {
+              if (st && st.symbol) quoteMap[st.symbol] = st;
+            });
+            if (pMkt.updatedAt && !cachedTs) cachedTs = pMkt.updatedAt;
+          }
+        }
+      } catch (e) {}
+
+      renderPills(cachedTs);
+
+      // 2. 檢查是否逾時（90 秒）或缺檔，僅針對需要的端點精準請求
+      var needCore = symbols.some(function (s) { return !!CORE_12[s]; });
+      var needExtra = symbols.some(function (s) { return !CORE_12[s]; });
+      var missingAny = symbols.some(function (s) { return !quoteMap[s] || typeof quoteMap[s].price !== "number"; });
+
+      var now = Date.now();
+      var lastSync = 0;
+      try { lastSync = parseInt(localStorage.getItem("tp_pi_sync_ts") || "0", 10) || 0; } catch (e) {}
+
+      if (!missingAny && (now - lastSync) < 90000) return;
+
+      var tasks = [];
+      if (needCore) {
+        tasks.push(fetch("/api/market").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }));
+      } else {
+        tasks.push(Promise.resolve(null));
+      }
+      if (needExtra) {
+        tasks.push(fetch("/api/sc-quotes").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }));
+      } else {
+        tasks.push(Promise.resolve(null));
+      }
+
+      Promise.all(tasks).then(function (res) {
+        var mData = res[0];
+        var eData = res[1];
+        var latestTs = cachedTs;
+
+        if (mData && mData.ok && Array.isArray(mData.stocks)) {
+          mData.stocks.forEach(function (st) {
+            if (st && st.symbol) quoteMap[st.symbol] = st;
+          });
+          if (mData.updatedAt) latestTs = mData.updatedAt;
+        }
+        if (eData && eData.ok && eData.quotes) {
+          Object.keys(eData.quotes).forEach(function (k) {
+            if (eData.quotes[k]) quoteMap[k] = eData.quotes[k];
+          });
+          if (eData.updatedAt) latestTs = eData.updatedAt;
+        }
+
+        if ((mData && mData.ok) || (eData && eData.ok)) {
+          renderPills(latestTs);
+          try {
+            localStorage.setItem("tp_pi_sync_ts", String(Date.now()));
+            localStorage.setItem("tp_sc_quotes_v2", JSON.stringify({ updatedAt: latestTs, quotes: quoteMap }));
+          } catch (e) {}
+        }
+      });
+    }
+
+    // =========================================================================
+    // 功能 2：內文「術語自動浮動提示（Tooltip）」
+    // =========================================================================
+    function initGlossaryTooltips() {
+      if (!GLOSSARY.length) return;
+
+      var glMap = {};
+      var matchers = [];
+      var seenPhrases = {};
+
+      GLOSSARY.forEach(function (item) {
+        if (!item || !item.id) return;
+        glMap[item.id] = item;
+
+        var candidates = [];
+        if (GL_EXTRA_ALIASES[item.id]) {
+          candidates = candidates.concat(GL_EXTRA_ALIASES[item.id]);
+        }
+        // 自動納入 data/glossary.json 原本的 term（相容日後新增詞條）
+        String(item.term || "").split("/").forEach(function (part) {
+          var clean = part.trim();
+          if (clean.length >= 2 && clean.toLowerCase() !== "optical") {
+            candidates.push(clean);
+          }
+        });
+
+        candidates.forEach(function (phrase) {
+          var key = phrase.toLowerCase();
+          if (seenPhrases[key]) return;
+          seenPhrases[key] = true;
+          var rule = buildPhraseRule(phrase, item.id);
+          if (rule) matchers.push(rule);
+        });
+      });
+
+      // 長詞優先匹配（例：High-NA EUV 優先於 EUV、HBM4 優先於 HBM）
+      matchers.sort(function (a, b) { return b.len - a.len; });
+
+      var SKIP_TAGS = {
+        A: 1, CODE: 1, PRE: 1, SCRIPT: 1, STYLE: 1, NOSCRIPT: 1,
+        H1: 1, H2: 1, H3: 1, H4: 1, H5: 1, H6: 1,
+        BUTTON: 1, INPUT: 1, TEXTAREA: 1, SELECT: 1, SVG: 1, FIGCAPTION: 1, KBD: 1
+      };
+
+      var walker = document.createTreeWalker(contentEl, NodeFilter.SHOW_TEXT, null, false);
+      var textNodes = [];
+      var curNode;
+      while ((curNode = walker.nextNode())) {
+        if (!curNode.nodeValue || !curNode.nodeValue.trim()) continue;
+        var parent = curNode.parentElement;
+        if (!parent || SKIP_TAGS[parent.tagName]) continue;
+        if (parent.closest("a, code, pre, h1, h2, h3, h4, h5, h6, button, figcaption, svg, .tp-gl-inline, .tp-pi-strip, .toc, [id*='quiz'], [class*='quiz']")) {
+          continue;
+        }
+        textNodes.push(curNode);
+      }
+
+      var usedIds = {};
+      var usedCount = 0;
+      var MAX_GL_HIGHLIGHTS = 14;
+
+      for (var i = 0; i < textNodes.length && usedCount < MAX_GL_HIGHLIGHTS; i++) {
+        var tn = textNodes[i];
+        var text = tn.nodeValue;
+        var frag = null;
+        var cursor = 0;
+
+        while (cursor < text.length && usedCount < MAX_GL_HIGHLIGHTS) {
+          var best = null;
+          for (var m = 0; m < matchers.length; m++) {
+            var rule = matchers[m];
+            if (usedIds[rule.id]) continue;
+            var pos = findPhrasePos(text, cursor, rule);
+            if (pos !== -1) {
+              if (!best || pos < best.pos || (pos === best.pos && rule.len > best.len)) {
+                best = { pos: pos, len: rule.len, id: rule.id };
+              }
+            }
+          }
+
+          if (!best) break;
+          if (!frag) frag = document.createDocumentFragment();
+          if (best.pos > cursor) {
+            frag.appendChild(document.createTextNode(text.slice(cursor, best.pos)));
+          }
+
+          var span = document.createElement("span");
+          span.className = "tp-gl-inline";
+          span.setAttribute("role", "button");
+          span.setAttribute("tabindex", "0");
+          span.setAttribute("data-gl-id", best.id);
+          span.textContent = text.slice(best.pos, best.pos + best.len);
+          frag.appendChild(span);
+
+          usedIds[best.id] = true;
+          usedCount++;
+          cursor = best.pos + best.len;
+        }
+
+        if (frag && tn.parentNode) {
+          if (cursor < text.length) {
+            frag.appendChild(document.createTextNode(text.slice(cursor)));
+          }
+          tn.parentNode.replaceChild(frag, tn);
+        }
+      }
+
+      if (usedCount === 0) return;
+
+      // 浮動提示卡定位與互動控制
+      var pop = document.getElementById("tp-gl-popover");
+      var popCat = document.getElementById("tp-gl-pop-cat");
+      var popTerm = document.getElementById("tp-gl-pop-term");
+      var popZh = document.getElementById("tp-gl-pop-zh");
+      var popSum = document.getElementById("tp-gl-pop-sum");
+      var popWhy = document.getElementById("tp-gl-pop-why");
+      var popLink = document.getElementById("tp-gl-pop-link");
+      var popClose = document.getElementById("tp-gl-pop-close");
+      if (!pop) return;
+
+      var hideTimer = null;
+      var activeTrigger = null;
+
+      function hidePopover() {
+        pop.hidden = true;
+        if (activeTrigger) {
+          activeTrigger.classList.remove("is-open");
+          activeTrigger = null;
+        }
+      }
+
+      function scheduleHide() {
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(hidePopover, 180);
+      }
+
+      function showPopover(target) {
+        clearTimeout(hideTimer);
+        var id = target.getAttribute("data-gl-id");
+        var data = glMap[id];
+        if (!data) return;
+
+        if (activeTrigger && activeTrigger !== target) {
+          activeTrigger.classList.remove("is-open");
+        }
+        activeTrigger = target;
+        target.classList.add("is-open");
+
+        popCat.textContent = CAT_LABELS[data.category] || "科技術語";
+        popCat.className = "tp-gl-pop-cat is-" + (data.category || "ai");
+        popTerm.textContent = data.term || "";
+        popZh.textContent = data.zh || "";
+        popSum.textContent = data.summary || "";
+        popWhy.textContent = data.why || "";
+        popLink.href = "/glossary/#" + encodeURIComponent(data.id);
+
+        pop.style.visibility = "hidden";
+        pop.hidden = false;
+
+        var rect = target.getBoundingClientRect();
+        var popRect = pop.getBoundingClientRect();
+        var vw = window.innerWidth;
+        var margin = 12;
+
+        var left = rect.left + (rect.width / 2) - (popRect.width / 2);
+        left = Math.max(margin, Math.min(vw - popRect.width - margin, left));
+
+        var top = rect.top - popRect.height - 10;
+        if (top < 64) {
+          top = rect.bottom + 10;
+        }
+
+        pop.style.left = Math.round(left) + "px";
+        pop.style.top = Math.round(top) + "px";
+        pop.style.visibility = "visible";
+      }
+
+      contentEl.addEventListener("mouseover", function (e) {
+        var trigger = e.target.closest(".tp-gl-inline");
+        if (trigger) showPopover(trigger);
+      });
+
+      contentEl.addEventListener("mouseout", function (e) {
+        var trigger = e.target.closest(".tp-gl-inline");
+        if (trigger) scheduleHide();
+      });
+
+      contentEl.addEventListener("click", function (e) {
+        var trigger = e.target.closest(".tp-gl-inline");
+        if (!trigger) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (activeTrigger === trigger && !pop.hidden) {
+          hidePopover();
+        } else {
+          showPopover(trigger);
+        }
+      });
+
+      contentEl.addEventListener("keydown", function (e) {
+        var trigger = e.target.closest(".tp-gl-inline");
+        if (!trigger) return;
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          showPopover(trigger);
+        }
+      });
+
+      pop.addEventListener("mouseenter", function () {
+        clearTimeout(hideTimer);
+      });
+
+      pop.addEventListener("mouseleave", scheduleHide);
+
+      if (popClose) {
+        popClose.addEventListener("click", hidePopover);
+      }
+
+      document.addEventListener("click", function (e) {
+        if (pop.hidden) return;
+        if (!pop.contains(e.target) && !e.target.closest(".tp-gl-inline")) {
+          hidePopover();
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !pop.hidden) hidePopover();
+      });
+
+      window.addEventListener("scroll", function () {
+        if (!pop.hidden) hidePopover();
+      }, { passive: true });
+    }
+
+    initSupplyChainStrip();
+    initGlossaryTooltips();
+  })();
+</script>

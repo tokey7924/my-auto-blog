@@ -1,0 +1,466 @@
+{{- $chipsData := site.Data.chips | default (dict) -}}
+{{- $capexData := site.Data.capex | default (dict) -}}
+
+<section class="tp-ch-section tp-cs-sec" id="cluster-sim" aria-label="AI 超算叢集與資料中心電力模擬器">
+  <div class="tp-ch-sec-head">
+    <div>
+      <h2 class="tp-ch-sec-title">05｜AI 超算叢集與資料中心電力模擬器</h2>
+      <p class="tp-ch-sec-sub">挑選任一款 AI 晶片並調整部署規模與機房 PUE，即時試算總算力、記憶體池、耗電規模、台灣家庭用電等效與機房冷卻門檻。</p>
+    </div>
+    <span class="tp-cs-badge">資料中心級試算・非單機 VRAM</span>
+  </div>
+
+  <div class="tp-cs-panel" id="tp-cs-root">
+    {{- /* 上方控制列：晶片選單 ＋ 規模預設按鈕 ＋ 滑桿 */ -}}
+    <div class="tp-cs-controls">
+      <div class="tp-cs-ctrl-top">
+        <label class="tp-cs-field">
+          <span>選擇 AI 晶片型號（15 款）</span>
+          <select id="tp-cs-chip" class="tp-cs-select" aria-label="選擇模擬之 AI 晶片型號"></select>
+        </label>
+
+        <div class="tp-cs-presets-wrap">
+          <span class="tp-cs-field-lbl">快速規模情境</span>
+          <div class="tp-cs-presets" id="tp-cs-presets" role="group" aria-label="快速規模情境">
+            <button type="button" class="tp-cs-preset" data-count="8">8 卡單機</button>
+            <button type="button" class="tp-cs-preset" data-count="72">72 卡整櫃</button>
+            <button type="button" class="tp-cs-preset" data-count="1024">1,024 卡中型</button>
+            <button type="button" class="tp-cs-preset is-active" data-count="10000">1 萬卡訓練</button>
+            <button type="button" class="tp-cs-preset" data-count="100000">10 萬卡園區</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tp-cs-sliders">
+        <label class="tp-cs-slider-box">
+          <div class="tp-cs-slider-top">
+            <span>部署晶片總數量（對數刻度）</span>
+            <strong id="tp-cs-count-lbl">10,000 顆</strong>
+          </div>
+          <input type="range" id="tp-cs-count-slider" min="0" max="100" step="0.5" value="75.5" />
+          <div class="tp-cs-slider-scale"><span>8 顆</span><span>72</span><span>1K</span><span>10K</span><span>100K</span></div>
+        </label>
+
+        <label class="tp-cs-slider-box">
+          <div class="tp-cs-slider-top">
+            <span>機房電力使用效率（PUE）</span>
+            <strong id="tp-cs-pue-lbl">1.15（高效率液冷機房）</strong>
+          </div>
+          <input type="range" id="tp-cs-pue-slider" min="1.05" max="1.60" step="0.01" value="1.15" />
+          <div class="tp-cs-slider-scale"><span>1.05 極致液冷</span><span>1.20 現代化</span><span>1.60 傳統氣冷</span></div>
+        </label>
+
+        <label class="tp-cs-slider-box">
+          <div class="tp-cs-slider-top">
+            <span>叢集年平均稼動率</span>
+            <strong id="tp-cs-util-lbl">85%</strong>
+          </div>
+          <input type="range" id="tp-cs-util-slider" min="40" max="98" step="1" value="85" />
+          <div class="tp-cs-slider-scale"><span>40% 離峰推論</span><span>75% 混合</span><span>98% 滿載訓練</span></div>
+        </label>
+      </div>
+    </div>
+
+    {{- /* 核心數據結果卡（4 格主 KPI） */ -}}
+    <div class="tp-cs-kpis" id="tp-cs-kpis"></div>
+
+    {{- /* 具象生活與產業對照列（台灣家庭用電、電廠機組、四大巨頭 CapEx 占比、機櫃數量） */ -}}
+    <div class="tp-cs-insights" id="tp-cs-insights"></div>
+
+    {{- /* 電力損耗結構拆解條 ＋ 機房散熱供電門檻判定 */ -}}
+    <div class="tp-cs-lower">
+      <div class="tp-cs-power-card">
+        <div class="tp-cs-subhead">
+          <h3>機房電力結構拆解（IT 晶片 ＋ 網通系統 ＋ PUE 冷卻損耗）</h3>
+          <span id="tp-cs-total-mw-tag">--</span>
+        </div>
+        <div class="tp-cs-stack-bar" id="tp-cs-stack-bar" aria-label="機房電力構成比例條"></div>
+        <div class="tp-cs-stack-legend" id="tp-cs-stack-legend"></div>
+      </div>
+
+      <div class="tp-cs-infra-card" id="tp-cs-infra-card"></div>
+    </div>
+
+    <p class="tp-cs-note">
+      * 試算口徑說明：IT 總功耗已計入晶片 TDP 與伺服器主機板、主控 CPU、800G 交換器等約 22% 系統附加耗電；台灣家庭用電以台電住宅戶均年用電約 4,000 度估算，大型電廠機組以 1,000 MW（1 GW）為基準；系統建置費含機櫃、液冷與網通分攤之市場估算值，僅供產業規模理解參考。
+    </p>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.getElementById("tp-cs-root");
+    if (!root) return;
+
+    var rawChips = {{ $chipsData | jsonify | safeJS }};
+    var CHIPS_DOC = typeof rawChips === "string" ? JSON.parse(rawChips) : (rawChips || {});
+    var CHIPS = Array.isArray(CHIPS_DOC.chips) ? CHIPS_DOC.chips : [];
+
+    var rawCapex = {{ $capexData | jsonify | safeJS }};
+    var CAPEX_DOC = typeof rawCapex === "string" ? JSON.parse(rawCapex) : (rawCapex || {});
+    var CAPEX_Q = Array.isArray(CAPEX_DOC.quarters) ? CAPEX_DOC.quarters : [];
+
+    if (!CHIPS.length) return;
+
+    // 計算最新單季北美四大巨頭總資本支出（十億美元）
+    var latestBig4CapexB = 110.6;
+    var latestCapexLabel = "2026 Q3";
+    if (CAPEX_Q.length) {
+      var lastQ = CAPEX_Q[CAPEX_Q.length - 1];
+      var sumQ = (Number(lastQ.msft) || 0) + (Number(lastQ.amzn) || 0) + (Number(lastQ.googl) || 0) + (Number(lastQ.meta) || 0);
+      if (sumQ > 10) {
+        latestBig4CapexB = sumQ;
+        latestCapexLabel = lastQ.q || latestCapexLabel;
+      }
+    }
+
+    // 針對 15 款晶片補齊精準算力數值（PFLOPS）、系統估算單價（USD）、每機櫃典型顆數與實際功耗口徑
+    var SIM_PROFILES = {
+      "nvda-b300":      { pflops: 15.0,  prec: "FP4",    costUsd: 58000,   perRack: 72, tdpW: 1400, sysOverhead: 0.22, liquidReq: true },
+      "nvda-rubin":     { pflops: 50.0,  prec: "FP4 預估", costUsd: 72000, perRack: 72, tdpW: 1800, sysOverhead: 0.22, liquidReq: true },
+      "amd-mi450x":     { pflops: 40.3,  prec: "MXFP4",  costUsd: 54000,   perRack: 64, tdpW: 1650, sysOverhead: 0.22, liquidReq: true },
+      "amd-mi355x":     { pflops: 10.1,  prec: "FP4",    costUsd: 38000,   perRack: 64, tdpW: 1400, sysOverhead: 0.22, liquidReq: true },
+      "nvda-b200":      { pflops: 9.0,   prec: "FP4",    costUsd: 48000,   perRack: 72, tdpW: 1000, sysOverhead: 0.22, liquidReq: true },
+      "nvda-h200":      { pflops: 3.96,  prec: "FP8",    costUsd: 38000,   perRack: 32, tdpW: 700,  sysOverhead: 0.25, liquidReq: false },
+      "amd-mi325x":     { pflops: 2.6,   prec: "FP8",    costUsd: 26000,   perRack: 32, tdpW: 1000, sysOverhead: 0.25, liquidReq: false },
+      "google-tpu-v7":  { pflops: 4.6,   prec: "FP8",    costUsd: 22000,   perRack: 64, tdpW: 950,  sysOverhead: 0.18, liquidReq: true },
+      "msft-maia200":   { pflops: 10.0,  prec: "FP4",    costUsd: 21000,   perRack: 64, tdpW: 750,  sysOverhead: 0.20, liquidReq: true },
+      "aws-trainium3":  { pflops: 5.2,   prec: "FP8 估算", costUsd: 16500, perRack: 64, tdpW: 750,  sysOverhead: 0.20, liquidReq: false },
+      "meta-mtia300":   { pflops: 1.2,   prec: "FP8",    costUsd: 15000,   perRack: 64, tdpW: 800,  sysOverhead: 0.20, liquidReq: true },
+      "intel-gaudi3":   { pflops: 1.84,  prec: "FP8",    costUsd: 20000,   perRack: 32, tdpW: 900,  sysOverhead: 0.22, liquidReq: false },
+      "apple-m5-ultra": { pflops: 0.35,  prec: "FP8 估算", costUsd: 11500, perRack: 16, tdpW: 320,  sysOverhead: 0.10, liquidReq: false, unitName: "台" },
+      "cerebras-wse3t": { pflops: 250.0, prec: "FP8/稀疏", costUsd: 2500000, perRack: 3, tdpW: 23000, sysOverhead: 0.12, liquidReq: true, unitName: "片晶圓" },
+      "huawei-910c":    { pflops: 1.6,   prec: "INT8",   costUsd: 24000,   perRack: 48, tdpW: 400,  sysOverhead: 0.24, liquidReq: false }
+    };
+
+    var TICKER_NAMES = {
+      "2330.TW": "台積電", "2317.TW": "鴻海", "2382.TW": "廣達", "6669.TW": "緯穎",
+      "2308.TW": "台達電", "3017.TW": "奇鋐", "3324.TWO": "雙鴻", "2345.TW": "智邦",
+      "5274.TWO": "信驊", "ANET": "Arista", "VRT": "Vertiv", "NVDA": "NVIDIA",
+      "AMD": "AMD", "AVGO": "博通", "000660.KS": "SK 海力士", "MU": "美光"
+    };
+
+    var chipMap = {};
+    CHIPS.forEach(function (c) { chipMap[c.id] = c; });
+
+    var chipSel = document.getElementById("tp-cs-chip");
+    var countSlider = document.getElementById("tp-cs-count-slider");
+    var countLbl = document.getElementById("tp-cs-count-lbl");
+    var pueSlider = document.getElementById("tp-cs-pue-slider");
+    var pueLbl = document.getElementById("tp-cs-pue-lbl");
+    var utilSlider = document.getElementById("tp-cs-util-slider");
+    var utilLbl = document.getElementById("tp-cs-util-lbl");
+    var presetsWrap = document.getElementById("tp-cs-presets");
+    var presetBtns = Array.prototype.slice.call(root.querySelectorAll(".tp-cs-preset"));
+
+    var kpisEl = document.getElementById("tp-cs-kpis");
+    var insightsEl = document.getElementById("tp-cs-insights");
+    var totalMwTag = document.getElementById("tp-cs-total-mw-tag");
+    var stackBarEl = document.getElementById("tp-cs-stack-bar");
+    var stackLegendEl = document.getElementById("tp-cs-stack-legend");
+    var infraCardEl = document.getElementById("tp-cs-infra-card");
+
+    var state = {
+      chipId: chipMap["nvda-b300"] ? "nvda-b300" : CHIPS[0].id,
+      count: 10000,
+      pue: 1.15,
+      util: 85
+    };
+
+    var LOG_MIN = Math.log10(8);
+    var LOG_MAX = Math.log10(100000);
+
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function countToSlider(cnt) {
+      var clamped = Math.max(8, Math.min(100000, cnt));
+      return ((Math.log10(clamped) - LOG_MIN) / (LOG_MAX - LOG_MIN)) * 100;
+    }
+
+    function sliderToCount(val) {
+      var raw = Math.pow(10, LOG_MIN + (val / 100) * (LOG_MAX - LOG_MIN));
+      if (raw < 100) return Math.max(8, Math.round(raw / 8) * 8);
+      if (raw < 1000) return Math.round(raw / 32) * 32;
+      if (raw < 10000) return Math.round(raw / 256) * 256;
+      return Math.round(raw / 1000) * 1000;
+    }
+
+    function fmtCompute(totalPflops) {
+      if (totalPflops >= 1000) {
+        return (totalPflops / 1000).toLocaleString("en-US", { maximumFractionDigits: 2 }) + " EFLOPS";
+      }
+      if (totalPflops >= 10) {
+        return totalPflops.toLocaleString("en-US", { maximumFractionDigits: 1 }) + " PFLOPS";
+      }
+      return totalPflops.toLocaleString("en-US", { maximumFractionDigits: 2 }) + " PFLOPS";
+    }
+
+    function fmtMem(totalGb) {
+      if (totalGb >= 1000000) {
+        return (totalGb / 1000000).toLocaleString("en-US", { maximumFractionDigits: 2 }) + " PB";
+      }
+      if (totalGb >= 1000) {
+        return (totalGb / 1000).toLocaleString("en-US", { maximumFractionDigits: 1 }) + " TB";
+      }
+      return totalGb.toLocaleString("en-US") + " GB";
+    }
+
+    function fmtBw(totalTbs) {
+      if (totalTbs >= 1000) {
+        return (totalTbs / 1000).toLocaleString("en-US", { maximumFractionDigits: 2 }) + " PB/s";
+      }
+      return totalTbs.toLocaleString("en-US", { maximumFractionDigits: 1 }) + " TB/s";
+    }
+
+    function fmtPower(kw) {
+      if (kw >= 1000000) {
+        return (kw / 1000000).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " GW";
+      }
+      if (kw >= 1000) {
+        return (kw / 1000).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " MW";
+      }
+      return kw.toLocaleString("en-US", { maximumFractionDigits: 1 }) + " kW";
+    }
+
+    function fmtUsd(usd) {
+      if (usd >= 1e9) return "$" + (usd / 1e9).toFixed(2) + "B";
+      if (usd >= 1e6) return "$" + (usd / 1e6).toFixed(1) + "M";
+      return "$" + Math.round(usd / 1e3).toLocaleString("en-US") + "K";
+    }
+
+    function fmtHouseholds(num) {
+      if (num >= 10000) {
+        return (num / 10000).toLocaleString("en-US", { maximumFractionDigits: 1 }) + " 萬戶";
+      }
+      return Math.round(num).toLocaleString("en-US") + " 戶";
+    }
+
+    function getPueDesc(pue) {
+      if (pue <= 1.12) return "極致液冷機房";
+      if (pue <= 1.22) return "高效率液冷機房";
+      if (pue <= 1.38) return "現代化雲端機房";
+      return "傳統氣冷機房";
+    }
+
+    // 初始化 15 款晶片下拉選單
+    chipSel.innerHTML = CHIPS.map(function (c) {
+      return '<option value="' + esc(c.id) + '">' + esc(c.name) + '（' + esc(c.category) + ' · ' + esc(c.hbm_gb) + ' GB）</option>';
+    }).join("");
+    chipSel.value = state.chipId;
+    countSlider.value = countToSlider(state.count).toFixed(1);
+
+    function render() {
+      var chip = chipMap[state.chipId] || CHIPS[0];
+      var prof = SIM_PROFILES[chip.id] || {
+        pflops: 5.0,
+        prec: "FP8",
+        costUsd: 30000,
+        perRack: 32,
+        tdpW: Number(chip.tdp_w) || 800,
+        sysOverhead: 0.22,
+        liquidReq: (Number(chip.tdp_w) || 800) >= 1000
+      };
+
+      var count = state.count;
+      var pue = state.pue;
+      var util = state.util;
+      var unitName = prof.unitName || "顆";
+
+      countLbl.textContent = count.toLocaleString("en-US") + " " + unitName;
+      pueLbl.textContent = pue.toFixed(2) + "（" + getPueDesc(pue) + "）";
+      utilLbl.textContent = util + "%";
+
+      // 1. 算力與記憶體
+      var totalPflops = count * prof.pflops;
+      var totalMemGb = count * (Number(chip.hbm_gb) || 0);
+      var totalBwTbs = count * (Number(chip.bw_tbs) || 0);
+
+      // 2. 電力與機櫃拆解
+      var chipPowerKW = (count * prof.tdpW) / 1000;
+      var sysOverheadKW = chipPowerKW * prof.sysOverhead;
+      var itPowerKW = chipPowerKW + sysOverheadKW;
+      var totalFacilityKW = itPowerKW * pue;
+      var coolingOverheadKW = totalFacilityKW - itPowerKW;
+      var totalMW = totalFacilityKW / 1000;
+
+      var racks = Math.max(1, Math.ceil(count / prof.perRack));
+      var kwPerRack = itPowerKW / racks;
+
+      // 3. 年耗電量（度 / 億度）與台灣家庭用電等效
+      var annualKwh = totalFacilityKW * (util / 100) * 8760;
+      var annualBillionKwh = annualKwh / 1e8;
+      var twHouseholds = annualKwh / 4000;
+      var plantRatio = totalMW / 1000; // 對比 1 座 1,000 MW 大型燃氣機組
+
+      // 4. 系統建置資本支出估算與四大巨頭單季 CapEx 占比
+      var estCostUsd = count * prof.costUsd;
+      var estCostB = estCostUsd / 1e9;
+      var capexSharePct = (estCostB / latestBig4CapexB) * 100;
+
+      // 渲染 4 格主 KPI
+      kpisEl.innerHTML =
+        '<article class="tp-cs-kpi">' +
+          '<span class="tp-cs-kpi-lbl">叢集總 AI 峰值算力</span>' +
+          '<strong class="tp-cs-kpi-val">' + esc(fmtCompute(totalPflops)) + '</strong>' +
+          '<small>' + esc(prof.prec) + ' · 單' + esc(unitName) + ' ' + prof.pflops + ' PFLOPS</small>' +
+        '</article>' +
+        '<article class="tp-cs-kpi">' +
+          '<span class="tp-cs-kpi-lbl">叢集總記憶體池</span>' +
+          '<strong class="tp-cs-kpi-val">' + esc(fmtMem(totalMemGb)) + '</strong>' +
+          '<small>聚合頻寬 ' + esc(fmtBw(totalBwTbs)) + '</small>' +
+        '</article>' +
+        '<article class="tp-cs-kpi is-power">' +
+          '<span class="tp-cs-kpi-lbl">機房峰值總需電量（含 PUE）</span>' +
+          '<strong class="tp-cs-kpi-val">' + esc(fmtPower(totalFacilityKW)) + '</strong>' +
+          '<small>IT 負載 ' + esc(fmtPower(itPowerKW)) + ' · PUE ' + pue.toFixed(2) + '</small>' +
+        '</article>' +
+        '<article class="tp-cs-kpi is-capex">' +
+          '<span class="tp-cs-kpi-lbl">估算硬體系統建置費</span>' +
+          '<strong class="tp-cs-kpi-val">' + esc(fmtUsd(estCostUsd)) + '</strong>' +
+          '<small>約佔 ' + esc(latestCapexLabel) + ' 四巨頭 CapEx ' + (capexSharePct >= 0.1 ? capexSharePct.toFixed(1) + '%' : '< 0.1%') + '</small>' +
+        '</article>';
+
+      // 渲染 4 格具象生活與產業換算
+      var annualElecText = annualBillionKwh >= 0.1
+        ? annualBillionKwh.toFixed(2) + " 億度電"
+        : Math.round(annualKwh / 1e4).toLocaleString("en-US") + " 萬度電";
+
+      var plantText = plantRatio >= 0.05
+        ? "約 " + plantRatio.toFixed(2) + " 座大型燃氣機組"
+        : "中小型企業機房供電級";
+
+      insightsEl.innerHTML =
+        '<div class="tp-cs-ins-box">' +
+          '<span>等效台灣家庭全年用電</span>' +
+          '<strong>' + esc(fmtHouseholds(twHouseholds)) + '</strong>' +
+          '<small>全年耗電約 ' + esc(annualElecText) + '（' + util + '% 稼動）</small>' +
+        '</div>' +
+        '<div class="tp-cs-ins-box">' +
+          '<span>等效電網發電機組規模</span>' +
+          '<strong>' + esc(plantText) + '</strong>' +
+          '<small>以 1,000 MW（1 GW）大型機組對照</small>' +
+        '</div>' +
+        '<div class="tp-cs-ins-box">' +
+          '<span>預估部署機櫃與單櫃密度</span>' +
+          '<strong>' + racks.toLocaleString("en-US") + ' 座機櫃</strong>' +
+          '<small>平均單櫃 IT 功耗約 ' + kwPerRack.toFixed(1) + ' kW</small>' +
+        '</div>' +
+        '<div class="tp-cs-ins-box">' +
+          '<span>對應四大 CSP 單季預算</span>' +
+          '<strong>' + (capexSharePct >= 0.1 ? capexSharePct.toFixed(1) + '%' : '< 0.1%') + '</strong>' +
+          '<small><a href="/capex/">對照 ' + esc(latestCapexLabel) + ' 四巨頭 $' + latestBig4CapexB.toFixed(1) + 'B ↗</a></small>' +
+        '</div>';
+
+      // 渲染電力結構堆疊條
+      var pctChip = (chipPowerKW / totalFacilityKW) * 100;
+      var pctSys = (sysOverheadKW / totalFacilityKW) * 100;
+      var pctCool = (coolingOverheadKW / totalFacilityKW) * 100;
+
+      if (totalMwTag) {
+        totalMwTag.textContent = "總峰值 " + fmtPower(totalFacilityKW);
+      }
+
+      stackBarEl.innerHTML =
+        '<span class="tp-cs-seg is-chip" style="width:' + pctChip.toFixed(1) + '%" title="晶片運算核心 ' + pctChip.toFixed(1) + '%"></span>' +
+        '<span class="tp-cs-seg is-sys" style="width:' + pctSys.toFixed(1) + '%" title="伺服器、CPU與高速網通 ' + pctSys.toFixed(1) + '%"></span>' +
+        '<span class="tp-cs-seg is-cool" style="width:' + pctCool.toFixed(1) + '%" title="PUE 機房冷卻與配電損耗 ' + pctCool.toFixed(1) + '%"></span>';
+
+      stackLegendEl.innerHTML =
+        '<span><i class="is-chip"></i>AI 晶片本體 <strong>' + fmtPower(chipPowerKW) + '</strong> (' + pctChip.toFixed(1) + '%)</span>' +
+        '<span><i class="is-sys"></i>主機板與 800G 網通 <strong>' + fmtPower(sysOverheadKW) + '</strong> (' + pctSys.toFixed(1) + '%)</span>' +
+        '<span><i class="is-cool"></i>冷卻與配電損耗 <strong>' + fmtPower(coolingOverheadKW) + '</strong> (' + pctCool.toFixed(1) + '%)</span>';
+
+      // 判定機房基礎設施門檻與關聯供應鏈
+      var tierLevel = "is-air";
+      var tierTitle = "標準高風量氣冷機房可負荷";
+      var tierDesc = "單櫃密度與總負載尚未觸及高壓液冷門檻，可部署於現有標準企業資料中心或商用機房。";
+      var infraTickers = ["2382.TW", "2308.TW", "5274.TWO"];
+      var infraGlossary = ["bmc", "pue"];
+
+      if (totalMW >= 100) {
+        tierLevel = "is-gigawatt";
+        tierTitle = "超大型 AI 園區・須獨立變電站與全液冷架構";
+        tierDesc = "總需電量已突破百兆瓦門檻，一般區域配電網難以直供，通常需規劃專屬變電站、長約綠電／核電合作，並全面導入高壓直流電源、BBU 與全液冷 CDU 機櫃。";
+        infraTickers = ["2317.TW", "2382.TW", "2308.TW", "3017.TW", "3324.TWO", "VRT", "2345.TW", "ANET"];
+        infraGlossary = ["liquid-cooling", "cdu", "bbu", "optical-transceiver", "pue"];
+      } else if (prof.liquidReq || kwPerRack >= 45 || totalMW >= 15) {
+        tierLevel = "is-liquid";
+        tierTitle = "強制導入 Direct-to-Chip 直接液冷 ＋ CDU 與 BBU";
+        tierDesc = "單櫃功耗已超過傳統氣冷散熱上限（約 40 kW），必須配置水冷板、分歧管、CDU 冷卻液分配單元與機櫃內 BBU 備援電池，並以 800G 光模組串聯跨櫃網路。";
+        infraTickers = ["2317.TW", "2382.TW", "2308.TW", "3017.TW", "3324.TWO", "2345.TW", "VRT"];
+        infraGlossary = ["liquid-cooling", "cdu", "bbu", "optical-transceiver"];
+      } else if (kwPerRack >= 20 || totalMW >= 1) {
+        tierLevel = "is-hybrid";
+        tierTitle = "高密度氣冷／液冷混合架構（建議強化供電）";
+        tierDesc = "單櫃密度已達中高階雲端機房水準，建議導入熱通道封閉、高轉換效率電源與高速 400G／800G 交換器以壓低 PUE。";
+        infraTickers = ["2382.TW", "6669.TW", "2308.TW", "2345.TW", "5274.TWO"];
+        infraGlossary = ["liquid-cooling", "bmc", "pue"];
+      }
+
+      var pillsHtml = infraTickers.map(function (sym) {
+        return '<a class="tp-ch-tag-link is-stock" href="/supply-chain/#' + encodeURIComponent(sym) + '">' + esc(TICKER_NAMES[sym] || sym) + '</a>';
+      }).join("") + infraGlossary.map(function (gid) {
+        var names = {
+          "liquid-cooling": "液冷散熱", "cdu": "CDU 液冷分配", "bbu": "BBU 備援電池",
+          "bmc": "BMC 晶片", "optical-transceiver": "800G 光模組", "pue": "PUE 能效"
+        };
+        return '<a class="tp-ch-tag-link is-gl" href="/glossary/#' + encodeURIComponent(gid) + '">' + esc(names[gid] || gid) + '</a>';
+      }).join("");
+
+      infraCardEl.innerHTML =
+        '<div class="tp-cs-tier-head">' +
+          '<span class="tp-cs-tier-pill ' + tierLevel + '">機房基礎設施門檻判定</span>' +
+          '<strong class="tp-cs-tier-title">' + esc(tierTitle) + '</strong>' +
+        '</div>' +
+        '<p class="tp-cs-tier-desc">' + esc(tierDesc) + '</p>' +
+        '<div class="tp-cs-tier-links">' +
+          '<span>核心受惠基礎設施供應鏈與術語</span>' +
+          '<div class="tp-ch-links-row">' + pillsHtml + '</div>' +
+        '</div>';
+    }
+
+    // 互動事件綁定
+    chipSel.addEventListener("change", function () {
+      state.chipId = chipSel.value;
+      // 若切換至液冷旗艦晶片且目前 PUE 偏高，自動微調提示仍保留使用者自由控制
+      render();
+    });
+
+    countSlider.addEventListener("input", function () {
+      state.count = sliderToCount(parseFloat(countSlider.value));
+      presetBtns.forEach(function (b) {
+        b.classList.toggle("is-active", parseInt(b.getAttribute("data-count"), 10) === state.count);
+      });
+      render();
+    });
+
+    pueSlider.addEventListener("input", function () {
+      state.pue = parseFloat(pueSlider.value) || 1.15;
+      render();
+    });
+
+    utilSlider.addEventListener("input", function () {
+      state.util = parseInt(utilSlider.value, 10) || 85;
+      render();
+    });
+
+    presetsWrap.addEventListener("click", function (e) {
+      var btn = e.target.closest(".tp-cs-preset");
+      if (!btn) return;
+      var cnt = parseInt(btn.getAttribute("data-count"), 10);
+      if (!isFinite(cnt)) return;
+      state.count = cnt;
+      countSlider.value = countToSlider(cnt).toFixed(1);
+      presetBtns.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+      render();
+    });
+
+    render();
+  })();
+</script>

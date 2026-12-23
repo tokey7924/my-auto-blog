@@ -13,10 +13,10 @@
 <div class="tp-ch-wrap" id="tp-ch">
   <header class="tp-ch-hero">
     <div class="tp-ch-hero-text">
-      <span class="tp-ch-eyebrow">AI CHIPS &amp; FOUNDRY ROADMAP</span>
-      <h1 class="tp-ch-title">AI 晶片規格 PK 與先進製程路線圖</h1>
+      <span class="tp-ch-eyebrow">AI CHIPS ARCHITECTURE &amp; MANUFACTURING</span>
+      <h1 class="tp-ch-title">AI 晶片規格 PK、內部構造與製造流程</h1>
       <p class="tp-ch-desc">
-        三強並排直球對決主流 AI GPU 與雲端自研 ASIC 的 HBM 頻寬、算力與功耗，並一站追蹤台積電、Intel 與三星 2 奈米世代製程進度。
+        三強並排比對主流 AI GPU 與雲端自研 ASIC，深入解剖各型號封裝拓撲與微架構，並完整圖解從 EDA 流片、EUV 微影、HBM 堆疊、CoWoS 封裝到液冷機櫃的六大製造流程。
       </p>
     </div>
 
@@ -29,8 +29,8 @@
   <section class="tp-ch-section" aria-label="AI 晶片規格互動 PK 比較器">
     <div class="tp-ch-sec-head">
       <div>
-        <h2 class="tp-ch-sec-title">AI 算力晶片規格 PK 器</h2>
-        <p class="tp-ch-sec-sub">自由切換任意三款晶片，條狀圖會自動標示該組別的 HBM 容量與頻寬領先者。</p>
+        <h2 class="tp-ch-sec-title">01｜AI 算力晶片規格 PK 器</h2>
+        <p class="tp-ch-sec-sub">自由切換任意三款晶片，點擊卡片「深入構造與製程」可直接展開該型號的封裝拓撲藍圖。</p>
       </div>
 
       <div class="tp-ch-presets" role="group" aria-label="熱門對決組合">
@@ -58,11 +58,37 @@
     <div class="tp-ch-pk-grid" id="tp-ch-pk-grid" aria-live="polite"></div>
   </section>
 
-  {{- /* 專區二：晶圓代工先進製程演進路線圖 */ -}}
+  {{- /* 專區二：各型號 AI 晶片詳細構造解剖與專屬製造路徑 */ -}}
+  <section class="tp-ch-section" id="tp-ch-anatomy-sec" aria-label="各型號 AI 晶片詳細構造與專屬製程解剖">
+    <div class="tp-ch-sec-head">
+      <div>
+        <h2 class="tp-ch-sec-title">02｜各型號晶片內部構造解剖與專屬製程</h2>
+        <p class="tp-ch-sec-sub">切換不同 AI 晶片型號，檢視其真實裸晶排列、CoWoS／3D Chiplet 封裝剖面圖、核心架構與從晶圓到機櫃的專屬製造路線。</p>
+      </div>
+    </div>
+
+    <div class="tp-ch-an-tabs" id="tp-ch-an-tabs" role="tablist" aria-label="選擇欲解剖之 AI 晶片"></div>
+    <div class="tp-ch-an-panel" id="tp-ch-an-panel" aria-live="polite"></div>
+  </section>
+
+  {{- /* 專區三：一顆 AI 晶片的誕生（6 階段完整製造流程） */ -}}
+  <section class="tp-ch-section" id="tp-ch-fab-sec" aria-label="AI 晶片六階段完整製造流程">
+    <div class="tp-ch-sec-head">
+      <div>
+        <h2 class="tp-ch-sec-title">03｜一顆 AI 晶片的誕生：6 階段完整製造流程</h2>
+        <p class="tp-ch-sec-sub">點擊任一製造階段，深入了解背後的物理製程、全球產能瓶頸與關鍵台美韓供應鏈節點。</p>
+      </div>
+    </div>
+
+    <div class="tp-ch-flow-steps" id="tp-ch-flow-steps" role="tablist" aria-label="AI 晶片六大製造步驟"></div>
+    <div class="tp-ch-flow-detail" id="tp-ch-flow-detail" aria-live="polite"></div>
+  </section>
+
+  {{- /* 專區四：晶圓代工先進製程演進路線圖 */ -}}
   <section class="tp-ch-section" aria-label="全球晶圓代工先進製程路線圖">
     <div class="tp-ch-sec-head">
       <div>
-        <h2 class="tp-ch-sec-title">晶圓代工先進製程路線圖（3nm → 1.4nm）</h2>
+        <h2 class="tp-ch-sec-title">04｜晶圓代工先進製程路線圖（3nm → 1.4nm）</h2>
         <p class="tp-ch-sec-sub">對照台積電、Intel 與三星在 GAA 奈米片、背面供電與 High-NA EUV 的量產節奏。</p>
       </div>
 
@@ -79,14 +105,16 @@
     <div class="tp-ch-gl-bar">
       <span class="tp-ch-gl-lbl">製程關鍵術語速查</span>
       <a class="tp-ch-gl-link" href="/glossary/#gaa-2nm">GAA / 2nm ↗</a>
+      <a class="tp-ch-gl-link" href="/glossary/#bspdn">BSPDN 背面供電 ↗</a>
       <a class="tp-ch-gl-link" href="/glossary/#high-na-euv">High-NA EUV ↗</a>
       <a class="tp-ch-gl-link" href="/glossary/#cowos">CoWoS 先進封裝 ↗</a>
-      <a class="tp-ch-gl-link" href="/glossary/#hbm">HBM4 高頻寬記憶體 ↗</a>
+      <a class="tp-ch-gl-link" href="/glossary/#soic">SoIC 3D 堆疊 ↗</a>
+      <a class="tp-ch-gl-link" href="/glossary/#hbm">HBM4 記憶體 ↗</a>
       <a class="tp-ch-gl-link" href="/glossary/#cpo">CPO 矽光子 ↗</a>
     </div>
   </section>
 
-  {{- /* 專區三：站內最新晶片與製程相關報導 */ -}}
+  {{- /* 專區五：站內最新晶片與製程相關報導 */ -}}
   <section class="tp-ch-posts-card" id="tp-ch-posts-card" hidden>
     <div class="tp-ch-posts-head">
       <h2>站內最新晶片與製程相關報導</h2>
@@ -96,7 +124,7 @@
   </section>
 
   <p class="tp-ch-disclaimer">
-    規格數據係依各廠商公開技術簡報與發表資料彙整；標註「次世代藍圖」之產品參數與量產時程仍可能隨實際量產調整，僅供科技產業趨勢研究參考。
+    規格、封裝構造與製造工序係依各廠商公開技術論文與簡報彙整；標註「次世代藍圖」之產品參數與量產時程仍可能隨實際量產微調，僅供科技產業趨勢研究參考。
   </p>
 </div>
 
@@ -108,6 +136,7 @@
     var rawData = {{ $chipsData | jsonify | safeJS }};
     var DATA = typeof rawData === "string" ? JSON.parse(rawData) : (rawData || {});
     var CHIPS = Array.isArray(DATA.chips) ? DATA.chips : [];
+    var FLOW = Array.isArray(DATA.manufacturing_flow) ? DATA.manufacturing_flow : [];
     var FOUNDRIES = Array.isArray(DATA.foundries) ? DATA.foundries : [];
 
     var rawPosts = {{ $chPosts | jsonify | safeJS }};
@@ -117,6 +146,11 @@
 
     var metaEl = document.getElementById("tp-ch-meta");
     var pkGridEl = document.getElementById("tp-ch-pk-grid");
+    var anSecEl = document.getElementById("tp-ch-anatomy-sec");
+    var anTabsEl = document.getElementById("tp-ch-an-tabs");
+    var anPanelEl = document.getElementById("tp-ch-an-panel");
+    var flowStepsEl = document.getElementById("tp-ch-flow-steps");
+    var flowDetailEl = document.getElementById("tp-ch-flow-detail");
     var roadmapEl = document.getElementById("tp-ch-roadmap");
     var postsCardEl = document.getElementById("tp-ch-posts-card");
     var postsGridEl = document.getElementById("tp-ch-posts-grid");
@@ -130,37 +164,39 @@
     var foundryBtns = Array.prototype.slice.call(root.querySelectorAll(".tp-ch-chip"));
 
     var TICKER_NAMES = {
-      "2330.TW": "台積電",
-      "TSM": "台積電 ADR",
-      "2454.TW": "聯發科",
-      "2317.TW": "鴻海",
-      "2382.TW": "廣達",
-      "3711.TW": "日月光",
-      "2308.TW": "台達電",
-      "NVDA": "NVIDIA",
-      "AMD": "AMD",
-      "AVGO": "博通",
-      "ASML": "ASML",
-      "MU": "美光"
+      "2330.TW": "台積電", "TSM": "台積電 ADR", "2454.TW": "聯發科",
+      "2317.TW": "鴻海", "2382.TW": "廣達", "3711.TW": "日月光",
+      "2308.TW": "台達電", "3131.TWO": "弘塑", "3680.TWO": "家登",
+      "3661.TW": "世芯-KY", "3443.TW": "創意", "5274.TWO": "信驊",
+      "2449.TW": "京元電", "3037.TW": "欣興", "6515.TW": "穎崴",
+      "3231.TW": "緯創", "6669.TW": "緯穎", "3017.TW": "奇鋐",
+      "3324.TWO": "雙鴻", "2345.TW": "智邦",
+      "NVDA": "NVIDIA", "AMD": "AMD", "AVGO": "博通", "MRVL": "邁威爾",
+      "ASML": "ASML", "ARM": "ARM", "SNPS": "新思科技", "AMAT": "應用材料",
+      "LRCX": "科林研發", "KLAC": "科磊", "INTC": "Intel", "MU": "美光",
+      "ANET": "Arista", "VRT": "Vertiv",
+      "MSFT": "Microsoft", "AMZN": "Amazon", "GOOGL": "Alphabet", "META": "Meta",
+      "000660.KS": "SK 海力士", "005930.KS": "三星電子"
     };
 
     var GLOSSARY_NAMES = {
-      "cowos": "CoWoS",
-      "hbm": "HBM",
-      "high-na-euv": "High-NA EUV",
-      "gaa-2nm": "2nm GAA",
-      "cpo": "CPO 矽光子",
-      "asic": "AI ASIC",
-      "liquid-cooling": "液冷散熱",
-      "quantization": "模型量化",
-      "moe": "MoE 架構",
-      "test-time-compute": "推論算力"
+      "cowos": "CoWoS", "hbm": "HBM / HBM4", "high-na-euv": "High-NA EUV",
+      "gaa-2nm": "2nm GAA", "bspdn": "BSPDN 背面供電", "soic": "SoIC 3D 堆疊",
+      "foplp": "FOPLP 面板封裝", "chiplet": "Chiplet 小晶片", "tsv": "TSV 矽穿孔",
+      "abf-substrate": "ABF 載板", "mr-muf": "MR-MUF 封裝", "tape-out": "Tape-out 流片",
+      "cpo": "CPO 矽光子", "asic": "AI ASIC", "liquid-cooling": "液冷散熱",
+      "fp4-fp8": "FP4 / FP8", "nvlink-serdes": "NVLink / SerDes",
+      "bmc": "BMC 晶片", "bbu": "BBU 備援電池", "cdu": "CDU 液冷分配",
+      "optical-transceiver": "800G/1.6T 光模組", "pue": "PUE 能效",
+      "quantization": "模型量化", "moe": "MoE 架構", "test-time-compute": "推論算力"
     };
 
     var chipMap = {};
     CHIPS.forEach(function (c) { chipMap[c.id] = c; });
 
     var selectedIds = ["nvda-b300", "amd-mi355x", "google-tpu-v7"];
+    var activeAnatomyId = CHIPS[0] ? CHIPS[0].id : "";
+    var activeFlowIdx = 0;
     var currentFoundry = "all";
 
     function esc(str) {
@@ -172,7 +208,130 @@
     }
 
     if (metaEl) {
-      metaEl.textContent = "收錄 " + CHIPS.length + " 款旗艦 AI 晶片・" + FOUNDRIES.length + " 大晶圓廠製程";
+      metaEl.textContent = "收錄 " + CHIPS.length + " 款 AI 晶片解剖・" + FLOW.length + " 階段製造流程・" + FOUNDRIES.length + " 大晶圓廠";
+    }
+
+    // 繪製 4 種物理封裝拓撲藍圖 SVG
+    function buildTopologySvg(chip) {
+      var an = chip.anatomy || {};
+      var kind = an.diagram || "dual-cowos-l";
+      var body = "";
+
+      if (kind === "dual-cowos-l") {
+        // 雙滿光罩裸晶 ＋ 中央 NV-HBI 矽橋 ＋ 左右各 4 顆 HBM ＋ CoWoS-L RDL/LSI ＋ ABF 載板
+        body =
+          '<rect x="16" y="18" width="428" height="202" rx="12" class="tp-svg-sub"/>' +
+          '<text x="230" y="212" text-anchor="middle" class="tp-svg-cap">ABF 高層數大型載板（Substrate）</text>' +
+          '<rect x="34" y="30" width="392" height="164" rx="9" class="tp-svg-pkg"/>' +
+          '<text x="230" y="185" text-anchor="middle" class="tp-svg-cap-accent">CoWoS-L 有機 RDL 中介層 ＋ 埋入式 LSI 局部矽橋</text>' +
+          // 左側 4 顆 HBM
+          '<rect x="46" y="42" width="54" height="28" rx="4" class="tp-svg-hbm"/><text x="73" y="60" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
+          '<rect x="46" y="74" width="54" height="28" rx="4" class="tp-svg-hbm"/><text x="73" y="92" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
+          '<rect x="46" y="106" width="54" height="28" rx="4" class="tp-svg-hbm"/><text x="73" y="124" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
+          '<rect x="46" y="138" width="54" height="28" rx="4" class="tp-svg-hbm"/><text x="73" y="156" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
+          // 右側 4 顆 HBM
+          '<rect x="360" y="42" width="54" height="28" rx="4" class="tp-svg-hbm"/><text x="387" y="60" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
+          '<rect x="360" y="74" width="54" height="28" rx="4" class="tp-svg-hbm"/><text x="387" y="92" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
+          '<rect x="360" y="106" width="54" height="28" rx="4" class="tp-svg-hbm"/><text x="387" y="124" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
+          '<rect x="360" y="138" width="54" height="28" rx="4" class="tp-svg-hbm"/><text x="387" y="156" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
+          // 中央雙大裸晶與互連橋
+          '<rect x="114" y="42" width="106" height="124" rx="6" class="tp-svg-die"/>' +
+          '<text x="167" y="99" text-anchor="middle" class="tp-svg-die-t">GPU Die A</text>' +
+          '<text x="167" y="116" text-anchor="middle" class="tp-svg-die-s">滿光罩裸晶</text>' +
+          '<rect x="240" y="42" width="106" height="124" rx="6" class="tp-svg-die"/>' +
+          '<text x="293" y="99" text-anchor="middle" class="tp-svg-die-t">GPU Die B</text>' +
+          '<text x="293" y="116" text-anchor="middle" class="tp-svg-die-s">滿光罩裸晶</text>' +
+          '<rect x="220" y="54" width="20" height="100" rx="3" class="tp-svg-bridge"/>' +
+          '<text x="230" y="108" text-anchor="middle" class="tp-svg-br-t" transform="rotate(-90 230 104)">10 TB/s 矽橋</text>';
+      } else if (kind === "monolithic-cowos-s") {
+        // 單顆巨型裸晶 ＋ 左右各 3 顆 HBM ＋ 全矽中介層 CoWoS-S
+        body =
+          '<rect x="16" y="18" width="428" height="202" rx="12" class="tp-svg-sub"/>' +
+          '<text x="230" y="212" text-anchor="middle" class="tp-svg-cap">16 層高階 ABF 載板（Substrate）</text>' +
+          '<rect x="34" y="30" width="392" height="164" rx="9" class="tp-svg-pkg"/>' +
+          '<text x="230" y="185" text-anchor="middle" class="tp-svg-cap-accent">CoWoS-S 整片全矽中介層（Full Silicon Interposer）</text>' +
+          // 左側 3 顆 HBM
+          '<rect x="48" y="44" width="60" height="36" rx="4" class="tp-svg-hbm"/><text x="78" y="66" text-anchor="middle" class="tp-svg-lbl">HBM3e</text>' +
+          '<rect x="48" y="86" width="60" height="36" rx="4" class="tp-svg-hbm"/><text x="78" y="108" text-anchor="middle" class="tp-svg-lbl">HBM3e</text>' +
+          '<rect x="48" y="128" width="60" height="36" rx="4" class="tp-svg-hbm"/><text x="78" y="150" text-anchor="middle" class="tp-svg-lbl">HBM3e</text>' +
+          // 右側 3 顆 HBM
+          '<rect x="352" y="44" width="60" height="36" rx="4" class="tp-svg-hbm"/><text x="382" y="66" text-anchor="middle" class="tp-svg-lbl">HBM3e</text>' +
+          '<rect x="352" y="86" width="60" height="36" rx="4" class="tp-svg-hbm"/><text x="382" y="108" text-anchor="middle" class="tp-svg-lbl">HBM3e</text>' +
+          '<rect x="352" y="128" width="60" height="36" rx="4" class="tp-svg-hbm"/><text x="382" y="150" text-anchor="middle" class="tp-svg-lbl">HBM3e</text>' +
+          // 中央單一大裸晶
+          '<rect x="124" y="44" width="212" height="120" rx="7" class="tp-svg-die"/>' +
+          '<text x="230" y="98" text-anchor="middle" class="tp-svg-die-t">單一大裸晶 Monolithic Die</text>' +
+          '<text x="230" y="118" text-anchor="middle" class="tp-svg-die-s">814 mm² · 800 億電晶體統一運算核心</text>';
+      } else if (kind === "chiplet-3d") {
+        // AMD 3D 堆疊小晶片：4 顆 IOD 底層 ＋ 8 顆 XCD 上層 ＋ 左右 8 顆 HBM
+        body =
+          '<rect x="16" y="18" width="428" height="202" rx="12" class="tp-svg-sub"/>' +
+          '<text x="230" y="212" text-anchor="middle" class="tp-svg-cap">超大面積 ABF 載板 ＋ CoWoS 中介層</text>' +
+          '<rect x="34" y="30" width="392" height="164" rx="9" class="tp-svg-pkg"/>' +
+          '<text x="230" y="185" text-anchor="middle" class="tp-svg-cap-accent">SoIC 3D 混合鍵合：8 顆 XCD 堆疊於 4 顆 IOD 基礎裸晶之上</text>' +
+          // 左側 4 HBM
+          '<rect x="44" y="42" width="52" height="28" rx="4" class="tp-svg-hbm"/><text x="70" y="60" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
+          '<rect x="44" y="74" width="52" height="28" rx="4" class="tp-svg-hbm"/><text x="70" y="92" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
+          '<rect x="44" y="106" width="52" height="28" rx="4" class="tp-svg-hbm"/><text x="70" y="124" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
+          '<rect x="44" y="138" width="52" height="28" rx="4" class="tp-svg-hbm"/><text x="70" y="156" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
+          // 右側 4 HBM
+          '<rect x="364" y="42" width="52" height="28" rx="4" class="tp-svg-hbm"/><text x="390" y="60" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
+          '<rect x="364" y="74" width="52" height="28" rx="4" class="tp-svg-hbm"/><text x="390" y="92" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
+          '<rect x="364" y="106" width="52" height="28" rx="4" class="tp-svg-hbm"/><text x="390" y="124" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
+          '<rect x="364" y="138" width="52" height="28" rx="4" class="tp-svg-hbm"/><text x="390" y="156" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
+          // 4 顆底層 IOD
+          '<rect x="108" y="40" width="118" height="60" rx="5" class="tp-svg-iod"/>' +
+          '<rect x="234" y="40" width="118" height="60" rx="5" class="tp-svg-iod"/>' +
+          '<rect x="108" y="106" width="118" height="60" rx="5" class="tp-svg-iod"/>' +
+          '<rect x="234" y="106" width="118" height="60" rx="5" class="tp-svg-iod"/>' +
+          // 8 顆上層 XCD 小晶片
+          '<rect x="115" y="47" width="49" height="46" rx="4" class="tp-svg-die"/><text x="139" y="74" text-anchor="middle" class="tp-svg-mini">XCD</text>' +
+          '<rect x="170" y="47" width="49" height="46" rx="4" class="tp-svg-die"/><text x="194" y="74" text-anchor="middle" class="tp-svg-mini">XCD</text>' +
+          '<rect x="241" y="47" width="49" height="46" rx="4" class="tp-svg-die"/><text x="265" y="74" text-anchor="middle" class="tp-svg-mini">XCD</text>' +
+          '<rect x="296" y="47" width="49" height="46" rx="4" class="tp-svg-die"/><text x="320" y="74" text-anchor="middle" class="tp-svg-mini">XCD</text>' +
+          '<rect x="115" y="113" width="49" height="46" rx="4" class="tp-svg-die"/><text x="139" y="140" text-anchor="middle" class="tp-svg-mini">XCD</text>' +
+          '<rect x="170" y="113" width="49" height="46" rx="4" class="tp-svg-die"/><text x="194" y="140" text-anchor="middle" class="tp-svg-mini">XCD</text>' +
+          '<rect x="241" y="113" width="49" height="46" rx="4" class="tp-svg-die"/><text x="265" y="140" text-anchor="middle" class="tp-svg-mini">XCD</text>' +
+          '<rect x="296" y="113" width="49" height="46" rx="4" class="tp-svg-die"/><text x="320" y="140" text-anchor="middle" class="tp-svg-mini">XCD</text>';
+      } else {
+        // 雲端自研 ASIC：脈動陣列核心 ＋ 高速 SerDes/光互連 ＋ HBM 群組
+        body =
+          '<rect x="16" y="18" width="428" height="202" rx="12" class="tp-svg-sub"/>' +
+          '<text x="230" y="212" text-anchor="middle" class="tp-svg-cap">客製低損耗 ABF 載板 ＋ CoWoS 先進封裝</text>' +
+          '<rect x="34" y="30" width="392" height="164" rx="9" class="tp-svg-pkg"/>' +
+          '<text x="230" y="185" text-anchor="middle" class="tp-svg-cap-accent">雲端專屬 AI ASIC：去蕪存菁脈動陣列 ＋ 內建高速 SerDes 互連</text>' +
+          // 左側 HBM
+          '<rect x="46" y="44" width="58" height="36" rx="4" class="tp-svg-hbm"/><text x="75" y="66" text-anchor="middle" class="tp-svg-lbl">HBM3e</text>' +
+          '<rect x="46" y="86" width="58" height="36" rx="4" class="tp-svg-hbm"/><text x="75" y="108" text-anchor="middle" class="tp-svg-lbl">HBM3e</text>' +
+          '<rect x="46" y="128" width="58" height="36" rx="4" class="tp-svg-hbm"/><text x="75" y="150" text-anchor="middle" class="tp-svg-lbl">HBM3e</text>' +
+          // 右側 HBM
+          '<rect x="356" y="44" width="58" height="36" rx="4" class="tp-svg-hbm"/><text x="385" y="66" text-anchor="middle" class="tp-svg-lbl">HBM3e</text>' +
+          '<rect x="356" y="86" width="58" height="36" rx="4" class="tp-svg-hbm"/><text x="385" y="108" text-anchor="middle" class="tp-svg-lbl">HBM3e</text>' +
+          '<rect x="356" y="128" width="58" height="36" rx="4" class="tp-svg-hbm"/><text x="385" y="150" text-anchor="middle" class="tp-svg-lbl">HBM3e</text>' +
+          // 中央 ASIC 核心＋上下高速互連
+          '<rect x="118" y="42" width="224" height="22" rx="4" class="tp-svg-bridge"/>' +
+          '<text x="230" y="57" text-anchor="middle" class="tp-svg-br-t">高速 SerDes / 叢集互連引擎（ICI / NeuronLink）</text>' +
+          '<rect x="118" y="70" width="108" height="70" rx="6" class="tp-svg-die"/>' +
+          '<text x="172" y="102" text-anchor="middle" class="tp-svg-die-t">脈動陣列 A</text>' +
+          '<text x="172" y="119" text-anchor="middle" class="tp-svg-die-s">矩陣乘法核心</text>' +
+          '<rect x="234" y="70" width="108" height="70" rx="6" class="tp-svg-die"/>' +
+          '<text x="288" y="102" text-anchor="middle" class="tp-svg-die-t">脈動陣列 B</text>' +
+          '<text x="288" y="119" text-anchor="middle" class="tp-svg-die-s">矩陣乘法核心</text>' +
+          '<rect x="118" y="146" width="224" height="20" rx="4" class="tp-svg-iod"/>' +
+          '<text x="230" y="160" text-anchor="middle" class="tp-svg-lbl">大容量片上高速 SRAM（VMEM）＋ 稀疏加速器</text>';
+      }
+
+      return '<svg class="tp-ch-topo-svg" viewBox="0 0 460 228" role="img" aria-label="' + esc(chip.short) + ' 封裝結構示意圖">' + body + '</svg>';
+    }
+
+    function buildCrossPills(tickers, glossary) {
+      var tHtml = (tickers || []).map(function (sym) {
+        return '<a class="tp-ch-tag-link is-stock" href="/supply-chain/#' + encodeURIComponent(sym) + '">' + esc(TICKER_NAMES[sym] || sym) + '</a>';
+      }).join("");
+      var gHtml = (glossary || []).map(function (gid) {
+        return '<a class="tp-ch-tag-link is-gl" href="/glossary/#' + encodeURIComponent(gid) + '">' + esc(GLOSSARY_NAMES[gid] || gid) + '</a>';
+      }).join("");
+      return tHtml + gHtml;
     }
 
     // 1. 初始化三個下拉選單
@@ -220,16 +379,6 @@
           ? "is-next"
           : (c.status === "最新旗艦" ? "is-flagship" : "is-active");
 
-        var tickersHtml = (c.tickers || []).map(function (sym) {
-          var label = TICKER_NAMES[sym] || sym;
-          return '<a class="tp-ch-tag-link is-stock" href="/supply-chain/#' + encodeURIComponent(sym) + '">' + esc(label) + '</a>';
-        }).join("");
-
-        var glHtml = (c.glossary || []).map(function (gid) {
-          var label = GLOSSARY_NAMES[gid] || gid;
-          return '<a class="tp-ch-tag-link is-gl" href="/glossary/#' + encodeURIComponent(gid) + '">' + esc(label) + '</a>';
-        }).join("");
-
         return (
           '<article class="tp-ch-pk-card">' +
             '<div class="tp-ch-pk-head">' +
@@ -276,13 +425,127 @@
 
             '<p class="tp-ch-highlight">' + esc(c.highlight) + '</p>' +
 
-            '<div class="tp-ch-links-row">' + tickersHtml + glHtml + '</div>' +
+            '<button type="button" class="tp-ch-deep-btn" data-inspect-chip="' + esc(c.id) + '">深入解剖構造與製造路徑 ↓</button>' +
+
+            '<div class="tp-ch-links-row">' + buildCrossPills(c.tickers, c.glossary) + '</div>' +
           '</article>'
         );
       }).join("");
     }
 
-    // 3. 渲染晶圓代工製程路線圖
+    // 3. 渲染各型號構造解剖區
+    function renderAnatomy() {
+      if (!anTabsEl || !anPanelEl || !CHIPS.length) return;
+
+      anTabsEl.innerHTML = CHIPS.map(function (c) {
+        var active = c.id === activeAnatomyId;
+        return (
+          '<button type="button" role="tab" aria-selected="' + (active ? "true" : "false") + '" class="tp-ch-an-tab' + (active ? ' is-active' : '') + '" data-an-id="' + esc(c.id) + '">' +
+            '<strong>' + esc(c.short) + '</strong>' +
+            '<span>' + esc(c.category) + '</span>' +
+          '</button>'
+        );
+      }).join("");
+
+      var chip = chipMap[activeAnatomyId] || CHIPS[0];
+      var an = chip.anatomy || {};
+      var fabStepsHtml = (an.fab_route || []).map(function (txt, idx) {
+        var parts = String(txt).split("：");
+        var head = parts.length > 1 ? parts[0] : ("階段 " + (idx + 1));
+        var body = parts.length > 1 ? parts.slice(1).join("：") : txt;
+        return (
+          '<li class="tp-ch-an-step">' +
+            '<span class="tp-ch-an-step-num">0' + (idx + 1) + '</span>' +
+            '<div><strong>' + esc(head) + '</strong><p>' + esc(body) + '</p></div>' +
+          '</li>'
+        );
+      }).join("");
+
+      anPanelEl.innerHTML =
+        '<div class="tp-ch-an-grid">' +
+          '<div class="tp-ch-an-visual">' +
+            '<div class="tp-ch-an-vhead">' +
+              '<div>' +
+                '<span class="tp-ch-an-eyebrow">' + esc(chip.vendor) + ' · ' + esc(chip.process) + '</span>' +
+                '<h3>' + esc(chip.name) + ' 封裝拓撲藍圖</h3>' +
+              '</div>' +
+              '<span class="tp-ch-an-year">' + esc(chip.year) + '</span>' +
+            '</div>' +
+            '<div class="tp-ch-topo-box">' + buildTopologySvg(chip) + '</div>' +
+            '<div class="tp-ch-topo-legend">' +
+              '<div><span>運算裸晶</span><strong>' + esc(an.die_label || "--") + '</strong></div>' +
+              '<div><span>互連結構</span><strong>' + esc(an.bridge_label || "--") + '</strong></div>' +
+              '<div><span>高頻寬記憶體</span><strong>' + esc(an.hbm_label || chip.hbm_text) + '</strong></div>' +
+              '<div><span>先進封裝技術</span><strong>' + esc(an.pkg_label || "--") + '</strong></div>' +
+              '<div><span>承載載板</span><strong>' + esc(an.substrate_label || "--") + '</strong></div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="tp-ch-an-info">' +
+            '<div class="tp-ch-an-block">' +
+              '<h4>微架構與物理構造拆解</h4>' +
+              '<dl class="tp-ch-an-dl">' +
+                '<div><dt>運算核心架構</dt><dd>' + esc(an.core_arch || "--") + '</dd></div>' +
+                '<div><dt>裸晶與封裝佈局</dt><dd>' + esc(an.die_layout || "--") + '</dd></div>' +
+                '<div><dt>記憶體與快取層級</dt><dd>' + esc(an.mem_hierarchy || "--") + '</dd></div>' +
+              '</dl>' +
+            '</div>' +
+
+            '<div class="tp-ch-an-block">' +
+              '<h4>' + esc(chip.short) + ' 專屬製造與封裝路徑</h4>' +
+              '<ol class="tp-ch-an-steps">' + fabStepsHtml + '</ol>' +
+            '</div>' +
+
+            '<div class="tp-ch-an-cross">' +
+              '<span class="tp-ch-an-cross-lbl">關聯供應鏈與技術術語</span>' +
+              '<div class="tp-ch-links-row">' + buildCrossPills(chip.tickers, chip.glossary) + '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    // 4. 渲染 6 階段 AI 晶片完整製造流程
+    function renderFlow() {
+      if (!flowStepsEl || !flowDetailEl || !FLOW.length) return;
+
+      flowStepsEl.innerHTML = FLOW.map(function (st, idx) {
+        var active = idx === activeFlowIdx;
+        return (
+          '<button type="button" role="tab" aria-selected="' + (active ? "true" : "false") + '" class="tp-ch-flow-btn' + (active ? ' is-active' : '') + '" data-flow-idx="' + idx + '">' +
+            '<span class="tp-ch-flow-num">' + esc(st.step) + '</span>' +
+            '<strong class="tp-ch-flow-phase">' + esc(st.phase) + '</strong>' +
+            '<small class="tp-ch-flow-dur">' + esc(st.duration) + '</small>' +
+          '</button>'
+        );
+      }).join("");
+
+      var cur = FLOW[activeFlowIdx] || FLOW[0];
+      flowDetailEl.innerHTML =
+        '<div class="tp-ch-fd-top">' +
+          '<div>' +
+            '<span class="tp-ch-fd-step">STAGE ' + esc(cur.step) + ' · ' + esc(cur.phase) + '</span>' +
+            '<h3>' + esc(cur.title) + '</h3>' +
+          '</div>' +
+          '<div class="tp-ch-fd-badges">' +
+            '<span class="tp-ch-fd-time">典型週期：' + esc(cur.duration) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<p class="tp-ch-fd-sum">' + esc(cur.summary) + '</p>' +
+        '<p class="tp-ch-fd-det">' + esc(cur.detail) + '</p>' +
+        '<div class="tp-ch-fd-bottle">' +
+          '<span>核心產能與技術瓶頸</span>' +
+          '<strong>' + esc(cur.bottleneck) + '</strong>' +
+        '</div>' +
+        '<div class="tp-ch-fd-foot">' +
+          '<div class="tp-ch-links-row">' + buildCrossPills(cur.tickers, cur.glossary) + '</div>' +
+          '<div class="tp-ch-fd-nav">' +
+            '<button type="button" class="tp-ch-fd-navbtn" data-flow-nav="-1"' + (activeFlowIdx <= 0 ? ' disabled' : '') + '>← 上一階段</button>' +
+            '<button type="button" class="tp-ch-fd-navbtn" data-flow-nav="1"' + (activeFlowIdx >= FLOW.length - 1 ? ' disabled' : '') + '>下一階段 →</button>' +
+          '</div>' +
+        '</div>';
+    }
+
+    // 5. 渲染晶圓代工製程路線圖
     function renderRoadmap() {
       var list = currentFoundry === "all"
         ? FOUNDRIES
@@ -327,7 +590,7 @@
       }).join("");
     }
 
-    // 4. 自動掛載站內晶片與製程最新相關報導
+    // 6. 自動掛載站內晶片與製程最新相關報導
     function renderRelatedPosts() {
       var kws = ["台積電", "2奈米", "2nm", "3奈米", "blackwell", "rubin", "hbm", "cowos", "晶片", "nvidia", "amd", "tpu", "intel", "18a", "euv", "asic"];
       var matched = [];
@@ -355,7 +618,7 @@
       }).join("");
     }
 
-    // 熱門組合一鍵切換
+    // 事件綁定
     presetBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
         var ids = (btn.getAttribute("data-preset") || "").split(",").filter(Boolean);
@@ -370,7 +633,45 @@
       });
     });
 
-    // 晶圓廠篩選切換
+    pkGridEl.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-inspect-chip]");
+      if (!btn) return;
+      var id = btn.getAttribute("data-inspect-chip");
+      if (chipMap[id]) {
+        activeAnatomyId = id;
+        renderAnatomy();
+        if (anSecEl) anSecEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+
+    anTabsEl.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-an-id]");
+      if (!btn) return;
+      activeAnatomyId = btn.getAttribute("data-an-id");
+      renderAnatomy();
+    });
+
+    flowStepsEl.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-flow-idx]");
+      if (!btn) return;
+      var idx = parseInt(btn.getAttribute("data-flow-idx"), 10);
+      if (isFinite(idx)) {
+        activeFlowIdx = idx;
+        renderFlow();
+      }
+    });
+
+    flowDetailEl.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-flow-nav]");
+      if (!btn) return;
+      var delta = parseInt(btn.getAttribute("data-flow-nav"), 10);
+      var next = activeFlowIdx + delta;
+      if (next >= 0 && next < FLOW.length) {
+        activeFlowIdx = next;
+        renderFlow();
+      }
+    });
+
     foundryBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
         currentFoundry = btn.getAttribute("data-foundry") || "all";
@@ -381,6 +682,8 @@
 
     initSelectors();
     renderPk();
+    renderAnatomy();
+    renderFlow();
     renderRoadmap();
     renderRelatedPosts();
   })();

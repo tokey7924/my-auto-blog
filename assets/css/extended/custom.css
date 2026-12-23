@@ -12289,3 +12289,429 @@ header.header .header-nav #menu a {
 :is([data-theme="dark"], .dark) .tp-gl-pop-cat.is-hw     { color: #6ee7b7; background: rgba(16, 185, 129, 0.2); }
 :is([data-theme="dark"], .dark) .tp-gl-pop-cat.is-ai     { color: #c4b5fd; background: rgba(139, 92, 246, 0.22); }
 :is([data-theme="dark"], .dark) .tp-gl-pop-cat.is-crypto { color: #f9a8d4; background: rgba(236, 72, 153, 0.2); }
+
+/* ===== 供應鏈圖譜：泳道／資金熱力圖雙視角升級樣式 ===== */
+.tp-sc-view-switch {
+  display: inline-flex;
+  padding: 3px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  gap: 2px;
+}
+
+.tp-sc-vbtn {
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748b;
+  background: transparent;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tp-sc-vbtn.is-active {
+  color: #ffffff;
+  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.35);
+}
+
+.tp-sc-map[hidden],
+.tp-sc-heatmap[hidden],
+.tp-sc-legend-left[hidden] {
+  display: none !important;
+}
+
+/* 熱力圖色階圖例 */
+.tp-hm-scale {
+  gap: 6px !important;
+}
+
+.tp-hm-scale-lbl {
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748b;
+  margin-right: 2px;
+}
+
+.tp-hm-swatch {
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 800;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 六大層級當日強弱排行 */
+.tp-hm-rank-wrap {
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.tp-hm-rank-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-bottom: 10px;
+}
+
+.tp-hm-rank-head strong {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.tp-hm-rank-head span {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.tp-hm-rank-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tp-hm-rank-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 11px;
+  text-align: left;
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, transform 0.14s ease;
+}
+
+.tp-hm-rank-card:hover {
+  border-color: #0284c7;
+  transform: translateY(-1px);
+}
+
+.tp-hm-rank-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.tp-hm-rank-no {
+  font-size: 11px;
+  font-weight: 900;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-hm-rank-avg {
+  font-size: 13.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #64748b;
+}
+
+.tp-hm-rank-name {
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--primary);
+}
+
+.tp-hm-rank-meta {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-hm-rank-meta em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 六層色塊熱力圖分組 */
+.tp-hm-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.tp-hm-group {
+  padding: 13px 15px 15px 15px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-left: 3px solid #0284c7;
+  border-radius: 12px;
+}
+
+.tp-hm-group.is-equip   { border-left-color: #6366f1; }
+.tp-hm-group.is-design  { border-left-color: #0284c7; }
+.tp-hm-group.is-foundry { border-left-color: #10b981; }
+.tp-hm-group.is-pkgtest { border-left-color: #f59e0b; }
+.tp-hm-group.is-server  { border-left-color: #ec4899; }
+.tp-hm-group.is-cloud   { border-left-color: #8b5cf6; }
+
+.tp-hm-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.tp-hm-group-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.tp-hm-group-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tp-hm-group-avg {
+  font-size: 12.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #64748b;
+}
+
+.tp-hm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
+  gap: 8px;
+}
+
+/* 熱力圖單一企業色塊 */
+.tp-hm-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 92px;
+  padding: 10px 11px;
+  text-align: left;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+}
+
+.tp-hm-tile:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.tp-hm-tile.is-selected {
+  box-shadow: 0 0 0 2px var(--theme), 0 0 0 4px #0284c7;
+}
+
+.tp-hm-tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.tp-hm-tile-name {
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tp-hm-rel {
+  flex: 0 0 auto;
+  padding: 1px 6px;
+  font-size: 10px;
+  font-weight: 800;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #ffffff;
+}
+
+.tp-hm-rel.is-sel {
+  background: #0284c7;
+}
+
+.tp-hm-tile-pct {
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-hm-tile-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.92;
+}
+
+.tp-hm-tile-foot strong {
+  font-weight: 800;
+}
+
+/* 強弱均幅語意色（連動全站紅漲綠跌） */
+.tp-sc-wrap[data-scheme="tw"] .tp-hm-rank-avg.is-up,
+.tp-sc-wrap[data-scheme="tw"] .tp-hm-group-avg.is-up,
+.tp-sc-wrap[data-scheme="intl"] .tp-hm-rank-avg.is-down,
+.tp-sc-wrap[data-scheme="intl"] .tp-hm-group-avg.is-down {
+  color: #dc2626;
+}
+
+.tp-sc-wrap[data-scheme="tw"] .tp-hm-rank-avg.is-down,
+.tp-sc-wrap[data-scheme="tw"] .tp-hm-group-avg.is-down,
+.tp-sc-wrap[data-scheme="intl"] .tp-hm-rank-avg.is-up,
+.tp-sc-wrap[data-scheme="intl"] .tp-hm-group-avg.is-up {
+  color: #059669;
+}
+
+/* ===== 五階熱力圖色塊配色（紅漲綠跌 tw / 綠漲紅跌 intl 自動翻轉） ===== */
+.tp-hm-tile.is-heat-na,
+.tp-hm-tile.is-heat-flat,
+.tp-hm-swatch.is-heat-flat {
+  background: rgba(148, 163, 184, 0.16);
+  border-color: var(--border);
+  color: var(--primary);
+}
+
+/* 強漲(tw) / 強跌(intl) -> 深紅白字 */
+.tp-sc-wrap[data-scheme="tw"] .is-heat-up3,
+.tp-sc-wrap[data-scheme="intl"] .is-heat-dn3 {
+  background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+  border-color: #ef4444;
+  color: #ffffff;
+}
+
+/* 中漲(tw) / 中跌(intl) -> 亮紅白字 */
+.tp-sc-wrap[data-scheme="tw"] .is-heat-up2,
+.tp-sc-wrap[data-scheme="intl"] .is-heat-dn2 {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  border-color: #f87171;
+  color: #ffffff;
+}
+
+/* 微漲(tw) / 微跌(intl) -> 柔紅高對比 */
+.tp-sc-wrap[data-scheme="tw"] .is-heat-up1,
+.tp-sc-wrap[data-scheme="intl"] .is-heat-dn1 {
+  background: rgba(220, 38, 38, 0.16);
+  border-color: rgba(220, 38, 38, 0.38);
+  color: #991b1b;
+}
+
+/* 強跌(tw) / 強漲(intl) -> 深綠白字 */
+.tp-sc-wrap[data-scheme="tw"] .is-heat-dn3,
+.tp-sc-wrap[data-scheme="intl"] .is-heat-up3 {
+  background: linear-gradient(135deg, #047857 0%, #065f46 100%);
+  border-color: #10b981;
+  color: #ffffff;
+}
+
+/* 中跌(tw) / 中漲(intl) -> 亮綠白字 */
+.tp-sc-wrap[data-scheme="tw"] .is-heat-dn2,
+.tp-sc-wrap[data-scheme="intl"] .is-heat-up2 {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  border-color: #34d399;
+  color: #ffffff;
+}
+
+/* 微跌(tw) / 微漲(intl) -> 柔綠高對比 */
+.tp-sc-wrap[data-scheme="tw"] .is-heat-dn1,
+.tp-sc-wrap[data-scheme="intl"] .is-heat-up1 {
+  background: rgba(5, 150, 105, 0.16);
+  border-color: rgba(5, 150, 105, 0.38);
+  color: #065f46;
+}
+
+/* 淺色模式微層次 */
+:root:not([data-theme="dark"]):not(.dark) .tp-hm-rank-card {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+/* 深色模式高對比調校 */
+:is([data-theme="dark"], .dark) .tp-sc-vbtn:not(.is-active),
+:is([data-theme="dark"], .dark) .tp-hm-scale-lbl,
+:is([data-theme="dark"], .dark) .tp-hm-rank-head span,
+:is([data-theme="dark"], .dark) .tp-hm-rank-no,
+:is([data-theme="dark"], .dark) .tp-hm-rank-meta {
+  color: #cbd5e1;
+}
+
+:is([data-theme="dark"], .dark) .tp-hm-tile.is-selected {
+  box-shadow: 0 0 0 2px var(--theme), 0 0 0 4px #38bdf8;
+}
+
+:is([data-theme="dark"], .dark) .tp-hm-rank-card:hover {
+  border-color: #38bdf8;
+}
+
+:is([data-theme="dark"], .dark) .tp-sc-wrap[data-scheme="tw"] .tp-hm-rank-avg.is-up,
+:is([data-theme="dark"], .dark) .tp-sc-wrap[data-scheme="tw"] .tp-hm-group-avg.is-up,
+:is([data-theme="dark"], .dark) .tp-sc-wrap[data-scheme="intl"] .tp-hm-rank-avg.is-down,
+:is([data-theme="dark"], .dark) .tp-sc-wrap[data-scheme="intl"] .tp-hm-group-avg.is-down {
+  color: #f87171;
+}
+
+:is([data-theme="dark"], .dark) .tp-sc-wrap[data-scheme="tw"] .tp-hm-rank-avg.is-down,
+:is([data-theme="dark"], .dark) .tp-sc-wrap[data-scheme="tw"] .tp-hm-group-avg.is-down,
+:is([data-theme="dark"], .dark) .tp-sc-wrap[data-scheme="intl"] .tp-hm-rank-avg.is-up,
+:is([data-theme="dark"], .dark) .tp-sc-wrap[data-scheme="intl"] .tp-hm-group-avg.is-up {
+  color: #34d399;
+}
+
+:is([data-theme="dark"], .dark) .tp-sc-wrap[data-scheme="tw"] .is-heat-up1,
+:is([data-theme="dark"], .dark) .tp-sc-wrap[data-scheme="intl"] .is-heat-dn1 {
+  background: rgba(239, 68, 68, 0.28);
+  border-color: rgba(248, 113, 113, 0.5);
+  color: #fee2e2;
+}
+
+:is([data-theme="dark"], .dark) .tp-sc-wrap[data-scheme="tw"] .is-heat-dn1,
+:is([data-theme="dark"], .dark) .tp-sc-wrap[data-scheme="intl"] .is-heat-up1 {
+  background: rgba(16, 185, 129, 0.28);
+  border-color: rgba(52, 211, 153, 0.5);
+  color: #d1fae5;
+}
+
+@media (max-width: 1024px) {
+  .tp-hm-rank-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .tp-hm-rank-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tp-hm-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

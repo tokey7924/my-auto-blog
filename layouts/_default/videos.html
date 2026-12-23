@@ -67,7 +67,7 @@
   </section>
 
   <p class="tp-yt-disclaimer">
-    影音內容均透過 YouTube 官方公開介面與無追蹤嵌入播放器（youtube-nocookie.com）串流呈現，著作權歸各原創頻道所有；邊緣節點定時快取刷新以兼顧載入速度。
+    影音內容均透過 YouTube 官方公開介面與官方嵌入播放器串流呈現，著作權歸各原創頻道所有；邊緣節點定時快取刷新以兼顧載入速度。
   </p>
 </div>
 
@@ -300,32 +300,70 @@
     } catch (e) {}
 
     var loading = false;
-    function fetchFeed() {
+    var btnTimer = null;
+
+    function setBtnTempLabel(text) {
+      if (!refreshBtn) return;
+      clearTimeout(btnTimer);
+      refreshBtn.textContent = text;
+      btnTimer = setTimeout(function () {
+        refreshBtn.textContent = "↻ 更新影音";
+      }, 1800);
+    }
+
+    function fetchFeed(isManual) {
       if (loading) return;
       loading = true;
-      if (refreshBtn) refreshBtn.disabled = true;
+      if (refreshBtn) {
+        refreshBtn.disabled = true;
+        if (isManual) refreshBtn.textContent = "同步中…";
+      }
 
-      fetch("/api/yt-feed")
+      var endpoint = isManual
+        ? "/api/yt-feed?force=1&_t=" + Date.now()
+        : "/api/yt-feed";
+
+      fetch(endpoint, { cache: "no-store" })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (data) {
           if (data && data.ok) {
             renderAll(data);
             try { localStorage.setItem("tp_yt_feed_v1", JSON.stringify(data)); } catch (e) {}
+
+            if (isManual) {
+              if (data.fromCache && data.cooldownSec) {
+                if (updatedEl) {
+                  updatedEl.textContent = "剛剛已同步（" + data.cooldownSec + " 秒後可再次強制更新）";
+                }
+                setBtnTempLabel("已是最新");
+              } else {
+                setBtnTempLabel("✓ 已更新");
+              }
+            }
           } else if (updatedEl) {
             updatedEl.textContent = "影音串流暫時無法取得，可直接使用上方直播雷達捷徑";
+            if (isManual) setBtnTempLabel("↻ 重試");
           }
         })
         .catch(function () {
           if (updatedEl) updatedEl.textContent = "連線逾時，請稍後重試";
+          if (isManual) setBtnTempLabel("↻ 重試");
         })
         .finally(function () {
           loading = false;
-          if (refreshBtn) refreshBtn.disabled = false;
+          if (refreshBtn) {
+            refreshBtn.disabled = false;
+            if (!isManual) refreshBtn.textContent = "↻ 更新影音";
+          }
         });
     }
 
-    if (refreshBtn) refreshBtn.addEventListener("click", fetchFeed);
-    fetchFeed();
+    if (refreshBtn) {
+      refreshBtn.addEventListener("click", function () {
+        fetchFeed(true);
+      });
+    }
+    fetchFeed(false);
   })();
 </script>
 {{- end -}}

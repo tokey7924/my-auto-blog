@@ -34,9 +34,10 @@
       </div>
 
       <div class="tp-ch-presets" role="group" aria-label="熱門對決組合">
-        <button type="button" class="tp-ch-preset is-active" data-preset="nvda-b300,amd-mi355x,google-tpu-v7">旗艦三強對決</button>
-        <button type="button" class="tp-ch-preset" data-preset="nvda-h200,nvda-b200,nvda-rubin">NVIDIA 三代演進</button>
-        <button type="button" class="tp-ch-preset" data-preset="nvda-b300,google-tpu-v7,aws-trainium3">GPU vs 雲端 ASIC</button>
+        <button type="button" class="tp-ch-preset is-active" data-preset="nvda-b300,amd-mi450x,nvda-rubin">HBM4 旗艦對決</button>
+        <button type="button" class="tp-ch-preset" data-preset="google-tpu-v7,msft-maia200,aws-trainium3">雲端三巨頭 ASIC</button>
+        <button type="button" class="tp-ch-preset" data-preset="nvda-h200,nvda-b200,nvda-b300">NVIDIA 三代演進</button>
+        <button type="button" class="tp-ch-preset" data-preset="apple-m5-ultra,cerebras-wse3t,intel-gaudi3">異質架構大亂鬥</button>
       </div>
     </div>
 
@@ -194,7 +195,7 @@
     var chipMap = {};
     CHIPS.forEach(function (c) { chipMap[c.id] = c; });
 
-    var selectedIds = ["nvda-b300", "amd-mi355x", "google-tpu-v7"];
+    var selectedIds = ["nvda-b300", "amd-mi450x", "nvda-rubin"];
     var activeAnatomyId = CHIPS[0] ? CHIPS[0].id : "";
     var activeFlowIdx = 0;
     var currentFoundry = "all";
@@ -211,80 +212,105 @@
       metaEl.textContent = "收錄 " + CHIPS.length + " 款 AI 晶片解剖・" + FLOW.length + " 階段製造流程・" + FOUNDRIES.length + " 大晶圓廠";
     }
 
-    // 繪製 4 種物理封裝拓撲藍圖 SVG
+    // 繪製 6 種物理封裝拓撲藍圖 SVG（含動態型號標註、UltraFusion 統一記憶體與整片晶圓級）
     function buildTopologySvg(chip) {
       var an = chip.anatomy || {};
       var kind = an.diagram || "dual-cowos-l";
+      var pkgTxt = esc(an.pkg_label || "先進封裝中介層");
+      var subTxt = esc(an.substrate_label || "高階 ABF 載板");
       var body = "";
 
-      if (kind === "dual-cowos-l") {
-        // 雙滿光罩裸晶 ＋ 中央 NV-HBI 矽橋 ＋ 左右各 4 顆 HBM ＋ CoWoS-L RDL/LSI ＋ ABF 載板
+      if (kind === "unified-ultrafusion") {
+        // Apple M5 Ultra：雙 SoC 裸晶 ＋ UltraFusion 矽橋 ＋ 上下高容量統一記憶體
+        body =
+          '<rect x="16" y="16" width="428" height="204" rx="12" class="tp-svg-sub"/>' +
+          '<text x="230" y="212" text-anchor="middle" class="tp-svg-cap">' + subTxt + '</text>' +
+          '<rect x="34" y="26" width="392" height="24" rx="5" class="tp-svg-hbm"/>' +
+          '<text x="230" y="42" text-anchor="middle" class="tp-svg-lbl">統一記憶體池 Unified Memory（最高 512 GB · 1.2 TB/s）</text>' +
+          '<rect x="34" y="56" width="392" height="108" rx="9" class="tp-svg-pkg"/>' +
+          '<rect x="46" y="66" width="166" height="88" rx="6" class="tp-svg-die"/>' +
+          '<text x="129" y="102" text-anchor="middle" class="tp-svg-die-t">M5 Max Die A</text>' +
+          '<text x="129" y="119" text-anchor="middle" class="tp-svg-die-s">CPU＋40核 GPU＋NPU</text>' +
+          '<rect x="248" y="66" width="166" height="88" rx="6" class="tp-svg-die"/>' +
+          '<text x="331" y="102" text-anchor="middle" class="tp-svg-die-t">M5 Max Die B</text>' +
+          '<text x="331" y="119" text-anchor="middle" class="tp-svg-die-s">CPU＋40核 GPU＋NPU</text>' +
+          '<rect x="216" y="72" width="28" height="76" rx="4" class="tp-svg-bridge"/>' +
+          '<text x="230" y="114" text-anchor="middle" class="tp-svg-br-t" transform="rotate(-90 230 110)">UltraFusion</text>' +
+          '<rect x="34" y="170" width="392" height="24" rx="5" class="tp-svg-hbm"/>' +
+          '<text x="230" y="186" text-anchor="middle" class="tp-svg-lbl">CPU / GPU / NPU 零拷貝共享記憶體架構</text>';
+      } else if (kind === "wafer-scale") {
+        // Cerebras WSE-3T：整片 12 吋圓形矽晶圓切割出單一 46,225 mm² 巨型正方形引擎
+        var gridCells = "";
+        for (var r = 0; r < 4; r++) {
+          for (var c = 0; c < 6; c++) {
+            var gx = 166 + c * 21.5;
+            var gy = 54 + r * 24;
+            gridCells += '<rect x="' + gx.toFixed(1) + '" y="' + gy.toFixed(1) + '" width="18" height="20" rx="2" class="tp-svg-die"/>';
+          }
+        }
+        body =
+          '<circle cx="230" cy="108" r="92" class="tp-svg-sub"/>' +
+          '<rect x="158" y="42" width="144" height="132" rx="6" class="tp-svg-pkg"/>' +
+          gridCells +
+          '<rect x="172" y="88" width="116" height="36" rx="5" class="tp-svg-bridge"/>' +
+          '<text x="230" y="104" text-anchor="middle" class="tp-svg-br-t">46,225 mm² 整片晶圓</text>' +
+          '<text x="230" y="117" text-anchor="middle" class="tp-svg-br-t">90 萬核 · 44GB SRAM</text>' +
+          '<text x="230" y="216" text-anchor="middle" class="tp-svg-cap-accent">整片 12 吋矽晶圓不切割 · 21 PB/s 片上 2D 網格互連</text>';
+      } else if (kind === "dual-cowos-l") {
         body =
           '<rect x="16" y="18" width="428" height="202" rx="12" class="tp-svg-sub"/>' +
-          '<text x="230" y="212" text-anchor="middle" class="tp-svg-cap">ABF 高層數大型載板（Substrate）</text>' +
+          '<text x="230" y="212" text-anchor="middle" class="tp-svg-cap">' + subTxt + '</text>' +
           '<rect x="34" y="30" width="392" height="164" rx="9" class="tp-svg-pkg"/>' +
-          '<text x="230" y="185" text-anchor="middle" class="tp-svg-cap-accent">CoWoS-L 有機 RDL 中介層 ＋ 埋入式 LSI 局部矽橋</text>' +
-          // 左側 4 顆 HBM
+          '<text x="230" y="185" text-anchor="middle" class="tp-svg-cap-accent">' + pkgTxt + '</text>' +
           '<rect x="46" y="42" width="54" height="28" rx="4" class="tp-svg-hbm"/><text x="73" y="60" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
           '<rect x="46" y="74" width="54" height="28" rx="4" class="tp-svg-hbm"/><text x="73" y="92" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
           '<rect x="46" y="106" width="54" height="28" rx="4" class="tp-svg-hbm"/><text x="73" y="124" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
           '<rect x="46" y="138" width="54" height="28" rx="4" class="tp-svg-hbm"/><text x="73" y="156" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
-          // 右側 4 顆 HBM
           '<rect x="360" y="42" width="54" height="28" rx="4" class="tp-svg-hbm"/><text x="387" y="60" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
           '<rect x="360" y="74" width="54" height="28" rx="4" class="tp-svg-hbm"/><text x="387" y="92" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
           '<rect x="360" y="106" width="54" height="28" rx="4" class="tp-svg-hbm"/><text x="387" y="124" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
           '<rect x="360" y="138" width="54" height="28" rx="4" class="tp-svg-hbm"/><text x="387" y="156" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
-          // 中央雙大裸晶與互連橋
           '<rect x="114" y="42" width="106" height="124" rx="6" class="tp-svg-die"/>' +
-          '<text x="167" y="99" text-anchor="middle" class="tp-svg-die-t">GPU Die A</text>' +
-          '<text x="167" y="116" text-anchor="middle" class="tp-svg-die-s">滿光罩裸晶</text>' +
+          '<text x="167" y="99" text-anchor="middle" class="tp-svg-die-t">Compute Die A</text>' +
+          '<text x="167" y="116" text-anchor="middle" class="tp-svg-die-s">雙裸晶運算核心</text>' +
           '<rect x="240" y="42" width="106" height="124" rx="6" class="tp-svg-die"/>' +
-          '<text x="293" y="99" text-anchor="middle" class="tp-svg-die-t">GPU Die B</text>' +
-          '<text x="293" y="116" text-anchor="middle" class="tp-svg-die-s">滿光罩裸晶</text>' +
+          '<text x="293" y="99" text-anchor="middle" class="tp-svg-die-t">Compute Die B</text>' +
+          '<text x="293" y="116" text-anchor="middle" class="tp-svg-die-s">雙裸晶運算核心</text>' +
           '<rect x="220" y="54" width="20" height="100" rx="3" class="tp-svg-bridge"/>' +
-          '<text x="230" y="108" text-anchor="middle" class="tp-svg-br-t" transform="rotate(-90 230 104)">10 TB/s 矽橋</text>';
+          '<text x="230" y="108" text-anchor="middle" class="tp-svg-br-t" transform="rotate(-90 230 104)">高速裸晶互連</text>';
       } else if (kind === "monolithic-cowos-s") {
-        // 單顆巨型裸晶 ＋ 左右各 3 顆 HBM ＋ 全矽中介層 CoWoS-S
         body =
           '<rect x="16" y="18" width="428" height="202" rx="12" class="tp-svg-sub"/>' +
-          '<text x="230" y="212" text-anchor="middle" class="tp-svg-cap">16 層高階 ABF 載板（Substrate）</text>' +
+          '<text x="230" y="212" text-anchor="middle" class="tp-svg-cap">' + subTxt + '</text>' +
           '<rect x="34" y="30" width="392" height="164" rx="9" class="tp-svg-pkg"/>' +
-          '<text x="230" y="185" text-anchor="middle" class="tp-svg-cap-accent">CoWoS-S 整片全矽中介層（Full Silicon Interposer）</text>' +
-          // 左側 3 顆 HBM
+          '<text x="230" y="185" text-anchor="middle" class="tp-svg-cap-accent">' + pkgTxt + '</text>' +
           '<rect x="48" y="44" width="60" height="36" rx="4" class="tp-svg-hbm"/><text x="78" y="66" text-anchor="middle" class="tp-svg-lbl">HBM3e</text>' +
           '<rect x="48" y="86" width="60" height="36" rx="4" class="tp-svg-hbm"/><text x="78" y="108" text-anchor="middle" class="tp-svg-lbl">HBM3e</text>' +
           '<rect x="48" y="128" width="60" height="36" rx="4" class="tp-svg-hbm"/><text x="78" y="150" text-anchor="middle" class="tp-svg-lbl">HBM3e</text>' +
-          // 右側 3 顆 HBM
           '<rect x="352" y="44" width="60" height="36" rx="4" class="tp-svg-hbm"/><text x="382" y="66" text-anchor="middle" class="tp-svg-lbl">HBM3e</text>' +
           '<rect x="352" y="86" width="60" height="36" rx="4" class="tp-svg-hbm"/><text x="382" y="108" text-anchor="middle" class="tp-svg-lbl">HBM3e</text>' +
           '<rect x="352" y="128" width="60" height="36" rx="4" class="tp-svg-hbm"/><text x="382" y="150" text-anchor="middle" class="tp-svg-lbl">HBM3e</text>' +
-          // 中央單一大裸晶
           '<rect x="124" y="44" width="212" height="120" rx="7" class="tp-svg-die"/>' +
           '<text x="230" y="98" text-anchor="middle" class="tp-svg-die-t">單一大裸晶 Monolithic Die</text>' +
-          '<text x="230" y="118" text-anchor="middle" class="tp-svg-die-s">814 mm² · 800 億電晶體統一運算核心</text>';
+          '<text x="230" y="118" text-anchor="middle" class="tp-svg-die-s">' + esc(an.die_label || "") + '</text>';
       } else if (kind === "chiplet-3d") {
-        // AMD 3D 堆疊小晶片：4 顆 IOD 底層 ＋ 8 顆 XCD 上層 ＋ 左右 8 顆 HBM
         body =
           '<rect x="16" y="18" width="428" height="202" rx="12" class="tp-svg-sub"/>' +
-          '<text x="230" y="212" text-anchor="middle" class="tp-svg-cap">超大面積 ABF 載板 ＋ CoWoS 中介層</text>' +
+          '<text x="230" y="212" text-anchor="middle" class="tp-svg-cap">' + subTxt + '</text>' +
           '<rect x="34" y="30" width="392" height="164" rx="9" class="tp-svg-pkg"/>' +
-          '<text x="230" y="185" text-anchor="middle" class="tp-svg-cap-accent">SoIC 3D 混合鍵合：8 顆 XCD 堆疊於 4 顆 IOD 基礎裸晶之上</text>' +
-          // 左側 4 HBM
+          '<text x="230" y="185" text-anchor="middle" class="tp-svg-cap-accent">' + pkgTxt + '</text>' +
           '<rect x="44" y="42" width="52" height="28" rx="4" class="tp-svg-hbm"/><text x="70" y="60" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
           '<rect x="44" y="74" width="52" height="28" rx="4" class="tp-svg-hbm"/><text x="70" y="92" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
           '<rect x="44" y="106" width="52" height="28" rx="4" class="tp-svg-hbm"/><text x="70" y="124" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
           '<rect x="44" y="138" width="52" height="28" rx="4" class="tp-svg-hbm"/><text x="70" y="156" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
-          // 右側 4 HBM
           '<rect x="364" y="42" width="52" height="28" rx="4" class="tp-svg-hbm"/><text x="390" y="60" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
           '<rect x="364" y="74" width="52" height="28" rx="4" class="tp-svg-hbm"/><text x="390" y="92" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
           '<rect x="364" y="106" width="52" height="28" rx="4" class="tp-svg-hbm"/><text x="390" y="124" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
           '<rect x="364" y="138" width="52" height="28" rx="4" class="tp-svg-hbm"/><text x="390" y="156" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
-          // 4 顆底層 IOD
           '<rect x="108" y="40" width="118" height="60" rx="5" class="tp-svg-iod"/>' +
           '<rect x="234" y="40" width="118" height="60" rx="5" class="tp-svg-iod"/>' +
           '<rect x="108" y="106" width="118" height="60" rx="5" class="tp-svg-iod"/>' +
           '<rect x="234" y="106" width="118" height="60" rx="5" class="tp-svg-iod"/>' +
-          // 8 顆上層 XCD 小晶片
           '<rect x="115" y="47" width="49" height="46" rx="4" class="tp-svg-die"/><text x="139" y="74" text-anchor="middle" class="tp-svg-mini">XCD</text>' +
           '<rect x="170" y="47" width="49" height="46" rx="4" class="tp-svg-die"/><text x="194" y="74" text-anchor="middle" class="tp-svg-mini">XCD</text>' +
           '<rect x="241" y="47" width="49" height="46" rx="4" class="tp-svg-die"/><text x="265" y="74" text-anchor="middle" class="tp-svg-mini">XCD</text>' +
@@ -294,31 +320,27 @@
           '<rect x="241" y="113" width="49" height="46" rx="4" class="tp-svg-die"/><text x="265" y="140" text-anchor="middle" class="tp-svg-mini">XCD</text>' +
           '<rect x="296" y="113" width="49" height="46" rx="4" class="tp-svg-die"/><text x="320" y="140" text-anchor="middle" class="tp-svg-mini">XCD</text>';
       } else {
-        // 雲端自研 ASIC：脈動陣列核心 ＋ 高速 SerDes/光互連 ＋ HBM 群組
         body =
           '<rect x="16" y="18" width="428" height="202" rx="12" class="tp-svg-sub"/>' +
-          '<text x="230" y="212" text-anchor="middle" class="tp-svg-cap">客製低損耗 ABF 載板 ＋ CoWoS 先進封裝</text>' +
+          '<text x="230" y="212" text-anchor="middle" class="tp-svg-cap">' + subTxt + '</text>' +
           '<rect x="34" y="30" width="392" height="164" rx="9" class="tp-svg-pkg"/>' +
-          '<text x="230" y="185" text-anchor="middle" class="tp-svg-cap-accent">雲端專屬 AI ASIC：去蕪存菁脈動陣列 ＋ 內建高速 SerDes 互連</text>' +
-          // 左側 HBM
-          '<rect x="46" y="44" width="58" height="36" rx="4" class="tp-svg-hbm"/><text x="75" y="66" text-anchor="middle" class="tp-svg-lbl">HBM3e</text>' +
-          '<rect x="46" y="86" width="58" height="36" rx="4" class="tp-svg-hbm"/><text x="75" y="108" text-anchor="middle" class="tp-svg-lbl">HBM3e</text>' +
-          '<rect x="46" y="128" width="58" height="36" rx="4" class="tp-svg-hbm"/><text x="75" y="150" text-anchor="middle" class="tp-svg-lbl">HBM3e</text>' +
-          // 右側 HBM
-          '<rect x="356" y="44" width="58" height="36" rx="4" class="tp-svg-hbm"/><text x="385" y="66" text-anchor="middle" class="tp-svg-lbl">HBM3e</text>' +
-          '<rect x="356" y="86" width="58" height="36" rx="4" class="tp-svg-hbm"/><text x="385" y="108" text-anchor="middle" class="tp-svg-lbl">HBM3e</text>' +
-          '<rect x="356" y="128" width="58" height="36" rx="4" class="tp-svg-hbm"/><text x="385" y="150" text-anchor="middle" class="tp-svg-lbl">HBM3e</text>' +
-          // 中央 ASIC 核心＋上下高速互連
+          '<text x="230" y="185" text-anchor="middle" class="tp-svg-cap-accent">' + pkgTxt + '</text>' +
+          '<rect x="46" y="44" width="58" height="36" rx="4" class="tp-svg-hbm"/><text x="75" y="66" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
+          '<rect x="46" y="86" width="58" height="36" rx="4" class="tp-svg-hbm"/><text x="75" y="108" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
+          '<rect x="46" y="128" width="58" height="36" rx="4" class="tp-svg-hbm"/><text x="75" y="150" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
+          '<rect x="356" y="44" width="58" height="36" rx="4" class="tp-svg-hbm"/><text x="385" y="66" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
+          '<rect x="356" y="86" width="58" height="36" rx="4" class="tp-svg-hbm"/><text x="385" y="108" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
+          '<rect x="356" y="128" width="58" height="36" rx="4" class="tp-svg-hbm"/><text x="385" y="150" text-anchor="middle" class="tp-svg-lbl">HBM</text>' +
           '<rect x="118" y="42" width="224" height="22" rx="4" class="tp-svg-bridge"/>' +
-          '<text x="230" y="57" text-anchor="middle" class="tp-svg-br-t">高速 SerDes / 叢集互連引擎（ICI / NeuronLink）</text>' +
+          '<text x="230" y="57" text-anchor="middle" class="tp-svg-br-t">' + esc(an.bridge_label || "高速 SerDes 叢集互連引擎") + '</text>' +
           '<rect x="118" y="70" width="108" height="70" rx="6" class="tp-svg-die"/>' +
-          '<text x="172" y="102" text-anchor="middle" class="tp-svg-die-t">脈動陣列 A</text>' +
-          '<text x="172" y="119" text-anchor="middle" class="tp-svg-die-s">矩陣乘法核心</text>' +
+          '<text x="172" y="102" text-anchor="middle" class="tp-svg-die-t">專用陣列 A</text>' +
+          '<text x="172" y="119" text-anchor="middle" class="tp-svg-die-s">張量矩陣核心</text>' +
           '<rect x="234" y="70" width="108" height="70" rx="6" class="tp-svg-die"/>' +
-          '<text x="288" y="102" text-anchor="middle" class="tp-svg-die-t">脈動陣列 B</text>' +
-          '<text x="288" y="119" text-anchor="middle" class="tp-svg-die-s">矩陣乘法核心</text>' +
+          '<text x="288" y="102" text-anchor="middle" class="tp-svg-die-t">專用陣列 B</text>' +
+          '<text x="288" y="119" text-anchor="middle" class="tp-svg-die-s">張量矩陣核心</text>' +
           '<rect x="118" y="146" width="224" height="20" rx="4" class="tp-svg-iod"/>' +
-          '<text x="230" y="160" text-anchor="middle" class="tp-svg-lbl">大容量片上高速 SRAM（VMEM）＋ 稀疏加速器</text>';
+          '<text x="230" y="160" text-anchor="middle" class="tp-svg-lbl">大容量片上高速 SRAM ＋ 客製資料流控制器</text>';
       }
 
       return '<svg class="tp-ch-topo-svg" viewBox="0 0 460 228" role="img" aria-label="' + esc(chip.short) + ' 封裝結構示意圖">' + body + '</svg>';

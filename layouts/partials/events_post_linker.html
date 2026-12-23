@@ -17,7 +17,6 @@
 
     if (!SITE_POSTS.length) return;
 
-    // 高頻科技事件與重點公司關聯詞庫（同時涵蓋財報、法說會、科技大會與總經）
     var ENTITY_GROUPS = [
       ["台積電", "tsmc", "2330", "法說", "cowos", "2奈米"],
       ["nvidia", "nvda", "輝達", "gtc", "黃仁勳", "blackwell", "rubin"],
@@ -57,6 +56,10 @@
         .replace(/"/g, "&quot;");
     }
 
+    function normUrl(u) {
+      return String(u || "").replace(/^https?:\/\/[^/]+/i, "").replace(/\/+$/, "");
+    }
+
     function parseDateMs(str) {
       var m = String(str || "").match(/(20\d{2})[-\/.](\d{1,2})[-\/.](\d{1,2})/);
       if (!m) return null;
@@ -68,7 +71,6 @@
       var kws = [];
       var seen = {};
 
-      // 1. 先比對高精準度專有名詞群組
       ENTITY_GROUPS.forEach(function (group) {
         var hit = false;
         for (var i = 0; i < group.length; i++) {
@@ -87,7 +89,6 @@
         }
       });
 
-      // 2. 若未命中預設詞庫，從事件標題抽取 3 字以上英文或代號做保底比對
       if (!kws.length) {
         var words = lower.match(/[a-z0-9]{3,}/g) || [];
         var stop = { "2025": 1, "2026": 1, "2027": 1, "event": 1, "utc": 1, "taipei": 1 };
@@ -102,7 +103,7 @@
       return kws;
     }
 
-    function findRelatedPostsForCard(card) {
+    function findRelatedPostsForCard(card, existingUrls) {
       var headEl = card.querySelector("h2, h3, h4, [class*='title'], [class*='name']");
       var titleText = headEl ? headEl.textContent : "";
       var fullText = (titleText + " " + (card.textContent || "")).slice(0, 320);
@@ -114,6 +115,8 @@
 
       for (var i = 0; i < SITE_POSTS.length; i++) {
         var p = SITE_POSTS[i];
+        if (existingUrls[normUrl(p.url)]) continue;
+
         var hay = (String(p.title || "") + " " + (Array.isArray(p.tags) ? p.tags.join(" ") : "")).toLowerCase();
         var hitCount = 0;
         for (var j = 0; j < kws.length; j++) {
@@ -125,7 +128,6 @@
         var pDateMs = parseDateMs(p.date);
         if (evDateMs && pDateMs) {
           var diffDays = (pDateMs - evDateMs) / 86400000;
-          // 事件前 14 天預告至後 30 天法說／財報解讀給予高權重
           if (diffDays >= -14 && diffDays <= 30) {
             score += 14;
           } else if (Math.abs(diffDays) <= 60) {
@@ -148,7 +150,6 @@
       if (!root) return [];
       var cards = root.querySelectorAll(".tp-ev-card, .tp-event-card, article");
       return Array.prototype.slice.call(cards).filter(function (el) {
-        // 排除 KPI 小卡、非事件容器與過短元件
         if (el.classList.contains("tp-ev-kpi") || el.closest(".tp-ev-kpis")) return false;
         return (el.textContent || "").trim().length >= 16;
       });
@@ -167,7 +168,16 @@
           if (card.getAttribute("data-tp-ev-linked") === "1") return;
           card.setAttribute("data-tp-ev-linked", "1");
 
-          var posts = findRelatedPostsForCard(card);
+          // 檢查卡片內已有的站內文章連結，避免與原版內建報導重複
+          var existingPostLinks = card.querySelectorAll('a[href*="/posts/"]');
+          if (existingPostLinks.length >= 2) return;
+
+          var existingUrls = {};
+          existingPostLinks.forEach(function (a) {
+            existingUrls[normUrl(a.getAttribute("href"))] = true;
+          });
+
+          var posts = findRelatedPostsForCard(card, existingUrls);
           if (!posts.length) return;
 
           var box = document.createElement("div");
@@ -180,7 +190,7 @@
             '<div class="tp-ev-rel-list">' +
               posts.map(function (p) {
                 return (
-                  '<a class="tp-ev-rel-link" href="' + esc(p.url) + '">' +
+                  '<a class="tp-ev-rel-link" href="' + esc(p.url) + '" title="' + esc(p.title) + '">' +
                     '<span class="tp-ev-rel-date">' + esc(p.date) + '</span>' +
                     '<span class="tp-ev-rel-title">' + esc(p.title) + '</span>' +
                   '</a>'
@@ -195,7 +205,6 @@
       }
     }
 
-    // 初次載入執行並監聽篩選切換（如切換全部／財報／法說會／已過期事件）
     attachAllCards();
     setTimeout(attachAllCards, 250);
 

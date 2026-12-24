@@ -1,0 +1,431 @@
+{{- define "main" -}}
+{{- $hsData := site.Data.semi_history | default (dict) -}}
+
+<div class="tp-hs-wrap" id="tp-hs">
+  <header class="tp-hs-hero">
+    <div class="tp-hs-hero-text">
+      <span class="tp-hs-eyebrow">SEMICONDUCTOR CHRONICLE · 1947 – 2026+</span>
+      <h1 class="tp-hs-title">IC 半導體百年演進史：從電晶體起源到 AI 工廠時代</h1>
+      <p class="tp-hs-desc">
+        一趟橫跨近八十年的矽晶片文明之旅：從 1947 年貝爾實驗室第一顆點接觸電晶體、矽谷誕生與台灣純晶圓代工革命，一路追蹤至 2026 年 2nm GAA、High-NA EUV、背面供電、HBM4 與 CPO 矽光子最新前緣。
+      </p>
+    </div>
+
+    <div class="tp-hs-hero-stats" aria-label="半導體演進關鍵跨度">
+      <div><span>歷史跨度</span><strong>79 年+</strong></div>
+      <div><span>電晶體成長</span><strong>1.4 億倍</strong></div>
+      <div><span>製程微縮</span><strong>10µm → 2nm</strong></div>
+    </div>
+  </header>
+
+  {{- /* 模組一：摩爾定律奇蹟——純 SVG 對數尺度互動演進曲線 */ -}}
+  <section class="tp-hs-section" aria-label="摩爾定律電晶體數量演進曲線">
+    <div class="tp-hs-sec-head">
+      <div>
+        <h2 class="tp-hs-sec-title">01｜摩爾定律奇蹟：單晶片電晶體數 1 → 3,300 億躍升曲線</h2>
+        <p class="tp-hs-sec-sub">縱軸採對數刻度（每往上一格放大 100 倍），滑鼠移過或點擊任一節點，查看當代指標晶片與歷史意義。</p>
+      </div>
+    </div>
+
+    <div class="tp-hs-card tp-hs-curve-card">
+      <div class="tp-hs-curve-inspector" id="tp-hs-curve-inspector" aria-live="polite"></div>
+      <div class="tp-hs-svg-wrap" id="tp-hs-curve-svg"></div>
+    </div>
+  </section>
+
+  {{- /* 模組二：電晶體微縮核心——四代立體結構圖解（Planar → FinFET → GAA → BSPDN/CFET） */ -}}
+  <section class="tp-hs-section" aria-label="電晶體結構四代演進圖解">
+    <div class="tp-hs-sec-head">
+      <div>
+        <h2 class="tp-hs-sec-title">02｜微縮的秘密武器：電晶體架構四代革命</h2>
+        <p class="tp-hs-sec-sub">為什麼 28 奈米之後不能只靠「縮小」，而必須把平面變成 3D 魚鰭、奈米片甚至把電線搬到晶圓背面？一張圖秒懂。</p>
+      </div>
+    </div>
+
+    <div class="tp-hs-arch-grid" id="tp-hs-arch-grid"></div>
+  </section>
+
+  {{- /* 模組三：六大時代篩選 ＋ 16 大歷史里程碑編年故事 */ -}}
+  <section class="tp-hs-section" id="timeline" aria-label="IC 半導體歷史演進時間軸">
+    <div class="tp-hs-sec-head">
+      <div>
+        <h2 class="tp-hs-sec-title">03｜六大時代編年史：改變世界的 16 個關鍵轉折點</h2>
+        <p class="tp-hs-sec-sub">點選下方時代分頁聚焦閱讀，卡片底部皆可直接串聯本站術語百科與 40 家供應鏈即時圖譜。</p>
+      </div>
+      <span class="tp-hs-count-pill" id="tp-hs-count-pill">共 16 個關鍵里程碑</span>
+    </div>
+
+    <div class="tp-hs-era-bar" id="tp-hs-era-bar" role="tablist" aria-label="依時代篩選半導體歷史"></div>
+    <div class="tp-hs-timeline" id="tp-hs-timeline"></div>
+  </section>
+
+  {{- /* 模組四：台灣如何成為全球半導體心臟——關鍵脈絡速覽 ＋ 站內延伸閱讀導引 */ -}}
+  <section class="tp-hs-section" aria-label="台灣半導體關鍵地位與延伸探索">
+    <div class="tp-hs-tw-banner">
+      <div class="tp-hs-tw-head">
+        <span class="tp-hs-tw-eye">TAIWAN SILICON SHIELD · 1974 – 2026</span>
+        <h2>台灣如何用 50 年改寫全球半導體版圖？</h2>
+        <p>從 1974 年豆漿店決定引進 RCA CMOS 技術、1987 年張忠謀發明「純晶圓代工」改寫全球商業規則、2002 年林本堅浸潤式微影突破光學極限，到今天獨步全球的 2nm GAA、CoWoS 先進封裝與完整 AI 伺服器液冷供應鏈——台灣已成為全球 AI 算力不可替代的製造心臟。</p>
+      </div>
+
+      <div class="tp-hs-next-grid">
+        <a class="tp-hs-next-card" href="/chips/">
+          <span class="tp-hs-next-kicker">接續閱讀 01</span>
+          <strong>15 款最新 AI 晶片解剖與製程 ↗</strong>
+          <small>從 B300、Vera Rubin 到 MI450X，看懂今日 2nm 與先進封裝實戰規格</small>
+        </a>
+        <a class="tp-hs-next-card" href="/supply-chain/">
+          <span class="tp-hs-next-kicker">接續閱讀 02</span>
+          <strong>40 家台美韓 AI 供應鏈圖譜 ↗</strong>
+          <small>從上游 ASML 設備到台灣封測、液冷與北美四大雲端巨頭即時行情</small>
+        </a>
+        <a class="tp-hs-next-card" href="/glossary/">
+          <span class="tp-hs-next-kicker">接續閱讀 03</span>
+          <strong>46 個科技與半導體術語百科 ↗</strong>
+          <small>白話查詢 CoWoS、HBM4、High-NA EUV、GAA、BSPDN 與 CPO</small>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <p class="tp-hs-disclaimer">
+    本專頁依據半導體工業公開史料、IEEE 里程碑紀錄與各大晶圓廠／晶片商公開技術藍圖彙整編寫，並隨最新製程世代持續更新演進。
+  </p>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById("tp-hs");
+    if (!root) return;
+
+    var rawData = {{ $hsData | jsonify | safeJS }};
+    var DATA = typeof rawData === "string" ? JSON.parse(rawData) : (rawData || {});
+    var ERAS = Array.isArray(DATA.eras) ? DATA.eras : [];
+    var CURVE = Array.isArray(DATA.scalingCurve) ? DATA.scalingCurve : [];
+    var ARCHS = Array.isArray(DATA.architectures) ? DATA.architectures : [];
+    var MILESTONES = Array.isArray(DATA.milestones) ? DATA.milestones : [];
+
+    var eraMap = {};
+    ERAS.forEach(function (e) { eraMap[e.id] = e; });
+
+    var GLOSSARY_LABELS = {
+      "cowos": "CoWoS 先進封裝",
+      "hbm": "HBM 高頻寬記憶體",
+      "high-na-euv": "High-NA EUV",
+      "gaa-2nm": "GAA / 2nm",
+      "cpo": "CPO 矽光子",
+      "bspdn": "BSPDN 背面供電",
+      "soic": "SoIC 3D 堆疊",
+      "foplp": "FOPLP 面板級封裝",
+      "chiplet": "Chiplet 小晶片",
+      "tape-out": "Tape-out 流片",
+      "asic": "AI ASIC",
+      "liquid-cooling": "液冷散熱",
+      "fp4-fp8": "FP4 / FP8 精度",
+      "bbu": "BBU 備援電池",
+      "cdu": "CDU 液冷分配",
+      "optical-transceiver": "800G 光模組",
+      "hyperscaler-capex": "雲端巨頭 CapEx"
+    };
+
+    var TICKER_LABELS = {
+      "2330.TW": "台積電", "2454.TW": "聯發科", "2317.TW": "鴻海", "2382.TW": "廣達",
+      "3711.TW": "日月光", "2308.TW": "台達電", "3017.TW": "奇鋐", "2345.TW": "智邦",
+      "3661.TW": "世芯-KY", "3443.TW": "創意", "NVDA": "NVIDIA", "AMD": "AMD",
+      "INTC": "Intel", "ASML": "ASML", "ARM": "Arm", "AVGO": "博通",
+      "KLAC": "科磊", "AMAT": "應材", "MU": "美光", "000660.KS": "SK 海力士",
+      "005930.KS": "三星", "ANET": "Arista"
+    };
+
+    var curveInsEl = document.getElementById("tp-hs-curve-inspector");
+    var curveSvgEl = document.getElementById("tp-hs-curve-svg");
+    var archGridEl = document.getElementById("tp-hs-arch-grid");
+    var eraBarEl = document.getElementById("tp-hs-era-bar");
+    var timelineEl = document.getElementById("tp-hs-timeline");
+    var countPillEl = document.getElementById("tp-hs-count-pill");
+
+    var activeCurveIdx = Math.max(0, CURVE.length - 1);
+    var activeEra = "all";
+
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // 1. 摩爾定律對數演進曲線（純 SVG）
+    function renderCurveInspector() {
+      var pt = CURVE[activeCurveIdx];
+      if (!pt || !curveInsEl) return;
+      curveInsEl.innerHTML =
+        '<div class="tp-hs-ci-top">' +
+          '<span class="tp-hs-ci-year">' + esc(pt.year) + '</span>' +
+          '<strong>' + esc(pt.chip) + '</strong>' +
+          '<span class="tp-hs-ci-node">製程：' + esc(pt.node) + '</span>' +
+          '<span class="tp-hs-ci-cnt">電晶體：' + esc(pt.label) + '</span>' +
+        '</div>' +
+        '<p class="tp-hs-ci-note">' + esc(pt.note) + '</p>';
+    }
+
+    function renderCurveSvg() {
+      if (!CURVE.length || !curveSvgEl) return;
+
+      var W = 760, H = 260;
+      var padL = 62, padR = 26, padT = 24, padB = 38;
+      var plotW = W - padL - padR;
+      var plotH = H - padT - padB;
+
+      var logMin = 0;      // 10^0 = 1
+      var logMax = 12;     // 10^12 = 1 兆
+      var stepX = plotW / Math.max(1, CURVE.length - 1);
+
+      function mapY(cnt) {
+        var lg = Math.log10(Math.max(1, Number(cnt) || 1));
+        return padT + plotH - ((lg - logMin) / (logMax - logMin)) * plotH;
+      }
+
+      var yTicks = [
+        { exp: 0, lbl: "1" },
+        { exp: 3, lbl: "1 千" },
+        { exp: 6, lbl: "100 萬" },
+        { exp: 9, lbl: "10 億" },
+        { exp: 11.5, lbl: "3,000 億" }
+      ];
+
+      var gridSvg = "";
+      yTicks.forEach(function (t) {
+        var gy = padT + plotH - ((t.exp - logMin) / (logMax - logMin)) * plotH;
+        gridSvg +=
+          '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + gy.toFixed(1) + '" class="tp-hs-gridline"/>' +
+          '<text x="' + (padL - 8) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end" class="tp-hs-axis-txt">' + t.lbl + '</text>';
+      });
+
+      var coords = CURVE.map(function (pt, idx) {
+        return {
+          x: padL + idx * stepX,
+          y: mapY(pt.count),
+          pt: pt,
+          idx: idx
+        };
+      });
+
+      var polyPts = coords.map(function (c) { return c.x.toFixed(1) + "," + c.y.toFixed(1); }).join(" ");
+      var areaPts =
+        padL.toFixed(1) + "," + (padT + plotH).toFixed(1) + " " +
+        polyPts + " " +
+        (padL + plotW).toFixed(1) + "," + (padT + plotH).toFixed(1);
+
+      var dotsSvg = coords.map(function (c) {
+        var isAct = c.idx === activeCurveIdx;
+        return (
+          '<g class="tp-hs-cnode' + (isAct ? ' is-active' : '') + '" data-c-idx="' + c.idx + '" tabindex="0" role="button" aria-label="' + esc(c.pt.year + ' ' + c.pt.chip) + '">' +
+            '<circle cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="16" fill="transparent"/>' +
+            (isAct ? '<circle cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="10.5" class="tp-hs-cring"/>' : '') +
+            '<circle cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="' + (isAct ? 6 : 4.5) + '" class="tp-hs-cdot"/>' +
+            '<text x="' + c.x.toFixed(1) + '" y="' + (c.y - 11).toFixed(1) + '" text-anchor="middle" class="tp-hs-clbl' + (isAct ? ' is-active' : '') + '">' + esc(c.pt.label) + '</text>' +
+            '<text x="' + c.x.toFixed(1) + '" y="' + (padT + plotH + 21) + '" text-anchor="middle" class="tp-hs-cyear' + (isAct ? ' is-active' : '') + '">' + esc(c.pt.year) + '</text>' +
+          '</g>'
+        );
+      }).join("");
+
+      curveSvgEl.innerHTML =
+        '<svg class="tp-hs-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet">' +
+          '<defs>' +
+            '<linearGradient id="tp-hs-area-grad" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#0284c7" stop-opacity="0.32"/>' +
+              '<stop offset="100%" stop-color="#0284c7" stop-opacity="0.02"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="tp-hs-line-grad" x1="0" y1="0" x2="1" y2="0">' +
+              '<stop offset="0%" stop-color="#6366f1"/>' +
+              '<stop offset="50%" stop-color="#0284c7"/>' +
+              '<stop offset="100%" stop-color="#10b981"/>' +
+            '</linearGradient>' +
+          '</defs>' +
+          gridSvg +
+          '<polygon points="' + areaPts + '" fill="url(#tp-hs-area-grad)"/>' +
+          '<polyline points="' + polyPts + '" fill="none" stroke="url(#tp-hs-line-grad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
+          dotsSvg +
+        '</svg>';
+
+      renderCurveInspector();
+    }
+
+    // 2. 四代電晶體剖面圖解（純 SVG 結構示意）
+    function getArchSvg(id) {
+      if (id === "planar") {
+        return (
+          '<svg viewBox="0 0 180 84" class="tp-hs-arch-svg" aria-hidden="true">' +
+            '<rect x="16" y="48" width="148" height="24" rx="4" fill="#64748b" opacity="0.35"/>' +
+            '<rect x="52" y="34" width="76" height="14" rx="3" fill="#0284c7"/>' +
+            '<rect x="64" y="20" width="52" height="14" rx="3" fill="#f59e0b"/>' +
+            '<text x="90" y="30" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">閘極（頂部單面）</text>' +
+            '<text x="90" y="63" text-anchor="middle" font-size="8.5" font-weight="700" fill="currentColor">矽基板與平面通道</text>' +
+          '</svg>'
+        );
+      }
+      if (id === "finfet") {
+        return (
+          '<svg viewBox="0 0 180 84" class="tp-hs-arch-svg" aria-hidden="true">' +
+            '<rect x="16" y="58" width="148" height="14" rx="4" fill="#64748b" opacity="0.35"/>' +
+            '<path d="M52,58 L52,22 Q52,16 58,16 L122,16 Q128,16 128,22 L128,58 L112,58 L112,30 L68,30 L68,58 Z" fill="#f59e0b" opacity="0.9"/>' +
+            '<rect x="76" y="26" width="28" height="34" rx="3" fill="#0284c7"/>' +
+            '<text x="90" y="45" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">魚鰭</text>' +
+            '<text x="90" y="12" text-anchor="middle" font-size="8" font-weight="800" fill="#d97706">閘極三面包覆</text>' +
+          '</svg>'
+        );
+      }
+      if (id === "gaa") {
+        return (
+          '<svg viewBox="0 0 180 84" class="tp-hs-arch-svg" aria-hidden="true">' +
+            '<rect x="16" y="62" width="148" height="10" rx="3" fill="#64748b" opacity="0.35"/>' +
+            '<rect x="52" y="14" width="76" height="48" rx="6" fill="#f59e0b" opacity="0.9"/>' +
+            '<rect x="34" y="20" width="112" height="7" rx="3" fill="#0ea5e9"/>' +
+            '<rect x="34" y="34" width="112" height="7" rx="3" fill="#0ea5e9"/>' +
+            '<rect x="34" y="48" width="112" height="7" rx="3" fill="#0ea5e9"/>' +
+            '<text x="90" y="10" text-anchor="middle" font-size="8" font-weight="800" fill="#0284c7">四面環繞多層奈米片（360°）</text>' +
+          '</svg>'
+        );
+      }
+      return (
+        '<svg viewBox="0 0 180 84" class="tp-hs-arch-svg" aria-hidden="true">' +
+          '<rect x="24" y="10" width="132" height="16" rx="4" fill="#0284c7" opacity="0.88"/>' +
+          '<text x="90" y="21" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">正面：高速訊號佈線層</text>' +
+          '<rect x="34" y="32" width="112" height="18" rx="4" fill="#8b5cf6"/>' +
+          '<text x="90" y="44" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">GAA / CFET 電晶體層</text>' +
+          '<rect x="24" y="56" width="132" height="16" rx="4" fill="#10b981" opacity="0.9"/>' +
+          '<text x="90" y="67" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">背面：獨立粗導線供電（BSPDN）</text>' +
+        '</svg>'
+      );
+    }
+
+    function renderArchitectures() {
+      if (!archGridEl || !ARCHS.length) return;
+      archGridEl.innerHTML = ARCHS.map(function (a, i) {
+        return (
+          '<article class="tp-hs-arch-card">' +
+            '<div class="tp-hs-arch-top">' +
+              '<span class="tp-hs-arch-gen">GEN 0' + (i + 1) + '</span>' +
+              '<span class="tp-hs-arch-era">' + esc(a.era) + '</span>' +
+            '</div>' +
+            '<h3 class="tp-hs-arch-name">' + esc(a.name) + '</h3>' +
+            '<div class="tp-hs-arch-ctrl">' + esc(a.control) + '</div>' +
+            '<div class="tp-hs-arch-vis">' + getArchSvg(a.id) + '</div>' +
+            '<p class="tp-hs-arch-sum">' + esc(a.summary) + '</p>' +
+            '<div class="tp-hs-arch-key">' + esc(a.key) + '</div>' +
+          '</article>'
+        );
+      }).join("");
+    }
+
+    // 3. 六大時代分頁與 16 個歷史里程碑時間軸
+    function renderEraBar() {
+      if (!eraBarEl) return;
+      var btns = [
+        '<button type="button" class="tp-hs-era-btn' + (activeEra === "all" ? ' is-active' : '') + '" data-era="all" role="tab" aria-selected="' + (activeEra === "all" ? "true" : "false") + '">' +
+          '<strong>全部演進</strong><span>1947 – 2026+</span>' +
+        '</button>'
+      ];
+
+      ERAS.forEach(function (e) {
+        var isAct = activeEra === e.id;
+        btns.push(
+          '<button type="button" class="tp-hs-era-btn' + (isAct ? ' is-active' : '') + '" data-era="' + esc(e.id) + '" style="--era-c:' + esc(e.color) + '" role="tab" aria-selected="' + (isAct ? "true" : "false") + '">' +
+            '<strong>' + esc(e.title) + '</strong><span>' + esc(e.range) + '</span>' +
+          '</button>'
+        );
+      });
+
+      eraBarEl.innerHTML = btns.join("");
+    }
+
+    function renderTimeline() {
+      if (!timelineEl) return;
+      var filtered = activeEra === "all"
+        ? MILESTONES
+        : MILESTONES.filter(function (m) { return m.era === activeEra; });
+
+      if (countPillEl) {
+        countPillEl.textContent = "顯示 " + filtered.length + " / " + MILESTONES.length + " 個關鍵里程碑";
+      }
+
+      timelineEl.innerHTML = filtered.map(function (m) {
+        var eraObj = eraMap[m.era] || { title: "", color: "#0284c7" };
+
+        var glLinks = (m.glossary || []).map(function (gid) {
+          return '<a class="tp-hs-tag is-gl" href="/glossary/#' + encodeURIComponent(gid) + '">' + esc(GLOSSARY_LABELS[gid] || gid) + ' ↗</a>';
+        }).join("");
+
+        var scLinks = (m.tickers || []).map(function (sym) {
+          return '<a class="tp-hs-tag is-stock" href="/supply-chain/#' + encodeURIComponent(sym) + '">' + esc(TICKER_LABELS[sym] || sym) + '</a>';
+        }).join("");
+
+        var footHtml = (glLinks || scLinks)
+          ? '<div class="tp-hs-m-links">' + scLinks + glLinks + '</div>'
+          : "";
+
+        return (
+          '<article class="tp-hs-item" style="--era-c:' + esc(eraObj.color) + '">' +
+            '<div class="tp-hs-year-col">' +
+              '<span class="tp-hs-year-pill">' + esc(m.year) + '</span>' +
+              '<span class="tp-hs-dot" aria-hidden="true"></span>' +
+            '</div>' +
+            '<div class="tp-hs-item-card">' +
+              '<div class="tp-hs-item-top">' +
+                '<span class="tp-hs-era-badge">' + esc(eraObj.title) + '</span>' +
+                '<span class="tp-hs-figures">關鍵人物／主角：' + esc(m.figures) + '</span>' +
+              '</div>' +
+              '<h3 class="tp-hs-item-title">' + esc(m.title) + '</h3>' +
+              '<p class="tp-hs-item-story">' + esc(m.story) + '</p>' +
+              '<div class="tp-hs-item-impact">' +
+                '<span>為何改變世界</span>' +
+                '<p>' + esc(m.impact) + '</p>' +
+              '</div>' +
+              footHtml +
+            '</div>' +
+          '</article>'
+        );
+      }).join("");
+    }
+
+    // 互動事件綁定
+    if (curveSvgEl) {
+      curveSvgEl.addEventListener("mouseover", function (e) {
+        var node = e.target.closest("[data-c-idx]");
+        if (!node) return;
+        var idx = parseInt(node.getAttribute("data-c-idx"), 10);
+        if (isFinite(idx) && idx !== activeCurveIdx) {
+          activeCurveIdx = idx;
+          renderCurveSvg();
+        }
+      });
+
+      curveSvgEl.addEventListener("click", function (e) {
+        var node = e.target.closest("[data-c-idx]");
+        if (!node) return;
+        var idx = parseInt(node.getAttribute("data-c-idx"), 10);
+        if (isFinite(idx)) {
+          activeCurveIdx = idx;
+          renderCurveSvg();
+        }
+      });
+    }
+
+    if (eraBarEl) {
+      eraBarEl.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-era]");
+        if (!btn) return;
+        activeEra = btn.getAttribute("data-era") || "all";
+        renderEraBar();
+        renderTimeline();
+      });
+    }
+
+    renderCurveSvg();
+    renderArchitectures();
+    renderEraBar();
+    renderTimeline();
+  })();
+</script>
+{{- end -}}

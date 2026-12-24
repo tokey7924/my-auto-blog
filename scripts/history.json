@@ -265,13 +265,16 @@
     "https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999",
     "https://www.cool3c.com/article/255079",
     "https://www.inside.com.tw/article/43241-intel-china-crescent-island-2-million-ai-chip-commitments-nvidia-rtx-pro-5500-suspended",
-    "https://www.ithome.com.tw/news/181645"
+    "https://www.ithome.com.tw/news/181645",
+    "https://finance.technews.tw/2026/12/24/009836-ipo-case/",
+    "https://www.cool3c.com/article/255126",
+    "https://technews.tw/2026/12/24/curiosity-rover-valle-grande-nasa-mars/",
+    "https://technews.tw/2026/12/24/china-viral-outbreak-hospitals-full-flu-clarification/",
+    "https://www.cool3c.com/article/255124",
+    "https://techorange.com/2026/12/24/gartner-speech-reasoning-voice-agents/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://www.inside.com.tw/article/43254-tesla-tw-tad-fsd"
   ],
   "titles": [
-    "Who’s responsible for what an AI agent does with your money? No one’s sure",
-    "當AI代理幫你管錢出事算誰的？花旗、摩根大通等銀行急設防火牆，責任歸屬陷法律真空",
-    "Tesla Cybercab 撞上公路護欄，Robotaxi 限縮德州奧斯汀高速路段營運",
-    "特斯拉 Cybercab 德州自撞護欄引發關注：Robotaxi 遭限縮營運與安全考驗",
     "AI 做 80%、設計師收尾 20%：Best Buy 如何重新分配內容產線的人機分工",
     "AI 接管 80% 數位素材產線：看北美零售巨頭 Best Buy 如何用系統重塑人機協作",
     "LINE 貼圖還沒買也能傳！免費新功能使用方式一次看",
@@ -467,7 +470,11 @@
     "Intel 傳趁 NVIDIA 在中國受阻，拿下逾 200 萬顆 Crescent Island AI 晶片採購承諾",
     "傳 Intel 趁 NVIDIA 中國受阻搶市！獲字節跳動與阿里等逾 200 萬顆 Crescent Island AI 晶片採購承諾",
     "SAP擬收購AI企業規劃平臺新創Pigment，金額可能高達30億歐元",
-    "SAP重金布局AI企業規劃！傳砸30億歐元收購新創Pigment推動自主企業願景"
+    "SAP重金布局AI企業規劃！傳砸30億歐元收購新創Pigment推動自主企業願景",
+    "OpenAI、Meta 語音 AI 模型都把複雜推理交給後端，企業導入語音代理前可以怎麼準備？Gartner 提 3 步驟",
+    "OpenAI與Meta接連推出語音AI模型：後端推理分工架構與Gartner導入企業建議解析",
+    "Tesla FSD 在台更名 TAD 智慧輔助駕駛，交通部已核准 12 月 28 開始路測",
+    "Tesla FSD 在台更名 TAD 智慧輔助駕駛，交通部核准 12 月 28 日正式展開路測"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -624,6 +631,8 @@
     "https://images.unsplash.com/photo-1765445666054-b039548214d4",
     "https://images.unsplash.com/photo-1504639725590-34d0984388bd",
     "https://images.unsplash.com/photo-1518770660439-4636190af475",
-    "https://images.unsplash.com/photo-1580584126903-c17d41830450"
+    "https://images.unsplash.com/photo-1580584126903-c17d41830450",
+    "https://images.unsplash.com/photo-1626863905121-3b0c0ed7b94c",
+    "https://images.unsplash.com/photo-1562618817-253b06cf2b6e"
   ]
 }

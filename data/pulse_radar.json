@@ -1,102 +1,102 @@
 {
-  "updated": "2026-12-24 09:11",
+  "updated": "2026-12-24 13:00",
   "period_label": "近 7 天（12/18 – 12/24）",
   "analyzed_count": 36,
   "sentiment_score": 62,
   "sentiment_label": "審慎樂觀",
-  "summary": "本週科技圈聚焦於AI模型推理能力的大幅突破與安全漏洞的嚴峻考驗，同時美國國會壓倒性通過晶片出口管制法案，促使台廠與全球供應鏈積極調整出貨策略以因應地緣政治風險。",
+  "summary": "本週科技圈在AI模型突破與出口管制的雙重夾擊下震盪，Anthropic市值飆破兩兆與運算架構創新帶動多頭，但資安威脅與地緣政治法規收緊也同步推升市場警戒。",
   "sectors": [
     {
       "name": "AI 模型",
-      "score": 92,
-      "note": "各大廠持續推陳出新，推理能力與代理應用爆發"
+      "score": 94,
+      "note": "多款旗艦模型與代理功能發表，推理與自主執行能力大增"
     },
     {
       "name": "半導體算力",
-      "score": 86,
-      "note": "美國出口管制收緊，先進晶片輸中管道全面封鎖"
+      "score": 88,
+      "note": "美國國會強勢通過出口管制法案，晶片大廠面臨轉單與合規考驗"
     },
     {
       "name": "消費 3C",
-      "score": 70,
-      "note": "蘋果與三星新機端側AI與隱私防護功能成焦點"
+      "score": 65,
+      "note": "端側隱私防護功能升級，處理器朝2奈米與特殊封裝邁進"
     },
     {
       "name": "資安法規",
-      "score": 84,
-      "note": "重大漏洞頻傳，PQC轉型時程與身分控管全面提前"
+      "score": 82,
+      "note": "重大漏洞頻傳促使PQC轉型提前，企業全面收緊AI身分與權限"
     },
     {
       "name": "產業供應鏈",
-      "score": 78,
-      "note": "伺服器廠調整東南亞出貨，轉向歐美客戶避險"
+      "score": 76,
+      "note": "伺服器出貨積極轉向歐美，台廠面對地緣政治雙重變數"
     }
   ],
   "hot_topics": [
     {
-      "name": "美國國會強勢通過晶片出口管制法案",
-      "heat": 96,
+      "name": "美國國會跨黨派通過晶片出口管制法案",
+      "heat": 98,
       "sentiment": "cautious",
-      "brief": "美國參眾兩院跨黨派壓倒性通過晶片出口管制法案，全面封鎖先進AI晶片與Blackwell輸中並重罰違規交易。",
-      "related_title": "美國會 331 比 0 強勢通過晶片管制法案：Blackwell 晶片輸中之路徹底斷絕",
-      "related_url": "/posts/20261222-185535-0/"
+      "brief": "美國參眾兩院壓倒性通過出口管制現代化法案與包裹法案，全面封殺先進AI晶片輸中及雲端算力存取。",
+      "related_title": "美國眾院壓倒性通過出口管制現代化法案：全面封殺先進AI晶片輸中與雲端漏洞",
+      "related_url": "/posts/20261223-091324-0/"
     },
     {
-      "name": "企業 AI 安全與閘道器重大漏洞危機",
-      "heat": 91,
-      "sentiment": "cautious",
-      "brief": "LiteLLM爆發9.9分重大漏洞，加上AI代理身分安全受威脅，逼使企業全面加強系統權限控管與防護。",
-      "related_title": "企業AI安全拉警報！LiteLLM爆9.9分重大漏洞 閘道器恐遭全面接管",
-      "related_url": "/posts/20261224-091115-0/"
-    },
-    {
-      "name": "Anthropic 市值飆破 2 兆美元",
-      "heat": 88,
+      "name": "Anthropic 市值飆破兩兆美元",
+      "heat": 92,
       "sentiment": "bullish",
-      "brief": "Anthropic 市值突破 2 兆美元並超越台積電，展現強勁買盤驅動與即將納入那斯達克 100 指數的氣勢。",
+      "brief": "Anthropic 市值超越台積電與 Meta 躍居全球第七大企業，強勁買盤驅動股價創下歷史新高並納入那斯達克 100。",
       "related_title": "Anthropic 市值飆破 2 兆美元超越台積電，即將納入那斯達克 100 指數",
       "related_url": "/posts/20261221-224614-0/"
     },
     {
-      "name": "AI 伺服器供應鏈轉單與地緣政治避險",
+      "name": "LiteLLM爆發9.9分重大資安漏洞",
       "heat": 85,
-      "sentiment": "neutral",
-      "brief": "面對出口管制與走私疑雲，華碩主動暫停部分東南亞專案出貨，將供貨優先順序轉向歐美雲端客戶。",
-      "related_title": "華碩施崇棠回應AI伺服器走私疑雲：主動暫停東南亞部分出貨並轉向歐美客戶",
-      "related_url": "/posts/20261220-234457-0/"
+      "sentiment": "cautious",
+      "brief": "開發商發布資安公告指LiteLLM Proxy存有重大漏洞，攻擊者可藉此接管AI閘道器並危及企業內部代理安全。",
+      "related_title": "企業AI安全拉警報！LiteLLM爆9.9分重大漏洞 閘道器恐遭全面接管",
+      "related_url": "/posts/20261224-091115-0/"
     },
     {
-      "name": "OpenAI 攻克千禧年數學大獎難題",
-      "heat": 82,
+      "name": "OpenAI 宣稱攻克千禧年數學大獎",
+      "heat": 81,
       "sentiment": "bullish",
-      "brief": "OpenAI 宣稱透過內部模型破解 BSD 猜想部分內容並釋出長達 896 頁手稿，震撼數學界與科技圈。",
+      "brief": "OpenAI 透過內部模型成功證明 BSD 猜想部分內容，並釋出近九百頁手稿與 Lean 形式化證明引發轟動。",
       "related_title": "OpenAI 宣稱以 896 頁手稿攻克千禧年大獎難題 BSD 猜想部分內容",
       "related_url": "/posts/20261222-003044-0/"
     },
     {
-      "name": "蘋果全面推進 Siri 智慧代理與隱私升級",
-      "heat": 79,
-      "sentiment": "bullish",
-      "brief": "蘋果積極開發 Siri 設備端 AI 代理任務，並在 iOS 27.3 上線全域隱私權控制，強化端側智慧與隱私保護。",
-      "related_title": "蘋果最新職缺洩密！Siri 升級計畫曝光：iPhone 有望內建 AI 代理主動替用戶解任務",
-      "related_url": "/posts/20261223-185453-0/"
+      "name": "華碩主動暫停東南亞伺服器部分出貨",
+      "heat": 78,
+      "sentiment": "neutral",
+      "brief": "面對AI伺服器流入中國疑雲與出口管制風波，華碩主動調整出貨布局，將供應優先順序轉向歐美雲端客戶。",
+      "related_title": "華碩施崇棠回應AI伺服器走私疑雲：主動暫停東南亞部分出貨並轉向歐美客戶",
+      "related_url": "/posts/20261220-234457-0/"
+    },
+    {
+      "name": "微軟示警AI防駭並提前PQC轉型",
+      "heat": 74,
+      "sentiment": "cautious",
+      "brief": "微軟納德拉警告AI漏洞發掘速度超越修補，促使企業將後量子密碼轉型期限大幅提前至 2027 年底。",
+      "related_title": "微軟納德拉示警 AI 防駭成永久稅負！PQC 轉型期限大幅提前至 2027 年底",
+      "related_url": "/posts/20261221-093630-0/"
     }
   ],
   "watch_signals": [
     {
-      "type": "risk",
-      "title": "資安漏洞與防駭稅負",
-      "text": "AI發掘漏洞速度超越修補速度，微軟警告資安威脅形同永久稅負，迫使企業將PQC轉型期限大幅提前至2027年底。"
+      "type": "opportunity",
+      "title": "次世代算力架構",
+      "text": "類腦晶片與非矩陣乘法運算在邊緣設備展現驚人能耗比，有望為硬體供應鏈開創全新晶片設計藍海。"
     },
     {
-      "type": "opportunity",
-      "title": "端側AI代理落地",
-      "text": "從蘋果Siri到Google遠端代理免費用戶開放，AI代理正加速從雲端走向設備端，帶動全新人機互動與軟體生態。"
+      "type": "risk",
+      "title": "地緣政治與合規",
+      "text": "美國出口管制法案全面緊縮與走私查緝升級，伺服器與晶片供應鏈恐面臨供應重組與轉單效益的雙重博弈。"
     },
     {
       "type": "trend",
-      "title": "供應鏈地緣重組",
-      "text": "美國出口管制法案正式落地，迫使台廠與全球硬體供應鏈重新審視出貨足跡，加速產能轉移至歐美等合規市場。"
+      "title": "企業AI代理安全",
+      "text": "隨著AI代理人深入企業核心系統，身分驗證、閘道器防護與PQC加密轉型已成企業IT預算的剛性需求。"
     }
   ],
   "daily_trend": [
@@ -126,29 +126,29 @@
     },
     {
       "date": "12/24",
-      "count": 1
+      "count": 3
     }
   ],
   "category_share": [
+    {
+      "name": "AI 趨勢",
+      "count": 11,
+      "pct": 31
+    },
     {
       "name": "科技產業",
       "count": 11,
       "pct": 31
     },
     {
-      "name": "AI 趨勢",
-      "count": 10,
-      "pct": 28
-    },
-    {
       "name": "軟體與資安",
-      "count": 6,
-      "pct": 17
+      "count": 7,
+      "pct": 19
     },
     {
       "name": "3C 科技",
-      "count": 6,
-      "pct": 17
+      "count": 4,
+      "pct": 11
     },
     {
       "name": "AI 外電",

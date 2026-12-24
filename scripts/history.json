@@ -256,13 +256,18 @@
     "https://www.cool3c.com/article/255102",
     "https://www.ettoday.net/news/20261223/3293540.htm",
     "https://www.ithome.com.tw/news/181617",
-    "https://technews.tw/2026/12/24/trump-says-bill-restricting-chip-exports-to-china-will-likely-cause-trade-war/"
+    "https://technews.tw/2026/12/24/trump-says-bill-restricting-chip-exports-to-china-will-likely-cause-trade-war/",
+    "https://www.ithome.com.tw/news/181642",
+    "https://www.ettoday.net/news/20261224/3294074.htm",
+    "https://www.inside.com.tw/article/43240-arc-browser-shutdown-december-22-export-tabs-import-dia-spaces-profiles-boosts-easels",
+    "https://www.ettoday.net/news/20261224/3294083.htm",
+    "https://technews.tw/2026/12/24/pitp-1/",
+    "https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999",
+    "https://www.cool3c.com/article/255079",
+    "https://www.inside.com.tw/article/43241-intel-china-crescent-island-2-million-ai-chip-commitments-nvidia-rtx-pro-5500-suspended",
+    "https://www.ithome.com.tw/news/181645"
   ],
   "titles": [
-    "蒙格唱衰特斯拉、馬斯克看壞比亞迪，十多年後兩人都押對了",
-    "馬斯克回憶蒙格「特斯拉是個蠢主意」：十多年後兩大巨頭竟同時押對彼此",
-    "TeamT5解析2026亞太資安威脅，AI加快攻擊，IT與電信供應鏈成跳板",
-    "杜浦數位安全TeamT5解析2026亞太資安：AI加速攻擊、IT與電信供應鏈成駭客跳板",
     "Who’s responsible for what an AI agent does with your money? No one’s sure",
     "當AI代理幫你管錢出事算誰的？花旗、摩根大通等銀行急設防火牆，責任歸屬陷法律真空",
     "Tesla Cybercab 撞上公路護欄，Robotaxi 限縮德州奧斯汀高速路段營運",
@@ -458,7 +463,11 @@
     "ChatGPT 付費方案台灣時間 24 日凌晨起停用 GPT-5.6 Sol，既有對話去向仍未明",
     "OpenAI 宣告 24 日起停用 GPT-5.6 Sol，既有對話去向與轉換機制解析",
     "LiteLLM爆9.9分重大漏洞，企業AI閘道器恐遭接管，危及AI代理執行安全",
-    "企業AI安全拉警報！LiteLLM爆9.9分重大漏洞 閘道器恐遭全面接管"
+    "企業AI安全拉警報！LiteLLM爆9.9分重大漏洞 閘道器恐遭全面接管",
+    "Intel 傳趁 NVIDIA 在中國受阻，拿下逾 200 萬顆 Crescent Island AI 晶片採購承諾",
+    "傳 Intel 趁 NVIDIA 中國受阻搶市！獲字節跳動與阿里等逾 200 萬顆 Crescent Island AI 晶片採購承諾",
+    "SAP擬收購AI企業規劃平臺新創Pigment，金額可能高達30億歐元",
+    "SAP重金布局AI企業規劃！傳砸30億歐元收購新創Pigment推動自主企業願景"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -613,6 +622,8 @@
     "https://images.unsplash.com/photo-1601191714233-85e787353a6f",
     "https://images.unsplash.com/photo-1753513291124-4f615bf1f6de",
     "https://images.unsplash.com/photo-1765445666054-b039548214d4",
-    "https://images.unsplash.com/photo-1504639725590-34d0984388bd"
+    "https://images.unsplash.com/photo-1504639725590-34d0984388bd",
+    "https://images.unsplash.com/photo-1518770660439-4636190af475",
+    "https://images.unsplash.com/photo-1580584126903-c17d41830450"
   ]
 }

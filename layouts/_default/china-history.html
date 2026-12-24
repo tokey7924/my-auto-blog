@@ -4,26 +4,33 @@
 <div class="tp-cn-wrap" id="tp-cn">
   <header class="tp-cn-hero">
     <div class="tp-cn-hero-text">
-      <span class="tp-cn-eyebrow">CHINESE DYNASTIES CHRONICLE · 2070 BC – PRESENT</span>
-      <h1 class="tp-cn-title">中國完整歷史朝代演進史與關鍵大事件</h1>
+      <span class="tp-cn-eyebrow">CHINESE DYNASTIES CHRONICLE · 2600 BC – PRESENT</span>
+      <h1 class="tp-cn-title">中國完整歷史朝代演進史、疆域與帝王世系</h1>
       <p class="tp-cn-desc">
-        橫跨四千餘年文明脈絡：從夏商甲骨青銅、周禮與百家爭鳴、秦漢帝國、三國兩晉南北朝、盛唐氣象、宋元商業科技革命、明清大航海與變局，一路走到民國與近現代轉折，一張長卷讀懂歷代興衰關鍵。
+        橫跨四千六百餘年文明脈絡：從上古唐堯虞舜禪讓、夏商周禮樂、春秋戰國百家爭鳴、秦漢大一統、三國兩晉南北朝、盛唐氣象、宋元明清到近現代轉折，一次看懂歷代大事件、極盛疆域版圖與帝王傳承世系。
       </p>
+      <nav class="tp-cn-quick-nav" aria-label="本頁章節快速跳轉">
+        <a href="#ribbon-sec">01 朝代長卷</a>
+        <a href="#dynasty-timeline">02 故事與大事件</a>
+        <a href="#territory-sec">03 歷代疆域比較</a>
+        <a href="#emperor-sec">04 帝王世系表</a>
+        <a href="#threads-sec">05 四大歷史脈絡</a>
+      </nav>
     </div>
 
     <div class="tp-cn-hero-stats" aria-label="中國歷史關鍵跨度">
-      <div><span>文明跨度</span><strong>4,000+ 年</strong></div>
-      <div><span>核心章節</span><strong>16 個時代</strong></div>
-      <div><span>大事件精選</span><strong id="tp-cn-ev-total">60+ 件</strong></div>
+      <div><span>文明跨度</span><strong>4,600+ 年</strong></div>
+      <div><span>核心章節</span><strong id="tp-cn-dyn-total">17 個時代</strong></div>
+      <div><span>大事件精選</span><strong id="tp-cn-ev-total">70+ 件</strong></div>
     </div>
   </header>
 
-  {{- /* 模組一：互動式朝代版圖長卷（支援點擊定位、懸停預覽） */ -}}
-  <section class="tp-cn-section" aria-label="中國歷代朝代互動長卷">
+  {{- /* 模組一：互動式朝代版圖長卷 */ -}}
+  <section class="tp-cn-section" id="ribbon-sec" aria-label="中國歷代朝代互動長卷">
     <div class="tp-cn-sec-head">
       <div>
-        <h2 class="tp-cn-sec-title">01｜四千年朝代更迭互動長卷</h2>
-        <p class="tp-cn-sec-sub">滑鼠移過任一朝代色塊即時預覽年份、開國君主與都城；點擊可直接捲動至該朝代完整故事與大事件。</p>
+        <h2 class="tp-cn-sec-title">01｜四千六百年朝代更迭互動長卷</h2>
+        <p class="tp-cn-sec-sub">自唐堯虞舜起至現代：滑鼠移過任一色塊即時預覽年份與都城，點擊直接定位至該朝代完整故事。</p>
       </div>
     </div>
 
@@ -31,7 +38,7 @@
       <div class="tp-cn-inspector" id="tp-cn-inspector" aria-live="polite"></div>
       <div class="tp-cn-ribbon" id="tp-cn-ribbon" role="list" aria-label="中國歷代朝代時間順序條"></div>
       <div class="tp-cn-ribbon-legend">
-        <span><i style="background:#d97706"></i>上古先秦</span>
+        <span><i style="background:#d97706"></i>上古先秦（含堯舜）</span>
         <span><i style="background:#dc2626"></i>秦漢帝國</span>
         <span><i style="background:#7c3aed"></i>三國兩晉南北朝</span>
         <span><i style="background:#0284c7"></i>隋唐盛世</span>
@@ -41,14 +48,14 @@
     </div>
   </section>
 
-  {{- /* 模組二：六大時代篩選 ＋ 歷史人物／事件即時搜尋 ＋ 16 章節編年長卷 */ -}}
+  {{- /* 模組二：六大時代篩選 ＋ 17 章節編年長卷 */ -}}
   <section class="tp-cn-section" id="dynasty-timeline" aria-label="中國歷代故事與關鍵大事件時間軸">
     <div class="tp-cn-sec-head">
       <div>
         <h2 class="tp-cn-sec-title">02｜歷代演進故事與關鍵大事件全覽</h2>
-        <p class="tp-cn-sec-sub">可依六大歷史階段切換，或直接搜尋人物、戰役與制度（如：秦始皇、赤壁、科舉、王安石、鄭和、甲午）。</p>
+        <p class="tp-cn-sec-sub">可依六大歷史階段切換，或搜尋人物、戰役與制度（如：堯舜、商鞅、絲路、赤壁、安史之亂、鄭和）。</p>
       </div>
-      <span class="tp-cn-count-pill" id="tp-cn-count-pill">顯示 16 / 16 個時代</span>
+      <span class="tp-cn-count-pill" id="tp-cn-count-pill">顯示 17 / 17 個時代</span>
     </div>
 
     <div class="tp-cn-toolbar">
@@ -57,7 +64,7 @@
           <circle cx="11" cy="11" r="7"></circle>
           <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
         </svg>
-        <input type="search" id="tp-cn-search" placeholder="搜尋朝代、帝王、戰役或改革（例：商鞅、絲路、安史之亂、鄭和、辛亥）…" autocomplete="off" />
+        <input type="search" id="tp-cn-search" placeholder="搜尋朝代、帝王、戰役或改革（例：禪讓、商鞅、絲路、安史之亂、鄭和、辛亥）…" autocomplete="off" />
       </div>
     </div>
 
@@ -65,11 +72,78 @@
     <div class="tp-cn-timeline" id="tp-cn-timeline"></div>
   </section>
 
-  {{- /* 模組三：貫穿四千年的四大歷史演進脈絡 */ -}}
-  <section class="tp-cn-section" aria-label="四大制度與文明演進脈絡">
+  {{- /* 模組三：歷代疆域面積與四至比較（新模組） */ -}}
+  <section class="tp-cn-section" id="territory-sec" aria-label="中國歷代極盛疆域面積與四至比較">
     <div class="tp-cn-sec-head">
       <div>
-        <h2 class="tp-cn-sec-title">03｜一眼看懂四千年：四大核心演進主軸</h2>
+        <h2 class="tp-cn-sec-title">03｜歷代疆域版圖與四至邊界比較（萬平方公里）</h2>
+        <p class="tp-cn-sec-sub">對照 12 個代表朝代極盛期版圖規模，滑鼠移過或點擊任一長條檢視東西南北四至邊界與歷史突破。</p>
+      </div>
+
+      <div class="tp-cn-sort-tabs" id="tp-cn-ter-sort" role="group" aria-label="切換疆域排序方式">
+        <button type="button" class="tp-cn-sort-btn is-active" data-sort="chrono">依朝代順序</button>
+        <button type="button" class="tp-cn-sort-btn" data-sort="area">依面積由大到小</button>
+      </div>
+    </div>
+
+    <div class="tp-cn-card tp-cn-ter-card">
+      <div class="tp-cn-ter-grid">
+        <div class="tp-cn-ter-bars" id="tp-cn-ter-bars" role="list" aria-label="歷代極盛疆域面積長條圖"></div>
+        <aside class="tp-cn-ter-detail" id="tp-cn-ter-detail" aria-live="polite"></aside>
+      </div>
+      <p class="tp-cn-ter-note">
+        * 面積估算主要參照譚其驤《中國歷史地圖集》等史學主流口徑（含唐代羈縻都護府、明初奴兒干與烏思藏羈縻都司；元朝僅計大元本部，未含歐亞四大汗國）；古代無現代精確測繪，數值供跨朝代宏觀比例對照。
+      </p>
+    </div>
+  </section>
+
+  {{- /* 模組四：歷代帝王世系表（新模組） */ -}}
+  <section class="tp-cn-section" id="emperor-sec" aria-label="中國歷代帝王世系表">
+    <div class="tp-cn-sec-head">
+      <div>
+        <h2 class="tp-cn-sec-title">04｜歷代帝王世系表（上古五帝 → 清朝全十二帝）</h2>
+        <p class="tp-cn-sec-sub">切換各朝分頁瀏覽君主傳承順序、廟號、姓名、年號與在位評價（明十六帝、清十二帝完整收錄），亦支援全朝代快搜。</p>
+      </div>
+      <span class="tp-cn-count-pill" id="tp-cn-emp-pill">完整帝系檢索</span>
+    </div>
+
+    <div class="tp-cn-card tp-cn-emp-card">
+      <div class="tp-cn-emp-top">
+        <div class="tp-cn-search-box tp-cn-emp-search">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="tp-cn-emp-search" placeholder="全朝代搜尋帝王、姓名或年號（例：帝堯、李世民、朱棣、萬曆、康熙、乾隆）…" autocomplete="off" />
+        </div>
+        <div class="tp-cn-emp-tabs" id="tp-cn-emp-tabs" role="tablist" aria-label="依朝代切換帝王世系表"></div>
+      </div>
+
+      <div class="tp-cn-emp-banner" id="tp-cn-emp-banner"></div>
+
+      <div class="tp-cn-table-wrap">
+        <table class="tp-cn-emp-table">
+          <thead>
+            <tr>
+              <th>序位</th>
+              <th>廟號／諡號／尊稱</th>
+              <th>姓名</th>
+              <th>年號／時期</th>
+              <th>在位年份</th>
+              <th>關鍵事蹟與歷史評價</th>
+            </tr>
+          </thead>
+          <tbody id="tp-cn-emp-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  {{- /* 模組五：貫穿四千六百年的四大歷史演進脈絡 */ -}}
+  <section class="tp-cn-section" id="threads-sec" aria-label="四大制度與文明演進脈絡">
+    <div class="tp-cn-sec-head">
+      <div>
+        <h2 class="tp-cn-sec-title">05｜一眼看懂四千六百年：四大核心演進主軸</h2>
         <p class="tp-cn-sec-sub">跳脫單一朝代更迭，從政治、選才、都城經濟與科技交流四條縱線掌握中國歷史底層規律。</p>
       </div>
     </div>
@@ -78,7 +152,7 @@
   </section>
 
   <p class="tp-cn-disclaimer">
-    本專頁依據《史記》、《資治通鑑》及現代史學通史共識編寫，早期夏商年代採夏商周斷代工程與通史約數（前 841 年共和元年以後為確切紀年），旨在以清晰脈絡協助讀者快速掌握四千年歷史演進。
+    本專頁依據《史記》、《資治通鑑》及現代史學通史共識編寫，三皇五帝至夏商早年年代採傳世文獻與通史約數（前 841 年西周共和元年以後具確切紀年），旨在以結構化視角協助讀者一次掌握歷代興衰、疆域與帝系脈絡。
   </p>
 </div>
 
@@ -91,11 +165,14 @@
     var DATA = typeof rawData === "string" ? JSON.parse(rawData) : (rawData || {});
     var ERAS = Array.isArray(DATA.eras) ? DATA.eras : [];
     var DYNASTIES = Array.isArray(DATA.dynasties) ? DATA.dynasties : [];
+    var TERRITORIES = Array.isArray(DATA.territories) ? DATA.territories : [];
+    var EMPERORS = Array.isArray(DATA.emperors) ? DATA.emperors : [];
     var THREADS = Array.isArray(DATA.threads) ? DATA.threads : [];
 
     var eraMap = {};
     ERAS.forEach(function (e) { eraMap[e.id] = e; });
 
+    var dynTotalEl = document.getElementById("tp-cn-dyn-total");
     var evTotalEl = document.getElementById("tp-cn-ev-total");
     var inspectorEl = document.getElementById("tp-cn-inspector");
     var ribbonEl = document.getElementById("tp-cn-ribbon");
@@ -103,11 +180,28 @@
     var eraBarEl = document.getElementById("tp-cn-era-bar");
     var timelineEl = document.getElementById("tp-cn-timeline");
     var countPillEl = document.getElementById("tp-cn-count-pill");
+
+    var terBarsEl = document.getElementById("tp-cn-ter-bars");
+    var terDetailEl = document.getElementById("tp-cn-ter-detail");
+    var terSortBtns = Array.prototype.slice.call(root.querySelectorAll("#tp-cn-ter-sort .tp-cn-sort-btn"));
+
+    var empSearchInput = document.getElementById("tp-cn-emp-search");
+    var empTabsEl = document.getElementById("tp-cn-emp-tabs");
+    var empBannerEl = document.getElementById("tp-cn-emp-banner");
+    var empTbodyEl = document.getElementById("tp-cn-emp-tbody");
+    var empPillEl = document.getElementById("tp-cn-emp-pill");
+
     var threadsGridEl = document.getElementById("tp-cn-threads-grid");
 
     var activeRibbonId = DYNASTIES[0] ? DYNASTIES[0].id : "";
     var activeEra = "all";
     var searchQuery = "";
+
+    var terSortMode = "chrono";
+    var activeTerId = "tang";
+
+    var activeEmpTab = EMPERORS[0] ? EMPERORS[0].id : "";
+    var empSearchQuery = "";
 
     function esc(str) {
       return String(str == null ? "" : str)
@@ -117,15 +211,15 @@
         .replace(/"/g, "&quot;");
     }
 
-    // 計算收錄大事件總數
     (function calcTotals() {
+      if (dynTotalEl && DYNASTIES.length) dynTotalEl.textContent = DYNASTIES.length + " 個時代";
       var totalEv = DYNASTIES.reduce(function (acc, d) {
         return acc + (Array.isArray(d.events) ? d.events.length : 0);
       }, 0);
       if (evTotalEl && totalEv > 0) evTotalEl.textContent = totalEv + " 件";
     })();
 
-    // 1. 互動式朝代版圖長卷
+    // ===== 1. 互動朝代長卷 =====
     function renderInspector() {
       var cur = DYNASTIES[0];
       for (var i = 0; i < DYNASTIES.length; i++) {
@@ -150,8 +244,7 @@
       ribbonEl.innerHTML = DYNASTIES.map(function (d) {
         var eraObj = eraMap[d.era] || { color: "#be123c" };
         var isAct = d.id === activeRibbonId;
-        // 以平方根做視覺權重，確保秦(14年)、隋(37年)等關鍵短命王朝依然清楚好點
-        var weight = Math.max(1, Math.min(2.4, Math.sqrt(Math.max(16, d.spanYears)) / 10));
+        var weight = Math.max(1, Math.min(2.3, Math.sqrt(Math.max(16, d.spanYears)) / 10));
         return (
           '<button type="button" class="tp-cn-rseg' + (isAct ? ' is-active' : '') + '" ' +
             'data-rib-id="' + esc(d.id) + '" ' +
@@ -165,12 +258,12 @@
       renderInspector();
     }
 
-    // 2. 六大時代分頁
+    // ===== 2. 六大時代分頁與 17 章節編年長卷 =====
     function renderEraBar() {
       if (!eraBarEl) return;
       var btns = [
         '<button type="button" class="tp-cn-era-btn' + (activeEra === "all" ? ' is-active' : '') + '" data-era="all" role="tab" aria-selected="' + (activeEra === "all" ? "true" : "false") + '">' +
-          '<strong>全部朝代</strong><span>夏商周 – 現代</span>' +
+          '<strong>全部朝代</strong><span>堯舜夏商 – 現代</span>' +
         '</button>'
       ];
 
@@ -186,7 +279,6 @@
       eraBarEl.innerHTML = btns.join("");
     }
 
-    // 3. 16 章節編年長卷與大事件清單
     function matchesSearch(d) {
       if (!searchQuery) return true;
       var q = searchQuery.toLowerCase();
@@ -265,7 +357,128 @@
       }).join("");
     }
 
-    // 4. 四大歷史脈絡卡片
+    // ===== 3. 歷代疆域面積與四至比較 =====
+    function renderTerritories() {
+      if (!terBarsEl || !terDetailEl || !TERRITORIES.length) return;
+
+      var list = TERRITORIES.slice();
+      if (terSortMode === "area") {
+        list.sort(function (a, b) { return (b.area || 0) - (a.area || 0); });
+      }
+
+      var maxArea = Math.max.apply(null, TERRITORIES.map(function (t) { return Number(t.area) || 1; }));
+      var activeObj = list[0];
+      for (var i = 0; i < TERRITORIES.length; i++) {
+        if (TERRITORIES[i].id === activeTerId) { activeObj = TERRITORIES[i]; break; }
+      }
+
+      terBarsEl.innerHTML = list.map(function (t) {
+        var pct = Math.max(7, (Number(t.area) / maxArea) * 100);
+        var isAct = t.id === activeObj.id;
+        return (
+          '<button type="button" class="tp-cn-tbar' + (isAct ? ' is-active' : '') + '" data-ter-id="' + esc(t.id) + '" style="--tc:' + esc(t.color) + '">' +
+            '<span class="tp-cn-tbar-name">' + esc(t.name) + '</span>' +
+            '<span class="tp-cn-tbar-track">' +
+              '<span class="tp-cn-tbar-fill" style="width:' + pct.toFixed(1) + '%"></span>' +
+            '</span>' +
+            '<strong class="tp-cn-tbar-val">' + t.area.toLocaleString("en-US") + ' 萬</strong>' +
+          '</button>'
+        );
+      }).join("");
+
+      var twRatio = Math.round((activeObj.area * 10000) / 36197);
+      var modRatio = ((activeObj.area / 960) * 100).toFixed(0);
+
+      terDetailEl.style.setProperty("--tc", activeObj.color);
+      terDetailEl.innerHTML =
+        '<div class="tp-cn-td-head">' +
+          '<span class="tp-cn-td-peak">' + esc(activeObj.peak) + '</span>' +
+          '<h3>' + esc(activeObj.name) + '</h3>' +
+        '</div>' +
+        '<div class="tp-cn-td-kpis">' +
+          '<div><span>估計極盛面積</span><strong>' + activeObj.area.toLocaleString("en-US") + ' 萬 km²</strong></div>' +
+          '<div><span>約當台灣面積</span><strong>' + twRatio.toLocaleString("en-US") + ' 倍</strong></div>' +
+          '<div><span>對比現代中國</span><strong>' + modRatio + '%</strong></div>' +
+        '</div>' +
+        '<div class="tp-cn-td-compass">' +
+          '<div><span>北至</span><strong>' + esc(activeObj.north) + '</strong></div>' +
+          '<div><span>南至</span><strong>' + esc(activeObj.south) + '</strong></div>' +
+          '<div><span>東至</span><strong>' + esc(activeObj.east) + '</strong></div>' +
+          '<div><span>西至</span><strong>' + esc(activeObj.west) + '</strong></div>' +
+        '</div>' +
+        '<div class="tp-cn-td-break">' +
+          '<span>疆域歷史突破與意義</span>' +
+          '<p>' + esc(activeObj.breakthrough) + '</p>' +
+        '</div>';
+    }
+
+    // ===== 4. 歷代帝王世系表 =====
+    function renderEmperorTabs() {
+      if (!empTabsEl || !EMPERORS.length) return;
+      empTabsEl.innerHTML = EMPERORS.map(function (g) {
+        var isAct = !empSearchQuery && g.id === activeEmpTab;
+        return (
+          '<button type="button" class="tp-cn-emp-tab' + (isAct ? ' is-active' : '') + '" data-emp-tab="' + esc(g.id) + '" role="tab" aria-selected="' + (isAct ? "true" : "false") + '">' +
+            esc(g.tab) +
+          '</button>'
+        );
+      }).join("");
+    }
+
+    function renderEmperorTable() {
+      if (!empTbodyEl || !empBannerEl || !EMPERORS.length) return;
+
+      var rows = [];
+      if (empSearchQuery) {
+        var q = empSearchQuery.toLowerCase();
+        EMPERORS.forEach(function (g) {
+          (g.list || []).forEach(function (r) {
+            var hay = (g.tab + " " + r.title + " " + r.personal + " " + r.reign + " " + r.years + " " + r.note).toLowerCase();
+            if (hay.indexOf(q) !== -1) {
+              rows.push({ groupTab: g.tab, r: r });
+            }
+          });
+        });
+
+        empBannerEl.innerHTML =
+          '<div><strong>全朝代帝王檢索結果</strong><span>關鍵字：「' + esc(empSearchQuery) + '」</span></div>' +
+          '<p>跨朝代共比對到 ' + rows.length + ' 位帝王（清空搜尋框即可恢復單一朝代完整世系檢視）。</p>';
+        if (empPillEl) empPillEl.textContent = "檢索命中 " + rows.length + " 位";
+      } else {
+        var grp = EMPERORS[0];
+        for (var i = 0; i < EMPERORS.length; i++) {
+          if (EMPERORS[i].id === activeEmpTab) { grp = EMPERORS[i]; break; }
+        }
+        rows = (grp.list || []).map(function (r) { return { groupTab: grp.tab, r: r }; });
+
+        empBannerEl.innerHTML =
+          '<div><strong>' + esc(grp.title) + '</strong><span>' + esc(grp.total) + '</span></div>' +
+          '<p>' + esc(grp.lineageNote) + '</p>';
+        if (empPillEl) empPillEl.textContent = grp.tab + " · " + rows.length + " 位";
+      }
+
+      if (!rows.length) {
+        empTbodyEl.innerHTML = '<tr><td colspan="6" class="tp-cn-emp-empty">找不到符合「' + esc(empSearchQuery) + '」的帝王紀錄，請嘗試其他廟號、年號或姓名。</td></tr>';
+        return;
+      }
+
+      empTbodyEl.innerHTML = rows.map(function (item) {
+        var r = item.r;
+        var genLabel = empSearchQuery ? (item.groupTab + " · " + r.gen) : r.gen;
+        return (
+          '<tr class="' + (r.star ? 'is-star' : '') + '">' +
+            '<td data-lbl="序位"><span class="tp-cn-gen-pill">' + esc(genLabel) + '</span></td>' +
+            '<td data-lbl="尊稱"><strong>' + esc(r.title) + '</strong>' + (r.star ? '<span class="tp-cn-star-tag">關鍵名君</span>' : '') + '</td>' +
+            '<td data-lbl="姓名">' + esc(r.personal) + '</td>' +
+            '<td data-lbl="年號">' + esc(r.reign) + '</td>' +
+            '<td data-lbl="在位" class="tp-cn-num">' + esc(r.years) + '</td>' +
+            '<td data-lbl="關鍵事蹟">' + esc(r.note) + '</td>' +
+          '</tr>'
+        );
+      }).join("");
+    }
+
+    // ===== 5. 四大歷史脈絡 =====
     function renderThreads() {
       if (!threadsGridEl || !THREADS.length) return;
       threadsGridEl.innerHTML = THREADS.map(function (t) {
@@ -280,7 +493,7 @@
       }).join("");
     }
 
-    // 互動事件綁定
+    // ===== 互動事件綁定 =====
     if (ribbonEl) {
       ribbonEl.addEventListener("mouseover", function (e) {
         var btn = e.target.closest("[data-rib-id]");
@@ -299,7 +512,6 @@
         activeRibbonId = id;
         renderRibbon();
 
-        // 若目標朝代目前被篩選隱藏，自動切回全部並捲動定位
         var target = document.getElementById("dyn-" + id);
         if (!target) {
           activeEra = "all";
@@ -330,9 +542,59 @@
       });
     }
 
+    terSortBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        terSortMode = btn.getAttribute("data-sort") || "chrono";
+        terSortBtns.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+        renderTerritories();
+      });
+    });
+
+    if (terBarsEl) {
+      terBarsEl.addEventListener("mouseover", function (e) {
+        var bar = e.target.closest("[data-ter-id]");
+        if (!bar) return;
+        var id = bar.getAttribute("data-ter-id");
+        if (id && id !== activeTerId) {
+          activeTerId = id;
+          renderTerritories();
+        }
+      });
+
+      terBarsEl.addEventListener("click", function (e) {
+        var bar = e.target.closest("[data-ter-id]");
+        if (!bar) return;
+        activeTerId = bar.getAttribute("data-ter-id");
+        renderTerritories();
+      });
+    }
+
+    if (empTabsEl) {
+      empTabsEl.addEventListener("click", function (e) {
+        var tab = e.target.closest("[data-emp-tab]");
+        if (!tab) return;
+        activeEmpTab = tab.getAttribute("data-emp-tab") || activeEmpTab;
+        empSearchQuery = "";
+        if (empSearchInput) empSearchInput.value = "";
+        renderEmperorTabs();
+        renderEmperorTable();
+      });
+    }
+
+    if (empSearchInput) {
+      empSearchInput.addEventListener("input", function () {
+        empSearchQuery = empSearchInput.value.trim();
+        renderEmperorTabs();
+        renderEmperorTable();
+      });
+    }
+
     renderRibbon();
     renderEraBar();
     renderTimeline();
+    renderTerritories();
+    renderEmperorTabs();
+    renderEmperorTable();
     renderThreads();
   })();
 </script>

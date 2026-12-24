@@ -17156,3 +17156,489 @@ header.header .header-nav #menu a {
     grid-template-columns: 1fr !important;
   }
 }
+
+/* ===== 中國歷史升級：章節跳轉、歷代疆域比較、帝王世系表 ===== */
+.tp-cn-quick-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.tp-cn-quick-nav a {
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #be123c;
+  background: rgba(190, 18, 60, 0.09);
+  border: 1px solid rgba(190, 18, 60, 0.28);
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: none !important;
+  transition: background-color 0.14s ease;
+}
+
+.tp-cn-quick-nav a:hover {
+  background: rgba(190, 18, 60, 0.17);
+}
+
+.tp-cn-section {
+  scroll-margin-top: 78px;
+}
+
+/* 模組三：歷代疆域面積與四至比較 */
+.tp-cn-sort-tabs {
+  display: inline-flex;
+  padding: 3px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  gap: 2px;
+}
+
+.tp-cn-sort-btn {
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748b;
+  background: transparent;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.tp-cn-sort-btn.is-active {
+  color: #ffffff;
+  background: linear-gradient(135deg, #b91c1c 0%, #d97706 100%);
+}
+
+.tp-cn-ter-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.tp-cn-ter-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tp-cn-tbar {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) 72px;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  text-align: left;
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, transform 0.12s ease;
+}
+
+.tp-cn-tbar:hover,
+.tp-cn-tbar.is-active {
+  border-color: var(--tc, #be123c);
+  transform: translateX(2px);
+}
+
+.tp-cn-tbar.is-active {
+  box-shadow: 0 0 0 1px var(--tc, #be123c);
+}
+
+.tp-cn-tbar-name {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tp-cn-tbar-track {
+  height: 11px;
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.tp-cn-tbar-fill {
+  display: block;
+  height: 100%;
+  background: var(--tc, #be123c);
+  border-radius: 999px;
+  opacity: 0.85;
+  transition: width 0.25s ease;
+}
+
+.tp-cn-tbar.is-active .tp-cn-tbar-fill {
+  opacity: 1;
+}
+
+.tp-cn-tbar-val {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--primary);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-cn-ter-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 15px 16px;
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--tc, #be123c);
+  border-radius: 12px;
+}
+
+.tp-cn-td-peak {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 2px 9px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--tc, #be123c);
+  border-radius: 999px;
+}
+
+.tp-cn-td-head h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.tp-cn-td-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.tp-cn-td-kpis > div {
+  padding: 8px 9px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.tp-cn-td-kpis span {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.tp-cn-td-kpis strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-cn-td-compass {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.tp-cn-td-compass > div {
+  padding: 8px 10px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.tp-cn-td-compass span {
+  display: inline-block;
+  margin-bottom: 2px;
+  padding: 1px 6px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #b45309;
+  background: rgba(217, 119, 6, 0.14);
+  border-radius: 4px;
+}
+
+.tp-cn-td-compass strong {
+  display: block;
+  font-size: 12.2px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--primary);
+}
+
+.tp-cn-td-break {
+  padding: 10px 12px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--tc, #be123c);
+  border-radius: 0 9px 9px 0;
+}
+
+.tp-cn-td-break span {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #be123c;
+}
+
+.tp-cn-td-break p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--primary);
+}
+
+.tp-cn-ter-note {
+  margin: 12px 0 0 0;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: #64748b;
+}
+
+/* 模組四：歷代帝王世系表 */
+.tp-cn-emp-top {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.tp-cn-emp-search {
+  background: var(--theme);
+}
+
+.tp-cn-emp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tp-cn-emp-tab {
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #475569;
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.tp-cn-emp-tab:hover {
+  border-color: #be123c;
+  color: #be123c;
+}
+
+.tp-cn-emp-tab.is-active {
+  color: #ffffff;
+  background: linear-gradient(135deg, #be123c 0%, #d97706 100%);
+  border-color: transparent;
+}
+
+.tp-cn-emp-banner {
+  padding: 11px 14px;
+  margin-bottom: 12px;
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-left: 3px solid #d97706;
+  border-radius: 0 10px 10px 0;
+}
+
+.tp-cn-emp-banner > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-bottom: 4px;
+}
+
+.tp-cn-emp-banner strong {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.tp-cn-emp-banner span {
+  padding: 2px 9px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #b45309;
+  background: rgba(217, 119, 6, 0.14);
+  border-radius: 999px;
+}
+
+.tp-cn-emp-banner p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.58;
+  color: #475569;
+}
+
+.tp-cn-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tp-cn-emp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.tp-cn-emp-table th {
+  padding: 9px 10px;
+  text-align: left;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #64748b;
+  background: var(--theme);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.tp-cn-emp-table td {
+  padding: 9px 10px;
+  border-bottom: 1px dashed var(--border);
+  color: var(--primary);
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.tp-cn-emp-table tr.is-star td {
+  background: rgba(217, 119, 6, 0.05);
+}
+
+.tp-cn-emp-table td.tp-cn-num {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+}
+
+.tp-cn-gen-pill {
+  display: inline-block;
+  padding: 1px 7px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #475569;
+  background: rgba(148, 163, 184, 0.18);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.tp-cn-star-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  border-radius: 999px;
+  vertical-align: middle;
+}
+
+.tp-cn-emp-empty {
+  padding: 24px 12px !important;
+  text-align: center;
+  color: #64748b !important;
+}
+
+/* 淺色模式微層次 */
+:root:not([data-theme="dark"]):not(.dark) .tp-cn-tbar,
+:root:not([data-theme="dark"]):not(.dark) .tp-cn-ter-detail,
+:root:not([data-theme="dark"]):not(.dark) .tp-cn-emp-banner,
+:root:not([data-theme="dark"]):not(.dark) .tp-cn-emp-table th {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+/* 深色模式高對比調校 */
+:is([data-theme="dark"], .dark) .tp-cn-quick-nav a,
+:is([data-theme="dark"], .dark) .tp-cn-td-break span {
+  color: #fda4af;
+}
+
+:is([data-theme="dark"], .dark) .tp-cn-td-compass span,
+:is([data-theme="dark"], .dark) .tp-cn-emp-banner span,
+:is([data-theme="dark"], .dark) .tp-cn-star-tag {
+  color: #fcd34d;
+}
+
+:is([data-theme="dark"], .dark) .tp-cn-sort-btn:not(.is-active),
+:is([data-theme="dark"], .dark) .tp-cn-td-kpis span,
+:is([data-theme="dark"], .dark) .tp-cn-ter-note,
+:is([data-theme="dark"], .dark) .tp-cn-emp-tab:not(.is-active),
+:is([data-theme="dark"], .dark) .tp-cn-emp-banner p,
+:is([data-theme="dark"], .dark) .tp-cn-emp-table th,
+:is([data-theme="dark"], .dark) .tp-cn-emp-table td.tp-cn-num,
+:is([data-theme="dark"], .dark) .tp-cn-gen-pill {
+  color: #cbd5e1;
+}
+
+:is([data-theme="dark"], .dark) .tp-cn-emp-table tr.is-star td {
+  background: rgba(245, 158, 11, 0.08);
+}
+
+@media (max-width: 960px) {
+  .tp-cn-ter-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .tp-cn-td-kpis,
+  .tp-cn-td-compass {
+    grid-template-columns: 1fr;
+  }
+
+  /* 手機版帝王世系表自動轉為好讀卡片列 */
+  .tp-cn-emp-table thead {
+    display: none;
+  }
+  .tp-cn-emp-table,
+  .tp-cn-emp-table tbody,
+  .tp-cn-emp-table tr,
+  .tp-cn-emp-table td {
+    display: block;
+    width: 100%;
+  }
+  .tp-cn-emp-table tr {
+    margin-bottom: 10px;
+    padding: 10px 12px;
+    background: var(--theme);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .tp-cn-emp-table td {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 4px 0;
+    border-bottom: none;
+    font-size: 12.5px;
+    text-align: right;
+  }
+  .tp-cn-emp-table td::before {
+    content: attr(data-lbl);
+    font-weight: 800;
+    color: #64748b;
+    flex-shrink: 0;
+    text-align: left;
+  }
+}

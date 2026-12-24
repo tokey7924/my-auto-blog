@@ -50,12 +50,6 @@ timeZone = "Asia/Taipei"
   weight = 10
 
 [[menu.main]]
-  identifier = "glossary"
-  name = "術語百科"
-  url = "/glossary/"
-  weight = 35
-
-[[menu.main]]
   identifier = "ai-tools"
   name = "AI 工具導覽"
   url = "/ai-tools/"
@@ -90,6 +84,12 @@ timeZone = "Asia/Taipei"
   name = "金屬行情"
   url = "/metals/"
   weight = 38
+
+[[menu.main]]
+  identifier = "other-info"
+  name = "其他資訊"
+  url = "/china-history/"
+  weight = 39
   
 [[menu.main]]
   identifier = "archives"

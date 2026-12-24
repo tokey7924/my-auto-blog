@@ -1,0 +1,339 @@
+{{- define "main" -}}
+{{- $cnData := site.Data.china_history | default (dict) -}}
+
+<div class="tp-cn-wrap" id="tp-cn">
+  <header class="tp-cn-hero">
+    <div class="tp-cn-hero-text">
+      <span class="tp-cn-eyebrow">CHINESE DYNASTIES CHRONICLE · 2070 BC – PRESENT</span>
+      <h1 class="tp-cn-title">中國完整歷史朝代演進史與關鍵大事件</h1>
+      <p class="tp-cn-desc">
+        橫跨四千餘年文明脈絡：從夏商甲骨青銅、周禮與百家爭鳴、秦漢帝國、三國兩晉南北朝、盛唐氣象、宋元商業科技革命、明清大航海與變局，一路走到民國與近現代轉折，一張長卷讀懂歷代興衰關鍵。
+      </p>
+    </div>
+
+    <div class="tp-cn-hero-stats" aria-label="中國歷史關鍵跨度">
+      <div><span>文明跨度</span><strong>4,000+ 年</strong></div>
+      <div><span>核心章節</span><strong>16 個時代</strong></div>
+      <div><span>大事件精選</span><strong id="tp-cn-ev-total">60+ 件</strong></div>
+    </div>
+  </header>
+
+  {{- /* 模組一：互動式朝代版圖長卷（支援點擊定位、懸停預覽） */ -}}
+  <section class="tp-cn-section" aria-label="中國歷代朝代互動長卷">
+    <div class="tp-cn-sec-head">
+      <div>
+        <h2 class="tp-cn-sec-title">01｜四千年朝代更迭互動長卷</h2>
+        <p class="tp-cn-sec-sub">滑鼠移過任一朝代色塊即時預覽年份、開國君主與都城；點擊可直接捲動至該朝代完整故事與大事件。</p>
+      </div>
+    </div>
+
+    <div class="tp-cn-card tp-cn-ribbon-card">
+      <div class="tp-cn-inspector" id="tp-cn-inspector" aria-live="polite"></div>
+      <div class="tp-cn-ribbon" id="tp-cn-ribbon" role="list" aria-label="中國歷代朝代時間順序條"></div>
+      <div class="tp-cn-ribbon-legend">
+        <span><i style="background:#d97706"></i>上古先秦</span>
+        <span><i style="background:#dc2626"></i>秦漢帝國</span>
+        <span><i style="background:#7c3aed"></i>三國兩晉南北朝</span>
+        <span><i style="background:#0284c7"></i>隋唐盛世</span>
+        <span><i style="background:#059669"></i>五代宋元</span>
+        <span><i style="background:#be123c"></i>明清與近現代</span>
+      </div>
+    </div>
+  </section>
+
+  {{- /* 模組二：六大時代篩選 ＋ 歷史人物／事件即時搜尋 ＋ 16 章節編年長卷 */ -}}
+  <section class="tp-cn-section" id="dynasty-timeline" aria-label="中國歷代故事與關鍵大事件時間軸">
+    <div class="tp-cn-sec-head">
+      <div>
+        <h2 class="tp-cn-sec-title">02｜歷代演進故事與關鍵大事件全覽</h2>
+        <p class="tp-cn-sec-sub">可依六大歷史階段切換，或直接搜尋人物、戰役與制度（如：秦始皇、赤壁、科舉、王安石、鄭和、甲午）。</p>
+      </div>
+      <span class="tp-cn-count-pill" id="tp-cn-count-pill">顯示 16 / 16 個時代</span>
+    </div>
+
+    <div class="tp-cn-toolbar">
+      <div class="tp-cn-search-box">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" id="tp-cn-search" placeholder="搜尋朝代、帝王、戰役或改革（例：商鞅、絲路、安史之亂、鄭和、辛亥）…" autocomplete="off" />
+      </div>
+    </div>
+
+    <div class="tp-cn-era-bar" id="tp-cn-era-bar" role="tablist" aria-label="依歷史階段篩選朝代"></div>
+    <div class="tp-cn-timeline" id="tp-cn-timeline"></div>
+  </section>
+
+  {{- /* 模組三：貫穿四千年的四大歷史演進脈絡 */ -}}
+  <section class="tp-cn-section" aria-label="四大制度與文明演進脈絡">
+    <div class="tp-cn-sec-head">
+      <div>
+        <h2 class="tp-cn-sec-title">03｜一眼看懂四千年：四大核心演進主軸</h2>
+        <p class="tp-cn-sec-sub">跳脫單一朝代更迭，從政治、選才、都城經濟與科技交流四條縱線掌握中國歷史底層規律。</p>
+      </div>
+    </div>
+
+    <div class="tp-cn-threads-grid" id="tp-cn-threads-grid"></div>
+  </section>
+
+  <p class="tp-cn-disclaimer">
+    本專頁依據《史記》、《資治通鑑》及現代史學通史共識編寫，早期夏商年代採夏商周斷代工程與通史約數（前 841 年共和元年以後為確切紀年），旨在以清晰脈絡協助讀者快速掌握四千年歷史演進。
+  </p>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById("tp-cn");
+    if (!root) return;
+
+    var rawData = {{ $cnData | jsonify | safeJS }};
+    var DATA = typeof rawData === "string" ? JSON.parse(rawData) : (rawData || {});
+    var ERAS = Array.isArray(DATA.eras) ? DATA.eras : [];
+    var DYNASTIES = Array.isArray(DATA.dynasties) ? DATA.dynasties : [];
+    var THREADS = Array.isArray(DATA.threads) ? DATA.threads : [];
+
+    var eraMap = {};
+    ERAS.forEach(function (e) { eraMap[e.id] = e; });
+
+    var evTotalEl = document.getElementById("tp-cn-ev-total");
+    var inspectorEl = document.getElementById("tp-cn-inspector");
+    var ribbonEl = document.getElementById("tp-cn-ribbon");
+    var searchInput = document.getElementById("tp-cn-search");
+    var eraBarEl = document.getElementById("tp-cn-era-bar");
+    var timelineEl = document.getElementById("tp-cn-timeline");
+    var countPillEl = document.getElementById("tp-cn-count-pill");
+    var threadsGridEl = document.getElementById("tp-cn-threads-grid");
+
+    var activeRibbonId = DYNASTIES[0] ? DYNASTIES[0].id : "";
+    var activeEra = "all";
+    var searchQuery = "";
+
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // 計算收錄大事件總數
+    (function calcTotals() {
+      var totalEv = DYNASTIES.reduce(function (acc, d) {
+        return acc + (Array.isArray(d.events) ? d.events.length : 0);
+      }, 0);
+      if (evTotalEl && totalEv > 0) evTotalEl.textContent = totalEv + " 件";
+    })();
+
+    // 1. 互動式朝代版圖長卷
+    function renderInspector() {
+      var cur = DYNASTIES[0];
+      for (var i = 0; i < DYNASTIES.length; i++) {
+        if (DYNASTIES[i].id === activeRibbonId) { cur = DYNASTIES[i]; break; }
+      }
+      if (!cur || !inspectorEl) return;
+      var eraObj = eraMap[cur.era] || { title: "", color: "#be123c" };
+
+      inspectorEl.style.setProperty("--era-c", eraObj.color);
+      inspectorEl.innerHTML =
+        '<div class="tp-cn-ins-top">' +
+          '<span class="tp-cn-ins-yr">' + esc(cur.years) + '</span>' +
+          '<strong>' + esc(cur.name) + '</strong>' +
+          '<span class="tp-cn-ins-state">' + esc(cur.state) + ' · 約 ' + cur.spanYears + ' 年</span>' +
+          '<span class="tp-cn-ins-cap">都城：' + esc(cur.capital) + '</span>' +
+        '</div>' +
+        '<p class="tp-cn-ins-sum">' + esc(cur.summary) + '</p>';
+    }
+
+    function renderRibbon() {
+      if (!ribbonEl || !DYNASTIES.length) return;
+      ribbonEl.innerHTML = DYNASTIES.map(function (d) {
+        var eraObj = eraMap[d.era] || { color: "#be123c" };
+        var isAct = d.id === activeRibbonId;
+        // 以平方根做視覺權重，確保秦(14年)、隋(37年)等關鍵短命王朝依然清楚好點
+        var weight = Math.max(1, Math.min(2.4, Math.sqrt(Math.max(16, d.spanYears)) / 10));
+        return (
+          '<button type="button" class="tp-cn-rseg' + (isAct ? ' is-active' : '') + '" ' +
+            'data-rib-id="' + esc(d.id) + '" ' +
+            'style="--era-c:' + esc(eraObj.color) + ';flex-grow:' + weight.toFixed(2) + '" ' +
+            'title="' + esc(d.name + '（' + d.years + '）') + '">' +
+            '<strong>' + esc(d.short) + '</strong>' +
+            '<span>' + esc(d.years.split("–")[0].replace("約", "").trim()) + '</span>' +
+          '</button>'
+        );
+      }).join("");
+      renderInspector();
+    }
+
+    // 2. 六大時代分頁
+    function renderEraBar() {
+      if (!eraBarEl) return;
+      var btns = [
+        '<button type="button" class="tp-cn-era-btn' + (activeEra === "all" ? ' is-active' : '') + '" data-era="all" role="tab" aria-selected="' + (activeEra === "all" ? "true" : "false") + '">' +
+          '<strong>全部朝代</strong><span>夏商周 – 現代</span>' +
+        '</button>'
+      ];
+
+      ERAS.forEach(function (e) {
+        var isAct = activeEra === e.id;
+        btns.push(
+          '<button type="button" class="tp-cn-era-btn' + (isAct ? ' is-active' : '') + '" data-era="' + esc(e.id) + '" style="--era-c:' + esc(e.color) + '" role="tab" aria-selected="' + (isAct ? "true" : "false") + '">' +
+            '<strong>' + esc(e.title) + '</strong><span>' + esc(e.range) + '</span>' +
+          '</button>'
+        );
+      });
+
+      eraBarEl.innerHTML = btns.join("");
+    }
+
+    // 3. 16 章節編年長卷與大事件清單
+    function matchesSearch(d) {
+      if (!searchQuery) return true;
+      var q = searchQuery.toLowerCase();
+      var evText = (d.events || []).map(function (ev) { return ev.y + " " + ev.t + " " + ev.d; }).join(" ");
+      var hay = (
+        d.name + " " + d.short + " " + d.years + " " + d.founder + " " +
+        d.capital + " " + d.summary + " " + evText + " " + (d.legacy || []).join(" ")
+      ).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    }
+
+    function renderTimeline() {
+      if (!timelineEl) return;
+      var filtered = DYNASTIES.filter(function (d) {
+        if (activeEra !== "all" && d.era !== activeEra) return false;
+        return matchesSearch(d);
+      });
+
+      if (countPillEl) {
+        countPillEl.textContent = "顯示 " + filtered.length + " / " + DYNASTIES.length + " 個時代";
+      }
+
+      if (!filtered.length) {
+        timelineEl.innerHTML =
+          '<div class="tp-cn-empty">找不到包含「' + esc(searchQuery) + '」的朝代或事件，請清除搜尋字或切換「全部朝代」。</div>';
+        return;
+      }
+
+      timelineEl.innerHTML = filtered.map(function (d) {
+        var eraObj = eraMap[d.era] || { title: "", color: "#be123c" };
+        var eventsHtml = (d.events || []).map(function (ev) {
+          return (
+            '<li class="tp-cn-ev-row">' +
+              '<span class="tp-cn-ev-y">' + esc(ev.y) + '</span>' +
+              '<div class="tp-cn-ev-body">' +
+                '<strong>' + esc(ev.t) + '</strong>' +
+                '<p>' + esc(ev.d) + '</p>' +
+              '</div>' +
+            '</li>'
+          );
+        }).join("");
+
+        var legacyHtml = (d.legacy || []).map(function (lg) {
+          return '<span class="tp-cn-leg-pill">' + esc(lg) + '</span>';
+        }).join("");
+
+        return (
+          '<article class="tp-cn-item" id="dyn-' + esc(d.id) + '" style="--era-c:' + esc(eraObj.color) + '">' +
+            '<div class="tp-cn-year-col">' +
+              '<span class="tp-cn-year-pill">' + esc(d.short) + '</span>' +
+              '<span class="tp-cn-year-sub">' + esc(d.years) + '</span>' +
+              '<span class="tp-cn-dot" aria-hidden="true"></span>' +
+            '</div>' +
+
+            '<div class="tp-cn-item-card">' +
+              '<div class="tp-cn-item-top">' +
+                '<div class="tp-cn-badges">' +
+                  '<span class="tp-cn-era-badge">' + esc(eraObj.title) + '</span>' +
+                  '<span class="tp-cn-state-badge">' + esc(d.state) + ' · 約 ' + d.spanYears + ' 年</span>' +
+                '</div>' +
+                '<span class="tp-cn-meta-line">開創：' + esc(d.founder) + ' ｜ 都城：' + esc(d.capital) + '</span>' +
+              '</div>' +
+
+              '<h3 class="tp-cn-item-title">' + esc(d.name) + ' <small>' + esc(d.years) + '</small></h3>' +
+              '<p class="tp-cn-item-story">' + esc(d.summary) + '</p>' +
+
+              '<div class="tp-cn-events-box">' +
+                '<div class="tp-cn-events-head">本朝必讀關鍵大事件</div>' +
+                '<ul class="tp-cn-events-list">' + eventsHtml + '</ul>' +
+              '</div>' +
+
+              (legacyHtml ? '<div class="tp-cn-leg-row"><span>文明遺產</span>' + legacyHtml + '</div>' : '') +
+            '</div>' +
+          '</article>'
+        );
+      }).join("");
+    }
+
+    // 4. 四大歷史脈絡卡片
+    function renderThreads() {
+      if (!threadsGridEl || !THREADS.length) return;
+      threadsGridEl.innerHTML = THREADS.map(function (t) {
+        return (
+          '<article class="tp-cn-thread-card">' +
+            '<span class="tp-cn-th-kicker">' + esc(t.kicker) + '</span>' +
+            '<h3>' + esc(t.title) + '</h3>' +
+            '<div class="tp-cn-th-chain">' + esc(t.chain) + '</div>' +
+            '<p>' + esc(t.note) + '</p>' +
+          '</article>'
+        );
+      }).join("");
+    }
+
+    // 互動事件綁定
+    if (ribbonEl) {
+      ribbonEl.addEventListener("mouseover", function (e) {
+        var btn = e.target.closest("[data-rib-id]");
+        if (!btn) return;
+        var id = btn.getAttribute("data-rib-id");
+        if (id && id !== activeRibbonId) {
+          activeRibbonId = id;
+          renderRibbon();
+        }
+      });
+
+      ribbonEl.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-rib-id]");
+        if (!btn) return;
+        var id = btn.getAttribute("data-rib-id");
+        activeRibbonId = id;
+        renderRibbon();
+
+        // 若目標朝代目前被篩選隱藏，自動切回全部並捲動定位
+        var target = document.getElementById("dyn-" + id);
+        if (!target) {
+          activeEra = "all";
+          searchQuery = "";
+          if (searchInput) searchInput.value = "";
+          renderEraBar();
+          renderTimeline();
+          target = document.getElementById("dyn-" + id);
+        }
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
+    if (eraBarEl) {
+      eraBarEl.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-era]");
+        if (!btn) return;
+        activeEra = btn.getAttribute("data-era") || "all";
+        renderEraBar();
+        renderTimeline();
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener("input", function () {
+        searchQuery = searchInput.value.trim();
+        renderTimeline();
+      });
+    }
+
+    renderRibbon();
+    renderEraBar();
+    renderTimeline();
+    renderThreads();
+  })();
+</script>
+{{- end -}}

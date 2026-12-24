@@ -15585,3 +15585,689 @@ header.header .header-nav #menu a {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== IC 半導體百年演進史專區（/semi-history/） ===== */
+.tp-dd-dot.is-indigo {
+  background: #6366f1;
+  box-shadow: 0 0 6px rgba(99, 102, 241, 0.55);
+}
+
+.tp-hs-wrap {
+  margin: 8px 0 38px 0;
+}
+
+.tp-hs-hero {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 24px 26px;
+  margin-bottom: 24px;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(99, 102, 241, 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(2, 132, 199, 0.1) 0%, transparent 45%),
+    var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.tp-hs-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #6366f1 0%, #0284c7 50%, #10b981 100%);
+}
+
+.tp-hs-eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 2px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #4f46e5;
+  background: rgba(99, 102, 241, 0.11);
+  border: 1px solid rgba(99, 102, 241, 0.28);
+  border-radius: 999px;
+}
+
+.tp-hs-title {
+  margin: 0 0 8px 0;
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--primary);
+}
+
+.tp-hs-desc {
+  margin: 0;
+  max-width: 65ch;
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: #475569;
+}
+
+.tp-hs-hero-stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tp-hs-hero-stats > div {
+  padding: 10px 14px;
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  min-width: 108px;
+}
+
+.tp-hs-hero-stats span {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.tp-hs-hero-stats strong {
+  font-size: 16.5px;
+  font-weight: 900;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 通用區塊標題 */
+.tp-hs-section {
+  margin-bottom: 28px;
+}
+
+.tp-hs-sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-bottom: 12px;
+}
+
+.tp-hs-sec-title {
+  margin: 0 0 3px 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.tp-hs-sec-sub {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.tp-hs-count-pill {
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #0369a1;
+  background: rgba(2, 132, 199, 0.11);
+  border-radius: 999px;
+}
+
+/* 模組一：摩爾定律對數演進曲線 */
+.tp-hs-card {
+  padding: 18px 20px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.tp-hs-curve-inspector {
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-left: 3px solid #0284c7;
+  border-radius: 0 10px 10px 0;
+}
+
+.tp-hs-ci-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 10px;
+  margin-bottom: 5px;
+}
+
+.tp-hs-ci-year {
+  padding: 2px 9px;
+  font-size: 12px;
+  font-weight: 900;
+  color: #ffffff;
+  background: linear-gradient(135deg, #4f46e5 0%, #0284c7 100%);
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-hs-ci-top strong {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.tp-hs-ci-node,
+.tp-hs-ci-cnt {
+  padding: 2px 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-hs-ci-node { color: #0369a1; background: rgba(2, 132, 199, 0.12); }
+.tp-hs-ci-cnt  { color: #047857; background: rgba(16, 185, 129, 0.13); }
+
+.tp-hs-ci-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #475569;
+}
+
+.tp-hs-svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tp-hs-svg {
+  display: block;
+  width: 100%;
+  min-width: 600px;
+  height: auto;
+}
+
+.tp-hs-gridline { stroke: var(--border); stroke-width: 1; stroke-dasharray: 3 4; }
+.tp-hs-axis-txt { fill: #64748b; font-size: 10.5px; font-weight: 700; }
+.tp-hs-cnode    { cursor: pointer; outline: none; }
+.tp-hs-cdot     { fill: #0284c7; stroke: var(--entry); stroke-width: 2; }
+.tp-hs-cnode.is-active .tp-hs-cdot { fill: #10b981; }
+.tp-hs-cring    { fill: none; stroke: #0284c7; stroke-width: 1.8; stroke-dasharray: 3 2; }
+.tp-hs-clbl     { fill: #64748b; font-size: 10px; font-weight: 700; }
+.tp-hs-clbl.is-active { fill: var(--primary); font-size: 11px; font-weight: 900; }
+.tp-hs-cyear    { fill: #64748b; font-size: 11px; font-weight: 700; }
+.tp-hs-cyear.is-active { fill: #0369a1; font-weight: 900; }
+
+/* 模組二：四代電晶體結構圖解 */
+.tp-hs-arch-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tp-hs-arch-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 15px 15px 14px 15px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+}
+
+.tp-hs-arch-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.tp-hs-arch-gen {
+  padding: 2px 7px;
+  font-size: 10px;
+  font-weight: 900;
+  color: #4f46e5;
+  background: rgba(99, 102, 241, 0.12);
+  border-radius: 6px;
+}
+
+.tp-hs-arch-era {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-hs-arch-name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.tp-hs-arch-ctrl {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #0369a1;
+}
+
+.tp-hs-arch-vis {
+  padding: 8px 6px;
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.tp-hs-arch-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: #475569;
+}
+
+.tp-hs-arch-sum {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.58;
+  color: #475569;
+}
+
+.tp-hs-arch-key {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+/* 模組三：六大時代分頁與編年時間軸 */
+.tp-hs-era-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+.tp-hs-era-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 7px 12px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, transform 0.14s ease;
+}
+
+.tp-hs-era-btn:hover {
+  border-color: var(--era-c, #0284c7);
+  transform: translateY(-1px);
+}
+
+.tp-hs-era-btn strong {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.tp-hs-era-btn span {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-hs-era-btn.is-active {
+  border-color: var(--era-c, #0284c7);
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.12) 0%, var(--entry) 100%);
+  box-shadow: 0 0 0 1px var(--era-c, #0284c7);
+}
+
+.tp-hs-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tp-hs-timeline::before {
+  content: "";
+  position: absolute;
+  left: 110px;
+  top: 16px;
+  bottom: 16px;
+  width: 2px;
+  background: var(--border);
+}
+
+.tp-hs-item {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.tp-hs-year-col {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 14px;
+}
+
+.tp-hs-year-pill {
+  padding: 3px 9px;
+  font-size: 12px;
+  font-weight: 900;
+  color: #ffffff;
+  background: var(--era-c, #0284c7);
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tp-hs-dot {
+  position: relative;
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--era-c, #0284c7);
+  border: 2.5px solid var(--theme);
+  box-shadow: 0 0 0 2px var(--era-c, #0284c7);
+  flex-shrink: 0;
+  margin-right: 7px;
+}
+
+.tp-hs-item-card {
+  padding: 16px 18px;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--era-c, #0284c7);
+  border-radius: 0 13px 13px 0;
+}
+
+.tp-hs-item-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-bottom: 6px;
+}
+
+.tp-hs-era-badge {
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--era-c, #0284c7);
+  background: rgba(148, 163, 184, 0.14);
+  border-radius: 999px;
+}
+
+.tp-hs-figures {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.tp-hs-item-title {
+  margin: 0 0 8px 0;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--primary);
+}
+
+.tp-hs-item-story {
+  margin: 0 0 11px 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--primary);
+}
+
+.tp-hs-item-impact {
+  padding: 9px 12px;
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.tp-hs-item-impact span {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #0369a1;
+}
+
+.tp-hs-item-impact p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #475569;
+}
+
+.tp-hs-m-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.tp-hs-tag {
+  padding: 3px 9px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: none !important;
+}
+
+.tp-hs-tag.is-stock {
+  color: #047857;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+}
+
+.tp-hs-tag.is-gl {
+  color: #0369a1;
+  background: rgba(2, 132, 199, 0.1);
+  border: 1px solid rgba(2, 132, 199, 0.28);
+}
+
+/* 模組四：台灣矽盾專章與延伸閱讀 */
+.tp-hs-tw-banner {
+  padding: 20px 22px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(16, 185, 129, 0.11) 0%, transparent 48%),
+    var(--entry);
+  border: 1px solid var(--border);
+  border-top: 3px solid #10b981;
+  border-radius: 14px;
+}
+
+.tp-hs-tw-eye {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #047857;
+}
+
+.tp-hs-tw-head h2 {
+  margin: 0 0 8px 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.tp-hs-tw-head p {
+  margin: 0 0 16px 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #475569;
+}
+
+.tp-hs-next-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tp-hs-next-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 13px 14px;
+  background: var(--theme);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  text-decoration: none;
+  box-shadow: none !important;
+  transition: border-color 0.14s ease, transform 0.14s ease;
+}
+
+.tp-hs-next-card:hover {
+  border-color: #0284c7;
+  transform: translateY(-1px);
+}
+
+.tp-hs-next-kicker {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #0369a1;
+}
+
+.tp-hs-next-card strong {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.tp-hs-next-card small {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+.tp-hs-disclaimer {
+  margin: 18px 0 0 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #64748b;
+}
+
+/* 淺色模式內層微層次 */
+:root:not([data-theme="dark"]):not(.dark) .tp-hs-hero-stats > div,
+:root:not([data-theme="dark"]):not(.dark) .tp-hs-curve-inspector,
+:root:not([data-theme="dark"]):not(.dark) .tp-hs-arch-vis,
+:root:not([data-theme="dark"]):not(.dark) .tp-hs-item-impact,
+:root:not([data-theme="dark"]):not(.dark) .tp-hs-next-card {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+:root:not([data-theme="dark"]):not(.dark) .tp-hs-curve-inspector {
+  border-left-color: #0284c7;
+}
+
+/* 深色模式高對比調校 */
+:is([data-theme="dark"], .dark) .tp-hs-eyebrow,
+:is([data-theme="dark"], .dark) .tp-hs-arch-gen {
+  color: #a5b4fc;
+}
+
+:is([data-theme="dark"], .dark) .tp-hs-count-pill,
+:is([data-theme="dark"], .dark) .tp-hs-ci-node,
+:is([data-theme="dark"], .dark) .tp-hs-arch-ctrl,
+:is([data-theme="dark"], .dark) .tp-hs-item-impact span,
+:is([data-theme="dark"], .dark) .tp-hs-tag.is-gl,
+:is([data-theme="dark"], .dark) .tp-hs-next-kicker,
+:is([data-theme="dark"], .dark) .tp-hs-cyear.is-active {
+  color: #7dd3fc;
+}
+
+:is([data-theme="dark"], .dark) .tp-hs-ci-cnt,
+:is([data-theme="dark"], .dark) .tp-hs-tag.is-stock,
+:is([data-theme="dark"], .dark) .tp-hs-tw-eye {
+  color: #6ee7b7;
+}
+
+:is([data-theme="dark"], .dark) .tp-hs-curve-inspector {
+  border-left-color: #38bdf8;
+}
+
+:is([data-theme="dark"], .dark) .tp-hs-next-card:hover {
+  border-color: #38bdf8;
+}
+
+:is([data-theme="dark"], .dark) .tp-hs-desc,
+:is([data-theme="dark"], .dark) .tp-hs-hero-stats span,
+:is([data-theme="dark"], .dark) .tp-hs-sec-sub,
+:is([data-theme="dark"], .dark) .tp-hs-ci-note,
+:is([data-theme="dark"], .dark) .tp-hs-arch-era,
+:is([data-theme="dark"], .dark) .tp-hs-arch-svg,
+:is([data-theme="dark"], .dark) .tp-hs-arch-sum,
+:is([data-theme="dark"], .dark) .tp-hs-arch-key,
+:is([data-theme="dark"], .dark) .tp-hs-era-btn span,
+:is([data-theme="dark"], .dark) .tp-hs-figures,
+:is([data-theme="dark"], .dark) .tp-hs-item-impact p,
+:is([data-theme="dark"], .dark) .tp-hs-tw-head p,
+:is([data-theme="dark"], .dark) .tp-hs-next-card small,
+:is([data-theme="dark"], .dark) .tp-hs-disclaimer {
+  color: #cbd5e1;
+}
+
+:is([data-theme="dark"], .dark) .tp-hs-axis-txt,
+:is([data-theme="dark"], .dark) .tp-hs-clbl:not(.is-active),
+:is([data-theme="dark"], .dark) .tp-hs-cyear:not(.is-active) {
+  fill: #cbd5e1;
+}
+
+:is([data-theme="dark"], .dark) .tp-hs-era-badge {
+  color: #e2e8f0;
+  background: rgba(148, 163, 184, 0.22);
+}
+
+@media (max-width: 1024px) {
+  .tp-hs-arch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .tp-hs-timeline::before {
+    display: none;
+  }
+  .tp-hs-item {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .tp-hs-year-col {
+    justify-content: flex-start;
+    padding-top: 0;
+  }
+  .tp-hs-dot {
+    display: none;
+  }
+  .tp-hs-item-card {
+    border-radius: 12px;
+  }
+  .tp-hs-next-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .tp-hs-arch-grid {
+    grid-template-columns: 1fr;
+  }
+}

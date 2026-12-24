@@ -1,220 +1,225 @@
-<div class="tp-dd-menu" id="tp-stocks-dd" role="menu" hidden aria-hidden="true">
-  <a class="tp-dd-item" role="menuitem" href="/market/#stocks" data-dd-key="stocks">
+{{- /* 雙下拉選單面板：1. AI半導體資訊（含術語百科共 8 項）  2. 其他資訊（含中國歷史演進史） */ -}}
+<div class="tp-dd-menu tp-dd-wide" id="tp-stocks-dd" role="menu" aria-label="AI半導體資訊導覽選單" hidden>
+  <a class="tp-dd-item" role="menuitem" href="/market/" data-dd-key="stocks">
     <span class="tp-dd-dot is-blue"></span>
     <span class="tp-dd-text">
-      <strong>AI 半導體類股</strong>
-      <small>台股大盤與 12 檔台美股即時走勢</small>
+      <strong>即時股價與大盤行情</strong>
+      <small>台股加權與 12 檔 AI 半導體即時報價</small>
     </span>
   </a>
+
   <a class="tp-dd-item" role="menuitem" href="/supply-chain/" data-dd-key="supply-chain">
-    <span class="tp-dd-dot is-emerald"></span>
+    <span class="tp-dd-dot is-green"></span>
     <span class="tp-dd-text">
-      <strong>供應鏈互動圖譜</strong>
-      <small>五層上下游連動與站內報導</small>
+      <strong>AI 供應鏈圖譜與熱力圖</strong>
+      <small>6 層 40 家台美韓企業上下游與資金排行</small>
     </span>
   </a>
-  <a class="tp-dd-item" role="menuitem" href="/events/" data-dd-key="events">
-    <span class="tp-dd-dot is-violet"></span>
-    <span class="tp-dd-text">
-      <strong>財報與大事件行事曆</strong>
-      <small>台積電法說、財報與科技大會倒數</small>
-    </span>
-  </a>
+
   <a class="tp-dd-item" role="menuitem" href="/chips/" data-dd-key="chips">
+    <span class="tp-dd-dot is-cyan"></span>
+    <span class="tp-dd-text">
+      <strong>AI 晶片 PK・製程・電力模擬</strong>
+      <small>15 款晶片解剖、超算耗電與出口管制座標</small>
+    </span>
+  </a>
+
+  <a class="tp-dd-item" role="menuitem" href="/capex/" data-dd-key="capex">
     <span class="tp-dd-dot is-amber"></span>
     <span class="tp-dd-text">
-      <strong>AI 晶片 PK 與製程</strong>
-      <small>算力規格對決與 2nm 製程路線圖</small>
+      <strong>雲端巨頭 CapEx 與台廠營收</strong>
+      <small>北美四大 CSP 資本支出與 9 大台廠月營收</small>
     </span>
   </a>
-  <a class="tp-dd-item" role="menuitem" href="/capex/" data-dd-key="capex">
-    <span class="tp-dd-dot is-rose"></span>
+
+  <a class="tp-dd-item" role="menuitem" href="/events/" data-dd-key="events">
+    <span class="tp-dd-dot is-purple"></span>
     <span class="tp-dd-text">
-      <strong>雲端巨頭 CapEx 儀表</strong>
-      <small>四大 CSP AI 資本支出與台廠景氣</small>
+      <strong>科技大事件與財報行事曆</strong>
+      <small>法說會、財報與全球科技大會倒數追蹤</small>
     </span>
   </a>
+
   <a class="tp-dd-item" role="menuitem" href="/videos/" data-dd-key="videos">
     <span class="tp-dd-dot is-red"></span>
     <span class="tp-dd-text">
-      <strong>YouTube 影音與直播</strong>
-      <small>AI 半導體最新影片與即時直播雷達</small>
+      <strong>YouTube 影音與即時直播</strong>
+      <small>AI 半導體最新發表會、頻道與直播雷達</small>
     </span>
   </a>
+
   <a class="tp-dd-item" role="menuitem" href="/semi-history/" data-dd-key="semi-history">
     <span class="tp-dd-dot is-indigo"></span>
     <span class="tp-dd-text">
-      <strong>IC 半導體演進史</strong>
-      <small>1947 電晶體起源到 2nm AI 超算百年故事</small>
+      <strong>IC 半導體百年演進史</strong>
+      <small>1947 電晶體起源到 2nm AI 超算演進故事</small>
+    </span>
+  </a>
+
+  <a class="tp-dd-item" role="menuitem" href="/glossary/" data-dd-key="glossary">
+    <span class="tp-dd-dot is-violet"></span>
+    <span class="tp-dd-text">
+      <strong>科技與半導體術語百科</strong>
+      <small>46 個 CoWoS、HBM4、GAA、AI 與 Web3 解析</small>
+    </span>
+  </a>
+</div>
+
+<div class="tp-dd-menu" id="tp-more-dd" role="menu" aria-label="其他資訊導覽選單" hidden>
+  <a class="tp-dd-item" role="menuitem" href="/china-history/" data-dd-key="china-history">
+    <span class="tp-dd-dot is-crimson"></span>
+    <span class="tp-dd-text">
+      <strong>中國完整歷史朝代演進史</strong>
+      <small>夏商周到近現代四千年興衰與關鍵大事件</small>
     </span>
   </a>
 </div>
 
 <script>
   (function () {
-    var trigger = document.querySelector('#menu a[href*="#stocks"]');
-    var menu = document.getElementById("tp-stocks-dd");
-    if (!trigger || !menu) return;
-
-    // 1. 在「半導體股」按鈕右側加上旋轉箭頭圖示
-    if (!trigger.querySelector(".tp-dd-caret")) {
-      var caret = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      caret.setAttribute("class", "tp-dd-caret");
-      caret.setAttribute("viewBox", "0 0 24 24");
-      caret.setAttribute("width", "12");
-      caret.setAttribute("height", "12");
-      caret.setAttribute("fill", "none");
-      caret.setAttribute("stroke", "currentColor");
-      caret.setAttribute("stroke-width", "2.6");
-      caret.setAttribute("stroke-linecap", "round");
-      caret.setAttribute("stroke-linejoin", "round");
-      caret.setAttribute("aria-hidden", "true");
-      var poly = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
-      poly.setAttribute("points", "6 9 12 15 18 9");
-      caret.appendChild(poly);
-      trigger.appendChild(caret);
-    }
-
-    trigger.setAttribute("aria-haspopup", "true");
-    trigger.setAttribute("aria-expanded", "false");
-    trigger.setAttribute("aria-controls", "tp-stocks-dd");
-
-    var isOpen = false;
-    var closeTimer = null;
-    var items = Array.prototype.slice.call(menu.querySelectorAll(".tp-dd-item"));
-
-    // 2. 同步目前所在頁面：在類股／供應鏈圖譜／行事曆皆自動反白高亮
-    function syncActiveState() {
-      var path = window.location.pathname || "/";
-      var hash = (window.location.hash || "").toLowerCase();
-      var activeKey = "";
-
-      if (path.indexOf("/supply-chain") === 0) {
-        activeKey = "supply-chain";
-      } else if (path.indexOf("/events") === 0) {
-        activeKey = "events";
-      } else if (path.indexOf("/chips") === 0) {
-        activeKey = "chips";
-      } else if (path.indexOf("/capex") === 0) {
-        activeKey = "capex";
-      } else if (path.indexOf("/videos") === 0) {
-        activeKey = "videos";
-      } else if (path.indexOf("/semi-history") === 0) {
-        activeKey = "semi-history";
-      } else if (path.indexOf("/market") === 0 && hash !== "#crypto") {
-        activeKey = "stocks";
+    var configs = [
+      {
+        menuId: "tp-stocks-dd",
+        selector: '#menu a[href*="/market"]',
+        matchActive: function (path, hash) {
+          if (path.indexOf("/supply-chain") === 0) return "supply-chain";
+          if (path.indexOf("/events") === 0) return "events";
+          if (path.indexOf("/chips") === 0) return "chips";
+          if (path.indexOf("/capex") === 0) return "capex";
+          if (path.indexOf("/videos") === 0) return "videos";
+          if (path.indexOf("/semi-history") === 0) return "semi-history";
+          if (path.indexOf("/glossary") === 0) return "glossary";
+          if (path.indexOf("/market") === 0 && hash !== "#crypto") return "stocks";
+          return "";
+        }
+      },
+      {
+        menuId: "tp-more-dd",
+        selector: '#menu a[href*="/china-history"]',
+        matchActive: function (path) {
+          if (path.indexOf("/china-history") === 0) return "china-history";
+          return "";
+        }
       }
+    ];
 
-      var isGroupActive = Boolean(activeKey);
-      trigger.classList.toggle("tp-nav-active", isGroupActive);
-      if (isGroupActive) {
-        trigger.setAttribute("aria-current", "page");
-      } else {
-        trigger.removeAttribute("aria-current");
-      }
+    var instances = [];
 
-      items.forEach(function (item) {
-        item.classList.toggle("is-current", item.getAttribute("data-dd-key") === activeKey);
+    function closeAll(except) {
+      instances.forEach(function (inst) {
+        if (inst !== except) inst.close();
       });
     }
 
-    // 3. 精準計算下拉選單浮動位置（防超出螢幕邊緣）
-    function positionMenu() {
-      var rect = trigger.getBoundingClientRect();
-      var menuWidth = menu.offsetWidth || 248;
-      var left = rect.left;
-      var maxLeft = window.innerWidth - menuWidth - 12;
-      if (left > maxLeft) left = maxLeft;
-      if (left < 12) left = 12;
+    configs.forEach(function (cfg) {
+      var menu = document.getElementById(cfg.menuId);
+      var trigger = document.querySelector(cfg.selector);
+      if (!menu || !trigger) return;
 
-      menu.style.top = Math.round(rect.bottom + 8) + "px";
-      menu.style.left = Math.round(left) + "px";
-    }
-
-    function clearCloseTimer() {
-      if (closeTimer) {
-        clearTimeout(closeTimer);
-        closeTimer = null;
-      }
-    }
-
-    function openMenu() {
-      clearCloseTimer();
-      if (isOpen) {
-        positionMenu();
-        return;
-      }
-      isOpen = true;
-      menu.hidden = false;
-      menu.setAttribute("aria-hidden", "false");
-      trigger.classList.add("is-dd-open");
-      trigger.setAttribute("aria-expanded", "true");
-      positionMenu();
-    }
-
-    function closeMenu() {
-      clearCloseTimer();
-      if (!isOpen) return;
-      isOpen = false;
-      menu.hidden = true;
-      menu.setAttribute("aria-hidden", "true");
-      trigger.classList.remove("is-dd-open");
+      // 替主膠囊補上細緻下拉箭頭標記
+      trigger.classList.add("tp-dd-trigger");
+      trigger.setAttribute("aria-haspopup", "true");
       trigger.setAttribute("aria-expanded", "false");
-    }
 
-    function scheduleClose() {
-      clearCloseTimer();
-      closeTimer = setTimeout(closeMenu, 160);
-    }
+      var hideTimer = null;
 
-    // 桌機滑鼠移入自動展開
-    trigger.addEventListener("mouseenter", function () {
-      if (window.matchMedia("(hover: hover)").matches) openMenu();
-    });
-    trigger.addEventListener("mouseleave", function () {
-      if (window.matchMedia("(hover: hover)").matches) scheduleClose();
-    });
-    menu.addEventListener("mouseenter", clearCloseTimer);
-    menu.addEventListener("mouseleave", function () {
-      if (window.matchMedia("(hover: hover)").matches) scheduleClose();
-    });
+      function positionMenu() {
+        var rect = trigger.getBoundingClientRect();
+        var vw = window.innerWidth;
+        var margin = 12;
+        menu.style.visibility = "hidden";
+        menu.hidden = false;
 
-    // 點擊切換展開／收合（確保手機與桌機都能順暢操作）
-    trigger.addEventListener("click", function (e) {
-      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
-      e.preventDefault();
-      if (isOpen) closeMenu();
-      else openMenu();
-    });
+        var mw = menu.offsetWidth || 280;
+        var left = rect.left;
+        if (left + mw > vw - margin) {
+          left = Math.max(margin, vw - mw - margin);
+        }
+        var top = rect.bottom + 8;
 
-    // 點擊選單內項目後立即收合（同頁切換 #stocks 也順暢）
-    items.forEach(function (item) {
-      item.addEventListener("click", function () {
-        closeMenu();
+        menu.style.left = Math.round(left) + "px";
+        menu.style.top = Math.round(top) + "px";
+        menu.style.visibility = "visible";
+      }
+
+      var inst = {
+        open: function () {
+          clearTimeout(hideTimer);
+          closeAll(inst);
+          positionMenu();
+          trigger.setAttribute("aria-expanded", "true");
+          trigger.classList.add("is-dd-open");
+        },
+        close: function () {
+          clearTimeout(hideTimer);
+          menu.hidden = true;
+          trigger.setAttribute("aria-expanded", "false");
+          trigger.classList.remove("is-dd-open");
+        },
+        scheduleClose: function () {
+          clearTimeout(hideTimer);
+          hideTimer = setTimeout(inst.close, 160);
+        },
+        syncActive: function () {
+          var path = window.location.pathname || "/";
+          var hash = window.location.hash || "";
+          var activeKey = cfg.matchActive(path, hash);
+
+          var items = menu.querySelectorAll(".tp-dd-item");
+          items.forEach(function (it) {
+            it.classList.toggle("is-current", !!activeKey && it.getAttribute("data-dd-key") === activeKey);
+          });
+
+          var span = trigger.querySelector("span");
+          if (activeKey) {
+            trigger.classList.add("is-dd-active");
+            if (span) span.classList.add("active");
+          } else {
+            trigger.classList.remove("is-dd-active");
+            if (span && path.indexOf("/market") === 0 && hash === "#crypto" && cfg.menuId === "tp-stocks-dd") {
+              span.classList.remove("active");
+            }
+          }
+        }
+      };
+
+      // 桌機懸停開啟，手機／觸控點第一下先開選單
+      trigger.addEventListener("mouseenter", inst.open);
+      trigger.addEventListener("mouseleave", inst.scheduleClose);
+      menu.addEventListener("mouseenter", function () { clearTimeout(hideTimer); });
+      menu.addEventListener("mouseleave", inst.scheduleClose);
+
+      trigger.addEventListener("click", function (e) {
+        var isTouch = window.matchMedia && window.matchMedia("(hover: none)").matches;
+        if (isTouch || menu.hidden) {
+          if (isTouch) {
+            e.preventDefault();
+            if (menu.hidden) inst.open();
+            else inst.close();
+          }
+        }
       });
+
+      inst.syncActive();
+      instances.push(inst);
     });
 
-    // 點擊外部、按 ESC 或畫面捲動時關閉／更新位置
     document.addEventListener("click", function (e) {
-      if (!isOpen) return;
-      if (!trigger.contains(e.target) && !menu.contains(e.target)) {
-        closeMenu();
+      if (!e.target.closest(".tp-dd-menu") && !e.target.closest(".tp-dd-trigger")) {
+        closeAll(null);
       }
     });
 
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && isOpen) closeMenu();
-    });
-
-    window.addEventListener("resize", function () {
-      if (isOpen) positionMenu();
+      if (e.key === "Escape") closeAll(null);
     });
 
     window.addEventListener("scroll", function () {
-      if (isOpen) closeMenu();
+      closeAll(null);
     }, { passive: true });
 
-    window.addEventListener("hashchange", syncActiveState);
-    syncActiveState();
+    window.addEventListener("hashchange", function () {
+      instances.forEach(function (inst) { inst.syncActive(); });
+    });
   })();
 </script>

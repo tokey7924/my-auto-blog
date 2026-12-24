@@ -17133,3 +17133,26 @@ header.header .header-nav #menu a {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== 修復雙欄下拉選單外框寬度被舊規則鎖死 ===== */
+.tp-dd-menu {
+  width: auto !important;
+  min-width: 276px;
+  max-width: calc(100vw - 24px) !important;
+  box-sizing: border-box;
+  background: var(--entry) !important;
+}
+
+.tp-dd-menu.tp-dd-wide {
+  width: min(548px, calc(100vw - 24px)) !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 6px;
+  padding: 10px;
+}
+
+@media (max-width: 640px) {
+  .tp-dd-menu.tp-dd-wide {
+    width: min(320px, calc(100vw - 24px)) !important;
+    grid-template-columns: 1fr !important;
+  }
+}

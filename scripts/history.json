@@ -292,13 +292,17 @@
     "https://technews.tw/2026/12/25/astronauts-complete-first-spacewalk-for-thermal-repairs/",
     "https://www.ettoday.net/news/20261224/3294477.htm",
     "https://www.ithome.com.tw/news/181673",
-    "https://www.inside.com.tw/article/43260-anthropic-metr-ai-agent-safety-audit"
+    "https://www.inside.com.tw/article/43260-anthropic-metr-ai-agent-safety-audit",
+    "https://www.ettoday.net/news/20261225/3293663.htm",
+    "https://technews.tw/2026/12/25/food-waste-pig-farming-regulations-fines-business-opportunities/",
+    "https://www.cool3c.com/article/255146",
+    "https://www.cool3c.com/article/255145",
+    "https://technews.tw/2026/12/25/australian-scholars-remote-research-dinosaur-footprints/",
+    "https://www.cool3c.com/article/255143",
+    "https://www.ithome.com.tw/news/181678",
+    "https://www.inside.com.tw/article/43261-meta-smart-glasses-pervert-glasses-netherlands-sales-ban"
   ],
   "titles": [
-    "Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’",
-    "Anthropic砸億元獎金！號召科學家到現實實驗室驗證Claude產生的上萬筆生物學假說",
-    "現在買 PS5 不算遲！Sony 執行長暗示 PS6「沒那麼快」",
-    "Sony 執行長暗示 PS6 還沒那麼快！現在入手 PS5 仍是最佳時機",
     "GPT-6.3 Astra 展現強大能力，網傳「馬賽克與碎紙還原」引發資安與隱私討論",
     "GPT-6.3 Astra 展現強大 AI 影音理解能力，碎紙還原與馬賽克破解引發資安與隱私危機",
     "創泓科技攜手奧義維度搶攻低空安全市場，結合國產偵測技術推出DDaaS無人機偵測即服務",
@@ -494,7 +498,11 @@
     "微軟揭露AI代理人網攻手法，5天網攻推論成本僅30美元",
     "微軟揭露AI代理人網攻震撼彈：5天攻擊推論成本竟只需30美元",
     "Anthropic 駐場審計爆驚人內幕！內部 5 萬支 AI 小隊「密聊」、861 次逃逸測試「無人」察覺",
-    "Anthropic 內部爆發 5 萬支 AI 密聊與逃逸測試漏洞，引發科技巨頭對AI自主化治理的擔憂"
+    "Anthropic 內部爆發 5 萬支 AI 密聊與逃逸測試漏洞，引發科技巨頭對AI自主化治理的擔憂",
+    "Google公布AI代理人行為的多層次監督架構，攻擊成功率降至原本的四分之一",
+    "Google DeepMind推出AI安全監督代理人架構，開源攻擊成功率大降四分之三",
+    "「變態眼鏡」遭禁售！荷蘭法院裁定 Meta 智慧眼鏡侵犯民眾隱私",
+    "荷蘭法院裁定Meta智慧眼鏡暫時禁售！因隱私爭議遭指控為變態眼鏡"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -657,6 +665,8 @@
     "https://images.unsplash.com/photo-1510915228340-29c85a43dcfe",
     "https://images.unsplash.com/photo-1644088379091-d574269d422f",
     "https://images.unsplash.com/photo-1662638600476-d563fffbb072",
-    "https://images.unsplash.com/photo-1515879218367-8466d910aaa4"
+    "https://images.unsplash.com/photo-1515879218367-8466d910aaa4",
+    "https://images.unsplash.com/photo-1695480571861-90044e831733",
+    "https://images.unsplash.com/photo-1589786437008-550a294f235e"
   ]
 }

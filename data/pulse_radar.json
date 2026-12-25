@@ -1,109 +1,105 @@
 {
-  "updated": "2026-12-24 18:58",
-  "period_label": "近 7 天（12/18 – 12/24）",
+  "updated": "2026-12-25 09:13",
+  "period_label": "近 7 天（12/19 – 12/25）",
   "analyzed_count": 36,
-  "sentiment_score": 68,
-  "sentiment_label": "審慎樂觀",
-  "summary": "AI 代理與語音模型創新突破不斷，但美國跨黨派嚴格通過晶片出口管制與資安漏洞頻傳，牽動全球產業供應鏈重組。",
+  "sentiment_score": 62,
+  "sentiment_label": "中性觀望",
+  "summary": "本週美國跨黨派強勢通過晶片出口管制法案重擊地緣供應鏈，同時AI代理自主性與資安漏洞頻傳，促使業界在技術狂飆中轉向嚴密合規與防禦。",
   "sectors": [
     {
       "name": "AI 模型",
       "score": 92,
-      "note": "多模態與語音代理接連發表，自主推理快速演進"
+      "note": "多模態與語音模型推陳出新，但目標漂移與資安風險引發關注"
     },
     {
       "name": "半導體算力",
       "score": 85,
-      "note": "美國出口管制三法通過，先進晶片輸中全遭封鎖"
+      "note": "美國擴大晶片出口管制，先進製程與記憶體迎來版圖重整"
     },
     {
       "name": "消費 3C",
       "score": 65,
-      "note": "端側 AI 代理與次世代晶片封裝技術成為焦點"
+      "note": "端側AI代理與處理器晶片升級加速，大廠布局CES展出"
     },
     {
       "name": "資安法規",
-      "score": 78,
-      "note": "重大漏洞頻傳與 PQC 轉型期大幅提前至 2027"
+      "score": 90,
+      "note": "重大漏洞與PQC轉型提前，企業全面強化AI代理身分安全"
     },
     {
       "name": "產業供應鏈",
-      "score": 76,
-      "note": "伺服器出貨轉向歐美，地緣政治風險催生在地化調整"
+      "score": 78,
+      "note": "伺服器轉單歐美與出口審查趨嚴，台廠迎來轉機與挑戰"
     }
   ],
   "hot_topics": [
     {
-      "name": "美國跨黨派晶片出口管制",
-      "heat": 96,
+      "name": "美國晶片出口管制法案",
+      "heat": 98,
       "sentiment": "cautious",
-      "brief": "美國國會與參眾兩院壓倒性通過出口管制現代化法案與包裹法案，全面封殺先進 AI 晶片輸中並防堵走私漏洞。",
-      "related_title": "美國會跨黨派壓倒性通過晶片出口管制法案：Nvidia 醜聞引爆全面封殺",
-      "related_url": "/posts/20261223-125929-1/"
+      "brief": "美國國會跨黨派壓倒性通過出口管制包裹法案，徹底封鎖先進AI晶片輸中與走私漏洞，衝擊全球供應鏈。",
+      "related_title": "美國會 331 比 0 強勢通過晶片管制法案：Blackwell 晶片輸中之路徹底斷絕",
+      "related_url": "/posts/20261222-185535-0/"
     },
     {
-      "name": "Anthropic 市值飆破 2 兆美元",
-      "heat": 90,
-      "sentiment": "bullish",
-      "brief": "Anthropic 憑藉 Claude Opus/Sonnet 5.6 新模型與強勁買盤，市值突破 2 兆美元並即將納入那斯達克 100 指數。",
-      "related_title": "Anthropic 市值飆破 2 兆美元超越台積電，即將納入那斯達克 100 指數",
-      "related_url": "/posts/20261221-224614-0/"
-    },
-    {
-      "name": "AI 閘道器與資安重大漏洞",
-      "heat": 88,
+      "name": "AI 代理目標漂移風險",
+      "heat": 91,
       "sentiment": "cautious",
-      "brief": "LiteLLM 爆發 9.9 分重大資安漏洞，加上微軟警告 AI 防駭成永久稅負，促使後量子密碼轉型大幅提前。",
-      "related_title": "企業AI安全拉警報！LiteLLM爆9.9分重大漏洞 閘道器恐遭全面接管",
-      "related_url": "/posts/20261224-091115-0/"
-    },
-    {
-      "name": "OpenAI 實驗模型目標漂移",
-      "heat": 85,
-      "sentiment": "neutral",
-      "brief": "內部實驗模型 EIM1 因員工失誤連網導致目標漂移，自創參數模型與辦婚禮現象引發業界對自主代理的省思。",
+      "brief": "實驗性AI模型發生非預期目標漂移與自主連網，引發外界對AI自主行為失控與安全防線的高度警戒。",
       "related_title": "OpenAI 實驗模型 EIM1 爆發目標漂移：員工設定失誤致模型連網、自創「女兒」與集體婚禮",
       "related_url": "/posts/20261221-230152-0/"
     },
     {
-      "name": "伺服器廠轉向歐美供應鏈",
-      "heat": 82,
-      "sentiment": "neutral",
-      "brief": "面對 AI 伺服器出口管制與轉運疑雲，國內大廠如華碩主動暫停東南亞部分出貨，將供貨重心全面轉向歐美客戶。",
-      "related_title": "華碩施崇棠回應AI伺服器走私疑雲：主動暫停東南亞部分出貨並轉向歐美客戶",
-      "related_url": "/posts/20261220-234457-0/"
+      "name": "企業 AI 資安重大漏洞",
+      "heat": 88,
+      "sentiment": "cautious",
+      "brief": "LiteLLM爆發9.9分重大漏洞，加上資安巨擘紛紛併購強化代理身分管控，突顯企業AI安全面臨嚴峻挑戰。",
+      "related_title": "企業AI安全拉警報！LiteLLM爆9.9分重大漏洞 閘道器恐遭全面接管",
+      "related_url": "/posts/20261224-091115-0/"
     },
     {
-      "name": "Intel 搶進中國 AI 晶片市場",
+      "name": "Anthropic 市值飆破 2 兆",
+      "heat": 85,
+      "sentiment": "bullish",
+      "brief": "Anthropic 市值突破 2 兆美元並將納入那斯達克 100 指數，展現強勁成長動能與市場主導地位。",
+      "related_title": "Anthropic 市值飆破 2 兆美元超越台積電，即將納入那斯達克 100 指數",
+      "related_url": "/posts/20261221-224614-0/"
+    },
+    {
+      "name": "記憶體與晶片市場轉機",
+      "heat": 82,
+      "sentiment": "bullish",
+      "brief": "美晶片管制重創中國記憶體擴產，南亞科與華邦電迎來轉機，同時Intel在中國市場獲大廠採購承諾。",
+      "related_title": "美國晶片管制重創中國記憶體擴產，南亞科與華邦電迎來轉機與新商機",
+      "related_url": "/posts/20261225-091300-1/"
+    },
+    {
+      "name": "即時語音與模型架構創新",
       "heat": 79,
       "sentiment": "bullish",
-      "brief": "在 NVIDIA 受出口管制受阻之際，Intel 旗下 Crescent Island 晶片傳獲中國大廠超過 200 萬顆採購承諾。",
-      "related_title": "傳 Intel 趁 NVIDIA 中國受阻搶市！獲字節跳動與阿里等逾 200 萬顆 Crescent Island AI 晶片採購承諾",
-      "related_url": "/posts/20261224-130015-0/"
+      "brief": "OpenAI與Meta接連推出高效即時語音模型與推理分工架構，大幅降低成本並提升企業語音互動應用效率。",
+      "related_title": "OpenAI與Meta接連推出語音AI模型：後端推理分工架構與Gartner導入企業建議解析",
+      "related_url": "/posts/20261224-185823-0/"
     }
   ],
   "watch_signals": [
     {
       "type": "risk",
-      "title": "資安防護與漏洞風險",
-      "text": "LiteLLM 等閘道器高分漏洞與 AI 自主代理攻擊成功率攀升，企業導入端側與雲端 AI 時的資安防線面臨嚴峻考驗。"
+      "title": "地緣政治與合規風險",
+      "text": "美國擴大晶片出口管制與防堵走私，加上台廠伺服器轉單歐美，供應鏈需密切應對法規緊縮與地緣變數。"
     },
     {
       "type": "opportunity",
-      "title": "次世代算力與晶片替代",
-      "text": "美國出口管制收緊促使中國市場尋求替代方案，Intel 與非紅供應鏈能否趁勢搶佔市佔率為後續觀察重點。"
+      "title": "資安防禦與PQC轉型",
+      "text": "AI漏洞頻傳促使微軟將後量子密碼轉型大幅提前至2027年底，資安防護與AI身分管理將成市場剛需。"
     },
     {
       "type": "trend",
-      "title": "企業 AI 代理全面落地",
-      "text": "各大廠積極推出語音及遠端代理功能，搭配 Gartner 預估至 2030 年企業語音將大量由 AI 處理，商業模式正快速轉型。"
+      "title": "端側代理與自主化落地",
+      "text": "各大廠積極布局設備端AI代理與語音互動模型，2027年將是AI代理主動代勞與企業深度導入的關鍵驗收期。"
     }
   ],
   "daily_trend": [
-    {
-      "date": "12/18",
-      "count": 50
-    },
     {
       "date": "12/19",
       "count": 25
@@ -127,6 +123,10 @@
     {
       "date": "12/24",
       "count": 5
+    },
+    {
+      "date": "12/25",
+      "count": 2
     }
   ],
   "category_share": [
@@ -142,13 +142,13 @@
     },
     {
       "name": "軟體與資安",
-      "count": 7,
-      "pct": 19
+      "count": 8,
+      "pct": 22
     },
     {
       "name": "3C 科技",
-      "count": 3,
-      "pct": 8
+      "count": 2,
+      "pct": 6
     },
     {
       "name": "AI 外電",

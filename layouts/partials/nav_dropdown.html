@@ -73,6 +73,13 @@
       <small>夏商周到近現代四千年興衰與關鍵大事件</small>
     </span>
   </a>
+  <a class="tp-dd-item" role="menuitem" href="/taiwan-history/" data-dd-key="taiwan-history">
+    <span class="tp-dd-dot is-teal"></span>
+    <span class="tp-dd-text">
+      <strong>台灣完整歷史演進史</strong>
+      <small>南島原鄉、大航海、民主化與全球 AI 矽盾</small>
+    </span>
+  </a>
 </div>
 
 <script>
@@ -98,6 +105,7 @@
         selector: '#menu a[href*="/china-history"]',
         matchActive: function (path) {
           if (path.indexOf("/china-history") === 0) return "china-history";
+          if (path.indexOf("/taiwan-history") === 0) return "taiwan-history";
           return "";
         }
       }

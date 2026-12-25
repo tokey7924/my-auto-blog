@@ -1,0 +1,572 @@
+{{- define "main" -}}
+{{- $whData := site.Data.world_history | default (dict) -}}
+
+<div class="tp-wh-wrap" id="tp-wh">
+  <header class="tp-wh-hero">
+    <div class="tp-wh-hero-text">
+      <span class="tp-wh-eyebrow">WORLD HISTORY TIMELINE · 10000 BC – 2026+</span>
+      <h1 class="tp-wh-title">世界完整歷史時間軸：一萬年人類文明演進史</h1>
+      <p class="tp-wh-desc">
+        從農業革命與四大古文明、希臘羅馬與軸心時代、伊斯蘭黃金時代、文藝復興與大航海、兩次工業革命、世界大戰與冷戰登月，一路跨越至 2026 生成式 AI 紀元；搭配「東西方同期大事對照表」與改變世界的關鍵人物名錄。
+      </p>
+      <nav class="tp-wh-quick-nav" aria-label="本頁章節快速跳轉">
+        <a href="#wh-ribbon-sec">01 文明長卷</a>
+        <a href="#wh-timeline-sec">02 編年故事與大事件</a>
+        <a href="#wh-sync-sec">03 東西方同期對照</a>
+        <a href="#wh-fig-sec">04 關鍵人物名錄</a>
+        <a href="#wh-threads-sec">05 四大文明主軸</a>
+      </nav>
+    </div>
+
+    <div class="tp-wh-hero-stats" aria-label="世界歷史關鍵跨度">
+      <div><span>文明跨度</span><strong>12,000+ 年</strong></div>
+      <div><span>核心章節</span><strong id="tp-wh-per-total">14 個時代</strong></div>
+      <div><span>大事件精選</span><strong id="tp-wh-ev-total">55+ 件</strong></div>
+    </div>
+  </header>
+
+  {{- /* 模組一：互動式人類文明長卷 */ -}}
+  <section class="tp-wh-section" id="wh-ribbon-sec" aria-label="世界歷史文明互動長卷">
+    <div class="tp-wh-sec-head">
+      <div>
+        <h2 class="tp-wh-sec-title">01｜一萬年人類文明更迭互動長卷</h2>
+        <p class="tp-wh-sec-sub">滑鼠移過任一時代色塊即時預覽核心區域與轉折；點擊直接捲動定位至該時代完整大事件。</p>
+      </div>
+    </div>
+
+    <div class="tp-wh-card">
+      <div class="tp-wh-inspector" id="tp-wh-inspector" aria-live="polite"></div>
+      <div class="tp-wh-ribbon" id="tp-wh-ribbon" role="list" aria-label="世界歷史時代順序條"></div>
+      <div class="tp-wh-ribbon-legend">
+        <span><i style="background:#d97706"></i>農業與古文明</span>
+        <span><i style="background:#2563eb"></i>古典與帝國</span>
+        <span><i style="background:#7c3aed"></i>中古與大交流</span>
+        <span><i style="background:#0d9488"></i>文藝復興與大航海</span>
+        <span><i style="background:#dc2626"></i>工業與世界大戰</span>
+        <span><i style="background:#4f46e5"></i>冷戰、網路與 AI</span>
+      </div>
+    </div>
+  </section>
+
+  {{- /* 模組二：六大階段篩選 ＋ 人物事件搜尋 ＋ 編年長卷 */ -}}
+  <section class="tp-wh-section" id="wh-timeline-sec" aria-label="世界歷史編年故事與關鍵大事件">
+    <div class="tp-wh-sec-head">
+      <div>
+        <h2 class="tp-wh-sec-title">02｜世界史編年故事與關鍵大事件全覽</h2>
+        <p class="tp-wh-sec-sub">可依六大歷史階段切換，或直接搜尋人物、發明與戰役（如：印刷術、哥倫布、牛頓、蒸汽機、阿波羅、ChatGPT）。</p>
+      </div>
+      <span class="tp-wh-count-pill" id="tp-wh-count-pill">顯示 14 / 14 個時代</span>
+    </div>
+
+    <div class="tp-wh-toolbar">
+      <div class="tp-wh-search-box">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" id="tp-wh-search" placeholder="搜尋時代、文明、發明或事件（例：金字塔、羅馬、黑死病、印刷術、大憲章、登月、AI）…" autocomplete="off" />
+      </div>
+    </div>
+
+    <div class="tp-wh-era-bar" id="tp-wh-era-bar" role="tablist" aria-label="依歷史階段篩選"></div>
+    <div class="tp-wh-timeline" id="tp-wh-timeline"></div>
+  </section>
+
+  {{- /* 模組三：東西方與全球同期大事對照表（跨洲橫切面） */ -}}
+  <section class="tp-wh-section" id="wh-sync-sec" aria-label="東西方與全球同期大事對照表">
+    <div class="tp-wh-sec-head">
+      <div>
+        <h2 class="tp-wh-sec-title">03｜歷史橫切面：東西方與全球同期大事對照</h2>
+        <p class="tp-wh-sec-sub">點選任一關鍵年份，一眼對照同一時刻「歐洲／西洋」「中東・印度・美洲」與「東亞（中國與台灣）」各自正在發生的大事。</p>
+      </div>
+    </div>
+
+    <div class="tp-wh-card">
+      <div class="tp-wh-sync-tabs" id="tp-wh-sync-tabs" role="tablist" aria-label="選擇歷史橫切年份"></div>
+      <div class="tp-wh-sync-panel" id="tp-wh-sync-panel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  {{- /* 模組四：改變人類文明的關鍵人物名錄 */ -}}
+  <section class="tp-wh-section" id="wh-fig-sec" aria-label="改變世界歷史的關鍵人物名錄">
+    <div class="tp-wh-sec-head">
+      <div>
+        <h2 class="tp-wh-sec-title">04｜改變世界歷史的關鍵人物與先驅名錄</h2>
+        <p class="tp-wh-sec-sub">依四大時期瀏覽推動思想、科學、工業、資訊與 AI 革命的核心人物，亦支援全時期即時關鍵字檢索。</p>
+      </div>
+      <span class="tp-wh-count-pill" id="tp-wh-fig-pill">完整人物檢索</span>
+    </div>
+
+    <div class="tp-wh-card">
+      <div class="tp-wh-fig-top">
+        <div class="tp-wh-search-box tp-wh-fig-search">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="tp-wh-fig-search" placeholder="全時期搜尋關鍵人物或領域（例：亞里斯多德、古騰堡、牛頓、瓦特、愛因斯坦、圖靈、黃仁勳）…" autocomplete="off" />
+        </div>
+        <div class="tp-wh-fig-tabs" id="tp-wh-fig-tabs" role="tablist" aria-label="依時期切換關鍵人物"></div>
+      </div>
+
+      <div class="tp-wh-fig-banner" id="tp-wh-fig-banner"></div>
+
+      <div class="tp-wh-table-wrap">
+        <table class="tp-wh-fig-table">
+          <thead>
+            <tr>
+              <th>領域／區域</th>
+              <th>人物姓名</th>
+              <th>歷史定位</th>
+              <th>關鍵年代</th>
+              <th>對世界文明的決定性貢獻</th>
+            </tr>
+          </thead>
+          <tbody id="tp-wh-fig-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  {{- /* 模組五：四大世界文明演進主軸 ＋ 站內三史與科技串聯 */ -}}
+  <section class="tp-wh-section" id="wh-threads-sec" aria-label="世界文明四大演進主軸與站內延伸">
+    <div class="tp-wh-sec-head">
+      <div>
+        <h2 class="tp-wh-sec-title">05｜一眼看懂一萬年：世界文明四大底層演進主軸</h2>
+        <p class="tp-wh-sec-sub">從能源、資訊傳播、全球貿易與政治權利四條縱線，看懂人類如何一路走向今日的 AI 紀元。</p>
+      </div>
+    </div>
+
+    <div class="tp-wh-threads-grid" id="tp-wh-threads-grid"></div>
+
+    <div class="tp-wh-next-grid">
+      <a class="tp-wh-next-card" href="/semi-history/">
+        <span class="tp-wh-next-kicker">科技主線 01</span>
+        <strong>IC 半導體百年演進史 ↗</strong>
+        <small>銜接 1947 電晶體至今，深入看懂第四次工業革命的矽晶片核心</small>
+      </a>
+      <a class="tp-wh-next-card" href="/taiwan-history/">
+        <span class="tp-wh-next-kicker">對照閱讀 02</span>
+        <strong>台灣完整歷史演進史 ↗</strong>
+        <small>對照 1624 大航海以來，台灣如何從轉口港躍升全球 AI 矽盾</small>
+      </a>
+      <a class="tp-wh-next-card" href="/china-history/">
+        <span class="tp-wh-next-kicker">對照閱讀 03</span>
+        <strong>中國完整歷史朝代演進史 ↗</strong>
+        <small>從唐堯虞舜、漢唐盛世到明清變局，橫向參照歐亞文明互動</small>
+      </a>
+    </div>
+  </section>
+
+  <p class="tp-wh-disclaimer">
+    本專頁依據全球通史學界共識與公開史料彙整編寫，上古年代採考古學與歷史通史約數，旨在透過跨洲同步視角協助讀者建立清晰的世界史坐標系。
+  </p>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById("tp-wh");
+    if (!root) return;
+
+    var rawData = {{ $whData | jsonify | safeJS }};
+    var DATA = typeof rawData === "string" ? JSON.parse(rawData) : (rawData || {});
+    var ERAS = Array.isArray(DATA.eras) ? DATA.eras : [];
+    var PERIODS = Array.isArray(DATA.periods) ? DATA.periods : [];
+    var SYNC = Array.isArray(DATA.syncMatrix) ? DATA.syncMatrix : [];
+    var FIGURES = Array.isArray(DATA.figures) ? DATA.figures : [];
+    var THREADS = Array.isArray(DATA.threads) ? DATA.threads : [];
+
+    var eraMap = {};
+    ERAS.forEach(function (e) { eraMap[e.id] = e; });
+
+    var perTotalEl = document.getElementById("tp-wh-per-total");
+    var evTotalEl = document.getElementById("tp-wh-ev-total");
+    var inspectorEl = document.getElementById("tp-wh-inspector");
+    var ribbonEl = document.getElementById("tp-wh-ribbon");
+    var searchInput = document.getElementById("tp-wh-search");
+    var eraBarEl = document.getElementById("tp-wh-era-bar");
+    var timelineEl = document.getElementById("tp-wh-timeline");
+    var countPillEl = document.getElementById("tp-wh-count-pill");
+
+    var syncTabsEl = document.getElementById("tp-wh-sync-tabs");
+    var syncPanelEl = document.getElementById("tp-wh-sync-panel");
+
+    var figSearchInput = document.getElementById("tp-wh-fig-search");
+    var figTabsEl = document.getElementById("tp-wh-fig-tabs");
+    var figBannerEl = document.getElementById("tp-wh-fig-banner");
+    var figTbodyEl = document.getElementById("tp-wh-fig-tbody");
+    var figPillEl = document.getElementById("tp-wh-fig-pill");
+
+    var threadsGridEl = document.getElementById("tp-wh-threads-grid");
+
+    var activeRibbonId = PERIODS[0] ? PERIODS[0].id : "";
+    var activeEra = "all";
+    var searchQuery = "";
+
+    var activeSyncId = SYNC[4] ? SYNC[4].id : (SYNC[0] ? SYNC[0].id : "");
+
+    var activeFigTab = FIGURES[0] ? FIGURES[0].id : "";
+    var figSearchQuery = "";
+
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    (function calcTotals() {
+      if (perTotalEl && PERIODS.length) perTotalEl.textContent = PERIODS.length + " 個時代";
+      var totalEv = PERIODS.reduce(function (acc, p) {
+        return acc + (Array.isArray(p.events) ? p.events.length : 0);
+      }, 0);
+      if (evTotalEl && totalEv > 0) evTotalEl.textContent = totalEv + " 件";
+    })();
+
+    // ===== 1. 互動長卷 =====
+    function renderInspector() {
+      var cur = PERIODS[0];
+      for (var i = 0; i < PERIODS.length; i++) {
+        if (PERIODS[i].id === activeRibbonId) { cur = PERIODS[i]; break; }
+      }
+      if (!cur || !inspectorEl) return;
+      var eraObj = eraMap[cur.era] || { title: "", color: "#2563eb" };
+
+      inspectorEl.style.setProperty("--era-c", eraObj.color);
+      inspectorEl.innerHTML =
+        '<div class="tp-wh-ins-top">' +
+          '<span class="tp-wh-ins-yr">' + esc(cur.years) + '</span>' +
+          '<strong>' + esc(cur.name) + '</strong>' +
+          '<span class="tp-wh-ins-tag">' + esc(cur.state) + '</span>' +
+          '<span class="tp-wh-ins-tag">核心舞臺：' + esc(cur.region) + '</span>' +
+        '</div>' +
+        '<p class="tp-wh-ins-sum">' + esc(cur.summary) + '</p>';
+    }
+
+    function renderRibbon() {
+      if (!ribbonEl || !PERIODS.length) return;
+      ribbonEl.innerHTML = PERIODS.map(function (p) {
+        var eraObj = eraMap[p.era] || { color: "#2563eb" };
+        var isAct = p.id === activeRibbonId;
+        var weight = Math.max(1, Math.min(1.6, Math.log10(Math.max(10, p.spanYears)) / 2));
+        return (
+          '<button type="button" class="tp-wh-rseg' + (isAct ? ' is-active' : '') + '" ' +
+            'data-rib-id="' + esc(p.id) + '" ' +
+            'style="--era-c:' + esc(eraObj.color) + ';flex-grow:' + weight.toFixed(2) + '" ' +
+            'title="' + esc(p.name + '（' + p.years + '）') + '">' +
+            '<strong>' + esc(p.short) + '</strong>' +
+            '<span>' + esc(p.years.split("–")[0].replace("約", "").trim()) + '</span>' +
+          '</button>'
+        );
+      }).join("");
+      renderInspector();
+    }
+
+    // ===== 2. 六大階段與編年時間軸 =====
+    function renderEraBar() {
+      if (!eraBarEl) return;
+      var btns = [
+        '<button type="button" class="tp-wh-era-btn' + (activeEra === "all" ? ' is-active' : '') + '" data-era="all" role="tab" aria-selected="' + (activeEra === "all" ? "true" : "false") + '">' +
+          '<strong>全部世界史</strong><span>前 10000 – 2026+</span>' +
+        '</button>'
+      ];
+
+      ERAS.forEach(function (e) {
+        var isAct = activeEra === e.id;
+        btns.push(
+          '<button type="button" class="tp-wh-era-btn' + (isAct ? ' is-active' : '') + '" data-era="' + esc(e.id) + '" style="--era-c:' + esc(e.color) + '" role="tab" aria-selected="' + (isAct ? "true" : "false") + '">' +
+            '<strong>' + esc(e.title) + '</strong><span>' + esc(e.range) + '</span>' +
+          '</button>'
+        );
+      });
+
+      eraBarEl.innerHTML = btns.join("");
+    }
+
+    function matchesSearch(p) {
+      if (!searchQuery) return true;
+      var q = searchQuery.toLowerCase();
+      var evText = (p.events || []).map(function (ev) { return ev.y + " " + ev.t + " " + ev.d; }).join(" ");
+      var hay = (
+        p.name + " " + p.short + " " + p.years + " " + p.state + " " +
+        p.region + " " + p.summary + " " + evText + " " + (p.legacy || []).join(" ")
+      ).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    }
+
+    function renderTimeline() {
+      if (!timelineEl) return;
+      var filtered = PERIODS.filter(function (p) {
+        if (activeEra !== "all" && p.era !== activeEra) return false;
+        return matchesSearch(p);
+      });
+
+      if (countPillEl) {
+        countPillEl.textContent = "顯示 " + filtered.length + " / " + PERIODS.length + " 個時代";
+      }
+
+      if (!filtered.length) {
+        timelineEl.innerHTML =
+          '<div class="tp-wh-empty">找不到包含「' + esc(searchQuery) + '」的歷史時代或事件，請清除搜尋字或切換「全部世界史」。</div>';
+        return;
+      }
+
+      timelineEl.innerHTML = filtered.map(function (p) {
+        var eraObj = eraMap[p.era] || { title: "", color: "#2563eb" };
+        var eventsHtml = (p.events || []).map(function (ev) {
+          return (
+            '<li class="tp-wh-ev-row">' +
+              '<span class="tp-wh-ev-y">' + esc(ev.y) + '</span>' +
+              '<div class="tp-wh-ev-body">' +
+                '<strong>' + esc(ev.t) + '</strong>' +
+                '<p>' + esc(ev.d) + '</p>' +
+              '</div>' +
+            '</li>'
+          );
+        }).join("");
+
+        var legacyHtml = (p.legacy || []).map(function (lg) {
+          return '<span class="tp-wh-leg-pill">' + esc(lg) + '</span>';
+        }).join("");
+
+        return (
+          '<article class="tp-wh-item" id="whp-' + esc(p.id) + '" style="--era-c:' + esc(eraObj.color) + '">' +
+            '<div class="tp-wh-year-col">' +
+              '<span class="tp-wh-year-pill">' + esc(p.short) + '</span>' +
+              '<span class="tp-wh-year-sub">' + esc(p.years) + '</span>' +
+              '<span class="tp-wh-dot" aria-hidden="true"></span>' +
+            '</div>' +
+
+            '<div class="tp-wh-item-card">' +
+              '<div class="tp-wh-item-top">' +
+                '<div class="tp-wh-badges">' +
+                  '<span class="tp-wh-era-badge">' + esc(eraObj.title) + '</span>' +
+                  '<span class="tp-wh-state-badge">' + esc(p.state) + '</span>' +
+                '</div>' +
+                '<span class="tp-wh-meta-line">主要舞臺：' + esc(p.region) + '</span>' +
+              '</div>' +
+
+              '<h3 class="tp-wh-item-title">' + esc(p.name) + ' <small>' + esc(p.years) + '</small></h3>' +
+              '<p class="tp-wh-item-story">' + esc(p.summary) + '</p>' +
+
+              '<div class="tp-wh-events-box">' +
+                '<div class="tp-wh-events-head">本時期改變世界的關鍵大事件</div>' +
+                '<ul class="tp-wh-events-list">' + eventsHtml + '</ul>' +
+              '</div>' +
+
+              (legacyHtml ? '<div class="tp-wh-leg-row"><span>文明遺產</span>' + legacyHtml + '</div>' : '') +
+            '</div>' +
+          '</article>'
+        );
+      }).join("");
+    }
+
+    // ===== 3. 東西方與全球同期大事對照 =====
+    function renderSync() {
+      if (!syncTabsEl || !syncPanelEl || !SYNC.length) return;
+      var cur = SYNC[0];
+      for (var i = 0; i < SYNC.length; i++) {
+        if (SYNC[i].id === activeSyncId) { cur = SYNC[i]; break; }
+      }
+
+      syncTabsEl.innerHTML = SYNC.map(function (s) {
+        var isAct = s.id === cur.id;
+        return (
+          '<button type="button" class="tp-wh-stab' + (isAct ? ' is-active' : '') + '" data-sync-id="' + esc(s.id) + '" role="tab" aria-selected="' + (isAct ? "true" : "false") + '">' +
+            esc(s.year) +
+          '</button>'
+        );
+      }).join("");
+
+      syncPanelEl.innerHTML =
+        '<div class="tp-wh-sp-head">' +
+          '<span class="tp-wh-sp-yr">' + esc(cur.year) + '</span>' +
+          '<h3>' + esc(cur.title) + '</h3>' +
+        '</div>' +
+        '<div class="tp-wh-sp-cols">' +
+          '<div class="tp-wh-sp-col is-west">' +
+            '<span class="tp-wh-sp-lbl">歐洲與西洋世界</span>' +
+            '<p>' + esc(cur.west) + '</p>' +
+          '</div>' +
+          '<div class="tp-wh-sp-col is-mid">' +
+            '<span class="tp-wh-sp-lbl">中東・印度・美洲</span>' +
+            '<p>' + esc(cur.mid) + '</p>' +
+          '</div>' +
+          '<div class="tp-wh-sp-col is-east">' +
+            '<span class="tp-wh-sp-lbl">東亞（中國與台灣）</span>' +
+            '<p>' + esc(cur.east) + '</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="tp-wh-sp-insight">' +
+          '<span>跨洲對照洞察</span>' +
+          '<p>' + esc(cur.insight) + '</p>' +
+        '</div>';
+    }
+
+    // ===== 4. 關鍵人物名錄 =====
+    function renderFigTabs() {
+      if (!figTabsEl || !FIGURES.length) return;
+      figTabsEl.innerHTML = FIGURES.map(function (g) {
+        var isAct = !figSearchQuery && g.id === activeFigTab;
+        return (
+          '<button type="button" class="tp-wh-fig-tab' + (isAct ? ' is-active' : '') + '" data-fig-tab="' + esc(g.id) + '" role="tab" aria-selected="' + (isAct ? "true" : "false") + '">' +
+            esc(g.tab) +
+          '</button>'
+        );
+      }).join("");
+    }
+
+    function renderFigTable() {
+      if (!figTbodyEl || !figBannerEl || !FIGURES.length) return;
+
+      var rows = [];
+      if (figSearchQuery) {
+        var q = figSearchQuery.toLowerCase();
+        FIGURES.forEach(function (g) {
+          (g.list || []).forEach(function (r) {
+            var hay = (g.tab + " " + r.gen + " " + r.title + " " + r.role + " " + r.years + " " + r.note).toLowerCase();
+            if (hay.indexOf(q) !== -1) rows.push({ groupTab: g.tab, r: r });
+          });
+        });
+
+        figBannerEl.innerHTML =
+          '<div><strong>全時期關鍵人物檢索結果</strong><span>關鍵字：「' + esc(figSearchQuery) + '」</span></div>' +
+          '<p>跨時期共比對到 ' + rows.length + ' 筆紀錄（清空搜尋框即可恢復單一時期完整檢視）。</p>';
+        if (figPillEl) figPillEl.textContent = "檢索命中 " + rows.length + " 筆";
+      } else {
+        var grp = FIGURES[0];
+        for (var i = 0; i < FIGURES.length; i++) {
+          if (FIGURES[i].id === activeFigTab) { grp = FIGURES[i]; break; }
+        }
+        rows = (grp.list || []).map(function (r) { return { groupTab: grp.tab, r: r }; });
+
+        figBannerEl.innerHTML =
+          '<div><strong>' + esc(grp.title) + '</strong><span>' + esc(grp.total) + '</span></div>' +
+          '<p>' + esc(grp.lineageNote) + '</p>';
+        if (figPillEl) figPillEl.textContent = grp.tab + " · " + rows.length + " 筆";
+      }
+
+      if (!rows.length) {
+        figTbodyEl.innerHTML = '<tr><td colspan="5" class="tp-wh-fig-empty">找不到符合「' + esc(figSearchQuery) + '」的人物，請嘗試其他姓名或領域關鍵字。</td></tr>';
+        return;
+      }
+
+      figTbodyEl.innerHTML = rows.map(function (item) {
+        var r = item.r;
+        var genLabel = figSearchQuery ? (item.groupTab + " · " + r.gen) : r.gen;
+        return (
+          '<tr class="' + (r.star ? 'is-star' : '') + '">' +
+            '<td data-lbl="領域"><span class="tp-wh-gen-pill">' + esc(genLabel) + '</span></td>' +
+            '<td data-lbl="人物"><strong>' + esc(r.title) + '</strong>' + (r.star ? '<span class="tp-wh-star-tag">核心先驅</span>' : '') + '</td>' +
+            '<td data-lbl="定位">' + esc(r.role) + '</td>' +
+            '<td data-lbl="年代" class="tp-wh-num">' + esc(r.years) + '</td>' +
+            '<td data-lbl="決定性貢獻">' + esc(r.note) + '</td>' +
+          '</tr>'
+        );
+      }).join("");
+    }
+
+    // ===== 5. 四大主軸 =====
+    function renderThreads() {
+      if (!threadsGridEl || !THREADS.length) return;
+      threadsGridEl.innerHTML = THREADS.map(function (t) {
+        return (
+          '<article class="tp-wh-thread-card">' +
+            '<span class="tp-wh-th-kicker">' + esc(t.kicker) + '</span>' +
+            '<h3>' + esc(t.title) + '</h3>' +
+            '<div class="tp-wh-th-chain">' + esc(t.chain) + '</div>' +
+            '<p>' + esc(t.note) + '</p>' +
+          '</article>'
+        );
+      }).join("");
+    }
+
+    // ===== 互動事件綁定 =====
+    if (ribbonEl) {
+      ribbonEl.addEventListener("mouseover", function (e) {
+        var btn = e.target.closest("[data-rib-id]");
+        if (!btn) return;
+        var id = btn.getAttribute("data-rib-id");
+        if (id && id !== activeRibbonId) {
+          activeRibbonId = id;
+          renderRibbon();
+        }
+      });
+
+      ribbonEl.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-rib-id]");
+        if (!btn) return;
+        var id = btn.getAttribute("data-rib-id");
+        activeRibbonId = id;
+        renderRibbon();
+
+        var target = document.getElementById("whp-" + id);
+        if (!target) {
+          activeEra = "all";
+          searchQuery = "";
+          if (searchInput) searchInput.value = "";
+          renderEraBar();
+          renderTimeline();
+          target = document.getElementById("whp-" + id);
+        }
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
+    if (eraBarEl) {
+      eraBarEl.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-era]");
+        if (!btn) return;
+        activeEra = btn.getAttribute("data-era") || "all";
+        renderEraBar();
+        renderTimeline();
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener("input", function () {
+        searchQuery = searchInput.value.trim();
+        renderTimeline();
+      });
+    }
+
+    if (syncTabsEl) {
+      syncTabsEl.addEventListener("click", function (e) {
+        var tab = e.target.closest("[data-sync-id]");
+        if (!tab) return;
+        activeSyncId = tab.getAttribute("data-sync-id") || activeSyncId;
+        renderSync();
+      });
+    }
+
+    if (figTabsEl) {
+      figTabsEl.addEventListener("click", function (e) {
+        var tab = e.target.closest("[data-fig-tab]");
+        if (!tab) return;
+        activeFigTab = tab.getAttribute("data-fig-tab") || activeFigTab;
+        figSearchQuery = "";
+        if (figSearchInput) figSearchInput.value = "";
+        renderFigTabs();
+        renderFigTable();
+      });
+    }
+
+    if (figSearchInput) {
+      figSearchInput.addEventListener("input", function () {
+        figSearchQuery = figSearchInput.value.trim();
+        renderFigTabs();
+        renderFigTable();
+      });
+    }
+
+    renderRibbon();
+    renderEraBar();
+    renderTimeline();
+    renderSync();
+    renderFigTabs();
+    renderFigTable();
+    renderThreads();
+  })();
+</script>
+{{- end -}}

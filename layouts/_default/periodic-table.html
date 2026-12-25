@@ -1,0 +1,641 @@
+{{- define "main" -}}
+<div class="tp-pt-wrap" id="tp-pt">
+  <header class="tp-pt-hero">
+    <div class="tp-pt-hero-text">
+      <span class="tp-pt-eyebrow">INTERACTIVE PERIODIC TABLE · 118 ELEMENTS</span>
+      <h1 class="tp-pt-title">互動元素週期表與半導體關鍵材料探索</h1>
+      <p class="tp-pt-desc">
+        完整收錄 118 種化學元素，支援「AI 與半導體關鍵元素」一鍵高亮、即時溫度三態模擬（固／液／氣態即時切換），點擊任一元素即可開啟動態波耳原子軌道模型與詳細物理性質。
+      </p>
+    </div>
+
+    <div class="tp-pt-hero-stats" aria-label="週期表核心規模">
+      <div><span>完整收錄</span><strong>118 元素</strong></div>
+      <div><span>化學分類</span><strong>10 大類</strong></div>
+      <div><span>AI 晶片關鍵</span><strong id="tp-pt-tech-cnt">25 種</strong></div>
+    </div>
+  </header>
+
+  {{- /* 控制面板：搜尋 ＋ 半導體高亮模式 ＋ 溫度三態模擬器 */ -}}
+  <section class="tp-pt-controls" aria-label="週期表互動篩選與溫度模擬">
+    <div class="tp-pt-ctrl-top">
+      <div class="tp-pt-search-box">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" id="tp-pt-search" placeholder="搜尋原子序、符號、中英文名或用途（例：14、Si、矽、黃金、EUV、電池）…" autocomplete="off" />
+      </div>
+
+      <button type="button" class="tp-pt-tech-btn" id="tp-pt-tech-btn" aria-pressed="false">
+        <span class="tp-pt-pulse" aria-hidden="true"></span>
+        ⚡ AI 與半導體關鍵元素
+      </button>
+    </div>
+
+    <div class="tp-pt-temp-bar">
+      <div class="tp-pt-temp-head">
+        <div class="tp-pt-temp-read">
+          <span>模擬溫度</span>
+          <strong id="tp-pt-temp-val">25 °C</strong>
+          <small id="tp-pt-temp-k">（298 K）</small>
+        </div>
+
+        <div class="tp-pt-state-counts" id="tp-pt-state-counts" aria-live="polite">
+          <span class="is-solid">固態 <strong>--</strong></span>
+          <span class="is-liquid">液態 <strong>--</strong></span>
+          <span class="is-gas">氣態 <strong>--</strong></span>
+        </div>
+
+        <div class="tp-pt-temp-presets" id="tp-pt-temp-presets">
+          <button type="button" data-temp="-196">-196°C 液態氮</button>
+          <button type="button" data-temp="25" class="is-active">25°C 室溫</button>
+          <button type="button" data-temp="35">35°C 手掌溫</button>
+          <button type="button" data-temp="1100">1100°C 熔銅金</button>
+          <button type="button" data-temp="3500">3500°C 極限</button>
+        </div>
+      </div>
+
+      <input type="range" id="tp-pt-temp-slider" min="-273" max="6000" value="25" step="1" aria-label="調整模擬攝氏溫度" />
+    </div>
+
+    <div class="tp-pt-cats" id="tp-pt-cats" role="group" aria-label="依化學分類篩選元素"></div>
+  </section>
+
+  {{- /* 主週期表 18 欄互動網格（窄螢幕平滑橫向捲動） */ -}}
+  <section class="tp-pt-board-shell" aria-label="18 族完整互動元素週期表">
+    <div class="tp-pt-scroll-hint">← 手機或窄視窗可左右滑動瀏覽完整 18 族週期表，點擊任一元素查看波耳軌道動畫 →</div>
+    <div class="tp-pt-grid" id="tp-pt-grid">
+      {{- /* 中央空隙區（第 1–3 列、第 3–12 欄）：即時懸停預覽面板 */ -}}
+      <div class="tp-pt-spotlight" id="tp-pt-spotlight" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <p class="tp-pt-disclaimer">
+    資料依據 IUPAC 國際純化學和應用化學聯合會標準原子量與台灣教育部化學名詞規範編製；超重人工合成元素（原子序 104–118）因半衰期極短，其熔沸點多為理論推估值或標示未知。
+  </p>
+</div>
+
+{{- /* 元素詳情與動態波耳原子彈窗 */ -}}
+<div class="tp-pt-modal" id="tp-pt-modal" role="dialog" aria-modal="true" aria-labelledby="tp-pt-m-title" hidden>
+  <div class="tp-pt-modal-backdrop" data-pt-close="1"></div>
+  <div class="tp-pt-modal-box">
+    <div class="tp-pt-modal-head">
+      <div class="tp-pt-modal-nav">
+        <button type="button" class="tp-pt-mbtn" id="tp-pt-prev" aria-label="上一個元素">← 上一個</button>
+        <button type="button" class="tp-pt-mbtn" id="tp-pt-next" aria-label="下一個元素">下一個 →</button>
+      </div>
+      <button type="button" class="tp-pt-mclose" data-pt-close="1" aria-label="關閉視窗">✕</button>
+    </div>
+    <div class="tp-pt-modal-body" id="tp-pt-modal-body"></div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById("tp-pt");
+    if (!root) return;
+
+    var CATS = {
+      alkali:     { name: "鹼金屬",   color: "#ef4444" },
+      alkaline:   { name: "鹼土金屬", color: "#f97316" },
+      transition: { name: "過渡金屬", color: "#3b82f6" },
+      post:       { name: "貧金屬",   color: "#06b6d4" },
+      metalloid:  { name: "類金屬",   color: "#10b981" },
+      nonmetal:   { name: "非金屬",   color: "#22c55e" },
+      halogen:    { name: "鹵素",     color: "#eab308" },
+      noble:      { name: "惰性氣體", color: "#a855f7" },
+      lanthanide: { name: "鑭系元素", color: "#ec4899" },
+      actinide:   { name: "錒系元素", color: "#f43f5e" }
+    };
+
+    // 格式: [原子序Z, 符號, 繁中名, 英文名, 原子量, 分類, 欄col, 列row, 熔點°C, 沸點°C, 電子層, 是否AI半導體關鍵(1/0), 應用與簡介]
+    var ELEMENTS = [
+      [1,"H","氫","Hydrogen","1.008","nonmetal",1,1,-259,-253,"1",0,"宇宙含量最豐富的元素（占恆星質量 75%），用於潔淨氫能、合成氨與半導體製程還原氣體。"],
+      [2,"He","氦","Helium","4.0026","noble",18,1,-272,-269,"2",0,"沸點最低的元素，用於超導磁鐵冷卻、量子電腦極低溫稀釋製冷機與晶圓檢漏。"],
+      [3,"Li","鋰","Lithium","6.94","alkali",1,2,181,1342,"2,1",1,"最輕的金屬；AI 資料中心 BBU 備援電池、電動車動力電池與儲能站的核心正極元素。"],
+      [4,"Be","鈹","Beryllium","9.0122","alkaline",2,2,1287,2469,"2,2",0,"質輕且剛性極高，用於韋伯太空望遠鏡鏡面、X 光視窗與高精密航太結構件。"],
+      [5,"B","硼","Boron","10.81","metalloid",13,2,2076,3927,"2,3",1,"半導體 P 型矽晶圓摻雜的核心元素，也是耐熱硼矽酸玻璃與釹鐵硼磁鐵的必備成分。"],
+      [6,"C","碳","Carbon","12.011","nonmetal",14,2,3550,4027,"2,4",1,"一切有機生命基石；碳化矽（SiC）為第三代高壓功率半導體核心，亦構成鑽石與石墨烯。"],
+      [7,"N","氮","Nitrogen","14.007","nonmetal",15,2,-210,-196,"2,5",1,"占大氣 78%；氮化鎵（GaN）用於快充與 AI 電源晶片，高純液氮亦為晶圓廠微影保護氣體。"],
+      [8,"O","氧","Oxygen","15.999","nonmetal",16,2,-219,-183,"2,6",0,"維持地球呼吸與燃燒的生命氣體，二氧化矽（SiO₂）更是傳統晶片閘極絕緣層的關鍵。"],
+      [9,"F","氟","Fluorine","18.998","halogen",17,2,-220,-188,"2,7",1,"化學反應性最強的元素；超高純度氫氟酸與氟系氣體是先進製程乾濕式蝕刻與腔體清洗關鍵。"],
+      [10,"Ne","氖","Neon","20.180","noble",18,2,-249,-246,"2,8",1,"DUV 深紫外光準分子雷射的核心緩衝氣體，直接攸關全球晶圓廠曝光機的穩定運作。"],
+      [11,"Na","鈉","Sodium","22.990","alkali",1,3,98,883,"2,8,1",0,"食鹽主要成分，化學性質活潑遇水劇烈反應；近年被積極開發為低成本鈉離子儲能電池。"],
+      [12,"Mg","鎂","Magnesium","24.305","alkaline",2,3,650,1091,"2,8,2",0,"輕質結構金屬，廣泛用於筆電與相機鎂合金機身、汽車輕量化零件，也是植物葉綠素核心。"],
+      [13,"Al","鋁","Aluminum","26.982","post",13,3,660,2470,"2,8,3",0,"地殼含量最豐富的金屬，具備質輕耐蝕特性，為 AI 伺服器機櫃、散熱鰭片與航太主力材料。"],
+      [14,"Si","矽","Silicon","28.085","metalloid",14,3,1414,3265,"2,8,4",1,"現代資訊文明基石！經提純至 99.999999999%（11N）拉晶切片後製成 12 吋半導體晶圓。"],
+      [15,"P","磷","Phosphorus","30.974","nonmetal",15,3,44,280,"2,8,5",1,"DNA 與骨骼必備元素；在半導體製程中用於 N 型離子佈植摻雜，也是磷化銦雷射原料。"],
+      [16,"S","硫","Sulfur","32.06","nonmetal",16,3,115,445,"2,8,6",0,"火山常見鮮黃色非金屬，用於製造工業之母硫酸、橡膠硫化與次世代鋰硫電池研究。"],
+      [17,"Cl","氯","Chlorine","35.45","halogen",17,3,-102,-34,"2,8,7",0,"高效殺菌消毒元素，同時用於高純度多晶矽精煉製程與聚氯乙烯（PVC）化工原料。"],
+      [18,"Ar","氬","Argon","39.948","noble",18,3,-189,-186,"2,8,8",1,"空氣中第三大氣體；193nm ArF 浸潤式微影雷射與半導體電漿濺鍍腔體的關鍵保護氣。"],
+      [19,"K","鉀","Potassium","39.098","alkali",1,4,64,759,"2,8,8,1",0,"維持人體神經與心肌傳導的重要電解質，也是全球農業三大化學肥料之一。"],
+      [20,"Ca","鈣","Calcium","40.078","alkaline",2,4,842,1484,"2,8,8,2",0,"構成人體骨骼牙齒與自然界石灰岩、大理石的核心金屬元素，是水泥建築基石。"],
+      [21,"Sc","鈧","Scandium","44.956","transition",3,4,1541,2836,"2,8,9,2",0,"稀土過渡金屬，加入鋁合金可大幅強化航太零件與高階運動器材強度。"],
+      [22,"Ti","鈦","Titanium","47.867","transition",4,4,1668,3287,"2,8,10,2",1,"強度高、抗腐蝕且具生物相容性；用於晶片金屬阻障層、航太引擎與人工關節。"],
+      [23,"V","釩","Vanadium","50.942","transition",5,4,1910,3407,"2,8,11,2",0,"強化高強度合金鋼的工具鋼添加劑，全釩液流電池亦是大電網長時儲能的重要方案。"],
+      [24,"Cr","鉻","Chromium","51.996","transition",6,4,1907,2671,"2,8,13,1",0,"極高硬度與抗鏽蝕光澤，是不鏽鋼防鏽與光罩遮光層（鉻膜）的核心金屬。"],
+      [25,"Mn","錳","Manganese","54.938","transition",7,4,1246,2061,"2,8,13,2",0,"煉鋼不可或缺的脫氧強化元素，亦廣泛用於三元鋰電池正極與鹼性乾電池。"],
+      [26,"Fe","鐵","Iron","55.845","transition",8,4,1538,2862,"2,8,14,2",0,"人類工業文明鋼鐵骨幹，構成地球核心與人體血紅素攜帶氧氣的關鍵原子。"],
+      [27,"Co","鈷","Cobalt","58.933","transition",9,4,1495,2927,"2,8,15,2",1,"先進製程（7nm/5nm）底層超細導線抗電遷移材料，同時是高能量密度鋰電池重要成分。"],
+      [28,"Ni","鎳","Nickel","58.693","transition",10,4,1455,2913,"2,8,16,2",0,"耐高溫抗腐蝕，為不鏽鋼、航太超合金與高鎳三元電動車電池核心原料。"],
+      [29,"Cu","銅","Copper","63.546","transition",11,4,1085,2562,"2,8,18,1",1,"AI 算力血液！用於晶片奈米級內連線、AI 機櫃高速銅纜、水冷板與全球電力電網。"],
+      [30,"Zn","鋅","Zinc","65.38","transition",12,4,420,907,"2,8,18,2",0,"鋼鐵鍍鋅防鏽、黃銅合金與人體免疫酵素不可或缺的微量元素。"],
+      [31,"Ga","鎵","Gallium","69.723","post",13,4,30,2400,"2,8,18,3",1,"熔點僅 29.8°C（在手心即會熔化）；是氮化鎵（GaN）與砷化鎵（GaAs）戰略半導體核心。"],
+      [32,"Ge","鍺","Germanium","72.630","metalloid",14,4,938,2833,"2,8,18,4",1,"1947 年第一顆電晶體的歷史材料；今日以矽鍺（SiGe）技術大幅提升高速晶片載子遷移率。"],
+      [33,"As","砷","Arsenic","74.922","metalloid",15,4,817,614,"2,8,18,5",1,"與鎵合成砷化鎵（GaAs），廣泛應用於手機 5G 功率放大器、雷達與高速光電晶片。"],
+      [34,"Se","硒","Selenium","78.971","nonmetal",16,4,221,685,"2,8,18,6",0,"具優良光電導性，曾用於影印機感光鼓與薄膜太陽能電池，亦為人體抗氧化微量元素。"],
+      [35,"Br","溴","Bromine","79.904","halogen",17,4,-7,59,"2,8,18,7",0,"唯二在常溫下呈液態的元素之一（紅棕色液體），廣泛應用於阻燃劑與醫藥合成。"],
+      [36,"Kr","氪","Krypton","83.798","noble",18,4,-157,-153,"2,8,18,8",0,"惰性氣體，用於 248nm KrF 曝光機深紫外光雷射、高速閃光燈與離子推進衛星。"],
+      [37,"Rb","銣","Rubidium","85.468","alkali",1,5,39,688,"2,8,18,8,1",0,"遇水劇烈燃燒的鹼金屬，應用於高精度銣原子鐘（GPS 與基地台授時）及量子物理實驗。"],
+      [38,"Sr","鍶","Strontium","87.62","alkaline",2,5,777,1382,"2,8,18,8,2",0,"能發出耀眼深紅焰色（煙火與訊號彈），光晶格鍶原子鐘更是目前人類最精準計時器。"],
+      [39,"Y","釔","Yttrium","88.906","transition",3,5,1526,3336,"2,8,18,9,2",0,"釔鋁石榴石（YAG）雷射晶體、高溫超導體（YBCO）與白光 LED 螢光粉關鍵元素。"],
+      [40,"Zr","鋯","Zirconium","91.224","transition",4,5,1855,4409,"2,8,18,10,2",0,"抗腐蝕且幾乎不吸收中子，為核反應爐燃料棒護套、精密陶瓷與人造鑽石原料。"],
+      [41,"Nb","鈮","Niobium","92.906","transition",5,5,2477,4744,"2,8,18,12,1",0,"低溫超導合金核心，用於核磁共振（MRI）超導磁鐵、大型強子對撞機與火箭噴嘴。"],
+      [42,"Mo","鉬","Molybdenum","95.95","transition",6,5,2623,4639,"2,8,18,13,1",0,"極耐高溫且導電佳；EUV 曝光機反射鏡正是由 40 層交替的「鉬／矽」奈米薄膜構成！"],
+      [43,"Tc","鎝","Technetium","(98)","transition",7,5,2157,4265,"2,8,18,13,2",0,"人類歷史上第一個人工合成的放射性元素，其同位素 Tc-99m 廣泛用於醫院核子醫學造影。"],
+      [44,"Ru","釕","Ruthenium","101.07","transition",8,5,2334,4150,"2,8,18,15,1",1,"2nm 與 A16 埃米製程的新星！極細線寬下電阻低於銅，且不需厚阻障層，也作 EUV 鏡面保護層。"],
+      [45,"Rh","銠","Rhodium","102.91","transition",9,5,1964,3695,"2,8,18,16,1",0,"極度稀有的鉑族貴金屬，為汽車尾氣淨化三元觸媒與高反射鏡面鍍層核心。"],
+      [46,"Pd","鈀","Palladium","106.42","transition",10,5,1555,2963,"2,8,18,18",0,"具超強吸氫能力，廣泛用於多層陶瓷電容（MLCC）、半導體封裝電鍍與觸媒轉化器。"],
+      [47,"Ag","銀","Silver","107.87","transition",11,5,962,2162,"2,8,18,18,1",1,"所有金屬中導電與導熱率第一！為 AI 高頻 PCB、太陽能電池銀漿與精密電子焊料核心。"],
+      [48,"Cd"," Cadmium","Cadmium","112.41","transition",12,5,321,767,"2,8,18,18,2",0,"曾用於鎳鎘電池與量子點顯示器（CdSe），現因環保規範多以無鎘材料替代。"],
+      [49,"In","銦","Indium","114.82","post",13,5,157,2072,"2,8,18,18,3",1,"觸控螢幕 ITO 透明導電膜核心；磷化銦（InP）更是 CPO 矽光子與 1.6T 光模組雷射主力。"],
+      [50,"Sn","錫","Tin","118.71","post",14,5,232,2602,"2,8,18,18,4",1,"ASML EUV 曝光機以雷射每秒轟擊 5 萬滴熔融錫產生 13.5nm 極紫外光！亦為電子無鉛焊料主體。"],
+      [51,"Sb","銻","Antimony","121.76","metalloid",15,5,631,1587,"2,8,18,18,5",0,"阻燃劑、太陽能玻璃澄清劑與鉛酸電池強化合金的重要戰略類金屬。"],
+      [52,"Te","碲","Tellurium","127.60","metalloid",16,5,450,988,"2,8,18,18,6",0,"碲化鎘（CdTe）太陽能電池、熱電致冷晶片與相變記憶體的關鍵材料。"],
+      [53,"I","碘","Iodine","126.90","halogen",17,5,114,184,"2,8,18,18,7",0,"人體甲狀腺素必需元素，也是 LCD 偏光片、醫療消毒優碘與衛星電推燃料原料。"],
+      [54,"Xe","氙","Xenon","131.29","noble",18,5,-112,-108,"2,8,18,18,8",0,"重惰性氣體，用於深空探測器與星鏈衛星離子推進器、電影院高亮度放映燈與醫療麻醉。"],
+      [55,"Cs","銫","Cesium","132.91","alkali",1,6,28.5,671,"2,8,18,18,8,1",0,"熔點僅 28.5°C 的金黃色活潑金屬；國際標準「1 秒」即是以銫-133 原子振盪頻率定義。"],
+      [56,"Ba","鋇","Barium","137.33","alkaline",2,6,727,1870,"2,8,18,18,8,2",0,"硫酸鋇因能阻擋 X 光而作為腸胃顯影劑（鋇餐），焰色呈鮮亮綠色。"],
+      [57,"La","鑭","Lanthanum","138.91","lanthanide",4,9,920,3464,"2,8,18,18,9,2",0,"鑭系開端元素，高折射率相機鏡頭玻璃、鎳氫電池與石油裂解催化劑重要材料。"],
+      [58,"Ce","鈰","Cerium","140.12","lanthanide",5,9,795,3443,"2,8,18,19,9,2",0,"含量最豐富的稀土；氧化鈰研磨液是先進製程晶圓平坦化（CMP）的關鍵耗材。"],
+      [59,"Pr","鐠","Praseodymium","140.91","lanthanide",6,9,935,3520,"2,8,18,21,8,2",0,"用於強化航空發動機高強度鎂合金、護目鏡濾光玻璃與稀土永磁體。"],
+      [60,"Nd","釹","Neodymium","144.24","lanthanide",7,9,1024,3074,"2,8,18,22,8,2",1,"地表最強永磁體「釹鐵硼」核心！為人形機器人關節馬達、電動車馬達與風力發電機必備。"],
+      [61,"Pm","鉕","Promethium","(145)","lanthanide",8,9,1042,3000,"2,8,18,23,8,2",0,"稀土中唯一的放射性元素，曾用於太空探測器與心律調節器的微型核電池。"],
+      [62,"Sm","釤","Samarium","150.36","lanthanide",9,9,1072,1794,"2,8,18,24,8,2",0,"釤鈷磁鐵可在高達 300°C 環境保持超強磁性，廣泛應用於航太馬達與國防感測器。"],
+      [63,"Eu","銪","Europium","151.96","lanthanide",10,9,826,1529,"2,8,18,25,8,2",0,"最活潑的稀土金屬，能發出極純淨紅／藍螢光，用於防偽歐元紙鈔與高色域顯示器。"],
+      [64,"Gd","釓","Gadolinium","157.25","lanthanide",11,9,1312,3273,"2,8,18,25,9,2",0,"具強烈順磁性與極高中子吸收截面，用於醫院 MRI 顯影劑與核反應爐控制棒。"],
+      [65,"Tb","鋱","Terbium","158.93","lanthanide",12,9,1356,3230,"2,8,18,27,8,2",0,"提升電動車釹磁鐵耐高溫性能的關鍵重稀土，也是綠色螢光粉核心。"],
+      [66,"Dy","鏑","Dysprosium","162.50","lanthanide",13,9,1407,2567,"2,8,18,28,8,2",0,"防止電動車與機器人馬達磁鐵在高溫退磁的戰略重稀土，供應高度集中。"],
+      [67,"Ho","鈥","Holmium","164.93","lanthanide",14,9,1461,2720,"2,8,18,29,8,2",0,"擁有天然元素中最強磁矩，用於製造超強人工磁場聚磁極與微創醫療雷射。"],
+      [68,"Er","鉺","Erbium","167.26","lanthanide",15,9,1529,2868,"2,8,18,30,8,2",0,"摻鉺光纖放大器（EDFA）的核心，讓跨洋海底光纜訊號無須轉電即可長距離放大！"],
+      [69,"Tm","銩","Thulium","168.93","lanthanide",16,9,1545,1950,"2,8,18,31,8,2",0,"最稀有的穩定稀土之一，用於便攜式醫療 X 光源與高效率手術光纖雷射。"],
+      [70,"Yb","鐿","Ytterbium","173.05","lanthanide",17,9,824,1196,"2,8,18,32,8,2",0,"工業高功率光纖雷射核心摻雜元素，也用於次世代超高精度光學原子鐘。"],
+      [71,"Lu","鎦","Lutetium","174.97","lanthanide",18,9,1652,3402,"2,8,18,32,9,2",0,"鑭系最後一個元素，高密度鎦系閃爍晶體用於醫院 PET 正子斷層掃描與浸潤式微影透鏡研究。"],
+      [72,"Hf","鉿","Hafnium","178.49","transition",4,6,2233,4603,"2,8,18,32,10,2",1,"二氧化鉿（HfO₂）High-K 高介電閘極層成功終結 45nm 以下漏電危機，是現代每顆 AI 晶片必備材料。"],
+      [73,"Ta","鉭","Tantalum","180.95","transition",5,6,3017,5458,"2,8,18,32,11,2",1,"極耐酸蝕與高熔點，用於先進製程銅導線擴散阻障層、手機與伺服器高可靠度鉭質電容。"],
+      [74,"W","鎢","Tungsten","183.84","transition",6,6,3422,5555,"2,8,18,32,12,2",1,"純金屬中熔點最高（3,422°C）！用於先進電晶體垂直接觸孔（Contact）與 3D NAND 層間閘極。"],
+      [75,"Re","錸","Rhenium","186.21","transition",7,6,3186,5596,"2,8,18,32,13,2",0,"地殼最稀有金屬之一，加入噴射發動機單晶渦輪葉片可承受極端高溫高壓。"],
+      [76,"Os","鋨","Osmium","190.23","transition",8,6,3033,5012,"2,8,18,32,14,2",0,"自然界密度最高的物質（22.59 g/cm³），用於超耐磨鋼筆筆尖與精密電接點。"],
+      [77,"Ir","銥","Iridium","192.22","transition",9,6,2446,4428,"2,8,18,32,15,2",0,"最抗腐蝕的金屬，6,600 萬年前恐龍滅絕地層中富含高濃度外太空隕石銥元素；亦為 OLED 磷光發光核心。"],
+      [78,"Pt","鉑","Platinum","195.08","transition",10,6,1768,3825,"2,8,18,32,17,1",0,"俗稱白金，具備極佳化學穩定性與催化活性，用於氫燃料電池、硬碟磁性層與抗癌藥物。"],
+      [79,"Au","金","Gold","196.97","transition",11,6,1064,2970,"2,8,18,32,18,1",1,"永不氧化且延展性極佳，廣泛用於半導體封裝打線、高可靠度金手指接點與各國央行外匯儲備。"],
+      [80,"Hg","汞","Mercury","200.59","transition",12,6,-39,357,"2,8,18,32,18,2",0,"唯一在常溫下呈液態的金屬（水銀），因具神經毒性現已逐步從溫度計與照明淘汰。"],
+      [81,"Tl","鉈","Thallium","204.38","post",13,6,304,1473,"2,8,18,32,18,3",0,"極劇毒重金屬，少量用於紅外線光學晶體與特定心臟核醫壓力造影。"],
+      [82,"Pb","鉛","Lead","207.2","post",14,6,327,1749,"2,8,18,32,18,4",0,"高密度易加工，主要用於汽車鉛酸電池與醫院 X 光、核設施防輻射屏蔽板。"],
+      [83,"Bi","鉍","Bismuth","208.98","post",15,6,271,1564,"2,8,18,32,18,5",0,"無毒重金屬，凝固時體積微膨脹並可長出夢幻彩虹階梯結晶，用於低熔點焊料與胃藥。"],
+      [84,"Po","釙","Polonium","(209)","metalloid",16,6,254,962,"2,8,18,32,18,6",0,"居禮夫人以祖國波蘭命名的強放射性元素，曾用於靜電消除器與月球車同位素加熱源。"],
+      [85,"At","砈","Astatine","(210)","halogen",17,6,302,337,"2,8,18,32,18,7",0,"地球自然界含量最稀少的元素（全地殼估計不足 30 克），具靶向 α 粒子抗癌醫學潛力。"],
+      [86,"Rn","氡","Radon","(222)","noble",18,6,-71,-62,"2,8,18,32,18,8",0,"無色無味放射性惰性氣體，由花崗岩中鐳衰變產生，地下室需注意通風防護。"],
+      [87,"Fr","鍅","Francium","(223)","alkali",1,7,27,677,"2,8,18,32,18,8,1",0,"極度不穩定的放射性鹼金屬（最長半衰期僅 22 分鐘），僅供基礎原子物理研究。"],
+      [88,"Ra","鐳","Radium","(226)","alkaline",2,7,700,1737,"2,8,18,32,18,8,2",0,"居禮夫婦歷經千辛萬苦從瀝青鈾礦提煉出，會在黑暗中發出幽藍冷光，開啟人類核物理時代。"],
+      [89,"Ac","錒","Actinium","(227)","actinide",4,10,1050,3200,"2,8,18,32,18,9,2",0,"錒系元素之首，具強烈放射性，其同位素 Ac-225 是當代最受矚目的精準標靶抗癌藥物。"],
+      [90,"Th","釷","Thorium","232.04","actinide",5,10,1750,4788,"2,8,18,32,18,10,2",0,"地殼儲量為鈾的 3 倍以上，次世代「釷基熔鹽核反應爐」被視為更安全的清潔核能候選。"],
+      [91,"Pa","鏷","Protactinium","231.04","actinide",6,10,1572,4000,"2,8,18,32,20,9,2",0,"稀有強放射性金屬，主要用於海洋沉積物定年研究以重建地球古氣候。"],
+      [92,"U","鈾","Uranium","238.03","actinide",7,10,1135,4131,"2,8,18,32,21,9,2",1,"核能發電核心燃料！北美雲端巨頭正重啟核電廠與投資 SMR 小型核反應爐以支撐百兆瓦 AI 園區。"],
+      [93,"Np","錼","Neptunium","(237)","actinide",8,10,644,3902,"2,8,18,32,22,9,2",0,"第一個由人類合成的超鈾元素，用於生產深空探測器核電池所需的鈽-238。"],
+      [94,"Pu","鈽","Plutonium","(244)","actinide",9,10,640,3228,"2,8,18,32,24,8,2",0,"鈽-238 同位素熱電機（RTG）為旅行者號與毅力號火星車提供數十年的不間斷電力。"],
+      [95,"Am","鋂","Americium","(243)","actinide",10,10,1176,2011,"2,8,18,32,25,8,2",0,"極微量的鋂-241 廣泛應用於居家離子式煙霧偵測器中，默默守護防火安全。"],
+      [96,"Cm","鋦","Curium","(247)","actinide",11,10,1345,3110,"2,8,18,32,25,9,2",0,"紀念居禮夫婦命名，用於火星探測車 α 粒子 X 射線光譜儀以分析火星岩石成分。"],
+      [97,"Bk","鉳","Berkelium","(247)","actinide",12,10,1050,2627,"2,8,18,32,27,8,2",0,"以柏克萊實驗室命名，曾作為關鍵靶材成功合成第 117 號超重元素。"],
+      [98,"Cf","鉲","Californium","(251)","actinide",13,10,900,1470,"2,8,18,32,28,8,2",0,"極強的中子發射源，用於啟動核反應爐、探勘油礦與精密金屬疲勞檢測。"],
+      [99,"Es","鑀","Einsteinium","(252)","actinide",14,10,860,996,"2,8,18,32,29,8,2",0,"以愛因斯坦命名，最早在 1952 年氫彈試爆殘骸中發現，僅用於科學研究。"],
+      [100,"Fm","鐨","Fermium","(257)","actinide",15,10,1527,null,"2,8,18,32,30,8,2",0,"以核物理之父費米命名，是中子轟擊所能合成的最重元素，無法以肉眼量製備。"],
+      [101,"Md","鍆","Mendelevium","(258)","actinide",16,10,827,null,"2,8,18,32,31,8,2",0,"向元素週期表之父門得列夫致敬命名，需透過粒子加速器逐個原子轟擊製成。"],
+      [102,"No","鍩","Nobelium","(259)","actinide",17,10,827,null,"2,8,18,32,32,8,2",0,"以阿爾弗雷德・諾貝爾命名，半衰期約 58 分鐘，限於前沿核化學研究。"],
+      [103,"Lr","鐒","Lawrencium","(266)","actinide",18,10,1627,null,"2,8,18,32,32,8,3",0,"以迴旋加速器發明人勞倫斯命名，為錒系最後一個元素。"],
+      [104,"Rf","鑪","Rutherfordium","(267)","transition",4,7,2100,5500,"2,8,18,32,32,10,2",0,"以原子核發現者拉塞福命名，開啟第 7 週期超重過渡金屬（超錒系）探索。"],
+      [105,"Db","𨧀","Dubnium","(268)","transition",5,7,null,null,"2,8,18,32,32,11,2",0,"以俄羅斯杜布納聯合核研究所命名，屬人工合成超重放射性元素。"],
+      [106,"Sg","𨭎","Seaborgium","(269)","transition",6,7,null,null,"2,8,18,32,32,12,2",0,"紀念發現十種超鈾元素的西博格，為極少數在世時即獲元素命名的科學家。"],
+      [107,"Bh","𨨏","Bohrium","(270)","transition",7,7,null,null,"2,8,18,32,32,13,2",0,"紀念提出原子軌道模型的量子力學巨擘尼爾斯・波耳（Niels Bohr）。"],
+      [108,"Hs","𨭆","Hassium","(277)","transition",8,7,null,null,"2,8,18,32,32,14,2",0,"以德國黑森州（GSI 重離子研究中心所在地）命名，化學性質近似鋨。"],
+      [109,"Mt","䥑","Meitnerium","(278)","transition",9,7,null,null,"2,8,18,32,32,15,2",0,"紀念核分裂發現者之一的奧地利女物理學家莉澤・邁特納。"],
+      [110,"Ds","鐽","Darmstadtium","(281)","transition",10,7,null,null,"2,8,18,32,32,17,1",0,"1994 年於德國達姆施塔特合成，半衰期僅數毫秒至十餘秒。"],
+      [111,"Rg","錀","Roentgenium","(282)","transition",11,7,null,null,"2,8,18,32,32,18,1",0,"紀念發現 X 射線並獲首屆諾貝爾物理學獎的倫琴（Wilhelm Röntgen）。"],
+      [112,"Cn","鎶","Copernicium","(285)","transition",12,7,null,null,"2,8,18,32,32,18,2",0,"紀念提出日心說的哥白尼，受相對論效應影響推測在常溫下可能具高揮發性。"],
+      [113,"Nh","鉨","Nihonium","(286)","post",13,7,430,1130,"2,8,18,32,32,18,3",0,"由日本理化學研究所（RIKEN）成功合成，是亞洲科學團隊首度發現並命名的元素！"],
+      [114,"Fl","鈇","Flerovium","(289)","post",14,7,null,null,"2,8,18,32,32,18,4",0,"位於核物理理論預測的「穩定島」附近，正受科學界高度研究其化學行為。"],
+      [115,"Mc","鏌","Moscovium","(290)","post",15,7,400,1100,"2,8,18,32,32,18,5",0,"以莫斯科州命名，透過鈣-48 離子高速轟擊鋂-243 靶材合成，半衰期不到一秒。"],
+      [116,"Lv","鉝","Livermorium","(293)","post",16,7,null,null,"2,8,18,32,32,18,6",0,"紀念美國勞倫斯利佛摩國家實驗室，僅能在加速器中產生極少數原子。"],
+      [117,"Ts","鿬","Tennessine","(294)","halogen",17,7,null,null,"2,8,18,32,32,18,7",0,"以美國田納西州（橡樹嶺國家實驗室）命名，為第 17 族最重人工合成元素。"],
+      [118,"Og","鿫","Oganesson","(294)","noble",18,7,null,null,"2,8,18,32,32,18,8",0,"目前人類已確認最重的第 118 號元素！紀念超重元素專家奧加涅相，受強烈相對論效應推測常溫可能為固態。"]
+    ];
+
+    // 修正第 48 號鎘的繁中名確保精確
+    ELEMENTS[47][2] = "鎘";
+
+    var gridEl = document.getElementById("tp-pt-grid");
+    var spotlightEl = document.getElementById("tp-pt-spotlight");
+    var catsEl = document.getElementById("tp-pt-cats");
+    var searchInput = document.getElementById("tp-pt-search");
+    var techBtn = document.getElementById("tp-pt-tech-btn");
+    var techCntEl = document.getElementById("tp-pt-tech-cnt");
+
+    var tempSlider = document.getElementById("tp-pt-temp-slider");
+    var tempValEl = document.getElementById("tp-pt-temp-val");
+    var tempKEl = document.getElementById("tp-pt-temp-k");
+    var stateCountsEl = document.getElementById("tp-pt-state-counts");
+    var tempPresetsEl = document.getElementById("tp-pt-temp-presets");
+
+    var modalEl = document.getElementById("tp-pt-modal");
+    var modalBodyEl = document.getElementById("tp-pt-modal-body");
+    var prevBtn = document.getElementById("tp-pt-prev");
+    var nextBtn = document.getElementById("tp-pt-next");
+
+    var currentCat = "all";
+    var searchQuery = "";
+    var techOnly = false;
+    var currentTemp = 25;
+    var spotlightZ = 14; // 預設聚焦 14 號「矽 (Si)」呼應科技網站主題
+    var modalZ = 14;
+
+    var byZ = {};
+    var techTotal = 0;
+    ELEMENTS.forEach(function (el) {
+      byZ[el[0]] = el;
+      if (el[11] === 1) techTotal++;
+    });
+    if (techCntEl) techCntEl.textContent = techTotal + " 種";
+
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getStateAtTemp(el, tempC) {
+      var mp = el[8];
+      var bp = el[9];
+      if (mp === null && bp === null) return "unknown";
+      if (bp !== null && tempC >= bp) return "gas";
+      if (mp !== null && tempC >= mp) return "liquid";
+      if (mp !== null && tempC < mp) return "solid";
+      return "unknown";
+    }
+
+    var STATE_LABEL = { solid: "固態", liquid: "液態", gas: "氣態", unknown: "未知" };
+    var STATE_SHORT = { solid: "固", liquid: "液", gas: "氣", unknown: "？" };
+
+    // 繪製純 SVG 動態波耳電子軌道模型
+    function buildBohrSvg(el, size) {
+      var shells = String(el[10]).split(",").map(function (n) { return parseInt(n, 10) || 0; });
+      var color = (CATS[el[5]] && CATS[el[5]].color) || "#0284c7";
+      var cx = 120, cy = 120;
+      var maxR = 104, minR = 26;
+      var step = shells.length > 1 ? (maxR - minR) / (shells.length - 1) : 0;
+
+      var ringsHtml = "";
+      shells.forEach(function (cnt, sIdx) {
+        var r = shells.length === 1 ? 56 : (minR + sIdx * step);
+        var dur = (9 + sIdx * 4.5).toFixed(1);
+        var dir = sIdx % 2 === 0 ? "normal" : "reverse";
+
+        ringsHtml += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r.toFixed(1) + '" class="tp-pt-orbit-ring"/>';
+        ringsHtml += '<g class="tp-pt-orbit-grp" style="--dur:' + dur + 's;--dir:' + dir + '">';
+        for (var i = 0; i < cnt; i++) {
+          var ang = (i / cnt) * Math.PI * 2 - Math.PI / 2;
+          var ex = cx + r * Math.cos(ang);
+          var ey = cy + r * Math.sin(ang);
+          ringsHtml += '<circle cx="' + ex.toFixed(1) + '" cy="' + ey.toFixed(1) + '" r="' + (shells.length >= 6 ? 2.8 : 3.6) + '" fill="' + color + '" class="tp-pt-electron"/>';
+        }
+        ringsHtml += '</g>';
+      });
+
+      return (
+        '<svg class="tp-pt-bohr-svg" width="' + size + '" height="' + size + '" viewBox="0 0 240 240" aria-hidden="true">' +
+          ringsHtml +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="18" fill="' + color + '" opacity="0.22"/>' +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="13" fill="' + color + '"/>' +
+          '<text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">' + esc(el[1]) + '</text>' +
+        '</svg>'
+      );
+    }
+
+    // 渲染中央即時預覽卡
+    function renderSpotlight(z) {
+      var el = byZ[z] || byZ[14];
+      if (!el || !spotlightEl) return;
+      spotlightZ = el[0];
+      var cat = CATS[el[5]] || { name: "", color: "#0284c7" };
+      var st = getStateAtTemp(el, currentTemp);
+
+      spotlightEl.style.setProperty("--ec", cat.color);
+      spotlightEl.innerHTML =
+        '<div class="tp-pt-sp-badge">' +
+          '<span class="tp-pt-sp-z">' + el[0] + '</span>' +
+          '<strong class="tp-pt-sp-sym">' + esc(el[1]) + '</strong>' +
+          '<span class="tp-pt-sp-zh">' + esc(el[2]) + '</span>' +
+          '<small>' + esc(el[4]) + '</small>' +
+        '</div>' +
+        '<div class="tp-pt-sp-info">' +
+          '<div class="tp-pt-sp-top">' +
+            '<strong>' + esc(el[2]) + ' · ' + esc(el[3]) + '</strong>' +
+            '<span class="tp-pt-sp-cat">' + esc(cat.name) + '</span>' +
+            '<span class="tp-pt-sp-st is-' + st + '">' + currentTemp + '°C：' + STATE_LABEL[st] + '</span>' +
+            (el[11] ? '<span class="tp-pt-sp-tech">⚡ AI 半導體關鍵</span>' : '') +
+          '</div>' +
+          '<p class="tp-pt-sp-desc">' + esc(el[12]) + '</p>' +
+          '<div class="tp-pt-sp-meta">' +
+            '<span>電子層：<strong>' + esc(el[10].replace(/,/g, " · ")) + '</strong></span>' +
+            '<span>熔點：<strong>' + (el[8] !== null ? el[8] + ' °C' : '未知') + '</strong></span>' +
+            '<span>沸點：<strong>' + (el[9] !== null ? el[9] + ' °C' : '未知') + '</strong></span>' +
+            '<button type="button" class="tp-pt-sp-open" data-open-z="' + el[0] + '">波耳軌道動畫 ↗</button>' +
+          '</div>' +
+        '</div>';
+    }
+
+    // 渲染分類膠囊
+    function renderCatChips() {
+      var html = ['<button type="button" class="tp-pt-cat-chip' + (currentCat === "all" ? ' is-active' : '') + '" data-cat="all">全部分類（118）</button>'];
+      Object.keys(CATS).forEach(function (k) {
+        var c = CATS[k];
+        html.push(
+          '<button type="button" class="tp-pt-cat-chip' + (currentCat === k ? ' is-active' : '') + '" data-cat="' + k + '" style="--cc:' + c.color + '">' +
+            '<i style="background:' + c.color + '"></i>' + esc(c.name) +
+          '</button>'
+        );
+      });
+      catsEl.innerHTML = html.join("");
+    }
+
+    // 一次性建構 118 個元素格與鑭／錒系佔位格
+    var cellMap = {};
+    function initGrid() {
+      var frag = document.createDocumentFragment();
+
+      // 鑭系與錒系主表跳轉佔位格
+      [
+        { label: "57–71", sub: "鑭系", cat: "lanthanide", col: 3, row: 6 },
+        { label: "89–103", sub: "錒系", cat: "actinide", col: 3, row: 7 }
+      ].forEach(function (ph) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "tp-pt-ph";
+        b.style.setProperty("--c", ph.col);
+        b.style.setProperty("--r", ph.row);
+        b.style.setProperty("--ec", CATS[ph.cat].color);
+        b.setAttribute("data-cat-jump", ph.cat);
+        b.innerHTML = '<span>' + ph.label + '</span><strong>' + ph.sub + '</strong>';
+        frag.appendChild(b);
+      });
+
+      // 下方 f 區前綴標籤
+      [
+        { text: "鑭系 57–71 →", row: 9, color: CATS.lanthanide.color },
+        { text: "錒系 89–103 →", row: 10, color: CATS.actinide.color }
+      ].forEach(function (lb) {
+        var div = document.createElement("div");
+        div.className = "tp-pt-series-lbl";
+        div.style.setProperty("--r", lb.row);
+        div.style.color = lb.color;
+        div.textContent = lb.text;
+        frag.appendChild(div);
+      });
+
+      ELEMENTS.forEach(function (el) {
+        var cat = CATS[el[5]] || { color: "#0284c7" };
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tp-pt-cell" + (el[11] ? " is-tech-el" : "");
+        btn.style.setProperty("--c", el[6]);
+        btn.style.setProperty("--r", el[7]);
+        btn.style.setProperty("--ec", cat.color);
+        btn.setAttribute("data-z", el[0]);
+        btn.setAttribute("aria-label", el[0] + " " + el[2] + " " + el[1]);
+        btn.innerHTML =
+          '<span class="tp-pt-z">' + el[0] + '</span>' +
+          '<span class="tp-pt-st-dot" data-st-dot="' + el[0] + '"></span>' +
+          '<strong class="tp-pt-sym">' + esc(el[1]) + '</strong>' +
+          '<span class="tp-pt-zh">' + esc(el[2]) + '</span>' +
+          (el[11] ? '<span class="tp-pt-bolt" title="AI／半導體關鍵元素">⚡</span>' : '');
+        cellMap[el[0]] = btn;
+        frag.appendChild(btn);
+      });
+
+      gridEl.appendChild(frag);
+    }
+
+    // 套用所有篩選與溫度狀態更新
+    function applyVisualState() {
+      var q = searchQuery.toLowerCase();
+      var solidCnt = 0, liqCnt = 0, gasCnt = 0;
+
+      ELEMENTS.forEach(function (el) {
+        var btn = cellMap[el[0]];
+        if (!btn) return;
+
+        var st = getStateAtTemp(el, currentTemp);
+        if (st === "solid") solidCnt++;
+        else if (st === "liquid") liqCnt++;
+        else if (st === "gas") gasCnt++;
+
+        var dot = btn.querySelector("[data-st-dot]");
+        if (dot) {
+          dot.className = "tp-pt-st-dot is-" + st;
+          dot.textContent = STATE_SHORT[st];
+        }
+
+        var match = true;
+        if (techOnly && el[11] !== 1) match = false;
+        if (match && currentCat !== "all" && el[5] !== currentCat) match = false;
+        if (match && q) {
+          var hay = (el[0] + " " + el[1] + " " + el[2] + " " + el[3] + " " + el[12]).toLowerCase();
+          if (hay.indexOf(q) === -1) match = false;
+        }
+
+        btn.classList.toggle("is-dim", !match);
+        btn.classList.toggle("is-focused", el[0] === spotlightZ);
+      });
+
+      if (tempValEl) tempValEl.textContent = currentTemp + " °C";
+      if (tempKEl) tempKEl.textContent = "（" + (currentTemp + 273) + " K）";
+      if (stateCountsEl) {
+        stateCountsEl.innerHTML =
+          '<span class="is-solid">固態 <strong>' + solidCnt + '</strong></span>' +
+          '<span class="is-liquid">液態 <strong>' + liqCnt + '</strong></span>' +
+          '<span class="is-gas">氣態 <strong>' + gasCnt + '</strong></span>';
+      }
+
+      renderSpotlight(spotlightZ);
+    }
+
+    // 彈窗開啟與內容渲染
+    function openModal(z) {
+      var el = byZ[z];
+      if (!el || !modalEl || !modalBodyEl) return;
+      modalZ = el[0];
+      spotlightZ = el[0];
+      applyVisualState();
+
+      var cat = CATS[el[5]] || { name: "", color: "#0284c7" };
+      var st = getStateAtTemp(el, currentTemp);
+      var shellsArr = String(el[10]).split(",");
+      var shellNames = ["K", "L", "M", "N", "O", "P", "Q"];
+      var shellHtml = shellsArr.map(function (cnt, i) {
+        return '<span><em>' + (shellNames[i] || (i + 1)) + '</em><b>' + cnt + '</b></span>';
+      }).join("");
+
+      modalBodyEl.style.setProperty("--ec", cat.color);
+      modalBodyEl.innerHTML =
+        '<div class="tp-pt-m-grid">' +
+          '<div class="tp-pt-m-vis">' +
+            buildBohrSvg(el, 224) +
+            '<div class="tp-pt-m-shells">' + shellHtml + '</div>' +
+          '</div>' +
+
+          '<div class="tp-pt-m-info">' +
+            '<div class="tp-pt-m-tags">' +
+              '<span class="tp-pt-m-z">原子序 ' + el[0] + '</span>' +
+              '<span class="tp-pt-m-cat">' + esc(cat.name) + '</span>' +
+              '<span class="tp-pt-sp-st is-' + st + '">' + currentTemp + '°C ' + STATE_LABEL[st] + '</span>' +
+              (el[11] ? '<span class="tp-pt-sp-tech">⚡ AI 半導體關鍵材料</span>' : '') +
+            '</div>' +
+
+            '<h2 class="tp-pt-m-title" id="tp-pt-m-title">' + esc(el[2]) + ' <small>' + esc(el[1]) + ' · ' + esc(el[3]) + '</small></h2>' +
+
+            '<div class="tp-pt-m-props">' +
+              '<div><span>標準原子量</span><strong>' + esc(el[4]) + ' u</strong></div>' +
+              '<div><span>週期 ／ 族</span><strong>第 ' + (el[7] >= 9 ? (el[7] - 3) : el[7]) + ' 週期・' + (el[7] >= 9 ? 'f 區' : '第 ' + el[6] + ' 族') + '</strong></div>' +
+              '<div><span>熔點</span><strong>' + (el[8] !== null ? el[8] + ' °C' : '未知') + '</strong></div>' +
+              '<div><span>沸點</span><strong>' + (el[9] !== null ? el[9] + ' °C' : '未知') + '</strong></div>' +
+              '<div><span>電子殼層數</span><strong>' + shellsArr.length + ' 層</strong></div>' +
+              '<div><span>最外層價電子</span><strong>' + shellsArr[shellsArr.length - 1] + ' 個</strong></div>' +
+            '</div>' +
+
+            '<div class="tp-pt-m-desc-box' + (el[11] ? ' is-tech' : '') + '">' +
+              '<span>' + (el[11] ? '⚡ 科技、半導體與產業應用' : '元素特性與生活應用') + '</span>' +
+              '<p>' + esc(el[12]) + '</p>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+      if (prevBtn) prevBtn.disabled = modalZ <= 1;
+      if (nextBtn) nextBtn.disabled = modalZ >= 118;
+
+      modalEl.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      if (!modalEl) return;
+      modalEl.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    // 互動事件綁定
+    gridEl.addEventListener("mouseover", function (e) {
+      var cell = e.target.closest(".tp-pt-cell");
+      if (!cell) return;
+      var z = parseInt(cell.getAttribute("data-z"), 10);
+      if (z && z !== spotlightZ) {
+        if (cellMap[spotlightZ]) cellMap[spotlightZ].classList.remove("is-focused");
+        spotlightZ = z;
+        cell.classList.add("is-focused");
+        renderSpotlight(z);
+      }
+    });
+
+    gridEl.addEventListener("click", function (e) {
+      var openBtn = e.target.closest("[data-open-z]");
+      if (openBtn) {
+        openModal(parseInt(openBtn.getAttribute("data-open-z"), 10));
+        return;
+      }
+      var ph = e.target.closest("[data-cat-jump]");
+      if (ph) {
+        var c = ph.getAttribute("data-cat-jump");
+        currentCat = currentCat === c ? "all" : c;
+        renderCatChips();
+        applyVisualState();
+        return;
+      }
+      var cell = e.target.closest(".tp-pt-cell");
+      if (cell) {
+        openModal(parseInt(cell.getAttribute("data-z"), 10));
+      }
+    });
+
+    catsEl.addEventListener("click", function (e) {
+      var chip = e.target.closest("[data-cat]");
+      if (!chip) return;
+      var next = chip.getAttribute("data-cat") || "all";
+      currentCat = (currentCat === next && next !== "all") ? "all" : next;
+      renderCatChips();
+      applyVisualState();
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener("input", function () {
+        searchQuery = searchInput.value.trim();
+        applyVisualState();
+      });
+    }
+
+    if (techBtn) {
+      techBtn.addEventListener("click", function () {
+        techOnly = !techOnly;
+        techBtn.classList.toggle("is-active", techOnly);
+        techBtn.setAttribute("aria-pressed", techOnly ? "true" : "false");
+        applyVisualState();
+      });
+    }
+
+    function setTemp(t) {
+      currentTemp = Math.max(-273, Math.min(6000, parseInt(t, 10) || 0));
+      if (tempSlider) tempSlider.value = currentTemp;
+      if (tempPresetsEl) {
+        var btns = tempPresetsEl.querySelectorAll("[data-temp]");
+        btns.forEach(function (b) {
+          b.classList.toggle("is-active", parseInt(b.getAttribute("data-temp"), 10) === currentTemp);
+        });
+      }
+      applyVisualState();
+    }
+
+    if (tempSlider) {
+      tempSlider.addEventListener("input", function () {
+        setTemp(tempSlider.value);
+      });
+    }
+
+    if (tempPresetsEl) {
+      tempPresetsEl.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-temp]");
+        if (!b) return;
+        setTemp(b.getAttribute("data-temp"));
+      });
+    }
+
+    if (modalEl) {
+      modalEl.addEventListener("click", function (e) {
+        if (e.target.closest("[data-pt-close]")) closeModal();
+      });
+    }
+    if (prevBtn) prevBtn.addEventListener("click", function () { if (modalZ > 1) openModal(modalZ - 1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { if (modalZ < 118) openModal(modalZ + 1); });
+
+    document.addEventListener("keydown", function (e) {
+      if (!modalEl || modalEl.hidden) return;
+      if (e.key === "Escape") closeModal();
+      else if (e.key === "ArrowLeft" && modalZ > 1) openModal(modalZ - 1);
+      else if (e.key === "ArrowRight" && modalZ < 118) openModal(modalZ + 1);
+    });
+
+    initGrid();
+    renderCatChips();
+    applyVisualState();
+  })();
+</script>
+{{- end -}}

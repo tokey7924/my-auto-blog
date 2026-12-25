@@ -80,6 +80,13 @@
       <small>南島原鄉、大航海、民主化與全球 AI 矽盾</small>
     </span>
   </a>
+  <a class="tp-dd-item" role="menuitem" href="/world-history/" data-dd-key="world-history">
+    <span class="tp-dd-dot is-royal"></span>
+    <span class="tp-dd-text">
+      <strong>世界完整歷史時間軸</strong>
+      <small>四大古文明、大航海、工業革命到 AI 紀元</small>
+    </span>
+  </a>
 </div>
 
 <script>
@@ -106,6 +113,7 @@
         matchActive: function (path) {
           if (path.indexOf("/china-history") === 0) return "china-history";
           if (path.indexOf("/taiwan-history") === 0) return "taiwan-history";
+          if (path.indexOf("/world-history") === 0) return "world-history";
           return "";
         }
       }

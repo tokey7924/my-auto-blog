@@ -234,6 +234,124 @@
     // 修正第 48 號鎘的繁中名確保精確
     ELEMENTS[47][2] = "鎘";
 
+    // Pauling 電負度（索引 0–117 對應原子序 1–118；無數值或未測得為 null）
+    var EN_DATA = [
+      2.20,null,0.98,1.57,2.04,2.55,3.04,3.44,3.98,null,
+      0.93,1.31,1.61,1.90,2.19,2.58,3.16,null,
+      0.82,1.00,1.36,1.54,1.63,1.66,1.55,1.83,1.88,1.91,1.90,1.65,1.81,2.01,2.18,2.55,2.96,3.00,
+      0.82,0.95,1.22,1.33,1.60,2.16,1.90,2.20,2.28,2.20,1.93,1.69,1.78,1.96,2.05,2.10,2.66,2.60,
+      0.79,0.89,1.10,1.12,1.13,1.14,1.13,1.17,1.20,1.20,1.10,1.22,1.23,1.24,1.25,1.10,1.27,
+      1.30,1.50,2.36,1.90,2.20,2.20,2.28,2.54,2.00,1.62,2.33,2.02,2.00,2.20,2.20,
+      0.70,0.90,1.10,1.30,1.50,1.38,1.36,1.28,1.13,1.28,1.30,1.30,1.30,1.30,1.30,1.30,1.30,
+      null,null,null,null,null,null,null,null,null,null,null,null,null,null,null
+    ];
+
+    // 元素發現年份（索引 0–117 對應原子序 1–118）
+    var DISC_DATA = [
+      "1766 年","1868 年","1817 年","1798 年","1808 年","上古時期","1772 年","1774 年","1886 年","1898 年",
+      "1807 年","1755 年","1825 年","1824 年","1669 年","上古時期","1774 年","1894 年",
+      "1807 年","1808 年","1879 年","1791 年","1801 年","1797 年","1774 年","上古時期","1735 年","1751 年","上古時期","古代（1746 分離）","1875 年","1886 年","古代（約 1250）","1817 年","1826 年","1898 年",
+      "1861 年","1790 年","1794 年","1789 年","1801 年","1778 年","1937 年","1844 年","1803 年","1803 年","上古時期","1817 年","1863 年","上古時期","上古時期","1782 年","1811 年","1898 年",
+      "1860 年","1808 年","1839 年","1803 年","1885 年","1885 年","1945 年","1879 年","1901 年","1880 年","1843 年","1886 年","1878 年","1843 年","1879 年","1878 年","1907 年",
+      "1923 年","1802 年","1783 年","1925 年","1803 年","1803 年","1735 年（古美洲已知）","上古時期","上古時期","1861 年","上古時期","古代（1753 確認）","1898 年","1940 年","1900 年",
+      "1939 年","1898 年","1899 年","1829 年","1913 年","1789 年","1940 年","1940 年","1944 年","1944 年","1949 年","1950 年","1952 年","1952 年","1955 年","1966 年","1961 年",
+      "1964 年","1967 年","1974 年","1981 年","1984 年","1982 年","1994 年","1994 年","1996 年","2004 年","1998 年","2003 年","2000 年","2010 年","2002 年"
+    ];
+
+    // 遞建原理軌域順序 ＋ 22 個真實基態特例
+    var SUBSHELL_ORDER = [
+      ["1s",2],["2s",2],["2p",6],["3s",2],["3p",6],
+      ["4s",2],["3d",10],["4p",6],["5s",2],["4d",10],
+      ["5p",6],["6s",2],["4f",14],["5d",10],["6p",6],
+      ["7s",2],["5f",14],["6d",10],["7p",6]
+    ];
+
+    var NOBLE_CORES = [
+      { z: 86, sym: "Rn", nextIdx: 15 },
+      { z: 54, sym: "Xe", nextIdx: 11 },
+      { z: 36, sym: "Kr", nextIdx: 8 },
+      { z: 18, sym: "Ar", nextIdx: 5 },
+      { z: 10, sym: "Ne", nextIdx: 3 },
+      { z: 2,  sym: "He", nextIdx: 1 }
+    ];
+
+    var ECONF_EXCEPTIONS = {
+      24:  { core: 18, val: [["3d",5],["4s",1]] },
+      29:  { core: 18, val: [["3d",10],["4s",1]] },
+      41:  { core: 36, val: [["4d",4],["5s",1]] },
+      42:  { core: 36, val: [["4d",5],["5s",1]] },
+      44:  { core: 36, val: [["4d",7],["5s",1]] },
+      45:  { core: 36, val: [["4d",8],["5s",1]] },
+      46:  { core: 36, val: [["4d",10]] },
+      47:  { core: 36, val: [["4d",10],["5s",1]] },
+      57:  { core: 54, val: [["5d",1],["6s",2]] },
+      58:  { core: 54, val: [["4f",1],["5d",1],["6s",2]] },
+      64:  { core: 54, val: [["4f",7],["5d",1],["6s",2]] },
+      78:  { core: 54, val: [["4f",14],["5d",9],["6s",1]] },
+      79:  { core: 54, val: [["4f",14],["5d",10],["6s",1]] },
+      89:  { core: 86, val: [["6d",1],["7s",2]] },
+      90:  { core: 86, val: [["6d",2],["7s",2]] },
+      91:  { core: 86, val: [["5f",2],["6d",1],["7s",2]] },
+      92:  { core: 86, val: [["5f",3],["6d",1],["7s",2]] },
+      93:  { core: 86, val: [["5f",4],["6d",1],["7s",2]] },
+      96:  { core: 86, val: [["5f",7],["6d",1],["7s",2]] },
+      103: { core: 86, val: [["5f",14],["7s",2],["7p",1]] },
+      110: { core: 86, val: [["5f",14],["6d",9],["7s",1]] },
+      111: { core: 86, val: [["5f",14],["6d",10],["7s",1]] }
+    };
+
+    var ORB_RANK = { s: 0, p: 1, d: 2, f: 3 };
+
+    function sortSubshells(list) {
+      return list.slice().sort(function (a, b) {
+        var na = parseInt(a[0], 10), nb = parseInt(b[0], 10);
+        if (na !== nb) return na - nb;
+        return (ORB_RANK[a[0].slice(-1)] || 0) - (ORB_RANK[b[0].slice(-1)] || 0);
+      });
+    }
+
+    function fillSubshells(rem, startIdx) {
+      var out = [];
+      for (var i = startIdx || 0; i < SUBSHELL_ORDER.length && rem > 0; i++) {
+        var take = Math.min(rem, SUBSHELL_ORDER[i][1]);
+        out.push([SUBSHELL_ORDER[i][0], take]);
+        rem -= take;
+      }
+      return out;
+    }
+
+    function formatSubshellsHtml(list) {
+      return list.map(function (it) {
+        return '<span class="tp-pt-orb">' + it[0] + '<sup>' + it[1] + '</sup></span>';
+      }).join(" ");
+    }
+
+    function getElectronConfig(z) {
+      var coreObj = null;
+      for (var i = 0; i < NOBLE_CORES.length; i++) {
+        if (NOBLE_CORES[i].z < z) { coreObj = NOBLE_CORES[i]; break; }
+      }
+
+      var exc = ECONF_EXCEPTIONS[z];
+      var coreList = coreObj ? fillSubshells(coreObj.z, 0) : [];
+      var valList = exc
+        ? exc.val
+        : fillSubshells(z - (coreObj ? coreObj.z : 0), coreObj ? coreObj.nextIdx : 0);
+
+      var sortedVal = sortSubshells(valList);
+      var sortedFull = sortSubshells(coreList.concat(valList));
+
+      var shortHtml = coreObj
+        ? '<span class="tp-pt-core">[' + coreObj.sym + ']</span> ' + formatSubshellsHtml(sortedVal)
+        : formatSubshellsHtml(sortedFull);
+
+      return {
+        shortHtml: shortHtml,
+        fullHtml: formatSubshellsHtml(sortedFull),
+        isPredicted: z >= 104
+      };
+    }
+
     var gridEl = document.getElementById("tp-pt-grid");
     var spotlightEl = document.getElementById("tp-pt-spotlight");
     var catsEl = document.getElementById("tp-pt-cats");
@@ -256,7 +374,7 @@
     var searchQuery = "";
     var techOnly = false;
     var currentTemp = 25;
-    var spotlightZ = 14; // 預設聚焦 14 號「矽 (Si)」呼應科技網站主題
+    var spotlightZ = 14;
     var modalZ = 14;
 
     var byZ = {};
@@ -330,6 +448,8 @@
       spotlightZ = el[0];
       var cat = CATS[el[5]] || { name: "", color: "#0284c7" };
       var st = getStateAtTemp(el, currentTemp);
+      var econf = getElectronConfig(el[0]);
+      var enVal = EN_DATA[el[0] - 1];
 
       spotlightEl.style.setProperty("--ec", cat.color);
       spotlightEl.innerHTML =
@@ -348,10 +468,10 @@
           '</div>' +
           '<p class="tp-pt-sp-desc">' + esc(el[12]) + '</p>' +
           '<div class="tp-pt-sp-meta">' +
-            '<span>電子層：<strong>' + esc(el[10].replace(/,/g, " · ")) + '</strong></span>' +
-            '<span>熔點：<strong>' + (el[8] !== null ? el[8] + ' °C' : '未知') + '</strong></span>' +
-            '<span>沸點：<strong>' + (el[9] !== null ? el[9] + ' °C' : '未知') + '</strong></span>' +
-            '<button type="button" class="tp-pt-sp-open" data-open-z="' + el[0] + '">波耳軌道動畫 ↗</button>' +
+            '<span>組態：<strong class="tp-pt-econf-inline">' + econf.shortHtml + '</strong></span>' +
+            '<span>電負度：<strong>' + (enVal !== null ? enVal.toFixed(2) : '—') + '</strong></span>' +
+            '<span>發現：<strong>' + esc(DISC_DATA[el[0] - 1] || '未知') + '</strong></span>' +
+            '<button type="button" class="tp-pt-sp-open" data-open-z="' + el[0] + '">詳情與動畫 ↗</button>' +
           '</div>' +
         '</div>';
     }
@@ -375,7 +495,6 @@
     function initGrid() {
       var frag = document.createDocumentFragment();
 
-      // 鑭系與錒系主表跳轉佔位格
       [
         { label: "57–71", sub: "鑭系", cat: "lanthanide", col: 3, row: 6 },
         { label: "89–103", sub: "錒系", cat: "actinide", col: 3, row: 7 }
@@ -391,7 +510,6 @@
         frag.appendChild(b);
       });
 
-      // 下方 f 區前綴標籤
       [
         { text: "鑭系 57–71 →", row: 9, color: CATS.lanthanide.color },
         { text: "錒系 89–103 →", row: 10, color: CATS.actinide.color }
@@ -451,7 +569,9 @@
         if (techOnly && el[11] !== 1) match = false;
         if (match && currentCat !== "all" && el[5] !== currentCat) match = false;
         if (match && q) {
-          var hay = (el[0] + " " + el[1] + " " + el[2] + " " + el[3] + " " + el[12]).toLowerCase();
+          var hay = (
+            el[0] + " " + el[1] + " " + el[2] + " " + el[3] + " " + el[12] + " " + (DISC_DATA[el[0] - 1] || "")
+          ).toLowerCase();
           if (hay.indexOf(q) === -1) match = false;
         }
 
@@ -471,7 +591,7 @@
       renderSpotlight(spotlightZ);
     }
 
-    // 彈窗開啟與內容渲染
+    // 彈窗開啟與內容渲染（含 1s² 2s² 電子組態、Pauling 電負度與發現年份）
     function openModal(z) {
       var el = byZ[z];
       if (!el || !modalEl || !modalBodyEl) return;
@@ -486,6 +606,15 @@
       var shellHtml = shellsArr.map(function (cnt, i) {
         return '<span><em>' + (shellNames[i] || (i + 1)) + '</em><b>' + cnt + '</b></span>';
       }).join("");
+
+      var econf = getElectronConfig(el[0]);
+      var enVal = EN_DATA[el[0] - 1];
+      var discYear = DISC_DATA[el[0] - 1] || "未知";
+
+      var enHtml = enVal !== null
+        ? '<strong>' + enVal.toFixed(2) + ' <small>/ 3.98</small></strong>' +
+          '<span class="tp-pt-en-bar"><i style="width:' + Math.min(100, (enVal / 3.98) * 100).toFixed(1) + '%"></i></span>'
+        : '<strong>' + (el[5] === "noble" ? "無（惰性氣體）" : "尚未測得") + '</strong>';
 
       modalBodyEl.style.setProperty("--ec", cat.color);
       modalBodyEl.innerHTML =
@@ -510,8 +639,18 @@
               '<div><span>週期 ／ 族</span><strong>第 ' + (el[7] >= 9 ? (el[7] - 3) : el[7]) + ' 週期・' + (el[7] >= 9 ? 'f 區' : '第 ' + el[6] + ' 族') + '</strong></div>' +
               '<div><span>熔點</span><strong>' + (el[8] !== null ? el[8] + ' °C' : '未知') + '</strong></div>' +
               '<div><span>沸點</span><strong>' + (el[9] !== null ? el[9] + ' °C' : '未知') + '</strong></div>' +
+              '<div><span>電負度（Pauling）</span>' + enHtml + '</div>' +
+              '<div><span>發現年份</span><strong>' + esc(discYear) + '</strong></div>' +
               '<div><span>電子殼層數</span><strong>' + shellsArr.length + ' 層</strong></div>' +
               '<div><span>最外層價電子</span><strong>' + shellsArr[shellsArr.length - 1] + ' 個</strong></div>' +
+            '</div>' +
+
+            '<div class="tp-pt-m-econf">' +
+              '<div class="tp-pt-m-econf-head">' +
+                '<span>軌域電子組態' + (econf.isPredicted ? '（理論預測）' : '') + '</span>' +
+                '<code class="tp-pt-econf-short">' + econf.shortHtml + '</code>' +
+              '</div>' +
+              '<div class="tp-pt-econf-full">' + econf.fullHtml + '</div>' +
             '</div>' +
 
             '<div class="tp-pt-m-desc-box' + (el[11] ? ' is-tech' : '') + '">' +

@@ -307,12 +307,17 @@
     "https://www.cool3c.com/article/252409",
     "https://finance.technews.tw/2026/12/26/ctbc-bank-acquires-entie-bank/",
     "https://finance.technews.tw/2026/12/26/micron-subscribes-to-500-million-in-globalwafers-convertible-bonds/",
-    "https://www.ithome.com.tw/news/181677"
+    "https://www.ithome.com.tw/news/181677",
+    "https://www.ettoday.net/news/20261226/3293615.htm",
+    "https://www.cool3c.com/article/255112",
+    "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
+    "https://technews.tw/2026/12/26/japan-turns-public-restrooms-into-prime-advertising-space/",
+    "https://www.cool3c.com/article/253952",
+    "https://www.cool3c.com/article/252264",
+    "https://technews.tw/2026/12/26/cc/",
+    "https://www.inside.com.tw/article/43248-google-gnm-prediction-open-source-photo-video-3d-head-openxr-68-blendshapes-local"
   ],
   "titles": [
-    "美光單季營收 636.1 億美元創新高，明年 HBM 已全數售罄",
-    "美光單季營收創歷史新高！AI 帶動 HBM 需求爆發，2027 年產能已全數售罄",
-    "OpenAI thinks AI agents need to get simpler",
     "OpenAI 逆勢看好 AI 代理回歸簡單：告別複雜架構，邁向高效能與實際落地",
     "傳 OpenAI 首款硬體「長得像甜甜圈」！明年二月開賣、要價破萬元",
     "OpenAI 首款 AI 硬體傳明年二月開賣！攜手前蘋果設計大師 Jony Ive 打造甜甜圈外型智慧裝置",
@@ -509,7 +514,10 @@
     "美光為何願以每股至少 900 元認購環球晶可轉債？徐秀蘭解析 10 年長約布局",
     "揭密環球晶私募可轉債！美光砸5億美元高溢價認購、2027年長約供需全解析",
     "駭客利用AI串連多個漏洞攻擊PaperCut列印管理系統，原廠籲立即封鎖外部存取",
-    "PaperCut遭AI串連多漏洞攻擊！原廠急籲封鎖外部存取並等待12月29日修補"
+    "PaperCut遭AI串連多漏洞攻擊！原廠急籲封鎖外部存取並等待12月29日修補",
+    "馬斯克揭 SpaceX 自研 C/C++ 架構！3.6 兆參數模型訓練從半年縮至 20 天",
+    "Google 開源 GNM Prediction，單張照片或影片就能在本機估出 3D 頭部模型與 68 種臉部表情",
+    "Google 開源 GNM Prediction：單張照片影片即可轉出 3D 頭部模型與 68 種表情"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -676,6 +684,8 @@
     "https://images.unsplash.com/photo-1695480571861-90044e831733",
     "https://images.unsplash.com/photo-1589786437008-550a294f235e",
     "https://images.unsplash.com/photo-1717962688747-7e13dfa31538",
-    "https://images.unsplash.com/photo-1680992045535-95919d4971a9"
+    "https://images.unsplash.com/photo-1680992045535-95919d4971a9",
+    "https://images.unsplash.com/photo-1558494949-ef010cbdcc31",
+    "https://images.unsplash.com/photo-1753952253421-3f4bcdd697ee"
   ]
 }

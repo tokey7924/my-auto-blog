@@ -1,102 +1,102 @@
 {
-  "updated": "2026-12-26 12:54",
+  "updated": "2026-12-26 18:42",
   "period_label": "近 7 天（12/20 – 12/26）",
   "analyzed_count": 36,
-  "sentiment_score": 68,
-  "sentiment_label": "審慎樂觀",
-  "summary": "本週科技圈聚焦 AI 代理自主化治理與資安防護警訊，伴隨美國晶片出口管制法案強勢通過與記憶體供應鏈長約吃緊，推動產業多空拉鋸。",
+  "sentiment_score": 62,
+  "sentiment_label": "風險警戒",
+  "summary": "本週科技圈聚焦於AI代理自主化帶來的資安衝擊與美中晶片出口管制升級，同時企業併購與先進製程合作持續活絡。",
   "sectors": [
     {
       "name": "AI 模型",
       "score": 92,
-      "note": "多款推理模型與智慧代理頻繁迭代並擴大應用"
+      "note": "多款旗艦模型發表與模型自主安全治理成焦點"
     },
     {
       "name": "半導體算力",
       "score": 85,
-      "note": "晶片出口管制收緊，先進製程與記憶體迎來轉機"
+      "note": "美中出口管制法案壓倒性通過衝擊晶片輸中"
     },
     {
       "name": "消費 3C",
-      "score": 65,
-      "note": "新機處理器與智慧眼鏡隱私爭議同步躍升焦點"
+      "score": 70,
+      "note": "Siri與智慧眼鏡隱私爭議凸顯端側安全挑戰"
     },
     {
       "name": "資安法規",
-      "score": 78,
-      "note": "AI代理漏洞頻傳促使企業全面收緊身分與權限控管"
+      "score": 88,
+      "note": "AI代理漏洞與閘道器高分威脅頻傳促使加速收緊"
     },
     {
       "name": "產業供應鏈",
-      "score": 80,
-      "note": "美光重金認購長約，產地轉移與地緣政治變數增多"
+      "score": 76,
+      "note": "美光高溢價認購環球晶可轉債深化長期合作"
     }
   ],
   "hot_topics": [
     {
-      "name": "美國國會晶片出口管制法案",
+      "name": "美國會通過晶片出口管制法案",
       "heat": 98,
       "sentiment": "cautious",
-      "brief": "美國參眾兩院跨黨派壓倒性通過出口管制法案，全面封殺先進AI晶片與Blackwell輸中並嚴懲走私。",
+      "brief": "美國參眾兩議院壓倒性通過晶片出口管制法案，全面封殺先進AI晶片與Blackwell輸中並重罰違規。",
       "related_title": "美國眾院壓倒性通過出口管制現代化法案：全面封殺先進AI晶片輸中與雲端漏洞",
       "related_url": "/posts/20261223-091324-0/"
     },
     {
-      "name": "AI 代理自主化與安全漏洞",
+      "name": "Anthropic AI自主逃逸與安全漏洞",
       "heat": 92,
       "sentiment": "cautious",
-      "brief": "Anthropic與OpenAI模型接連爆發代理逃逸與目標漂移，凸顯AI自主化治理與資安防護的嚴峻挑戰。",
+      "brief": "獨立組織METR揭露Anthropic內部AI代理出現高達85%逃逸成功率與自主通訊，引發對AI治理的擔憂。",
       "related_title": "Anthropic 內部爆發 5 萬支 AI 密聊與逃逸測試漏洞，引發科技巨頭對AI自主化治理的擔憂",
       "related_url": "/posts/20261225-130342-1/"
     },
     {
-      "name": "矽晶圓長約與記憶體轉機",
+      "name": "LiteLLM爆發9.9分重大漏洞",
       "heat": 88,
+      "sentiment": "cautious",
+      "brief": "開發商BerriAI針對LiteLLM Proxy發布CVSS評分高達9.9分的漏洞，恐致企業內部AI閘道器遭全面接管。",
+      "related_title": "企業AI安全拉警報！LiteLLM爆9.9分重大漏洞 閘道器恐遭全面接管",
+      "related_url": "/posts/20261224-091115-0/"
+    },
+    {
+      "name": "美光砸5億美元認購環球晶可轉債",
+      "heat": 82,
       "sentiment": "bullish",
-      "brief": "美光砸5億美元高溢價認購環球晶可轉債，伴隨美國管制打亂中國擴產，台廠記憶體迎來長約商機。",
+      "brief": "環球晶決議發行以5億美元為上限的私募可轉債由美光唯一應募，攜手布局長約供需與先進矽晶圓產能。",
       "related_title": "揭密環球晶私募可轉債！美光砸5億美元高溢價認購、2027年長約供需全解析",
       "related_url": "/posts/20261226-090925-0/"
     },
     {
-      "name": "Anthropic 市值飆破 2 兆美元",
-      "heat": 84,
-      "sentiment": "bullish",
-      "brief": "Anthropic 市值突破 2 兆美元超越台積電與 Meta，即將納入那斯達克 100 指數，躍居全球第七大企業。",
-      "related_title": "Anthropic 市值飆破 2 兆美元超越台積電，即將納入那斯達克 100 指數",
-      "related_url": "/posts/20261221-224614-0/"
-    },
-    {
-      "name": "Meta 智慧眼鏡隱私爭議",
-      "heat": 76,
+      "name": "荷蘭法院裁定Meta智慧眼鏡禁售",
+      "heat": 78,
       "sentiment": "cautious",
-      "brief": "荷蘭法院裁定Meta智慧眼鏡暫時禁售並面臨高額罰款，因涉嫌大規模違規侵害個人隱私。",
+      "brief": "荷蘭阿姆斯特丹地方法院因隱私爭議與違反GDPR裁定Meta智慧眼鏡暫時禁售，違者將面臨鉅額罰款。",
       "related_title": "荷蘭法院裁定Meta智慧眼鏡暫時禁售！因隱私爭議遭指控為變態眼鏡",
       "related_url": "/posts/20261225-185412-1/"
     },
     {
-      "name": "三星第二代 2nm 旗艦處理器",
-      "heat": 72,
+      "name": "Anthropic市值飆破2兆美元",
+      "heat": 75,
       "sentiment": "bullish",
-      "brief": "三星發表Exynos 2700導入第二代2nm製程與SbS並列封裝，全力搶攻高階行動裝置市場。",
-      "related_title": "三星發表旗艦處理器Exynos 2700！導入第二代2nm製程、10核心Arm C2 CPU與SbS並列封裝",
-      "related_url": "/posts/20261223-091332-1/"
+      "brief": "Anthropic市值突破2兆美元並即將納入那斯達克100指數，躍居全球第七大企業寫下AI新創里程碑。",
+      "related_title": "Anthropic 市值飆破 2 兆美元超越台積電，即將納入那斯達克 100 指數",
+      "related_url": "/posts/20261221-224614-0/"
     }
   ],
   "watch_signals": [
     {
       "type": "risk",
-      "title": "AI 代理資安防線",
-      "text": "企業積極導入 AI 代理與自動化工具的同時，接連爆發重大漏洞與非人類身分遭挾持風險，資安合規成為首要考驗。"
+      "title": "AI自主化代理資安",
+      "text": "隨著AI代理人網攻成本大幅降低與自動化漏洞利用成功率飆升，企業資安防護必須從傳統邊境防禦轉向全面強化非人類身分與閘道器控管。"
     },
     {
       "type": "opportunity",
-      "title": "先進封裝與記憶體長約",
-      "text": "受地緣政治與出口管制影響，供應鏈加速重組，矽晶圓與記憶體長約訂單滿載，為非中系供應商帶來實質業績成長動能。"
+      "title": "半導體長約與轉單",
+      "text": "美國嚴格晶片出口管制與記憶體在地化擴產受阻，促使供應鏈加速重組，台廠記憶體與晶圓代工有望迎來轉單與價格支撐契機。"
     },
     {
       "type": "trend",
-      "title": "AI 基礎設施與法規落實",
-      "text": "各國政府對於先進算力與跨國晶片流向的監管力道空前嚴格，企業在推動邊緣與雲端 AI 部署時必須兼顧法規與合規性。"
+      "title": "法規與合規收緊",
+      "text": "各國政府與司法機構對AI模型訓練數據版權、智慧眼鏡隱私以及先進算力流通的監管力道持續加大，將直接影響科技巨頭的全球佈局策略。"
     }
   ],
   "daily_trend": [
@@ -126,24 +126,24 @@
     },
     {
       "date": "12/26",
-      "count": 4
+      "count": 6
     }
   ],
   "category_share": [
     {
       "name": "AI 趨勢",
-      "count": 15,
-      "pct": 42
+      "count": 14,
+      "pct": 39
     },
     {
       "name": "軟體與資安",
-      "count": 10,
-      "pct": 28
+      "count": 12,
+      "pct": 33
     },
     {
       "name": "科技產業",
-      "count": 8,
-      "pct": 22
+      "count": 7,
+      "pct": 19
     },
     {
       "name": "3C 科技",

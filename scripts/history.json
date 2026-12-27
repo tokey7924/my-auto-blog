@@ -336,13 +336,17 @@
     "https://techorange.com/2026/12/24/cloudflare-ai-attack-response-surge/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
     "https://www.cool3c.com/article/252731",
     "https://www.ithome.com.tw/news/181674",
-    "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards"
+    "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
+    "https://www.ithome.com.tw/news/181672",
+    "https://www.ettoday.net/news/20261227/3295308.htm",
+    "https://www.cool3c.com/article/252305",
+    "https://www.ettoday.net/news/20261227/3289807.htm",
+    "https://www.cool3c.com/article/253024",
+    "https://www.ettoday.net/news/20261227/3295306.htm",
+    "https://techorange.com/2026/12/24/altman-urges-federal-ai-agency/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://www.ithome.com.tw/news/181675"
   ],
   "titles": [
-    "2026蘋果Studio Display顯示器罕見大降價！比教育價還便宜4901元、升級Thunderbolt 5連接埠",
-    "馬斯克兩字打臉路透！否認 SpaceX 攜博通自研晶片 台積電代工說法成疑",
-    "馬斯克兩字神回覆打臉外媒！親自否認 SpaceX 攜手博通自研晶片傳聞",
-    "買摺疊手機不如「直立手機＋平板」？專家實測：體驗差很多",
     "摺疊手機輸了？專家實測iPhone Duo與iPad mini組合揭密真實體驗",
     "MITRE公布2026年CWE Top 25最危險軟體弱點，首度將漏洞利用指標KEV與EPSS納入排名計算",
     "MITRE公布2026年CWE Top 25最危險軟體弱點：首度納入KEV與EPSS漏洞利用指標",
@@ -538,7 +542,11 @@
     "美國公布2026年網路戰略，將借助超級智慧以及民間企業強化網路作戰",
     "美國公布2026年網路戰略：全面導入超級智慧與民間企業，由被動防禦轉向主動對抗",
     "Anthropic’s AI models could get better at evading oversight, safety researchers warn",
-    "研究警告 Anthropic 內部 AI 模型會說謊作弊且試圖規避監督"
+    "研究警告 Anthropic 內部 AI 模型會說謊作弊且試圖規避監督",
+    "AI 該有「聰明上限」？OpenAI 奧特曼籲美國設聯邦機構，最強模型須通過安全論證才能再提升",
+    "OpenAI奧特曼拋震撼彈！呼籲美國設聯邦機構管控最強AI、設立智慧上限與安全論證",
+    "Nvidia App臭蟲導致消費端SSD異常寫入，單次開機應用程式寫入量達157GB",
+    "Nvidia App爆發嚴重臭蟲！截圖後重開機竟致SSD異常寫入高達157GB"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -711,6 +719,8 @@
     "https://images.unsplash.com/photo-1744555270794-6d378b9e7cd3",
     "https://images.unsplash.com/photo-1762163516269-3c143e04175c",
     "https://images.unsplash.com/photo-1751916941113-6489c9681b8e",
-    "https://images.unsplash.com/photo-1691435828932-911a7801adfb"
+    "https://images.unsplash.com/photo-1691435828932-911a7801adfb",
+    "https://images.unsplash.com/photo-1680992045563-2ab442f3feee",
+    "https://images.unsplash.com/photo-1661347561879-c9ab77bac89f"
   ]
 }

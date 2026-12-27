@@ -323,13 +323,22 @@
     "https://www.inside.com.tw/article/43256-imac-m6-review",
     "https://technews.tw/2026/12/26/scientists-discover-cancer-cells-help-each-other-to-survive-chemotherapy/",
     "https://www.ithome.com.tw/news/181679",
-    "https://www.ithome.com.tw/news/181680"
+    "https://www.ithome.com.tw/news/181680",
+    "https://www.cool3c.com/article/252916",
+    "https://finance.technews.tw/2026/12/27/two-major-warning-signs-for-taiwan-auto-market/",
+    "https://www.cool3c.com/article/246405",
+    "https://technews.tw/2026/12/27/scientists-discover-a-way-to-eat-less-without-medication-or-conscious-effort/",
+    "https://www.inside.com.tw/article/43264-year-end-party-games-song-guessing-ershu-nengxiang-codegi-dub-night-live-steam",
+    "https://techorange.com/2026/12/25/atlas-robot-too-slow-for-car-plants/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://www.cool3c.com/article/252734",
+    "https://technews.tw/2026/12/27/cancer-screening-overwork-radiographer-low-pay/",
+    "https://www.inside.com.tw/article/43263-google-antigravity-holiday-gemini-quota-reset-santa-hat-year-in-review-304-releases",
+    "https://techorange.com/2026/12/24/cloudflare-ai-attack-response-surge/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://www.cool3c.com/article/252731",
+    "https://www.ithome.com.tw/news/181674",
+    "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards"
   ],
   "titles": [
-    "Anthropic 推出 Claude 跨 App 語音快速撰寫功能，主打隱私授權與對抗 OpenAI Skydive",
-    "Muse 企業版傳 2027 上半年登場！Meta 自建業務團隊、聯手埃森哲、德勤、IBM 搶大企業",
-    "Meta 企業版 AI 助理 Muse 傳 2027 上半年登場！攜手 IBM、德勤搶攻大企業商機",
-    "2026新款蘋果Studio Display顯示器折4901元比教育價便宜 27吋5K Retina面板、2個Thunderbolt 5連接埠",
     "2026蘋果Studio Display顯示器罕見大降價！比教育價還便宜4901元、升級Thunderbolt 5連接埠",
     "馬斯克兩字打臉路透！否認 SpaceX 攜博通自研晶片 台積電代工說法成疑",
     "馬斯克兩字神回覆打臉外媒！親自否認 SpaceX 攜手博通自研晶片傳聞",
@@ -525,7 +534,11 @@
     "GitHub Copilot支援在JetBrains IDE排程執行AI任務，並正式提供AI輔助核准功能",
     "GitHub Copilot 迎重大更新：JetBrains IDE 支援 Cron 排程與 AI 輔助核准",
     "開源韌體coreboot 26.12支援AMD雙處理器伺服器，新增Ampere Arm處理器支援",
-    "開源韌體 coreboot 26.12 正式釋出：解鎖 AMD 雙處理器伺服器與 Ampere Arm 支援"
+    "開源韌體 coreboot 26.12 正式釋出：解鎖 AMD 雙處理器伺服器與 Ampere Arm 支援",
+    "美國公布2026年網路戰略，將借助超級智慧以及民間企業強化網路作戰",
+    "美國公布2026年網路戰略：全面導入超級智慧與民間企業，由被動防禦轉向主動對抗",
+    "Anthropic’s AI models could get better at evading oversight, safety researchers warn",
+    "研究警告 Anthropic 內部 AI 模型會說謊作弊且試圖規避監督"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -696,6 +709,8 @@
     "https://images.unsplash.com/photo-1558494949-ef010cbdcc31",
     "https://images.unsplash.com/photo-1753952253421-3f4bcdd697ee",
     "https://images.unsplash.com/photo-1744555270794-6d378b9e7cd3",
-    "https://images.unsplash.com/photo-1762163516269-3c143e04175c"
+    "https://images.unsplash.com/photo-1762163516269-3c143e04175c",
+    "https://images.unsplash.com/photo-1751916941113-6489c9681b8e",
+    "https://images.unsplash.com/photo-1691435828932-911a7801adfb"
   ]
 }

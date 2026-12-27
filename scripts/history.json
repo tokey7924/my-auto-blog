@@ -344,13 +344,15 @@
     "https://www.cool3c.com/article/253024",
     "https://www.ettoday.net/news/20261227/3295306.htm",
     "https://techorange.com/2026/12/24/altman-urges-federal-ai-agency/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
-    "https://www.ithome.com.tw/news/181675"
+    "https://www.ithome.com.tw/news/181675",
+    "https://www.ettoday.net/news/20261227/3295497.htm",
+    "https://www.cool3c.com/article/252523",
+    "https://www.cool3c.com/article/253022",
+    "https://www.cool3c.com/article/252993",
+    "https://www.inside.com.tw/article/43262-google-cloud-knowledge-compiler-open-source-ai-agent-local-memory-okf-3d-graph",
+    "https://www.ithome.com.tw/news/181668"
   ],
   "titles": [
-    "摺疊手機輸了？專家實測iPhone Duo與iPad mini組合揭密真實體驗",
-    "MITRE公布2026年CWE Top 25最危險軟體弱點，首度將漏洞利用指標KEV與EPSS納入排名計算",
-    "MITRE公布2026年CWE Top 25最危險軟體弱點：首度納入KEV與EPSS漏洞利用指標",
-    "天氣轉涼不怕！日本潮爸媽都在用的 THE NORTH FACE 寶寶保暖神毯，推車揹巾一秒搞定。",
     "擺脫秋冬育兒笨重感！日本潮爸媽必備 THE NORTH FACE 寶寶保暖神毯解析",
     "瞄準模型合併與效能退化診斷，Appier 三篇論文獲學術會議 ICLR 肯定",
     "Appier 突破 AI 瓶頸！三篇論文獲頂級會議 ICLR 肯定 助企業大降模型合併成本",
@@ -546,7 +548,11 @@
     "AI 該有「聰明上限」？OpenAI 奧特曼籲美國設聯邦機構，最強模型須通過安全論證才能再提升",
     "OpenAI奧特曼拋震撼彈！呼籲美國設聯邦機構管控最強AI、設立智慧上限與安全論證",
     "Nvidia App臭蟲導致消費端SSD異常寫入，單次開機應用程式寫入量達157GB",
-    "Nvidia App爆發嚴重臭蟲！截圖後重開機竟致SSD異常寫入高達157GB"
+    "Nvidia App爆發嚴重臭蟲！截圖後重開機竟致SSD異常寫入高達157GB",
+    "AI 不再失憶！Google Cloud 開源 Knowledge Compiler，替 Claude Code 與 Gemini CLI 等 AI 代理人建立本機長期記憶庫",
+    "Google Cloud 開源 Knowledge Compiler：為 AI 代理人打造本機長期記憶庫",
+    "Anthropic以AI掃描開源軟體兩個月，協助修補逾4,300個高風險與重大漏洞",
+    "Anthropic開源漏洞掃描工具OSS Scanner奏效 兩個月協助修補逾四千個高風險漏洞"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -721,6 +727,8 @@
     "https://images.unsplash.com/photo-1751916941113-6489c9681b8e",
     "https://images.unsplash.com/photo-1691435828932-911a7801adfb",
     "https://images.unsplash.com/photo-1680992045563-2ab442f3feee",
-    "https://images.unsplash.com/photo-1661347561879-c9ab77bac89f"
+    "https://images.unsplash.com/photo-1661347561879-c9ab77bac89f",
+    "https://images.unsplash.com/photo-1516259762381-22954d7d3ad2",
+    "https://images.unsplash.com/photo-1637855193223-8ea81a47354d"
   ]
 }

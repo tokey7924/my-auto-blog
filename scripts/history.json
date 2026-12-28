@@ -357,13 +357,18 @@
     "https://techorange.com/2026/12/28/nike-digital-print/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
     "https://techorange.com/2026/12/28/spacex-nvidia-chip-purchases-meta-smart-glasses-ban/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
     "https://finance.technews.tw/2026/12/28/goldman-sachs-forecasts-a-30-increase-in-globalwafers-revenue-by-2027/",
-    "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident"
+    "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+    "https://finance.technews.tw/2026/12/28/samsung-dispaly-tcl-oled/",
+    "https://www.ettoday.net/news/20261228/3295743.htm",
+    "https://techorange.com/2026/12/28/adopting-ai/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://www.theverge.com/tech/1061155/meta-glasslighting-privacy-bystander-facial-audio-redaction-smart-glasses",
+    "https://finance.technews.tw/2026/12/28/winter-storm-disrupts-us-holiday-travel-and-weighs-on-airline-stocks/",
+    "https://techorange.com/2026/12/28/ai-kagi-mail-gmail-alternative/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://www.cool3c.com/article/255135",
+    "https://www.cool3c.com/article/255179",
+    "https://www.ithome.com.tw/news/181701"
   ],
   "titles": [
-    "蘋果 iPhone 18 系列模型機曝光：首度取消鏡頭島、iPhone 18e 升級動態島",
-    "Anthropic 推「Claude Conjectures」：公開數百個 AI 生物學猜想，啟動最高 1 億美元補助實驗室驗證！",
-    "Anthropic 推 Claude Conjectures 公開數百個 AI 生物學猜想並砸 1 億美元補助實驗驗證",
-    "十款 AI 皮膚癌檢測 App 實測，沒有一款能同時通過準確度門檻",
     "美國西北大學最新研究：十款 AI 皮膚癌檢測 App 實測全數未達準確度門檻",
     "Claude 新增主畫面小工具功能，用說的就能做倒數、行程與計分板",
     "Anthropic 推出 Claude 主畫面小工具功能，用對話就能打造專屬迷你 App",
@@ -559,7 +564,11 @@
     "高盛預計環球晶 2027 年營收看增三成，高盛力挺目標價 637 元",
     "高盛預估環球晶2027年營收大增三成、目標價637元，全面漲價與AI動能成關鍵",
     "OpenAI resumes testing model that wrote poetry and held a wedding",
-    "OpenAI恢復測試曾向人類求婚的實驗性AI模型 EIM-1 歸咎內部資安事件"
+    "OpenAI恢復測試曾向人類求婚的實驗性AI模型 EIM-1 歸咎內部資安事件",
+    "Sk Hynix宣布先行啟動量產8層HBM4E滿足市場需求，基於1c製程32Gb DRAM",
+    "SK海力士宣佈搶先量產8層HBM4E！基於1c製程32Gb DRAM迎合AI市場需求",
+    "VideoLAN重寫AV1解碼器排程機制，64執行緒解碼速度提升4成",
+    "VideoLAN釋出dav1d 1.6.0開源AV1解碼器：重寫排程與無鎖設計讓64執行緒解碼速度暴增4成"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -739,6 +748,8 @@
     "https://images.unsplash.com/photo-1637855193223-8ea81a47354d",
     "https://images.unsplash.com/photo-1591696331111-ef9586a5b17a",
     "https://images.unsplash.com/photo-1784821856280-401b76b03266",
-    "https://images.unsplash.com/photo-1647427060118-4911c9821b82"
+    "https://images.unsplash.com/photo-1647427060118-4911c9821b82",
+    "https://images.unsplash.com/photo-1782155789445-fe884c451d14",
+    "https://images.unsplash.com/photo-1753998943413-8cba1b923c0e"
   ]
 }

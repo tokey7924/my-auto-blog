@@ -350,13 +350,16 @@
     "https://www.cool3c.com/article/253022",
     "https://www.cool3c.com/article/252993",
     "https://www.inside.com.tw/article/43262-google-cloud-knowledge-compiler-open-source-ai-agent-local-memory-okf-3d-graph",
-    "https://www.ithome.com.tw/news/181668"
+    "https://www.ithome.com.tw/news/181668",
+    "https://www.cool3c.com/article/252990",
+    "https://www.ettoday.net/news/20261227/3290496.htm",
+    "https://technews.tw/2026/12/28/hiringcafe-reached-2-45-million-monthly-users-in-november-2026/",
+    "https://techorange.com/2026/12/28/nike-digital-print/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://techorange.com/2026/12/28/spacex-nvidia-chip-purchases-meta-smart-glasses-ban/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://finance.technews.tw/2026/12/28/goldman-sachs-forecasts-a-30-increase-in-globalwafers-revenue-by-2027/",
+    "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident"
   ],
   "titles": [
-    "擺脫秋冬育兒笨重感！日本潮爸媽必備 THE NORTH FACE 寶寶保暖神毯解析",
-    "瞄準模型合併與效能退化診斷，Appier 三篇論文獲學術會議 ICLR 肯定",
-    "Appier 突破 AI 瓶頸！三篇論文獲頂級會議 ICLR 肯定 助企業大降模型合併成本",
-    "全新 3 款 iPhone 模型機曝光　蘋果首度移除「鏡頭島」",
     "蘋果 iPhone 18 系列模型機曝光：首度取消鏡頭島、iPhone 18e 升級動態島",
     "Anthropic 推「Claude Conjectures」：公開數百個 AI 生物學猜想，啟動最高 1 億美元補助實驗室驗證！",
     "Anthropic 推 Claude Conjectures 公開數百個 AI 生物學猜想並砸 1 億美元補助實驗驗證",
@@ -552,7 +555,11 @@
     "AI 不再失憶！Google Cloud 開源 Knowledge Compiler，替 Claude Code 與 Gemini CLI 等 AI 代理人建立本機長期記憶庫",
     "Google Cloud 開源 Knowledge Compiler：為 AI 代理人打造本機長期記憶庫",
     "Anthropic以AI掃描開源軟體兩個月，協助修補逾4,300個高風險與重大漏洞",
-    "Anthropic開源漏洞掃描工具OSS Scanner奏效 兩個月協助修補逾四千個高風險漏洞"
+    "Anthropic開源漏洞掃描工具OSS Scanner奏效 兩個月協助修補逾四千個高風險漏洞",
+    "高盛預計環球晶 2027 年營收看增三成，高盛力挺目標價 637 元",
+    "高盛預估環球晶2027年營收大增三成、目標價637元，全面漲價與AI動能成關鍵",
+    "OpenAI resumes testing model that wrote poetry and held a wedding",
+    "OpenAI恢復測試曾向人類求婚的實驗性AI模型 EIM-1 歸咎內部資安事件"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -730,6 +737,8 @@
     "https://images.unsplash.com/photo-1661347561879-c9ab77bac89f",
     "https://images.unsplash.com/photo-1516259762381-22954d7d3ad2",
     "https://images.unsplash.com/photo-1637855193223-8ea81a47354d",
-    "https://images.unsplash.com/photo-1591696331111-ef9586a5b17a"
+    "https://images.unsplash.com/photo-1591696331111-ef9586a5b17a",
+    "https://images.unsplash.com/photo-1784821856280-401b76b03266",
+    "https://images.unsplash.com/photo-1647427060118-4911c9821b82"
   ]
 }

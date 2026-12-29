@@ -373,13 +373,20 @@
     "https://www.ettoday.net/news/20261228/3295983.htm",
     "https://www.cool3c.com/article/255189",
     "https://www.ithome.com.tw/news/181734",
-    "https://techorange.com/2026/12/28/banks-use-artex-to-simulate-ai-attacks/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss"
+    "https://techorange.com/2026/12/28/banks-use-artex-to-simulate-ai-attacks/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://www.cool3c.com/article/255171",
+    "https://techorange.com/2026/12/29/healthcare-cyber-physical-security/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://www.cool3c.com/article/255167",
+    "https://www.inside.com.tw/article/43278-BYD-makes-its-Tesla-FSD-competitor-free-for-life-in-largest-OTA-update-in-industry",
+    "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents",
+    "https://techorange.com/2026/12/29/netomi-adx-studio-ai-personalize-website/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://www.cool3c.com/article/255196",
+    "https://www.inside.com.tw/article/43273-meta-news-licensing-100-million-year-court-filing-ai-real-time-training-separate-pricing",
+    "https://www.theverge.com/tech/1062023/pangram-ai-writing-2026",
+    "https://www.ithome.com.tw/news/181694",
+    "https://technews.tw/2026/12/29/former-white-house-ai-czar-names-anthropic-high-risk-monopolist/"
   ],
   "titles": [
-    "告別盲目打折！Gap、Under Armour 等零售巨頭如何用 AI 守住毛利與定價權",
-    "繼Claude與Codex之後，Apple Xcode正式整合GitHub Copilot",
-    "Apple Xcode 27.3正式整合GitHub Copilot！開發者免外掛即可啟用AI代理人",
-    "FB、IG每天只能用2小時！Meta推出青少年管制措施　超時直接鎖",
     "Meta祭出最強青少年社群禁令：FB與IG合併每日限用2小時、27年2月全面鎖死",
     "iPhone Safari多1欄位讓人崩潰　女網友A片被看光",
     "iPhone更新iOS 27.3引發大翻車！Safari私密瀏覽多「最近儲存」欄位害私密片曝光",
@@ -575,7 +582,11 @@
     "AI乳癌篩檢報告能否不經醫師判讀？美國FDA明年1月將審議自主判讀AI",
     "美國FDA將審議乳癌篩檢AI自主判讀！Whiterabbit.ai軟體挑戰免經醫師審查",
     "駭客用 AI 工具 Artex 打銀行，銀行也拿它打自己：漏洞修補期限從 30 天縮到不到一天",
-    "AI 滲透測試工具 Artex 引爆全球金融風暴：銀行漏洞修補時間縮短至不到一天"
+    "AI 滲透測試工具 Artex 引爆全球金融風暴：銀行漏洞修補時間縮短至不到一天",
+    "Linux排程工具anacron遭植入後門長達一年，波及Ubuntu 26.10及Kali Linux，攻擊者可藉此取得root權限",
+    "Linux知名排程工具anacron遭植入後門長達一年！Ubuntu 26.10與Kali Linux等發行版陷入root高風險危機",
+    "白宮前 AI 沙皇立場大轉彎，點名 Anthropic「風險最高」罕籲華府出手制衡",
+    "白宮前AI沙皇大衛薩克斯立場逆轉！公開點名Anthropic為風險最高超級智慧公司"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -759,6 +770,8 @@
     "https://images.unsplash.com/photo-1782155789445-fe884c451d14",
     "https://images.unsplash.com/photo-1753998943413-8cba1b923c0e",
     "https://images.unsplash.com/photo-1629904853716-f0bc54eea481",
-    "https://images.unsplash.com/photo-1758073519996-6d3c63b4922c"
+    "https://images.unsplash.com/photo-1758073519996-6d3c63b4922c",
+    "https://images.unsplash.com/photo-1518773553398-650c184e0bb3",
+    "https://images.unsplash.com/photo-1607706189992-eae578626c86"
   ]
 }

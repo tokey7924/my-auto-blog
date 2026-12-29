@@ -384,13 +384,21 @@
     "https://www.inside.com.tw/article/43273-meta-news-licensing-100-million-year-court-filing-ai-real-time-training-separate-pricing",
     "https://www.theverge.com/tech/1062023/pangram-ai-writing-2026",
     "https://www.ithome.com.tw/news/181694",
-    "https://technews.tw/2026/12/29/former-white-house-ai-czar-names-anthropic-high-risk-monopolist/"
+    "https://technews.tw/2026/12/29/former-white-house-ai-czar-names-anthropic-high-risk-monopolist/",
+    "https://www.cool3c.com/article/255226",
+    "https://www.ettoday.net/news/20261229/3296286.htm",
+    "https://www.inside.com.tw/article/43282-tesla-q4-2026-deliveries-483900-record",
+    "https://www.cool3c.com/article/255225",
+    "https://www.ettoday.net/news/20261229/3296294.htm",
+    "https://techorange.com/2026/12/29/china-ends-battery-export-tax-rebates/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://www.inside.com.tw/article/43279-influencers-downturn-the-cut-mid-tier-creators-brand-budgets-platforms-meta-tiktok",
+    "https://finance.technews.tw/2026/12/29/used-memory/",
+    "https://www.cool3c.com/article/255224",
+    "https://www.ettoday.net/news/20261229/3296295.htm",
+    "https://techorange.com/2026/12/29/lee-feng-chien-2027-frontier-decision-models/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://www.ithome.com.tw/news/181760"
   ],
   "titles": [
-    "Meta祭出最強青少年社群禁令：FB與IG合併每日限用2小時、27年2月全面鎖死",
-    "iPhone Safari多1欄位讓人崩潰　女網友A片被看光",
-    "iPhone更新iOS 27.3引發大翻車！Safari私密瀏覽多「最近儲存」欄位害私密片曝光",
-    "AI耗水不能只看資料中心冷卻用水，新衡量方法揭露發電耗水占比高達7成",
     "AI耗水真相揭密：發電過程竟占73%、晶片製造與冷卻用水如何重新定義AI水足跡",
     "ChatGPT’s Skydive voice control is now on Windows",
     "OpenAI 推出 ChatGPT Windows 版 Skydive 語音控制功能，限時擴大至 Plus 與標準版用戶",
@@ -586,7 +594,11 @@
     "Linux排程工具anacron遭植入後門長達一年，波及Ubuntu 26.10及Kali Linux，攻擊者可藉此取得root權限",
     "Linux知名排程工具anacron遭植入後門長達一年！Ubuntu 26.10與Kali Linux等發行版陷入root高風險危機",
     "白宮前 AI 沙皇立場大轉彎，點名 Anthropic「風險最高」罕籲華府出手制衡",
-    "白宮前AI沙皇大衛薩克斯立場逆轉！公開點名Anthropic為風險最高超級智慧公司"
+    "白宮前AI沙皇大衛薩克斯立場逆轉！公開點名Anthropic為風險最高超級智慧公司",
+    "專訪簡立峰：不必事事問大模型，只做選擇題的「決策模型」更快也更便宜",
+    "專訪簡立峰：AI決策模型比大模型快百倍且更便宜，2027台灣應防範泡沫並分散晶片與市場",
+    "ChatGPT現在可在iPhone上開發、預覽App，不需要Xcode",
+    "OpenAI 重磅推出 Codex Cloud：ChatGPT 支援 iPhone 直接開發與預覽 iOS 應用程式"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -772,6 +784,8 @@
     "https://images.unsplash.com/photo-1629904853716-f0bc54eea481",
     "https://images.unsplash.com/photo-1758073519996-6d3c63b4922c",
     "https://images.unsplash.com/photo-1518773553398-650c184e0bb3",
-    "https://images.unsplash.com/photo-1607706189992-eae578626c86"
+    "https://images.unsplash.com/photo-1607706189992-eae578626c86",
+    "https://images.unsplash.com/photo-1783419752280-46a2073ef7dc",
+    "https://images.unsplash.com/photo-1544006658-5ed4d689eb5e"
   ]
 }

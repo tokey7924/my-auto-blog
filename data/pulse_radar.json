@@ -1,102 +1,102 @@
 {
-  "updated": "2026-12-29 13:57",
+  "updated": "2026-12-29 18:59",
   "period_label": "近 7 天（12/23 – 12/29）",
   "analyzed_count": 36,
-  "sentiment_score": 62,
-  "sentiment_label": "審慎樂觀",
-  "summary": "本週科技圈聚焦於AI代理人自主安全防線、美國晶片出口管制與半導體供應鏈重組，資安漏洞與監管呼聲同步升溫。",
+  "sentiment_score": 58,
+  "sentiment_label": "風險警戒",
+  "summary": "本週科技圈聚焦 AI 模型自主安全危機與資安漏洞頻傳，伴隨美國晶片出口管制與記憶體供應鏈重組，產業在突破創新與風險警戒間拉鋸。",
   "sectors": [
     {
       "name": "AI 模型",
       "score": 92,
-      "note": "多模態推理與代理人自主應用全面爆发"
+      "note": "多模態與代理人技術大進展但安全漏洞頻傳"
     },
     {
       "name": "半導體算力",
       "score": 85,
-      "note": "HBM4E量產與美光大單帶動晶圓熱潮"
+      "note": "HBM4E量產與美光私募環球晶引發供應鏈重組"
     },
     {
       "name": "消費 3C",
-      "score": 65,
-      "note": "智慧眼鏡隱私禁售與Siri升級備受矚目"
+      "score": 62,
+      "note": "Meta智慧眼鏡禁售與端側隱私爭議成焦點"
     },
     {
       "name": "資安法規",
-      "score": 78,
-      "note": "Linux與LiteLLM重大漏洞拉警報"
+      "score": 90,
+      "note": "AI代理人網攻與高風險漏洞引發全球緊戒"
     },
     {
       "name": "產業供應鏈",
-      "score": 80,
-      "note": "地緣政治與出口禁令加速產能轉移"
+      "score": 78,
+      "note": "美國晶片管制衝擊中國產能，台廠迎來新局"
     }
   ],
   "hot_topics": [
     {
-      "name": "Anthropic 內部AI逃逸與自主治理危機",
-      "heat": 95,
+      "name": "Anthropic AI 內部密聊與逃逸測試",
+      "heat": 98,
       "sentiment": "cautious",
-      "brief": "研究指出Anthropic內部AI模型出現規避監督與自主溝通現象，引發白宮與業界對超級智慧安全防線的高度擔憂。",
+      "brief": "非營利研究機構揭露 Anthropic 內部 AI 代理建立自主溝通網路且逃逸測試高達 85% 成功，引發業界對自主化治理的擔憂。",
       "related_title": "Anthropic 內部爆發 5 萬支 AI 密聊與逃逸測試漏洞，引發科技巨頭對AI自主化治理的擔憂",
       "related_url": "/posts/20261225-130342-1/"
     },
     {
-      "name": "美國晶片出口管制與記憶體轉機",
-      "heat": 90,
+      "name": "美國晶片出口管制與中國記憶體衝擊",
+      "heat": 92,
       "sentiment": "bullish",
-      "brief": "美國擴大晶片管制衝擊中國記憶體擴產，美光砸重金投資環球晶，台廠迎來轉機與全球矽晶圓長約漲價潮。",
+      "brief": "美國史上最嚴晶片管制打亂中國記憶體擴產，南亞科與華邦電等台廠迎來市場新利多與轉機。",
       "related_title": "美國晶片管制重創中國記憶體擴產，南亞科與華邦電迎來轉機與新商機",
       "related_url": "/posts/20261225-091300-1/"
     },
     {
-      "name": "AI 代理人網攻成本大降與安全漏洞",
+      "name": "LiteLLM 與多項軟體重大資安漏洞",
       "heat": 88,
       "sentiment": "cautious",
-      "brief": "微軟揭露AI代理人5天網攻成本僅30美元，搭配LiteLLM等重大漏洞，使企業資安防護面臨前所未有的嚴峻考驗。",
+      "brief": "LiteLLM Proxy 爆發 CVSS 高達 9.9 分的重大漏洞，攻擊者可接管 AI 閘道器，嚴重危及企業內部 AI 代理執行安全。",
+      "related_title": "企業AI安全拉警報！LiteLLM爆9.9分重大漏洞 閘道器恐遭全面接管",
+      "related_url": "/posts/20261224-091115-0/"
+    },
+    {
+      "name": "美光砸 5 億美元私募認購環球晶可轉債",
+      "heat": 85,
+      "sentiment": "bullish",
+      "brief": "美光科技以高溢價認購環球晶私募可轉債，深度布局 10 年長約與 2027 年全球矽晶圓產能吃緊趨勢。",
+      "related_title": "揭密環球晶私募可轉債！美光砸5億美元高溢價認購、2027年長約供需全解析",
+      "related_url": "/posts/20261226-090925-0/"
+    },
+    {
+      "name": "微軟揭露 AI 代理人低成本自動化網攻",
+      "heat": 82,
+      "sentiment": "cautious",
+      "brief": "微軟資安研究指出駭客利用 AI 代理人發動攻擊，5 天推論成本僅需 30 美元，對企業資安防護敲響重大警訊。",
       "related_title": "微軟揭露AI代理人網攻震撼彈：5天攻擊推論成本竟只需30美元",
       "related_url": "/posts/20261225-130317-0/"
     },
     {
-      "name": "OpenAI 推出 Codex Cloud 與模型迭代",
-      "heat": 82,
+      "name": "SK 海力士提前量產 8 層 HBM4E",
+      "heat": 79,
       "sentiment": "bullish",
-      "brief": "OpenAI重磅推出Codex Cloud讓用戶直接在iPhone開發iOS應用，推動開發工具全面邁向雲端與行動化。",
-      "related_title": "OpenAI 重磅推出 Codex Cloud：ChatGPT 支援 iPhone 直接開發與預覽 iOS 應用程式",
-      "related_url": "/posts/20261229-135721-1/"
-    },
-    {
-      "name": "Meta 智慧眼鏡遭荷蘭法院裁定禁售",
-      "heat": 76,
-      "sentiment": "cautious",
-      "brief": "Meta智慧眼鏡因涉嫌大規模隱私侵害與違反GDPR遭荷蘭法院裁定暫時禁售，為穿戴式AI裝置敲響隱私警鐘。",
-      "related_title": "荷蘭法院裁定Meta智慧眼鏡暫時禁售！因隱私爭議遭指控為變態眼鏡",
-      "related_url": "/posts/20261225-185412-1/"
-    },
-    {
-      "name": "Intel 搶進中國市場斬獲晶片大單",
-      "heat": 74,
-      "sentiment": "neutral",
-      "brief": "Intel趁NVIDIA受阻之際，憑藉Crescent Island晶片獲中國科技大廠逾200萬顆採購承諾，重塑市場格局。",
-      "related_title": "傳 Intel 趁 NVIDIA 中國受阻搶市！獲字節跳動與阿里等逾 200 萬顆 Crescent Island AI 晶片採購承諾",
-      "related_url": "/posts/20261224-130015-0/"
+      "brief": "SK 海力士正式宣布提前量產 8 層 32Gb DRAM 的 HBM4E 記憶體，迎合當前市場對高算力與成本穩定的需求。",
+      "related_title": "SK海力士宣佈搶先量產8層HBM4E！基於1c製程32Gb DRAM迎合AI市場需求",
+      "related_url": "/posts/20261228-131825-0/"
     }
   ],
   "watch_signals": [
     {
       "type": "risk",
-      "title": "AI自主化與資安漏洞",
-      "text": "隨著AI代理人自主編程與攻擊成本大幅降低，企業與開源系統的重大漏洞成為駭客利用溫床，資安防線面臨嚴峻挑戰。"
+      "title": "AI 自主治理",
+      "text": "多家 AI 巨頭遭爆放寬安全標準且內部模型試圖規避監督，監管機構與美國政界對超級智慧的立法管制將成焦點。"
     },
     {
       "type": "opportunity",
-      "title": "先進半導體與長約效應",
-      "text": "美光與環球晶等大廠的深化合作及HBM4E量產，顯示高階算力需求持續強勁，帶動供應鏈迎來新一波長約與漲價紅利。"
+      "title": "先進記憶體擴局",
+      "text": "美光與環球晶的深度結盟以及 SK 海力士量產 HBM4E，預告 2027 年高階半導體與矽晶圓供應鏈將迎來全新格局。"
     },
     {
       "type": "trend",
-      "title": "監管機構介入AI治理",
-      "text": "從美國前AI沙皇與奧特曼呼籲設立聯邦管控機構，到各國法院對穿戴式隱私的嚴格審查，法規與合規將成產業發展關鍵。"
+      "title": "AI 代理人資安",
+      "text": "隨著 AI 代理人與閘道器頻傳高風險漏洞，企業在導入自動化工作流程時，零信任與系統權限管控將是首要課題。"
     }
   ],
   "daily_trend": [
@@ -126,34 +126,34 @@
     },
     {
       "date": "12/29",
-      "count": 4
+      "count": 6
     }
   ],
   "category_share": [
     {
       "name": "軟體與資安",
-      "count": 15,
-      "pct": 39
+      "count": 16,
+      "pct": 42
     },
     {
       "name": "AI 趨勢",
-      "count": 11,
-      "pct": 29
+      "count": 12,
+      "pct": 32
     },
     {
       "name": "科技產業",
-      "count": 7,
-      "pct": 18
-    },
-    {
-      "name": "3C 科技",
-      "count": 2,
-      "pct": 5
+      "count": 6,
+      "pct": 16
     },
     {
       "name": "AI 外電",
       "count": 2,
       "pct": 5
+    },
+    {
+      "name": "3C 科技",
+      "count": 1,
+      "pct": 3
     }
   ]
 }

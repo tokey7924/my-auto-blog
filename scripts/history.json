@@ -396,13 +396,17 @@
     "https://www.cool3c.com/article/255224",
     "https://www.ettoday.net/news/20261229/3296295.htm",
     "https://techorange.com/2026/12/29/lee-feng-chien-2027-frontier-decision-models/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
-    "https://www.ithome.com.tw/news/181760"
+    "https://www.ithome.com.tw/news/181760",
+    "https://www.cool3c.com/article/255235",
+    "https://www.ettoday.net/news/20261229/3296664.htm",
+    "https://www.cool3c.com/article/255232",
+    "https://www.ettoday.net/news/20261229/3296473.htm",
+    "https://www.cool3c.com/article/255231",
+    "https://www.inside.com.tw/article/43281-four-us-states-sue-openai-anthropic-over-ai-safety-standards",
+    "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+    "https://www.ithome.com.tw/news/181781"
   ],
   "titles": [
-    "AI耗水真相揭密：發電過程竟占73%、晶片製造與冷卻用水如何重新定義AI水足跡",
-    "ChatGPT’s Skydive voice control is now on Windows",
-    "OpenAI 推出 ChatGPT Windows 版 Skydive 語音控制功能，限時擴大至 Plus 與標準版用戶",
-    "美國出口管制再擴大！台灣新增 10 家企業遭列實體清單",
     "美國出口管制再出重手！台灣 10 家企業與個人遭列實體清單衝擊供應鏈",
     "跨年飛日韓打包救星，MUJI筒形可折收納袋只要250元，11 公分窄身捲收衣物超省空間。",
     "跨年日韓旅遊行李箱救星！MUJI無印良品筒形可折收納袋250元高CP值登場",
@@ -598,7 +602,11 @@
     "專訪簡立峰：不必事事問大模型，只做選擇題的「決策模型」更快也更便宜",
     "專訪簡立峰：AI決策模型比大模型快百倍且更便宜，2027台灣應防範泡沫並分散晶片與市場",
     "ChatGPT現在可在iPhone上開發、預覽App，不需要Xcode",
-    "OpenAI 重磅推出 Codex Cloud：ChatGPT 支援 iPhone 直接開發與預覽 iOS 應用程式"
+    "OpenAI 重磅推出 Codex Cloud：ChatGPT 支援 iPhone 直接開發與預覽 iOS 應用程式",
+    "OpenAI、Anthropic 遭前員工爆料放寬 AI 安全審查標準！美國 4 州提告要求獨立審查",
+    "遭前員工踢爆安全標準靠膠帶拼湊！美國四州聯手控告 OpenAI 與 Anthropic",
+    "Vim修補終端機版高風險漏洞，開啟特製文字檔就可能執行系統命令",
+    "Vim終端機版爆發CVSS 8.5高風險漏洞：開啟特製文字檔恐遭遠端執行命令"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -786,6 +794,8 @@
     "https://images.unsplash.com/photo-1518773553398-650c184e0bb3",
     "https://images.unsplash.com/photo-1607706189992-eae578626c86",
     "https://images.unsplash.com/photo-1783419752280-46a2073ef7dc",
-    "https://images.unsplash.com/photo-1544006658-5ed4d689eb5e"
+    "https://images.unsplash.com/photo-1544006658-5ed4d689eb5e",
+    "https://images.unsplash.com/photo-1461749280684-dccba630e2f6",
+    "https://images.unsplash.com/photo-1516116216624-53e697fedbea"
   ]
 }

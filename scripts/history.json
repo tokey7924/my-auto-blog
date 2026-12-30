@@ -422,13 +422,21 @@
     "https://www.cool3c.com/article/255230",
     "https://technews.tw/2026/12/30/asia-best-worst-ranking-farmers-k-shaped-economy-lisa/",
     "https://www.ithome.com.tw/news/181671",
-    "https://www.inside.com.tw/article/43277-sk-hynix-8-layer-hbm4e-ai-memory-supply"
+    "https://www.inside.com.tw/article/43277-sk-hynix-8-layer-hbm4e-ai-memory-supply",
+    "https://techorange.com/2026/12/30/google-gemini-4-code-stolen-in-hack/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
+    "https://www.ettoday.net/news/20261230/3296992.htm",
+    "https://www.cool3c.com/article/255233",
+    "https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers",
+    "https://techorange.com/2026/12/30/deat-ai-agent/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://technews.tw/2026/12/30/harry-potter-tv-series-breaks-hbo-premiere-records/",
+    "https://www.ettoday.net/news/20261230/3296898.htm",
+    "https://www.cool3c.com/article/255250",
+    "https://techorange.com/2026/12/30/developer-survey/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://www.ithome.com.tw/news/181797",
+    "https://www.inside.com.tw/article/43287-google-gemini-4-hydrogen-carbon-code-theft"
   ],
   "titles": [
-    "安碁資訊深入解析AI資安風險 揭露五大攻擊面與紅隊演練防範之道",
-    "聲寶獲2027台灣精品獎6項肯定！指定PH系列空調登錄送除濕機",
-    "聲寶奪第35屆台灣精品獎6大肯定！星幸福PH系列空調祭出買就送除濕機優惠",
-    "CIO推出全新車用充電器 讓車內充電線材更整潔還能尋找愛車",
     "解決車內線材雜亂與尋車煩惱！CIO推出內建捲收式線材與定位功能的65W車用充電器",
     "OLED 電視亮度忽明忽暗，關閉自動調光設定可改善",
     "OLED電視亮度總是忽明忽暗？關閉自動調光與內建設定即可有效改善",
@@ -624,7 +632,11 @@
     "Cohere與Aleph Alpha完成合併，擴大AI業務並推動歐洲主權AI基礎設施發展",
     "加拿大AI大廠Cohere攜手德國Aleph Alpha完成合併，強攻歐洲主權AI與企業資安防線",
     "少堆 4 層，就能多做五成 HBM？SK 海力士提前量產 HBM4E 背後的供需算盤",
-    "捨棄 12 層改推 8 層？SK海力士提前量產HBM4E背後的AI供需賽局"
+    "捨棄 12 層改推 8 層？SK海力士提前量產HBM4E背後的AI供需賽局",
+    "美國國會推動強制性AI監管，5大科技業執行長明年2月將赴眾院作證",
+    "美國國會推動強制性AI監管 5大科技巨頭執行長將於2月齊聚眾院作證",
+    "Google 聖誕節遭駭！兩款 Gemini 4 模型程式碼遭竊，下一代模型未見受影響",
+    "Google 驚傳聖誕節遭駭！Gemini 4 兩款模型程式碼遭竊，官方強調未波及下一代產品"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -816,6 +828,8 @@
     "https://images.unsplash.com/photo-1461749280684-dccba630e2f6",
     "https://images.unsplash.com/photo-1516116216624-53e697fedbea",
     "https://images.unsplash.com/photo-1545987796-200677ee1011",
-    "https://images.unsplash.com/photo-1748002388689-c62b45d5c28b"
+    "https://images.unsplash.com/photo-1748002388689-c62b45d5c28b",
+    "https://images.unsplash.com/photo-1569328922596-4c04460c91a2",
+    "https://images.unsplash.com/photo-1727434032773-af3cd98375ba"
   ]
 }

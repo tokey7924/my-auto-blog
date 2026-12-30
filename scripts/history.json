@@ -404,13 +404,27 @@
     "https://www.cool3c.com/article/255231",
     "https://www.inside.com.tw/article/43281-four-us-states-sue-openai-anthropic-over-ai-safety-standards",
     "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
-    "https://www.ithome.com.tw/news/181781"
+    "https://www.ithome.com.tw/news/181781",
+    "https://www.cool3c.com/article/255205",
+    "https://www.ettoday.net/news/20261229/3296285.htm",
+    "https://www.cool3c.com/article/255206",
+    "https://technews.tw/2026/12/30/cuba-remains-cuba-u-s-military-intervention-could-involve-the-worlds-fifth-largest-cobalt-reserves/",
+    "https://www.inside.com.tw/article/43283-energy-storage-had-a-big-2026-its-future-looks-even-brighter",
+    "https://www.ettoday.net/news/20261229/3296476.htm",
+    "https://techorange.com/2026/12/30/south-korea-pipc-agentic-ai-privacy-guide/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+    "https://www.ithome.com.tw/news/181735",
+    "https://www.cool3c.com/article/255237",
+    "https://technews.tw/2026/12/30/us-lawmakers-green-purchasing-bill-1-5-trillion-clean-energy/",
+    "https://www.ettoday.net/news/20261229/3296469.htm",
+    "https://techorange.com/2026/12/30/china-takes-first-step-on-ai-law/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+    "https://www.cool3c.com/article/255230",
+    "https://technews.tw/2026/12/30/asia-best-worst-ranking-farmers-k-shaped-economy-lisa/",
+    "https://www.ithome.com.tw/news/181671",
+    "https://www.inside.com.tw/article/43277-sk-hynix-8-layer-hbm4e-ai-memory-supply"
   ],
   "titles": [
-    "美國出口管制再出重手！台灣 10 家企業與個人遭列實體清單衝擊供應鏈",
-    "跨年飛日韓打包救星，MUJI筒形可折收納袋只要250元，11 公分窄身捲收衣物超省空間。",
-    "跨年日韓旅遊行李箱救星！MUJI無印良品筒形可折收納袋250元高CP值登場",
-    "安碁資訊分析AI如何改變資安檢測能力",
     "安碁資訊深入解析AI資安風險 揭露五大攻擊面與紅隊演練防範之道",
     "聲寶獲2027台灣精品獎6項肯定！指定PH系列空調登錄送除濕機",
     "聲寶奪第35屆台灣精品獎6大肯定！星幸福PH系列空調祭出買就送除濕機優惠",
@@ -606,7 +620,11 @@
     "OpenAI、Anthropic 遭前員工爆料放寬 AI 安全審查標準！美國 4 州提告要求獨立審查",
     "遭前員工踢爆安全標準靠膠帶拼湊！美國四州聯手控告 OpenAI 與 Anthropic",
     "Vim修補終端機版高風險漏洞，開啟特製文字檔就可能執行系統命令",
-    "Vim終端機版爆發CVSS 8.5高風險漏洞：開啟特製文字檔恐遭遠端執行命令"
+    "Vim終端機版爆發CVSS 8.5高風險漏洞：開啟特製文字檔恐遭遠端執行命令",
+    "Cohere與Aleph Alpha完成合併，擴大AI業務並推動歐洲主權AI基礎設施發展",
+    "加拿大AI大廠Cohere攜手德國Aleph Alpha完成合併，強攻歐洲主權AI與企業資安防線",
+    "少堆 4 層，就能多做五成 HBM？SK 海力士提前量產 HBM4E 背後的供需算盤",
+    "捨棄 12 層改推 8 層？SK海力士提前量產HBM4E背後的AI供需賽局"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -796,6 +814,8 @@
     "https://images.unsplash.com/photo-1783419752280-46a2073ef7dc",
     "https://images.unsplash.com/photo-1544006658-5ed4d689eb5e",
     "https://images.unsplash.com/photo-1461749280684-dccba630e2f6",
-    "https://images.unsplash.com/photo-1516116216624-53e697fedbea"
+    "https://images.unsplash.com/photo-1516116216624-53e697fedbea",
+    "https://images.unsplash.com/photo-1545987796-200677ee1011",
+    "https://images.unsplash.com/photo-1748002388689-c62b45d5c28b"
   ]
 }

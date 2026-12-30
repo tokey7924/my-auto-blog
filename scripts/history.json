@@ -434,13 +434,27 @@
     "https://www.cool3c.com/article/255250",
     "https://techorange.com/2026/12/30/developer-survey/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
     "https://www.ithome.com.tw/news/181797",
-    "https://www.inside.com.tw/article/43287-google-gemini-4-hydrogen-carbon-code-theft"
+    "https://www.inside.com.tw/article/43287-google-gemini-4-hydrogen-carbon-code-theft",
+    "https://techorange.com/2026/12/30/how-google-labs-finds-next-ai-hit/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://technews.tw/2026/12/30/google-is-killing-camera-coach-on-pixel-phones/",
+    "https://www.cool3c.com/article/255269",
+    "https://www.ettoday.net/news/20261230/3296926.htm",
+    "https://www.inside.com.tw/article/43293-nhtsa-tesla-door-handle-probe-3-7-million-cars",
+    "https://www.ithome.com.tw/news/181810",
+    "https://www.theverge.com/ai-artificial-intelligence/1061012/ai-race-rush-openai-anthropic-win",
+    "https://techorange.com/2026/12/30/israel-idf-robotics-force-million-drones/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://infosecu.technews.tw/2026/12/30/mydata-security-incident-moe-id-change-leak/",
+    "https://www.cool3c.com/article/255267",
+    "https://www.ettoday.net/news/20261230/3296895.htm",
+    "https://www.inside.com.tw/article/43292-public-power-corporation-metlen-battery-storage",
+    "https://techorange.com/2026/12/30/spencerliu-2026-year-review/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://technews.tw/2026/12/30/ft-exposes-illegal-nvidia-chip-trade-china-tech-industry/",
+    "https://www.cool3c.com/article/255266",
+    "https://www.inside.com.tw/article/43284-claude-desktop-umber-finch-device-check-module-reverse-engineering-anthropic-test-turned-off",
+    "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+    "https://www.ithome.com.tw/news/181811"
   ],
   "titles": [
-    "解決車內線材雜亂與尋車煩惱！CIO推出內建捲收式線材與定位功能的65W車用充電器",
-    "OLED 電視亮度忽明忽暗，關閉自動調光設定可改善",
-    "OLED電視亮度總是忽明忽暗？關閉自動調光與內建設定即可有效改善",
-    "FTC and DOJ say that reverse acquihires need to go through antitrust review",
     "美國 FTC 與 DOJ 重拳出擊：反壟斷審查新規將全面涵蓋「逆向頂讓收購",
     "AI 比價成購物新常態，零售商面臨顧客跳槽危機",
     "AI 比價時代來臨！零售商面臨顧客跳槽危機與品牌忠誠度挑戰",
@@ -636,7 +650,11 @@
     "美國國會推動強制性AI監管，5大科技業執行長明年2月將赴眾院作證",
     "美國國會推動強制性AI監管 5大科技巨頭執行長將於2月齊聚眾院作證",
     "Google 聖誕節遭駭！兩款 Gemini 4 模型程式碼遭竊，下一代模型未見受影響",
-    "Google 驚傳聖誕節遭駭！Gemini 4 兩款模型程式碼遭竊，官方強調未波及下一代產品"
+    "Google 驚傳聖誕節遭駭！Gemini 4 兩款模型程式碼遭竊，官方強調未波及下一代產品",
+    "Anthropic removes Claude feature that silently scanned your devices",
+    "Anthropic 移除 Claude 爭議偵測模組：坦承未告知使用者的裝置掃描程式引發間諜軟體疑慮",
+    "Meta與AMD改良PyTorch梯度運算，部分模型單步訓練時間縮短近一成",
+    "Meta聯手AMD最佳化PyTorch梯度運算：單步訓練時間最高縮短8%"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -830,6 +848,8 @@
     "https://images.unsplash.com/photo-1545987796-200677ee1011",
     "https://images.unsplash.com/photo-1748002388689-c62b45d5c28b",
     "https://images.unsplash.com/photo-1569328922596-4c04460c91a2",
-    "https://images.unsplash.com/photo-1727434032773-af3cd98375ba"
+    "https://images.unsplash.com/photo-1727434032773-af3cd98375ba",
+    "https://images.unsplash.com/photo-1775441031103-1d559a6f91cd",
+    "https://images.unsplash.com/photo-1758640920659-0bb864175983"
   ]
 }

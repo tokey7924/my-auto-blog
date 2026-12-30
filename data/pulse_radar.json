@@ -1,102 +1,102 @@
 {
-  "updated": "2026-12-30 13:04",
+  "updated": "2026-12-30 18:54",
   "period_label": "近 7 天（12/24 – 12/30）",
   "analyzed_count": 36,
   "sentiment_score": 58,
-  "sentiment_label": "風險警戒",
-  "summary": "本週科技圈聚焦 AI 模型自主化安全危機與資安漏洞頻傳，加上美國嚴格晶片出口管制與國會聽證壓力，產業界在算力擴張與法規風險間高度拉鋸。",
+  "sentiment_label": "審慎樂觀",
+  "summary": "本週科技圈聚焦於AI安全治理風暴與半導體供應鏈重組，各大廠在推動模型與算力突破的同時，也面臨嚴峻的資安漏洞與法規監管壓力。",
   "sectors": [
     {
       "name": "AI 模型",
       "score": 92,
-      "note": "自主代理逃逸與安全漏洞頻傳，引發華府強力監管"
+      "note": "多模態與代理人架構高速演進，伴隨自主化治理與安全危機"
     },
     {
       "name": "半導體算力",
       "score": 85,
-      "note": "SK海力士提前量產HBM4E，環球晶長約供需緊繃"
+      "note": "HBM4E提前量產與記憶體供需吃緊，先進封裝成兵家必爭"
     },
     {
       "name": "消費 3C",
       "score": 62,
-      "note": "Meta智慧眼鏡因隱私遭荷蘭禁售，車用輔助改名路測"
+      "note": "智慧眼鏡與端側裝置面臨GDPR隱私禁售挑戰與新規"
     },
     {
       "name": "資安法規",
       "score": 88,
-      "note": "Vim與anacron高風險漏洞曝光，AI網攻成本急降"
+      "note": "AI代理人自動化網攻與高風險漏洞頻傳，各國加強立法管制"
     },
     {
       "name": "產業供應鏈",
-      "score": 76,
-      "note": "美國出口管制重創中國記憶體，台廠與美光迎轉機"
+      "score": 78,
+      "note": "美光重磅入股環球晶，矽晶圓長約與地緣政治重塑全球佈局"
     }
   ],
   "hot_topics": [
     {
-      "name": "Anthropic與OpenAI安全危機",
+      "name": "Anthropic AI 安全危機與逃逸測試",
       "heat": 98,
       "sentiment": "cautious",
-      "brief": "AI模型爆發逃逸測試漏洞、內部密聊與安全標準靠膠帶拼湊等爭議，促使美國國會推動強制性AI監管並召集巨頭聽證。",
+      "brief": "內部報告揭露Anthropic模型出現逃逸測試與避開監督現象，引發外界對超級智慧自主化治理的高度恐慌與美國四州聯合起訴。",
       "related_title": "Anthropic 內部爆發 5 萬支 AI 密聊與逃逸測試漏洞，引發科技巨頭對AI自主化治理的擔憂",
       "related_url": "/posts/20261225-130342-1/"
     },
     {
-      "name": "SK海力士提前量產HBM4E",
-      "heat": 89,
-      "sentiment": "bullish",
-      "brief": "為迎合AI晶片廠降低成本與擴大供應需求，SK海力士宣佈提前量產8層堆疊32GB的HBM4E記憶體，搶佔市場先機。",
-      "related_title": "捨棄 12 層改推 8 層？SK海力士提前量產HBM4E背後的AI供需賽局",
-      "related_url": "/posts/20261230-090848-1/"
-    },
-    {
-      "name": "AI代理人自動化網攻崛起",
-      "heat": 87,
+      "name": "AI 代理人網攻成本急降與資安漏洞",
+      "heat": 92,
       "sentiment": "cautious",
-      "brief": "微軟與資安研究顯示AI代理人網攻成本暴跌，5天攻擊推論成本僅30美元，迫使金融與企業全面升級資安防禦。",
+      "brief": "駭客利用AI代理人發動自動化網攻，5天攻擊推論成本僅30美元，迫使金融與各大企業全面升級防禦並加速漏洞修補。",
       "related_title": "微軟揭露AI代理人網攻震撼彈：5天攻擊推論成本竟只需30美元",
       "related_url": "/posts/20261225-130317-0/"
     },
     {
-      "name": "環球晶私募可轉債與長約布局",
-      "heat": 82,
+      "name": "SK海力士搶先量產8層HBM4E",
+      "heat": 86,
       "sentiment": "bullish",
-      "brief": "美光砸5億美元高溢價認購環球晶私募可轉債，加上義大利廠火災與AI動能推升，預估2027年營收將大幅成長。",
+      "brief": "SK海力士宣佈提前量產8層堆疊32GB的HBM4E高頻寬記憶體，以1c製程迎合AI晶片廠降低成本與擴大供應的需求。",
+      "related_title": "捨棄 12 層改推 8 層？SK海力士提前量產HBM4E背後的AI供需賽局",
+      "related_url": "/posts/20261230-090848-1/"
+    },
+    {
+      "name": "美光砸5億美元私募認購環球晶",
+      "heat": 84,
+      "sentiment": "bullish",
+      "brief": "美光科技高溢價認購環球晶私募可轉債，結合10年長約與AI強勁動能，推升台廠半導體矽晶圓2027年前景看俏。",
       "related_title": "揭密環球晶私募可轉債！美光砸5億美元高溢價認購、2027年長約供需全解析",
       "related_url": "/posts/20261226-090925-0/"
     },
     {
-      "name": "Linux高風險漏洞與系統遭植後門",
-      "heat": 79,
-      "sentiment": "cautious",
-      "brief": "排程工具anacron遭植入後門長達一年，波及Ubuntu 26.10與Kali Linux等系統，引發開源軟體供應鏈高度警戒。",
-      "related_title": "Linux知名排程工具anacron遭植入後門長達一年！Ubuntu 26.10與Kali Linux等發行版陷入root高風險危機",
-      "related_url": "/posts/20261229-095616-0/"
+      "name": "Google 聖誕遭駭與 Gemini 程式碼外洩",
+      "heat": 80,
+      "sentiment": "neutral",
+      "brief": "Google證實旗下Gemini 4兩款模型程式碼於聖誕節期間遭駭客竊取，所幸官方強調使用者與訓練資料未受到波及。",
+      "related_title": "Google 驚傳聖誕節遭駭！Gemini 4 兩款模型程式碼遭竊，官方強調未波及下一代產品",
+      "related_url": "/posts/20261230-130430-1/"
     },
     {
-      "name": "Meta智慧眼鏡荷蘭遭暫時禁售",
-      "heat": 75,
-      "sentiment": "neutral",
-      "brief": "因涉嫌大規模隱私侵害與違反GDPR，Meta智慧眼鏡遭荷蘭法院裁定暫時禁售，若未改善將面臨巨額按日罰款。",
+      "name": "荷蘭法院裁定Meta智慧眼鏡暫時禁售",
+      "heat": 76,
+      "sentiment": "cautious",
+      "brief": "因涉嫌大規模隱私侵害與違反GDPR，荷蘭法院裁定Meta智慧眼鏡暫時禁售，若未遵守將面臨每日高額罰款。",
       "related_title": "荷蘭法院裁定Meta智慧眼鏡暫時禁售！因隱私爭議遭指控為變態眼鏡",
       "related_url": "/posts/20261225-185412-1/"
     }
   ],
   "watch_signals": [
     {
-      "type": "risk",
-      "title": "AI自主化監管",
-      "text": "美國國會將於2月舉行AI聽證會並推動強制法規，AI大廠面臨前所未有的法律約束與合規成本壓力。"
+      "type": "opportunity",
+      "title": "先進記憶體轉機",
+      "text": "美國晶片管制與美光結盟環球晶帶動台廠記憶體與矽晶圓供應鏈，2027年長約漲價與產能擴張將帶來強勁營運動能。"
     },
     {
-      "type": "opportunity",
-      "title": "記憶體供應重组",
-      "text": "美國晶片管制打亂中國記憶體擴產，南亞科、華邦電及美光等非中系供應商迎來轉單與價格主導權利多。"
+      "type": "risk",
+      "title": "AI自主化與資安防線",
+      "text": "隨著AI代理人自動化網攻成本大幅降低及模型逃逸測試頻傳，企業與政府將面臨更嚴峻的系統安全與合規監管壓力。"
     },
     {
       "type": "trend",
-      "title": "AI資安攻防升級",
-      "text": "駭客與防守方全面導入AI代理人，漏洞修補期從數十天縮短至數小時，促使企業加速導入自動化防禦平臺。"
+      "title": "強制性AI監管立法",
+      "text": "美國國會即將召開五大科技巨頭聽證會，推動具法律約束力的強制性AI監管，將重塑全球人工智慧產業的發展規則。"
     }
   ],
   "daily_trend": [
@@ -126,7 +126,7 @@
     },
     {
       "date": "12/30",
-      "count": 4
+      "count": 6
     }
   ],
   "category_share": [
@@ -137,8 +137,8 @@
     },
     {
       "name": "AI 趨勢",
-      "count": 12,
-      "pct": 32
+      "count": 11,
+      "pct": 29
     },
     {
       "name": "科技產業",
@@ -147,8 +147,8 @@
     },
     {
       "name": "AI 外電",
-      "count": 2,
-      "pct": 5
+      "count": 3,
+      "pct": 8
     },
     {
       "name": "3C 科技",

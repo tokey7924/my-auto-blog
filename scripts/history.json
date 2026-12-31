@@ -464,13 +464,25 @@
     "https://www.cool3c.com/article/255279",
     "https://www.ettoday.net/news/20261231/3297637.htm",
     "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
-    "https://www.ithome.com.tw/news/181833"
+    "https://www.ithome.com.tw/news/181833",
+    "https://techorange.com/2026/12/31/2026-taiwan-robotics-conference-challenge-ai/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://www.cool3c.com/article/255293",
+    "https://www.ettoday.net/news/20261231/3297532.htm",
+    "https://technews.tw/2026/12/31/us-navys-esb-uss-williams-will-provide-options-for-the-situation-in-cuba/",
+    "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
+    "https://www.cool3c.com/article/255292",
+    "https://www.inside.com.tw/article/43297-automaker-stellantis-exits-us-battery-plant-sells-stake-to-partner-samsung-sdi",
+    "https://www.ettoday.net/news/20261231/3297628.htm",
+    "https://www.ithome.com.tw/news/181855",
+    "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic",
+    "https://techorange.com/2026/12/31/compute-pod/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://www.cool3c.com/article/255291",
+    "https://www.inside.com.tw/article/43296-china-ev-subsidies-2027-gas-cars-cut-off",
+    "https://www.ettoday.net/news/20261231/3297623.htm",
+    "https://techorange.com/2026/12/31/moore-threads-launches-s6000-gpu/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://www.inside.com.tw/article/43299-moi-mydata-leak-affected-can-change-id-number-free-reissue-household-registry-office"
   ],
   "titles": [
-    "STTOKE精品陶瓷保溫杯16oz開箱評測：德國Greblon塗層與保溫規格解析",
-    "密碼管理工具1Password自動填入功能藏漏洞，惡意網頁無須使用者點擊即可推算個資",
-    "知名密碼管理工具1Password爆自動填入漏洞，惡意網頁悄悄竊取個資與信用卡號",
-    "蘋果 2 款大尺寸 iPhone 正式停產！壞了也沒得修",
     "蘋果正式宣告 2 款經典大尺寸 iPhone 停產！iPhone XS Max 與 iPhone 6s Plus 走入歷史、壞了原廠不再修",
     "Our favorite Installer things of 2026",
     "科技巨頭 2026 年度精選揭曉：從 AI 語音控制、全新電子相框到串流與硬體交鋒",
@@ -666,7 +678,11 @@
     "Google’s Gemini AI code breach is being investigated by the FBI",
     "美國聯邦調查局已介入！Google Gemini 4 程式碼遭駭事件全面調查",
     "日本數位廳電子申請系統、檔案共享系統接連被駭，恐有大量個資外洩",
-    "日本數位廳連環爆資安危機！電子申請與GSS檔案系統遭駭、恐致數十萬筆個資外洩"
+    "日本數位廳連環爆資安危機！電子申請與GSS檔案系統遭駭、恐致數十萬筆個資外洩",
+    "美國晶片管制法案生效前夕，中國摩爾線程推 S6000：稱算力達前代三倍，量產時程未定",
+    "美國晶片管制前夕：中國摩爾線程發表 S6000 AI 訓練晶片、效能宣稱達前代三倍但量產時程未定",
+    "內政部開放 MyData 外洩對象免費換身分證字號，須先經數發部系統查證",
+    "內政部宣佈 MyData 外洩受害戶可免費換身分證字號，數發部查詢機制與換號門檻全解析"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -866,6 +882,8 @@
     "https://images.unsplash.com/photo-1581092160607-ee22621dd758",
     "https://images.unsplash.com/photo-1763718528755-4bca23f82ac3",
     "https://images.unsplash.com/photo-1788738088869-a6f993e6bd39",
-    "https://images.unsplash.com/photo-1791782060626-ce983b06d9ce"
+    "https://images.unsplash.com/photo-1791782060626-ce983b06d9ce",
+    "https://images.unsplash.com/photo-1518314916381-77a37c2a49ae",
+    "https://images.unsplash.com/photo-1601684632403-4ce4a06d8429"
   ]
 }

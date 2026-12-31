@@ -452,13 +452,15 @@
     "https://www.cool3c.com/article/255266",
     "https://www.inside.com.tw/article/43284-claude-desktop-umber-finch-device-check-module-reverse-engineering-anthropic-test-turned-off",
     "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
-    "https://www.ithome.com.tw/news/181811"
+    "https://www.ithome.com.tw/news/181811",
+    "https://www.cool3c.com/article/255204",
+    "https://finance.technews.tw/2026/12/31/fed-signals-more-hikes-in-2027-amid-sticky-inflation-pressure/",
+    "https://techorange.com/2026/12/31/refurbished-memory-smartphones-2027-mydata-data-breach/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://technews.tw/2026/12/31/three-telecoms-2027-new-year-network-capacity-8x/",
+    "https://www.inside.com.tw/article/43286-moda-mydata-ai-bypass-authentication-458986-households-registry-api-leak-december-29",
+    "https://www.ithome.com.tw/news/181816"
   ],
   "titles": [
-    "美國 FTC 與 DOJ 重拳出擊：反壟斷審查新規將全面涵蓋「逆向頂讓收購",
-    "AI 比價成購物新常態，零售商面臨顧客跳槽危機",
-    "AI 比價時代來臨！零售商面臨顧客跳槽危機與品牌忠誠度挑戰",
-    "【WEF 2027 未來工作報告】全球將新增 2.17 億、取代 1.28 億職位，企業工作重心從執行轉向監督與驗收 AI",
     "WEF 2027 未來工作報告：全球將新增 2.17 億職位、工作重心轉向監督與驗收 AI",
     "Google 搜尋增設「真人認證」　沒登入只能看 3 頁",
     "Google 搜尋重大改變！未登入帳號將限制只能瀏覽前 3 頁",
@@ -654,7 +656,11 @@
     "Anthropic removes Claude feature that silently scanned your devices",
     "Anthropic 移除 Claude 爭議偵測模組：坦承未告知使用者的裝置掃描程式引發間諜軟體疑慮",
     "Meta與AMD改良PyTorch梯度運算，部分模型單步訓練時間縮短近一成",
-    "Meta聯手AMD最佳化PyTorch梯度運算：單步訓練時間最高縮短8%"
+    "Meta聯手AMD最佳化PyTorch梯度運算：單步訓練時間最高縮短8%",
+    "數發部證實 MyData 遭 AI 工具繞過身分驗證，45.9 萬戶戶籍謄本欄位恐遭下載",
+    "數發部證實 MyData 遭 AI 工具繞過身分驗證 45.9 萬戶戶籍謄本欄位恐外流",
+    "美國保險比價平臺支援MCP，AI代理可取得多家車險的核實費率",
+    "美國保險比價平臺Jerry支援MCP：AI代理可一次取得多家車險核實費率"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -850,6 +856,8 @@
     "https://images.unsplash.com/photo-1569328922596-4c04460c91a2",
     "https://images.unsplash.com/photo-1727434032773-af3cd98375ba",
     "https://images.unsplash.com/photo-1775441031103-1d559a6f91cd",
-    "https://images.unsplash.com/photo-1758640920659-0bb864175983"
+    "https://images.unsplash.com/photo-1758640920659-0bb864175983",
+    "https://images.unsplash.com/photo-1581092160607-ee22621dd758",
+    "https://images.unsplash.com/photo-1763718528755-4bca23f82ac3"
   ]
 }

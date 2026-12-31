@@ -458,13 +458,15 @@
     "https://techorange.com/2026/12/31/refurbished-memory-smartphones-2027-mydata-data-breach/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
     "https://technews.tw/2026/12/31/three-telecoms-2027-new-year-network-capacity-8x/",
     "https://www.inside.com.tw/article/43286-moda-mydata-ai-bypass-authentication-458986-households-registry-api-leak-december-29",
-    "https://www.ithome.com.tw/news/181816"
+    "https://www.ithome.com.tw/news/181816",
+    "https://www.cool3c.com/article/255280",
+    "https://www.ettoday.net/news/20261231/3297530.htm",
+    "https://www.cool3c.com/article/255279",
+    "https://www.ettoday.net/news/20261231/3297637.htm",
+    "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+    "https://www.ithome.com.tw/news/181833"
   ],
   "titles": [
-    "WEF 2027 未來工作報告：全球將新增 2.17 億職位、工作重心轉向監督與驗收 AI",
-    "Google 搜尋增設「真人認證」　沒登入只能看 3 頁",
-    "Google 搜尋重大改變！未登入帳號將限制只能瀏覽前 3 頁",
-    "2026聖誕禮物提案｜STTOKE精品陶瓷保溫杯推薦，陶瓷內膽保留咖啡原味。",
     "STTOKE精品陶瓷保溫杯16oz開箱評測：德國Greblon塗層與保溫規格解析",
     "密碼管理工具1Password自動填入功能藏漏洞，惡意網頁無須使用者點擊即可推算個資",
     "知名密碼管理工具1Password爆自動填入漏洞，惡意網頁悄悄竊取個資與信用卡號",
@@ -660,7 +662,11 @@
     "數發部證實 MyData 遭 AI 工具繞過身分驗證，45.9 萬戶戶籍謄本欄位恐遭下載",
     "數發部證實 MyData 遭 AI 工具繞過身分驗證 45.9 萬戶戶籍謄本欄位恐外流",
     "美國保險比價平臺支援MCP，AI代理可取得多家車險的核實費率",
-    "美國保險比價平臺Jerry支援MCP：AI代理可一次取得多家車險核實費率"
+    "美國保險比價平臺Jerry支援MCP：AI代理可一次取得多家車險核實費率",
+    "Google’s Gemini AI code breach is being investigated by the FBI",
+    "美國聯邦調查局已介入！Google Gemini 4 程式碼遭駭事件全面調查",
+    "日本數位廳電子申請系統、檔案共享系統接連被駭，恐有大量個資外洩",
+    "日本數位廳連環爆資安危機！電子申請與GSS檔案系統遭駭、恐致數十萬筆個資外洩"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -858,6 +864,8 @@
     "https://images.unsplash.com/photo-1775441031103-1d559a6f91cd",
     "https://images.unsplash.com/photo-1758640920659-0bb864175983",
     "https://images.unsplash.com/photo-1581092160607-ee22621dd758",
-    "https://images.unsplash.com/photo-1763718528755-4bca23f82ac3"
+    "https://images.unsplash.com/photo-1763718528755-4bca23f82ac3",
+    "https://images.unsplash.com/photo-1788738088869-a6f993e6bd39",
+    "https://images.unsplash.com/photo-1791782060626-ce983b06d9ce"
   ]
 }

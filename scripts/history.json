@@ -509,13 +509,14 @@
     "https://www.cool3c.com/article/255286",
     "https://www.ithome.com.tw/news/181857",
     "https://www.ithome.com.tw/news/181858",
-    "https://www.inside.com.tw/article/43303-semianalysis-amd-venice-cpu-outlook-2027"
+    "https://www.inside.com.tw/article/43303-semianalysis-amd-venice-cpu-outlook-2027",
+    "https://www.ettoday.net/news/20270101/3298302.htm",
+    "https://www.cool3c.com/article/255308",
+    "https://www.cool3c.com/article/255307",
+    "https://www.ithome.com.tw/news/181862",
+    "https://www.inside.com.tw/article/43304-tesla-optimus-gen-3-robot-academy"
   ],
   "titles": [
-    "Robinhood Chain 迷因幣熱潮降溫：Pons 協議豁免機制遭指控淪為套現工具",
-    "【科技早餐】Apple 砸 85 億美元鎖定記憶體供應！機器人占網頁請求六成",
-    "蘋果砸85億美元攜手美光鎖定記憶體！盤點近期全球科技巨頭7大重磅動態",
-    "The year AI got better, and the backlash got worse",
     "2026 科技界年度回顧：AI 技術大躍進與社會大反彈的交織一年",
     "睽違11年Bose有線降噪耳機回來了，Noise Cancelling Wired Earbuds不用充電配對，USB-C插上就能聽。",
     "睽違11年！Bose推出USB-C有線主動降噪耳機 不用充電隨插即聽",
@@ -711,7 +712,11 @@
     "SpaceX發布Grok 5，於SpaceX及Tesla實際工程任務評測中超越其他AI模型",
     "SpaceX發表Grok 5 AI模型！1.8兆參數搭配22萬顆GPU僅花11天完成訓練",
     "AI 下一個戰場是 CPU？SemiAnalysis 看好 AMD 2027 年稱霸，力壓 NVIDIA、Intel",
-    "2027年AI下一戰場在CPU？SemiAnalysis看好AMD Venice力壓群雄"
+    "2027年AI下一戰場在CPU？SemiAnalysis看好AMD Venice力壓群雄",
+    "xAI共同創辦人另起爐灶，釋出2.66兆參數開放權重模型",
+    "xAI共同創辦人另起爐灶！River AI重磅釋出2.66兆參數開源模型River-1-Base",
+    "馬斯克終於秀出第三代人形機器人 Optimus！會踢足球、搬沙發，工程師揭訓練祕辛",
+    "特斯拉第三代人形機器人 Optimus Gen 3 震撼亮相：踢足球、搬沙發全靠自主 AI"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -917,6 +922,8 @@
     "https://images.unsplash.com/photo-1682559736721-c2e77ff4c650",
     "https://images.unsplash.com/photo-1594915440248-1e419eba6611",
     "https://images.unsplash.com/photo-1616403593050-d21227f3841c",
-    "https://images.unsplash.com/photo-1667264501379-c1537934c7ab"
+    "https://images.unsplash.com/photo-1667264501379-c1537934c7ab",
+    "https://images.unsplash.com/photo-1565246344842-7d773902f386",
+    "https://images.unsplash.com/photo-1794142448943-cdfb9dde0cfd"
   ]
 }

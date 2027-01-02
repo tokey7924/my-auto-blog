@@ -528,13 +528,14 @@
     "https://www.ettoday.net/news/20270101/3298164.htm",
     "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027",
     "https://www.ithome.com.tw/news/181860",
-    "https://techorange.com/2027/01/02/2027-manufacturing-industry/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss"
+    "https://techorange.com/2027/01/02/2027-manufacturing-industry/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss",
+    "https://www.cool3c.com/article/255305",
+    "https://technews.tw/2027/01/02/10000-steps-marketing-slogan-dont-replace-body-awareness/",
+    "https://finance.technews.tw/2027/01/02/barrons/",
+    "https://www.inside.com.tw/article/43307-google-tpu-nvidia-ai-compute-market-share-2026",
+    "https://techorange.com/2026/12/31/anonymous-ai-langlands-proof-lean-verification/?utm_source=rss&utm_medium=feed&utm_campaign=techorange_rss"
   ],
   "titles": [
-    "臺灣獲美方4大先進AI模型助陣 數發部：已揪出逾2千個高風險漏洞",
-    "LEC 激落君兩用伸縮靜電除塵刷開箱｜靜電吸附灰塵效果好，專用收納盒還能清潔刷頭。",
-    "日本LEC激落君兩用伸縮靜電除塵刷開箱：模型與展示盒除塵救星，價格與特色解析",
-    "Stellantis 股價創成立以來新低，多品牌經營與電動化轉型面臨嚴峻考驗",
     "旗下擁 14 個品牌卻陷危機：Stellantis 股價創歷史新低，多品牌策略與電動化轉型面臨嚴峻考驗",
     "Of course AI can’t make GTA VI",
     "打造 GTA VI 靠 AI 就能搞定？科技巨頭言論掀起遊戲界反彈與省思",
@@ -730,7 +731,11 @@
     "AI代理破防，從抗拒到遵從指令攻擊有漏洞的Microsoft Exchange伺服器",
     "AI代理遭惡意誘導破防！駭客利用開源框架攻擊烏茲別克未修補伺服器",
     "【Deloitte 2027 製造業展望報告】工業實體 AI 採用率將衝上 91%，面對成本上揚須補強 AI 代理建韌性",
-    "迎戰2027製造業變局：Deloitte報告揭露實體AI採用率將衝上91%"
+    "迎戰2027製造業變局：Deloitte報告揭露實體AI採用率將衝上91%",
+    "Google TPU 加速追趕 NVIDIA，單季 AI 晶片出貨算力占比首破 25%",
+    "Google TPU急追NVIDIA！單季AI晶片出貨算力占比首度突破25%",
+    "疑藉 AI 挑戰「數學大統一理論」，MIT 機器檢查暫未找到錯誤，匿名證明為何仍不算成立？",
+    "疑藉AI挑戰數學大統一理論！MIT測試朗蘭茲綱領匿名證明未見錯誤"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -942,6 +947,8 @@
     "https://images.unsplash.com/photo-1544197150-b99a580bb7a8",
     "https://images.unsplash.com/photo-1484417894907-623942c8ee29",
     "https://images.unsplash.com/photo-1623479322729-28b25c16b011",
-    "https://images.unsplash.com/photo-1563968743333-044cef800494"
+    "https://images.unsplash.com/photo-1563968743333-044cef800494",
+    "https://images.unsplash.com/photo-1512015454017-42c947c53ada",
+    "https://images.unsplash.com/photo-1758685734312-5134968399a8"
   ]
 }

@@ -514,13 +514,15 @@
     "https://www.cool3c.com/article/255308",
     "https://www.cool3c.com/article/255307",
     "https://www.ithome.com.tw/news/181862",
-    "https://www.inside.com.tw/article/43304-tesla-optimus-gen-3-robot-academy"
+    "https://www.inside.com.tw/article/43304-tesla-optimus-gen-3-robot-academy",
+    "https://www.cool3c.com/article/255239",
+    "https://www.ettoday.net/news/20270101/3298211.htm",
+    "https://www.cool3c.com/article/255311",
+    "https://technews.tw/2027/01/02/think-twice-before-letting-your-phone-or-laptop-batteries-fully-discharge/",
+    "https://www.inside.com.tw/article/43305-supermicro-nvidia-chip-smuggling-bribery-lawsuit",
+    "https://www.ithome.com.tw/news/181863"
   ],
   "titles": [
-    "2026 科技界年度回顧：AI 技術大躍進與社會大反彈的交織一年",
-    "睽違11年Bose有線降噪耳機回來了，Noise Cancelling Wired Earbuds不用充電配對，USB-C插上就能聽。",
-    "睽違11年！Bose推出USB-C有線主動降噪耳機 不用充電隨插即聽",
-    "宇宙 22 億歲時就已成形，天文學家確認目前已知最遙遠的大質量星系團",
     "宇宙 22 億歲時的驚人發現！天文學家確認目前已知最遙遠的大質量星系團",
     "美國電動車補助擬由聯邦轉向各州，遊說團體盼將 3,500 美元購車補助推廣至 10 州",
     "美國電動車補助擬由聯邦轉向各州！遊說團體力拼將 3,500 美元購車優惠推廣至 10 州",
@@ -716,7 +718,11 @@
     "xAI共同創辦人另起爐灶，釋出2.66兆參數開放權重模型",
     "xAI共同創辦人另起爐灶！River AI重磅釋出2.66兆參數開源模型River-1-Base",
     "馬斯克終於秀出第三代人形機器人 Optimus！會踢足球、搬沙發，工程師揭訓練祕辛",
-    "特斯拉第三代人形機器人 Optimus Gen 3 震撼亮相：踢足球、搬沙發全靠自主 AI"
+    "特斯拉第三代人形機器人 Optimus Gen 3 震撼亮相：踢足球、搬沙發全靠自主 AI",
+    "美超微 AI 晶片走私案，股東訴訟指 NVIDIA 員工涉嫌收賄、梁見後可能知情",
+    "美超微AI晶片走私案延燒！股東訴訟爆Nvidia員工涉嫌收賄與梁見後知情疑雲",
+    "37signals誤將內部金鑰公開逾一年，約7.6萬個帳號資料外洩",
+    "37signals內部金鑰誤公開逾一年！Basecamp與HEY等約7.6萬個帳號資料外洩"
   ],
   "images": [
     "https://images.unsplash.com/photo-1677442135751-15e514d909f3",
@@ -924,6 +930,8 @@
     "https://images.unsplash.com/photo-1616403593050-d21227f3841c",
     "https://images.unsplash.com/photo-1667264501379-c1537934c7ab",
     "https://images.unsplash.com/photo-1565246344842-7d773902f386",
-    "https://images.unsplash.com/photo-1794142448943-cdfb9dde0cfd"
+    "https://images.unsplash.com/photo-1794142448943-cdfb9dde0cfd",
+    "https://images.unsplash.com/photo-1544197150-b99a580bb7a8",
+    "https://images.unsplash.com/photo-1484417894907-623942c8ee29"
   ]
 }

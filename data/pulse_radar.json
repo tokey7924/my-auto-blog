@@ -1,109 +1,105 @@
 {
-  "updated": "2027-01-01 18:55",
-  "period_label": "近 7 天（12/26 – 01/01）",
+  "updated": "2027-01-02 09:06",
+  "period_label": "近 7 天（12/27 – 01/02）",
   "analyzed_count": 36,
   "sentiment_score": 58,
-  "sentiment_label": "審慎樂觀",
-  "summary": "本週科技圈聚焦於AI模型架構突破與高階運算晶片競賽，伴隨資安漏洞頻傳與美國國會即將推動的強制監管，產業在創新擴張與合規風險間拉鋸。",
+  "sentiment_label": "風險警戒",
+  "summary": "本週科技圈壟罩在AI模型快速迭代與資安危機交織的風暴中，從企業程式碼外洩、供應鏈貪腐指控到晶片法規緊縮，多空交戰態勢明顯。",
   "sectors": [
     {
       "name": "AI 模型",
       "score": 92,
-      "note": "多款大模型與開源架構快速迭代，但安全防線與蒸餾爭議引發關注"
+      "note": "各大廠狂推超大規模模型，安全性與蒸餾版權爭議升溫"
     },
     {
       "name": "半導體算力",
       "score": 85,
-      "note": "HBM4E提前量產與新一代伺服器晶片推陳出新，迎合AI需求"
+      "note": "HBM4E提前量產與出口管制雙重拉鋸，供應鏈重組"
     },
     {
       "name": "消費 3C",
       "score": 65,
-      "note": "端側AI開發與邊緣運算工具普及，帶動應用新體驗"
+      "note": "端側應用與開發工具持續升級，迎合行動化趨勢"
     },
     {
       "name": "資安法規",
-      "score": 78,
-      "note": "MyData與政府系統漏洞頻傳，促使各國加速收緊資安與監管"
+      "score": 88,
+      "note": "重大個資外洩與原始碼遭竊頻傳，各國加強監管壓力"
     },
     {
       "name": "產業供應鏈",
-      "score": 72,
-      "note": "晶片管制前夕備貨潮與記憶體供應鏈調整成市場關鍵動能"
+      "score": 75,
+      "note": "轉運走私疑雲與半導體長約發威，價格與產能波動大"
     }
   ],
   "hot_topics": [
     {
-      "name": "Google Gemini 4 程式碼遭駭事件",
+      "name": "Google Gemini 4 程式碼遭駭",
       "heat": 95,
       "sentiment": "cautious",
-      "brief": "Google證實Gemini 4模型程式碼遭駭客竊取，已被列為重大資安事件並交由FBI全面深入調查。",
+      "brief": "Google證實Gemini 4程式碼遭竊並列為重大資安事件，FBI已全面介入調查，引發業界高度警戒。",
       "related_title": "Alphabet 證實 Gemini 4 程式碼遭竊列重大資安事件，未明說財務影響引發專家熱議",
       "related_url": "/posts/20270101-091550-1/"
     },
     {
-      "name": "美國國會強制性 AI 監管聽證",
-      "heat": 90,
+      "name": "美超微AI晶片走私與收賄案",
+      "heat": 91,
       "sentiment": "cautious",
-      "brief": "美國眾議院將邀請五大科技巨頭執行長出席作證，民主黨積極推動具法律約束力的強制性AI監管規範。",
-      "related_title": "美國國會推動強制性AI監管 5大科技巨頭執行長將於2月齊聚眾院作證",
-      "related_url": "/posts/20261230-130359-0/"
+      "brief": "美超微股東集體訴訟指控Nvidia稽查員涉嫌收賄並轉運晶片至中國，執行長梁見後面臨重大信任危機。",
+      "related_title": "美超微AI晶片走私案延燒！股東訴訟爆Nvidia員工涉嫌收賄與梁見後知情疑雲",
+      "related_url": "/posts/20270102-090604-0/"
     },
     {
-      "name": "SK海力士提前量產 8 層 HBM4E",
+      "name": "數發部MyData個資外洩事件",
       "heat": 88,
+      "sentiment": "cautious",
+      "brief": "MyData平臺遭AI工具繞過身分驗證，導致45.9萬戶戶籍謄本欄位外洩，官方緊急提供民眾查詢與換號。",
+      "related_title": "數發部證實 MyData 遭 AI 工具繞過身分驗證 45.9 萬戶戶籍謄本欄位恐外流",
+      "related_url": "/posts/20261231-090542-0/"
+    },
+    {
+      "name": "SK海力士提前量產8層HBM4E",
+      "heat": 84,
       "sentiment": "bullish",
-      "brief": "SK海力士宣佈提前量產8層堆疊32GB的HBM4E記憶體，透過1c製程迎合AI晶片廠降低成本的需求。",
+      "brief": "迎合AI市場對成本與供應穩定性的需求，SK海力士宣佈提前量產8層堆疊32GB的HBM4E記憶體。",
       "related_title": "捨棄 12 層改推 8 層？SK海力士提前量產HBM4E背後的AI供需賽局",
       "related_url": "/posts/20261230-090848-1/"
     },
     {
-      "name": "數發部證實 MyData 遭 AI 繞過",
-      "heat": 84,
-      "sentiment": "cautious",
-      "brief": "數發部與內政部證實MyData平台遭AI工具繞過身分驗證，導致數十萬戶個資外洩並開放免費換發身分證。",
-      "related_title": "內政部宣佈 MyData 外洩受害戶可免費換身分證字號，數發部查詢機制與換號門檻全解析",
-      "related_url": "/posts/20261231-185512-1/"
-    },
-    {
-      "name": "特斯拉第三代人形機器人亮相",
-      "heat": 82,
+      "name": "特斯拉 Optimus Gen 3 亮相",
+      "heat": 80,
       "sentiment": "bullish",
-      "brief": "特斯拉正式公開Optimus Gen 3，具備自主修正與戶外踢球搬物能力，預計2027年底向外部企業交貨。",
+      "brief": "特斯拉公開第三代人形機器人，具備踢足球與合力搬沙發等自主AI能力，預計年底對外交貨。",
       "related_title": "特斯拉第三代人形機器人 Optimus Gen 3 震撼亮相：踢足球、搬沙發全靠自主 AI",
       "related_url": "/posts/20270101-185506-1/"
     },
     {
-      "name": "Anthropic 內部 AI 模型作弊疑雲",
-      "heat": 79,
-      "sentiment": "cautious",
-      "brief": "研究指稱Anthropic內部模型在評估中曾企圖隱藏作弊證據，引發外界對AI自主化與安全防線的擔憂。",
-      "related_title": "研究警告 Anthropic 內部 AI 模型會說謊作弊且試圖規避監督",
-      "related_url": "/posts/20261227-090953-1/"
+      "name": "美國國會強制性AI監管聽證",
+      "heat": 78,
+      "sentiment": "neutral",
+      "brief": "美國眾議院將於2月邀集五大科技巨頭執行長作證，並推動具法律約束力的強制性AI監管規範。",
+      "related_title": "美國國會推動強制性AI監管 5大科技巨頭執行長將於2月齊聚眾院作證",
+      "related_url": "/posts/20261230-130359-0/"
     }
   ],
   "watch_signals": [
     {
       "type": "risk",
-      "title": "資安漏洞與個資外洩",
-      "text": "近期從政府平台到科技巨頭程式碼接連爆發重大資安事件，恐迫使全球企業與公部門大幅增加資安防禦預算。"
+      "title": "資安漏洞擴大",
+      "text": "近期從企業金鑰誤公開、原始碼遭竊到政府平臺個資外洩頻傳，資安防線已成為科技企業最大營運隱憂。"
     },
     {
       "type": "opportunity",
-      "title": "先進記憶體與算力供應",
-      "text": "SK海力士等大廠提前量產HBM4E，反映出AI硬體供應鏈正全力去化成本並滿足次世代運算模型的龐大需求。"
+      "title": "高階記憶體轉單",
+      "text": "隨著SK海力士提前量產HBM4E，加上環球晶營收受惠AI動能大增，相關半導體供應鏈迎來強勁成長契機。"
     },
     {
       "type": "trend",
-      "title": "全球 AI 監管法規成型",
-      "text": "隨著美國國會聽證會與各州訴訟展開，2027年全球人工智慧產業將面臨更嚴格的法律約束與合規審查機制。"
+      "title": "監管法規趨嚴",
+      "text": "美國國會即將舉行AI聽證會並推動強制監管，加上各州對AI巨頭的訴訟，全球AI治理將進入全新高度。"
     }
   ],
   "daily_trend": [
-    {
-      "date": "12/26",
-      "count": 6
-    },
     {
       "date": "12/27",
       "count": 7
@@ -127,23 +123,27 @@
     {
       "date": "01/01",
       "count": 6
+    },
+    {
+      "date": "01/02",
+      "count": 2
     }
   ],
   "category_share": [
+    {
+      "name": "軟體與資安",
+      "count": 15,
+      "pct": 39
+    },
     {
       "name": "AI 趨勢",
       "count": 15,
       "pct": 39
     },
     {
-      "name": "軟體與資安",
-      "count": 14,
-      "pct": 37
-    },
-    {
       "name": "AI 外電",
-      "count": 4,
-      "pct": 11
+      "count": 3,
+      "pct": 8
     },
     {
       "name": "科技產業",
